@@ -1,0 +1,165 @@
+{
+  "application_sources": [
+    {
+      "bytes": 3488,
+      "path": "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/src/json_command.hepta",
+      "sha256": "dfbaf8898e34cb5cf9cf18c7627d753248e807665ccc54b625a9f9cb0b160e1e"
+    },
+    {
+      "bytes": 98431,
+      "path": "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/src/domain_json_parser.hepta",
+      "sha256": "b41146a84498815f4b8c8636600072b8a05ceb67aceae265254c2df933c40872"
+    }
+  ],
+  "claims": {
+    "application_json_decoding_in_hia": true,
+    "external_linker_used": false,
+    "fallback_used": false,
+    "foreign_value_materialization": false,
+    "frozen_parser_exact_upstream_name_adaptation": true,
+    "full_heptabao_rewrite_complete": false,
+    "hosted_build_and_file_custody": true,
+    "last_wins_implemented": false,
+    "native_hia_compiler_executed": true,
+    "network_service_implemented": false,
+    "runtime_libc_required": false,
+    "runtime_python_required": false,
+    "runtime_rust_required": false
+  },
+  "cold_report_sha256": "4791908f9be0ae90417423d99f914eb932aa3b2037dc4d6d27c376b4841794d5",
+  "cold_source_manifest_sha256": "b8474bdd94fce4d6e4f9ace554ad4f535739be73dc0239bc1766d428ff772329",
+  "compiler_sha256": "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+  "executable": {
+    "bytes": 135792,
+    "dynamic_loader": false,
+    "elf_type": "ET_EXEC",
+    "entry": 4194480,
+    "interpreter": null,
+    "libc": false,
+    "machine": "EM_X86_64",
+    "program_headers": [
+      "PT_LOAD_RX",
+      "PT_GNU_STACK_RW"
+    ],
+    "sha256": "8fd7a68639f7407df01419554a3274c3ab293345ff31a341c54de2d0bb4b8ebc"
+  },
+  "json_profile": {
+    "duplicate_key_policy": "Reject",
+    "dynamic_hia_allocations": 0,
+    "entry_precheck_failure": "neither output nor workspace is modified",
+    "general_atomic_decoder_api": false,
+    "input": "raw JSON UTF-8 bytes",
+    "input_limit": 524288,
+    "maximum_arena_bytes": 983104,
+    "node_limit": 8192,
+    "output": "HIADATA1 arena; original input retained by caller for numeric/literal ranges",
+    "output_minimum": 983104,
+    "parse_failure": "output and workspace are cleared; stdout is empty",
+    "root_depth": 0,
+    "success_cleanup": "workspace and unpublished output tail are cleared",
+    "value_depth_limit": 32,
+    "workspace_minimum": 131072
+  },
+  "linked_assembly_sha256": "cab377ebc52d8f7d6e543f0b533b53d08727261c466a42e7b39efaa1c155b702",
+  "linked_core_sha256": "9a1b6a71fa7d2fd019dc554c56111a5112a91e3e187e8a2a8c06d04f1a6788fe",
+  "native_compile_receipt": {
+    "abi_status": 0,
+    "artifact_sha256": "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+    "case": "heptabao-json",
+    "core_u32": 135792,
+    "forbidden_compiler_modules_loaded": [],
+    "format": "flat-x86-64",
+    "image_sha256": "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+    "input_bytes": 101851,
+    "input_sha256": "cab377ebc52d8f7d6e543f0b533b53d08727261c466a42e7b39efaa1c155b702",
+    "limits": {
+      "address_bytes": 268435456,
+      "core_dumpable": false,
+      "cpu_seconds": 10,
+      "output_capacity": 1048576,
+      "stack_bytes": 8388608,
+      "workspace_bytes": 1048576
+    },
+    "loader_operations": "copy; sealed shared loader or RW-to-RX mmap; fixed ABI call",
+    "native_elapsed_ns": 210617360,
+    "output_sha256": "7461cc74d0ceca44062659159ba073c711d76752cd5f47b5a37de612f8a0271c",
+    "output_unchanged": false,
+    "produced_bytes": 135792,
+    "produced_image": "/tmp/heptabao-hia-json-cli-build-m_68gm2i/heptabao-json.elf",
+    "produced_sha256": "8fd7a68639f7407df01419554a3274c3ab293345ff31a341c54de2d0bb4b8ebc",
+    "result_u64": 135792,
+    "return_encoding": "zero-extended-u32",
+    "runner_sha256": "1d298396e97b6d362bcd51121eff1d2f411305133fadb1c974477b2dd9052c29",
+    "source_sha256": "cab377ebc52d8f7d6e543f0b533b53d08727261c466a42e7b39efaa1c155b702",
+    "source_unchanged": true,
+    "status": "returned",
+    "wall_elapsed_ns": 317719069,
+    "workspace_header": {
+      "0": 101851,
+      "1024": 16,
+      "104": 0,
+      "112": 1607,
+      "16": 0,
+      "224": 552,
+      "24": 101851,
+      "248": 26581,
+      "40": 0,
+      "48": 2,
+      "56": 135792,
+      "64": 16,
+      "72": 15,
+      "8": 0,
+      "80": 332,
+      "88": 331,
+      "96": 1
+    }
+  },
+  "parser_binding": {
+    "adapted_bytes": 98431,
+    "adapted_sha256": "b41146a84498815f4b8c8636600072b8a05ceb67aceae265254c2df933c40872",
+    "function_renames": {
+      "f0": "domain_json_parser_0",
+      "f1": "domain_json_parser_1",
+      "f10": "domain_json_parser_10",
+      "f11": "domain_json_parser_11",
+      "f12": "domain_json_parser_12",
+      "f13": "domain_json_parser_13",
+      "f14": "domain_json_parser_14",
+      "f2": "domain_json_parser_2",
+      "f3": "domain_json_parser_3",
+      "f4": "domain_json_parser_4",
+      "f5": "domain_json_parser_5",
+      "f6": "domain_json_parser_6",
+      "f7": "domain_json_parser_7",
+      "f8": "domain_json_parser_8",
+      "f9": "domain_json_parser_9"
+    },
+    "module_rename": [
+      "agent_data_json",
+      "heptabao_domain_json_parser"
+    ],
+    "other_changes": false,
+    "upstream_bytes": 95503,
+    "upstream_path": "examples/hia_bootstrap/agent_data_json.hepta",
+    "upstream_sha256": "e8eb5178f37963f945ef1f9fa42b3800b0a2e31b6285a2d5a7862d52bb4627b0"
+  },
+  "schema": "heptabao.hia.json-cli-build.v1",
+  "status": "NATIVE_JSON_CLI_BUILT",
+  "toolchain_commit": "dafd797f12c3175241d5977166a243db51b2cea7",
+  "transport": {
+    "exit_codes": {
+      "invalid_json_or_duplicate": 2,
+      "io_or_mmap_failure": 4,
+      "profile_or_capacity": 3,
+      "success": 0,
+      "unexpected_argument": 64
+    },
+    "input_limit": 1048576,
+    "output_limit": 1048576,
+    "owner": "Hepta selfhost_exec",
+    "sigpipe": "inherited; a closed output pipe may terminate with SIGPIPE",
+    "source": "tools/hia_selfhost_cli.py",
+    "source_sha256": "bad278f878746841f284a290bcaef473b309b4eb13ef126f81e7de0c88c6d02f",
+    "workspace_bytes": 1048576
+  }
+}

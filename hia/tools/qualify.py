@@ -17,6 +17,7 @@ import time
 import unittest
 from .native import NativeModule
 from . import build_cli as cli_builder
+from . import build_json_cli as json_cli_builder
 from .toolchain import HEPTA_COMMIT, REPOSITORY_ROOT, verify_toolchain
 
 
@@ -105,6 +106,7 @@ def main(argv=None):
     returned=Counter();failures=Counter();images=[];standalone_images=[]
     original_init=NativeModule.__init__;original_calls=NativeModule.call_many
     original_cli_build=cli_builder.build_cli
+    original_json_cli_build=json_cli_builder.build_json_cli
     def observed_init(self,*a,**kw):
         original_init(self,*a,**kw)
         images.append({'sources':self.sources,'core_sha256':self.program.sha256,
@@ -117,15 +119,21 @@ def main(argv=None):
             raise
         for case,result in zip(cases,out):returned[case['function']]+=1
         return out
-    def observed_cli_build(*a,**kw):
-        executable=original_cli_build(*a,**kw)
+    def observe_executable(executable,profile):
         receipt=json.loads((executable.parent/'build.json').read_text())
-        standalone_images.append({key:receipt[key] for key in (
+        observation={key:receipt[key] for key in (
             'application_sources','linked_core_sha256','executable',
-            'compiler_sha256','cold_report_sha256','native_compile_receipt')})
+            'compiler_sha256','cold_report_sha256','native_compile_receipt')}
+        observation['executable_profile']=profile
+        standalone_images.append(observation)
         return executable
+    def observed_cli_build(*a,**kw):
+        return observe_executable(original_cli_build(*a,**kw),'domain-lifecycle-time')
+    def observed_json_cli_build(*a,**kw):
+        return observe_executable(original_json_cli_build(*a,**kw),'raw-json-reject')
     NativeModule.__init__=observed_init;NativeModule.call_many=observed_calls
     cli_builder.build_cli=observed_cli_build
+    json_cli_builder.build_json_cli=observed_json_cli_build
     started=datetime.now(timezone.utc).isoformat();clock=time.monotonic()
     try:
         suite=unittest.defaultTestLoader.discover(str(REPOSITORY_ROOT/'hia/tests'),pattern=args.test_file or 'test_*.py')
@@ -134,6 +142,7 @@ def main(argv=None):
     finally:
         NativeModule.__init__=original_init;NativeModule.call_many=original_calls
         cli_builder.build_cli=original_cli_build
+        json_cli_builder.build_json_cli=original_json_cli_build
     unchanged=before==_sources() and commit==_git('rev-parse','HEAD') and tree==_git('rev-parse','HEAD^{tree}')
     dirty=bool(dirty) or bool(_git('status','--porcelain'))
     passed=complete_success(result,selected_ids) and not dirty and unchanged and (bool(args.test_file) or sum(returned.values())>0)

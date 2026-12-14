@@ -617,3 +617,41 @@ that Rust accepts and this HIA profile refuses. Original 16/32 MiB capacities,
 LastWins, deserialize, HA response helpers, lossless-format decisions, Number
 conversion/classification, foreign Value materialization and its sensitive
 lifecycle, and current server dispatch remain separate work.
+
+## Standalone raw JSON process
+
+A second executable consumes raw JSON on stdin and writes the complete decoded
+`HIADATA1` arena on stdout:
+
+```sh
+python3 -B -m hia.tools.build_json_cli --output ../heptabao-json
+```
+
+It uses the same admitted selfhost compiler and existing fixed stdin/stdout
+transport. The delivered ELF runs with an empty PATH and no Python, Rust, libc,
+linker or dynamic loader. Its 16 HIA functions consist of one process adapter
+and the frozen, exactly renamed parser. Application parsing does not allocate:
+the entry uses the transport's separate 1 MiB output and workspace buffers.
+
+The input profile remains Reject, 512 KiB, 8,192 nodes and value depth 32. Exit
+zero returns a real arena; grammar/Unicode/decoded-key duplicates exit 2 and
+profile/capacity refusals exit 3, both with empty stdout. Arguments exit 64;
+I/O or mmap failures exit 4. An I/O failure can follow a partial stdout write.
+Numbers and literal nodes still reference the original input, which consumers
+must retain while interpreting those ranges.
+
+Entry admission requires output at least 983,104 bytes and workspace at least
+131,072 bytes. A precheck refusal leaves both unchanged. After parsing, success
+clears the complete workspace and unused output tail; failure clears both
+working buffers. This dedicated process adapter writes into internal scratch
+while parsing; its publication rule is no stdout on parse failure. The separate
+shared `domain_json_decode` entry keeps its caller-output atomicity contract.
+
+Sixteen required tests execute the actual ELF, including a copied standalone
+binary, fixed-syscall confinement, original Rust/shared HIA comparisons, the
+simultaneous maximum input/node profile, complete Core/native buffers and source
+binding failures. Every process observation retains the five-second deadline.
+Qualification records both executable builds with their application-source,
+compiler, cold-report and final ELF identities. This process does not provide
+LastWins, the original larger JSON capacities, foreign Value/Drop ownership,
+network transport or the production service entrypoint.

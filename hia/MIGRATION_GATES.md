@@ -52,7 +52,7 @@ None of these entries makes a whole crate or production service complete.
 | --- | --- |
 | Full original behavior | Map every maintained crate/API and every client/platform surface to its HIA replacement; execute original regressions and independent comparisons. Explicit capacity changes remain API changes. |
 | Primary service | Implement the current `heptabao-server` dispatcher, actual internal auth/ACL, identity, KV, lease, namespace and engine state. Prove that real entrypoints call HIA and that old paths no longer provide the behavior. |
-| Native I/O and transport | Provide bounded network, HTTP/TLS, timer, filesystem and provider transports with declared effects, resource ownership and real process tests. The present standalone ELF is a bounded stdin/stdout filter. |
+| Native I/O and transport | Provide bounded network, HTTP/TLS, timer, filesystem and provider transports with declared effects, resource ownership and real process tests. The present standalone ELFs are bounded command and raw-JSON stdin/stdout filters. |
 | Secret and crypto ownership | Complete owned secret copying, Drop/zeroization, cryptographic providers, seals/rekey, key custody and plaintext release rules. Erasure of one current state buffer is narrower than erasure of caller copies or old snapshots. |
 | Durability and recovery | Migrate real encrypted durable-service storage, journals, request ledgers, compaction, crash/restart behavior, rollback fences and backup/restore. Coordinator state alone is not a physical backup. |
 | HA and distributed state | Migrate concrete Raft runtime, mTLS peer transport, ReadIndex, membership and snapshots; execute partition, leader-change, duplicate and crash fault cases. |
@@ -70,7 +70,7 @@ missing product observations.
 The compiler is pinned to Hepta
 [`dafd797f12c3175241d5977166a243db51b2cea7`](https://github.com/TrillionniumFoundation/Hepta/tree/dafd797f12c3175241d5977166a243db51b2cea7).
 Shared kernel libraries use its checked native backend and declared libc memory
-imports. The standalone lifecycle filter uses the admitted selfhost compiler
+imports. The standalone lifecycle/time and raw-JSON filters use the admitted selfhost compiler
 and its fixed `selfhost_exec` syscall transport. These are distinct artifact
 profiles; a shared-library allocation test does not certify the standalone
 filter or a future network transport.

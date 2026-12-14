@@ -456,6 +456,28 @@
         "backup coordinator",
         "explicit primary-server policy/token time requests"
       ]
+    },
+    "json_decoder": {
+      "sources": [
+        "hia/src/json_command.hepta",
+        "hia/src/domain_json_parser.hepta"
+      ],
+      "target": "linux-x86_64",
+      "build": "python3 -B -m hia.tools.build_json_cli --output OUTPUT",
+      "runtime": "standalone HIA ELF",
+      "production_service": false,
+      "input": "raw JSON UTF-8 bytes; Reject duplicate policy",
+      "output": "HIADATA1 arena; preserve input for numeric and literal byte ranges",
+      "max_input_bytes": 524288,
+      "max_value_nodes": 8192,
+      "max_value_depth": 32,
+      "root_depth": 0,
+      "dynamic_hia_allocations": 0,
+      "remaining": [
+        "LastWins process entrypoint",
+        "original larger JSON capacities and remaining Value APIs",
+        "network service and persistent dispatch integration"
+      ]
     }
   }
 }
