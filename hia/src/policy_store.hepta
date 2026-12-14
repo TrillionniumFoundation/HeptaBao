@@ -1,0 +1,717 @@
+hia-asm.v1 hepta.hia.program.v8 heptabao_policy_store
+
+fn policy_store_read_u16(entry_s:readbuf,entry_p:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize)
+  v1:u32 = call(entry_s,entry_p) {"function":"policy_read_u16"}
+  v2:usize = int.cast(v1) {"mode":"wrap"}
+  ret(v2)
+end
+
+fn policy_store_read_u32(entry_s:readbuf,entry_p:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize)
+  v1:u32 = call(entry_s,entry_p) {"function":"policy_read_u32"}
+  v2:usize = int.cast(v1) {"mode":"wrap"}
+  ret(v2)
+end
+
+fn policy_store_write_u32(entry_s:mutbuf,entry_p:usize,entry_value:usize) -> () effects(write,trap) entry(entry)
+block entry(entry_s:mutbuf,entry_p:usize,entry_value:usize)
+  v1:usize = const() {"value":0}
+  v2:usize = int.add.wrap(entry_p,v1)
+  v3:u8 = int.cast(entry_value) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v2,v3)
+  v4:usize = const() {"value":8}
+  v5:usize = int.shr.checked(entry_value,v4)
+  v6:usize = const() {"value":1}
+  v7:usize = int.add.wrap(entry_p,v6)
+  v8:u8 = int.cast(v5) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v7,v8)
+  v9:usize = const() {"value":16}
+  v10:usize = int.shr.checked(entry_value,v9)
+  v11:usize = const() {"value":2}
+  v12:usize = int.add.wrap(entry_p,v11)
+  v13:u8 = int.cast(v10) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v12,v13)
+  v14:usize = const() {"value":24}
+  v15:usize = int.shr.checked(entry_value,v14)
+  v16:usize = const() {"value":3}
+  v17:usize = int.add.wrap(entry_p,v16)
+  v18:u8 = int.cast(v15) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v17,v18)
+  ret()
+end
+
+fn policy_store_zero(entry_s:readbuf,entry_p:usize,entry_n:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize,entry_n:usize)
+  v1:usize = const() {"value":0}
+  jump loop(entry_s,entry_p,entry_n,v1)
+block loop(loop_s:readbuf,loop_p:usize,loop_n:usize,loop_i:usize)
+  v2:bool = compare.eq(loop_i,loop_n)
+  branch v2 yes() byte(loop_s,loop_p,loop_n,loop_i)
+block byte(byte_s:readbuf,byte_p:usize,byte_n:usize,byte_i:usize)
+  v3:usize = int.add.wrap(byte_p,byte_i)
+  v4:u8 = buffer.load(byte_s,v3)
+  v5:u8 = const() {"value":0}
+  v6:bool = compare.eq(v4,v5)
+  v7:usize = const() {"value":1}
+  v8:usize = int.add.wrap(byte_i,v7)
+  branch v6 loop(byte_s,byte_p,byte_n,v8) no()
+block yes()
+  v9:bool = const() {"value":true}
+  ret(v9)
+block no()
+  v10:bool = const() {"value":false}
+  ret(v10)
+end
+
+fn policy_store_less(entry_a:readbuf,entry_ap:usize,entry_an:usize,entry_b:readbuf,entry_bp:usize,entry_bn:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_a:readbuf,entry_ap:usize,entry_an:usize,entry_b:readbuf,entry_bp:usize,entry_bn:usize)
+  v1:usize = const() {"value":0}
+  jump loop(entry_a,entry_ap,entry_an,entry_b,entry_bp,entry_bn,v1)
+block loop(loop_a:readbuf,loop_ap:usize,loop_an:usize,loop_b:readbuf,loop_bp:usize,loop_bn:usize,loop_i:usize)
+  v2:bool = compare.lt(loop_i,loop_an)
+  v3:bool = compare.lt(loop_i,loop_bn)
+  v4:bool = bool.and(v2,v3)
+  branch v4 byte(loop_a,loop_ap,loop_an,loop_b,loop_bp,loop_bn,loop_i) prefix(loop_an,loop_bn)
+block byte(byte_a:readbuf,byte_ap:usize,byte_an:usize,byte_b:readbuf,byte_bp:usize,byte_bn:usize,byte_i:usize)
+  v5:usize = int.add.wrap(byte_ap,byte_i)
+  v6:u8 = buffer.load(byte_a,v5)
+  v7:usize = int.add.wrap(byte_bp,byte_i)
+  v8:u8 = buffer.load(byte_b,v7)
+  v9:bool = compare.eq(v6,v8)
+  v10:usize = const() {"value":1}
+  v11:usize = int.add.wrap(byte_i,v10)
+  v12:bool = compare.lt(v6,v8)
+  branch v9 loop(byte_a,byte_ap,byte_an,byte_b,byte_bp,byte_bn,v11) answer(v12)
+block answer(answer_v:bool)
+  ret(answer_v)
+block prefix(prefix_an:usize,prefix_bn:usize)
+  v13:bool = compare.lt(prefix_an,prefix_bn)
+  ret(v13)
+end
+
+fn policy_store_slice_copy(entry_s:readbuf,entry_p:usize,entry_n:usize) -> (buffer) effects(alloc,read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize,entry_n:usize)
+  v1:buffer = buffer.new(entry_n)
+  v2:mutbuf = borrow.mut(v1)
+  v3:usize = const() {"value":0}
+  _ = buffer.copy_range(v2,entry_s,v3,entry_p,entry_n)
+  _ = loan.end(v2)
+  ret(v1)
+end
+
+fn policy_store_row_end(entry_s:readbuf,entry_p:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize)
+  v1:u8 = buffer.load(entry_s,entry_p)
+  v2:usize = int.cast(v1) {"mode":"wrap"}
+  v3:usize = const() {"value":2}
+  v4:usize = int.add.wrap(entry_p,v3)
+  v5:usize = call(entry_s,v4) {"function":"policy_store_read_u16"}
+  v6:usize = const() {"value":4}
+  v7:usize = int.add.wrap(entry_p,v6)
+  v8:usize = int.add.wrap(v7,v2)
+  v9:usize = int.add.wrap(v8,v5)
+  ret(v9)
+end
+
+fn policy_store_groups(entry_s:readbuf,entry_start:usize,entry_end:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_start:usize,entry_end:usize)
+  v1:usize = const() {"value":0}
+  v2:usize = const() {"value":0}
+  v3:usize = const() {"value":0}
+  jump loop(entry_s,entry_start,entry_end,v1,v2,v3)
+block loop(loop_s:readbuf,loop_p:usize,loop_end:usize,loop_prev:usize,loop_plen:usize,loop_count:usize)
+  v4:bool = compare.lt(loop_p,loop_end)
+  branch v4 row(loop_s,loop_p,loop_end,loop_prev,loop_plen,loop_count) answer(loop_count)
+block row(row_s:readbuf,row_p:usize,row_end:usize,row_prev:usize,row_plen:usize,row_count:usize)
+  v5:u8 = buffer.load(row_s,row_p)
+  v6:usize = int.cast(v5) {"mode":"wrap"}
+  v7:usize = const() {"value":4}
+  v8:usize = int.add.wrap(row_p,v7)
+  v9:usize = call(row_s,row_p) {"function":"policy_store_row_end"}
+  v10:usize = const() {"value":0}
+  v11:bool = compare.eq(row_count,v10)
+  branch v11 new(row_s,v9,row_end,v8,v6,row_count) compare(row_s,v9,row_end,row_prev,row_plen,row_count,v8,v6)
+block compare(compare_s:readbuf,compare_nxt:usize,compare_end:usize,compare_prev:usize,compare_plen:usize,compare_count:usize,compare_start:usize,compare_il:usize)
+  v12:u32 = call(compare_s,compare_prev,compare_plen,compare_s,compare_start,compare_il) {"function":"policy_range_equal"}
+  v13:u32 = const() {"value":1}
+  v14:bool = compare.eq(v12,v13)
+  branch v14 loop(compare_s,compare_nxt,compare_end,compare_prev,compare_plen,compare_count) ordered(compare_s,compare_nxt,compare_end,compare_prev,compare_plen,compare_count,compare_start,compare_il)
+block ordered(ordered_s:readbuf,ordered_nxt:usize,ordered_end:usize,ordered_prev:usize,ordered_plen:usize,ordered_count:usize,ordered_start:usize,ordered_il:usize)
+  v15:bool = call(ordered_s,ordered_prev,ordered_plen,ordered_s,ordered_start,ordered_il) {"function":"policy_store_less"}
+  branch v15 new(ordered_s,ordered_nxt,ordered_end,ordered_start,ordered_il,ordered_count) bad()
+block new(new_s:readbuf,new_nxt:usize,new_end:usize,new_start:usize,new_il:usize,new_count:usize)
+  v16:usize = const() {"value":1}
+  v17:usize = int.add.wrap(new_count,v16)
+  v18:usize = const() {"value":512}
+  v19:bool = compare.le(v17,v18)
+  branch v19 loop(new_s,new_nxt,new_end,new_start,new_il,v17) bad()
+block answer(answer_count:usize)
+  ret(answer_count)
+block bad()
+  v20:usize = const() {"value":513}
+  ret(v20)
+end
+
+fn policy_store_table_validate(entry_s:readbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry_s:readbuf)
+  v1:usize = const() {"value":8}
+  v2:usize = call(entry_s,v1) {"function":"policy_store_read_u32"}
+  v3:usize = const() {"value":16}
+  v4:buffer = call(entry_s,v3,v2) {"function":"policy_store_slice_copy"}
+  v5:usize = const() {"value":8}
+  v6:buffer = buffer.new(v5)
+  v7:mutbuf = borrow.mut(v6)
+  v8:usize = const() {"value":0}
+  v9:u8 = const() {"value":72}
+  _ = buffer.store(v7,v8,v9)
+  v10:usize = const() {"value":1}
+  v11:u8 = const() {"value":66}
+  _ = buffer.store(v7,v10,v11)
+  v12:usize = const() {"value":2}
+  v13:u8 = const() {"value":65}
+  _ = buffer.store(v7,v12,v13)
+  v14:usize = const() {"value":3}
+  v15:u8 = const() {"value":49}
+  _ = buffer.store(v7,v14,v15)
+  v16:usize = const() {"value":0}
+  v17:usize = const() {"value":4}
+  _ = call(v7,v17,v16) {"function":"policy_store_write_u32"}
+  _ = loan.end(v7)
+  v18:usize = const() {"value":1}
+  v19:buffer = buffer.new(v18)
+  v20:mutbuf = borrow.mut(v19)
+  v21:usize = const() {"value":0}
+  v22:u8 = const() {"value":47}
+  _ = buffer.store(v20,v21,v22)
+  _ = loan.end(v20)
+  v23:readbuf = borrow.read(v4)
+  v24:readbuf = borrow.read(v6)
+  v25:readbuf = borrow.read(v19)
+  v26:u8 = const() {"value":0}
+  v27:u32 = call(v23,v24,v25,v26) {"function":"policy_authorize"}
+  _ = loan.end(v23)
+  _ = loan.end(v24)
+  _ = loan.end(v25)
+  _ = owner.drop(v4)
+  _ = owner.drop(v6)
+  _ = owner.drop(v19)
+  v28:u32 = const() {"value":0}
+  v29:bool = compare.eq(v27,v28)
+  branch v29 ordered(entry_s,v2) bad()
+block ordered(ordered_s:readbuf,ordered_used:usize)
+  v30:usize = const() {"value":24}
+  v31:usize = const() {"value":16}
+  v32:usize = int.add.wrap(ordered_used,v31)
+  v33:usize = call(ordered_s,v30,v32) {"function":"policy_store_groups"}
+  v34:usize = const() {"value":12}
+  v35:usize = call(ordered_s,v34) {"function":"policy_store_read_u32"}
+  v36:bool = compare.eq(v33,v35)
+  branch v36 ok() bad()
+block ok()
+  v37:u32 = const() {"value":0}
+  ret(v37)
+block bad()
+  v38:u32 = const() {"value":5}
+  ret(v38)
+end
+
+fn policy_store_validate(entry_s:readbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry_s:readbuf)
+  v1:usize = buffer.len(entry_s)
+  v2:usize = const() {"value":24}
+  v3:bool = compare.ge(v1,v2)
+  v4:usize = const() {"value":1048576}
+  v5:bool = compare.le(v1,v4)
+  v6:bool = bool.and(v3,v5)
+  branch v6 header(entry_s,v1) bad()
+block header(header_s:readbuf,header_size:usize)
+  v7:usize = const() {"value":0}
+  v8:usize = call(header_s,v7) {"function":"policy_store_read_u32"}
+  v9:usize = const() {"value":4}
+  v10:usize = call(header_s,v9) {"function":"policy_store_read_u32"}
+  v11:usize = const() {"value":8}
+  v12:usize = call(header_s,v11) {"function":"policy_store_read_u32"}
+  v13:usize = const() {"value":12}
+  v14:usize = call(header_s,v13) {"function":"policy_store_read_u32"}
+  v15:usize = const() {"value":827543624}
+  v16:bool = compare.eq(v8,v15)
+  v17:usize = const() {"value":8}
+  v18:bool = compare.ge(v10,v17)
+  v19:usize = const() {"value":1048560}
+  v20:bool = compare.le(v10,v19)
+  v21:usize = const() {"value":16}
+  v22:usize = int.add.wrap(v10,v21)
+  v23:bool = compare.eq(header_size,v22)
+  v24:usize = const() {"value":8}
+  v25:bool = compare.ge(v12,v24)
+  v26:bool = compare.le(v12,v10)
+  v27:usize = const() {"value":512}
+  v28:bool = compare.le(v14,v27)
+  v29:bool = bool.and(v16,v18)
+  v30:bool = bool.and(v29,v20)
+  v31:bool = bool.and(v30,v23)
+  v32:bool = bool.and(v31,v25)
+  v33:bool = bool.and(v32,v26)
+  v34:bool = bool.and(v33,v28)
+  branch v34 tail(header_s,v10,v12) bad()
+block tail(tail_s:readbuf,tail_cap:usize,tail_used:usize)
+  v35:usize = const() {"value":16}
+  v36:usize = int.add.wrap(tail_used,v35)
+  v37:usize = int.sub.wrap(tail_cap,tail_used)
+  v38:bool = call(tail_s,v36,v37) {"function":"policy_store_zero"}
+  branch v38 table(tail_s) bad()
+block table(table_s:readbuf)
+  v39:u32 = call(table_s) {"function":"policy_store_table_validate"}
+  ret(v39)
+block bad()
+  v40:u32 = const() {"value":5}
+  ret(v40)
+end
+
+fn policy_store_policy_validate(entry_q:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(entry_q:readbuf)
+  v1:usize = buffer.len(entry_q)
+  v2:usize = const() {"value":8}
+  v3:bool = compare.ge(v1,v2)
+  v4:usize = const() {"value":1048560}
+  v5:bool = compare.le(v1,v4)
+  v6:bool = bool.and(v3,v5)
+  branch v6 header(entry_q,v1) bad()
+block header(header_q:readbuf,header_size:usize)
+  v7:usize = const() {"value":0}
+  v8:usize = call(header_q,v7) {"function":"policy_store_read_u32"}
+  v9:usize = const() {"value":4}
+  v10:usize = call(header_q,v9) {"function":"policy_store_read_u32"}
+  v11:usize = const() {"value":827343432}
+  v12:bool = compare.eq(v8,v11)
+  v13:usize = const() {"value":4096}
+  v14:bool = compare.le(v10,v13)
+  v15:bool = bool.and(v12,v14)
+  branch v15 nonempty(header_q,header_size,v10) bad()
+block nonempty(nonempty_q:readbuf,nonempty_size:usize,nonempty_count:usize)
+  v16:usize = const() {"value":0}
+  v17:bool = compare.eq(nonempty_count,v16)
+  v18:usize = const() {"value":8}
+  branch v17 empty(nonempty_size) loop(nonempty_q,nonempty_size,nonempty_count,v18)
+block empty(empty_size:usize)
+  v19:usize = const() {"value":8}
+  v20:bool = compare.eq(empty_size,v19)
+  branch v20 no_rules() bad()
+block loop(loop_q:readbuf,loop_size:usize,loop_left:usize,loop_p:usize)
+  v21:usize = const() {"value":0}
+  v22:bool = compare.eq(loop_left,v21)
+  branch v22 finish(loop_p,loop_size) room(loop_q,loop_size,loop_left,loop_p)
+block room(room_q:readbuf,room_size:usize,room_left:usize,room_p:usize)
+  v23:usize = int.sub.wrap(room_size,room_p)
+  v24:usize = const() {"value":4}
+  v25:bool = compare.ge(v23,v24)
+  branch v25 row(room_q,room_size,room_left,room_p) bad()
+block row(row_q:readbuf,row_size:usize,row_left:usize,row_p:usize)
+  v26:u8 = buffer.load(row_q,row_p)
+  v27:usize = int.cast(v26) {"mode":"wrap"}
+  v28:usize = const() {"value":1}
+  v29:usize = int.add.wrap(row_p,v28)
+  v30:u8 = buffer.load(row_q,v29)
+  v31:usize = const() {"value":2}
+  v32:usize = int.add.wrap(row_p,v31)
+  v33:usize = call(row_q,v32) {"function":"policy_store_read_u16"}
+  v34:usize = const() {"value":4}
+  v35:usize = int.add.wrap(row_p,v34)
+  v36:usize = int.add.wrap(v27,v33)
+  v37:usize = int.sub.wrap(row_size,v35)
+  v38:bool = compare.le(v36,v37)
+  v39:u8 = const() {"value":63}
+  v40:bool = compare.le(v30,v39)
+  v41:bool = bool.and(v38,v40)
+  branch v41 id(row_q,row_size,row_left,v35,v27,v33,v30) bad()
+block id(id_q:readbuf,id_size:usize,id_left:usize,id_start:usize,id_il:usize,id_pl:usize,id_caps:u8)
+  v42:u32 = call(id_q,id_start,id_il) {"function":"id_range_validate"}
+  v43:u32 = const() {"value":0}
+  v44:bool = compare.eq(v42,v43)
+  branch v44 path(id_q,id_size,id_left,id_start,id_il,id_pl,id_caps) domain(v42)
+block path(path_q:readbuf,path_size:usize,path_left:usize,path_start:usize,path_il:usize,path_pl:usize,path_caps:u8)
+  v45:usize = int.add.wrap(path_start,path_il)
+  v46:u32 = call(path_q,v45,path_pl) {"function":"path_range_validate"}
+  v47:u32 = const() {"value":0}
+  v48:bool = compare.eq(v46,v47)
+  branch v48 caps(path_q,path_size,path_left,path_start,path_il,path_pl,path_caps) domain(v46)
+block caps(caps_q:readbuf,caps_size:usize,caps_left:usize,caps_start:usize,caps_il:usize,caps_pl:usize,caps_caps:u8)
+  v49:u8 = const() {"value":0}
+  v50:bool = compare.ne(caps_caps,v49)
+  branch v50 same(caps_q,caps_size,caps_left,caps_start,caps_il,caps_pl) no_caps()
+block same(same_q:readbuf,same_size:usize,same_left:usize,same_start:usize,same_il:usize,same_pl:usize)
+  v51:usize = const() {"value":8}
+  v52:u8 = buffer.load(same_q,v51)
+  v53:usize = int.cast(v52) {"mode":"wrap"}
+  v54:usize = const() {"value":12}
+  v55:u32 = call(same_q,v54,v53,same_q,same_start,same_il) {"function":"policy_range_equal"}
+  v56:u32 = const() {"value":1}
+  v57:bool = compare.eq(v55,v56)
+  v58:usize = const() {"value":1}
+  v59:usize = int.sub.wrap(same_left,v58)
+  v60:usize = int.add.wrap(same_start,same_il)
+  v61:usize = int.add.wrap(v60,same_pl)
+  branch v57 loop(same_q,same_size,v59,v61) bad()
+block finish(finish_p:usize,finish_size:usize)
+  v62:bool = compare.eq(finish_p,finish_size)
+  branch v62 ok() bad()
+block domain(domain_rc:u32)
+  v63:u32 = const() {"value":4096}
+  v64:u32 = bit.or(domain_rc,v63)
+  ret(v64)
+block ok()
+  v65:u32 = const() {"value":0}
+  ret(v65)
+block no_caps()
+  v66:u32 = const() {"value":1}
+  ret(v66)
+block no_rules()
+  v67:u32 = const() {"value":2}
+  ret(v67)
+block bad()
+  v68:u32 = const() {"value":5}
+  ret(v68)
+end
+
+fn policy_store_find(entry_s:readbuf,entry_id:readbuf,entry_at:usize,entry_n:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_id:readbuf,entry_at:usize,entry_n:usize)
+  v1:usize = const() {"value":8}
+  v2:usize = call(entry_s,v1) {"function":"policy_store_read_u32"}
+  v3:usize = const() {"value":16}
+  v4:usize = int.add.wrap(v2,v3)
+  v5:usize = const() {"value":24}
+  jump loop(entry_s,entry_id,entry_at,entry_n,v5,v4)
+block loop(loop_s:readbuf,loop_id:readbuf,loop_at:usize,loop_n:usize,loop_p:usize,loop_end:usize)
+  v6:bool = compare.lt(loop_p,loop_end)
+  branch v6 row(loop_s,loop_id,loop_at,loop_n,loop_p,loop_end) missing()
+block row(row_s:readbuf,row_id:readbuf,row_at:usize,row_n:usize,row_p:usize,row_end:usize)
+  v7:u8 = buffer.load(row_s,row_p)
+  v8:usize = int.cast(v7) {"mode":"wrap"}
+  v9:usize = const() {"value":4}
+  v10:usize = int.add.wrap(row_p,v9)
+  v11:u32 = call(row_s,v10,v8,row_id,row_at,row_n) {"function":"policy_range_equal"}
+  v12:u32 = const() {"value":1}
+  v13:bool = compare.eq(v11,v12)
+  branch v13 found(row_p) next(row_s,row_id,row_at,row_n,row_p,row_end)
+block next(next_s:readbuf,next_id:readbuf,next_at:usize,next_n:usize,next_p:usize,next_end:usize)
+  v14:usize = call(next_s,next_p) {"function":"policy_store_row_end"}
+  jump loop(next_s,next_id,next_at,next_n,v14,next_end)
+block found(found_p:usize)
+  ret(found_p)
+block missing()
+  v15:usize = const() {"value":0}
+  ret(v15)
+end
+
+fn policy_store_find_insert(entry_s:readbuf,entry_id:readbuf,entry_at:usize,entry_n:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_id:readbuf,entry_at:usize,entry_n:usize)
+  v1:usize = const() {"value":8}
+  v2:usize = call(entry_s,v1) {"function":"policy_store_read_u32"}
+  v3:usize = const() {"value":16}
+  v4:usize = int.add.wrap(v2,v3)
+  v5:usize = const() {"value":24}
+  jump loop(entry_s,entry_id,entry_at,entry_n,v5,v4)
+block loop(loop_s:readbuf,loop_id:readbuf,loop_at:usize,loop_n:usize,loop_p:usize,loop_end:usize)
+  v6:bool = compare.lt(loop_p,loop_end)
+  branch v6 row(loop_s,loop_id,loop_at,loop_n,loop_p,loop_end) missing(loop_end)
+block row(row_s:readbuf,row_id:readbuf,row_at:usize,row_n:usize,row_p:usize,row_end:usize)
+  v7:u8 = buffer.load(row_s,row_p)
+  v8:usize = int.cast(v7) {"mode":"wrap"}
+  v9:usize = const() {"value":4}
+  v10:usize = int.add.wrap(row_p,v9)
+  v11:bool = call(row_id,row_at,row_n,row_s,v10,v8) {"function":"policy_store_less"}
+  branch v11 found(row_p) next(row_s,row_id,row_at,row_n,row_p,row_end)
+block next(next_s:readbuf,next_id:readbuf,next_at:usize,next_n:usize,next_p:usize,next_end:usize)
+  v12:usize = call(next_s,next_p) {"function":"policy_store_row_end"}
+  jump loop(next_s,next_id,next_at,next_n,v12,next_end)
+block found(found_p:usize)
+  ret(found_p)
+block missing(missing_end:usize)
+  ret(missing_end)
+end
+
+fn policy_store_group_end(entry_s:readbuf,entry_p:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize)
+  v1:usize = const() {"value":4}
+  v2:usize = int.add.wrap(entry_p,v1)
+  v3:u8 = buffer.load(entry_s,entry_p)
+  v4:usize = int.cast(v3) {"mode":"wrap"}
+  v5:usize = const() {"value":8}
+  v6:usize = call(entry_s,v5) {"function":"policy_store_read_u32"}
+  v7:usize = const() {"value":16}
+  v8:usize = int.add.wrap(v6,v7)
+  v9:usize = call(entry_s,entry_p) {"function":"policy_store_row_end"}
+  jump loop(entry_s,v2,v4,v9,v8)
+block loop(loop_s:readbuf,loop_first:usize,loop_n:usize,loop_p:usize,loop_end:usize)
+  v10:bool = compare.lt(loop_p,loop_end)
+  branch v10 row(loop_s,loop_first,loop_n,loop_p,loop_end) answer(loop_p)
+block row(row_s:readbuf,row_first:usize,row_n:usize,row_p:usize,row_end:usize)
+  v11:u8 = buffer.load(row_s,row_p)
+  v12:usize = int.cast(v11) {"mode":"wrap"}
+  v13:usize = const() {"value":4}
+  v14:usize = int.add.wrap(row_p,v13)
+  v15:u32 = call(row_s,row_first,row_n,row_s,v14,v12) {"function":"policy_range_equal"}
+  v16:u32 = const() {"value":1}
+  v17:bool = compare.eq(v15,v16)
+  branch v17 next(row_s,row_first,row_n,row_p,row_end) answer(row_p)
+block next(next_s:readbuf,next_first:usize,next_n:usize,next_p:usize,next_end:usize)
+  v18:usize = call(next_s,next_p) {"function":"policy_store_row_end"}
+  jump loop(next_s,next_first,next_n,v18,next_end)
+block answer(answer_p:usize)
+  ret(answer_p)
+end
+
+fn policy_store_range_count(entry_s:readbuf,entry_p:usize,entry_end:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize,entry_end:usize)
+  v1:usize = const() {"value":0}
+  jump loop(entry_s,entry_p,entry_end,v1)
+block loop(loop_s:readbuf,loop_p:usize,loop_end:usize,loop_count:usize)
+  v2:bool = compare.lt(loop_p,loop_end)
+  branch v2 row(loop_s,loop_p,loop_end,loop_count) answer(loop_count)
+block row(row_s:readbuf,row_p:usize,row_end:usize,row_count:usize)
+  v3:usize = call(row_s,row_p) {"function":"policy_store_row_end"}
+  v4:usize = const() {"value":1}
+  v5:usize = int.add.wrap(row_count,v4)
+  jump loop(row_s,v3,row_end,v5)
+block answer(answer_count:usize)
+  ret(answer_count)
+end
+
+fn policy_store_insert(entry_q:readbuf,entry_s:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:mutbuf)
+  v1:u32 = call(entry_q) {"function":"policy_store_policy_validate"}
+  v2:u32 = const() {"value":0}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 state(entry_q,entry_s) result(v1)
+block state(state_q:readbuf,state_s:mutbuf)
+  v4:u32 = call(state_s) {"function":"policy_store_validate"}
+  v5:u32 = const() {"value":0}
+  v6:bool = compare.eq(v4,v5)
+  branch v6 lookup(state_q,state_s) result(v4)
+block lookup(lookup_q:readbuf,lookup_s:mutbuf)
+  v7:usize = const() {"value":8}
+  v8:u8 = buffer.load(lookup_q,v7)
+  v9:usize = int.cast(v8) {"mode":"wrap"}
+  v10:usize = const() {"value":12}
+  v11:usize = call(lookup_s,lookup_q,v10,v9) {"function":"policy_store_find"}
+  v12:usize = const() {"value":0}
+  v13:bool = compare.eq(v11,v12)
+  branch v13 capacity(lookup_q,lookup_s,v9) duplicate()
+block capacity(capacity_q:readbuf,capacity_s:mutbuf,capacity_n:usize)
+  v14:usize = buffer.len(capacity_q)
+  v15:usize = const() {"value":8}
+  v16:usize = int.sub.wrap(v14,v15)
+  v17:usize = const() {"value":8}
+  v18:usize = call(capacity_s,v17) {"function":"policy_store_read_u32"}
+  v19:usize = const() {"value":4}
+  v20:usize = call(capacity_s,v19) {"function":"policy_store_read_u32"}
+  v21:usize = const() {"value":12}
+  v22:usize = call(capacity_s,v21) {"function":"policy_store_read_u32"}
+  v23:usize = const() {"value":20}
+  v24:usize = call(capacity_s,v23) {"function":"policy_store_read_u32"}
+  v25:usize = const() {"value":4}
+  v26:usize = call(capacity_q,v25) {"function":"policy_store_read_u32"}
+  v27:usize = int.add.wrap(v18,v16)
+  v28:usize = int.add.wrap(v24,v26)
+  v29:bool = compare.le(v27,v20)
+  v30:usize = const() {"value":512}
+  v31:bool = compare.lt(v22,v30)
+  v32:usize = const() {"value":4096}
+  v33:bool = compare.le(v28,v32)
+  v34:bool = bool.and(v29,v31)
+  v35:bool = bool.and(v34,v33)
+  branch v35 commit(capacity_q,capacity_s,capacity_n,v16,v18,v27,v28,v22) full()
+block commit(commit_q:readbuf,commit_s:mutbuf,commit_n:usize,commit_grow:usize,commit_used:usize,commit_nu:usize,commit_nr:usize,commit_count:usize)
+  v36:usize = const() {"value":12}
+  v37:usize = call(commit_s,commit_q,v36,commit_n) {"function":"policy_store_find_insert"}
+  v38:usize = const() {"value":16}
+  v39:usize = int.add.wrap(commit_used,v38)
+  v40:usize = int.add.wrap(v37,commit_grow)
+  v41:usize = int.sub.wrap(v39,v37)
+  _ = buffer.move_within(commit_s,v40,v37,v41)
+  v42:usize = const() {"value":8}
+  _ = buffer.copy_range(commit_s,commit_q,v37,v42,commit_grow)
+  v43:usize = const() {"value":8}
+  _ = call(commit_s,v43,commit_nu) {"function":"policy_store_write_u32"}
+  v44:usize = const() {"value":1}
+  v45:usize = int.add.wrap(commit_count,v44)
+  v46:usize = const() {"value":12}
+  _ = call(commit_s,v46,v45) {"function":"policy_store_write_u32"}
+  v47:usize = const() {"value":20}
+  _ = call(commit_s,v47,commit_nr) {"function":"policy_store_write_u32"}
+  v48:u32 = const() {"value":0}
+  ret(v48)
+block result(result_value:u32)
+  ret(result_value)
+block duplicate()
+  v49:u32 = const() {"value":3}
+  ret(v49)
+block full()
+  v50:u32 = const() {"value":6}
+  ret(v50)
+end
+
+fn policy_store_emit(entry_s:readbuf,entry_p:usize,entry_end:usize,entry_o:mutbuf) -> () effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize,entry_end:usize,entry_o:mutbuf)
+  v1:u8 = const() {"value":0}
+  _ = buffer.fill(entry_o,v1)
+  v2:usize = int.sub.wrap(entry_end,entry_p)
+  v3:usize = call(entry_s,entry_p,entry_end) {"function":"policy_store_range_count"}
+  v4:usize = const() {"value":827281480}
+  v5:usize = const() {"value":0}
+  _ = call(entry_o,v5,v4) {"function":"policy_store_write_u32"}
+  v6:usize = const() {"value":8}
+  v7:usize = int.add.wrap(v2,v6)
+  v8:usize = const() {"value":4}
+  _ = call(entry_o,v8,v7) {"function":"policy_store_write_u32"}
+  v9:usize = const() {"value":827343432}
+  v10:usize = const() {"value":16}
+  _ = call(entry_o,v10,v9) {"function":"policy_store_write_u32"}
+  v11:usize = const() {"value":20}
+  _ = call(entry_o,v11,v3) {"function":"policy_store_write_u32"}
+  v12:usize = const() {"value":24}
+  _ = buffer.copy_range(entry_o,entry_s,v12,entry_p,v2)
+  ret()
+end
+
+fn policy_store_get(entry_id:readbuf,entry_s:readbuf,entry_o:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry_id:readbuf,entry_s:readbuf,entry_o:mutbuf)
+  v1:u32 = call(entry_id) {"function":"id_validate"}
+  v2:u32 = const() {"value":0}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 state(entry_id,entry_s,entry_o) domain(v1)
+block state(state_id:readbuf,state_s:readbuf,state_o:mutbuf)
+  v4:u32 = call(state_s) {"function":"policy_store_validate"}
+  v5:u32 = const() {"value":0}
+  v6:bool = compare.eq(v4,v5)
+  branch v6 lookup(state_id,state_s,state_o) result(v4)
+block lookup(lookup_id:readbuf,lookup_s:readbuf,lookup_o:mutbuf)
+  v7:usize = const() {"value":0}
+  v8:usize = buffer.len(lookup_id)
+  v9:usize = call(lookup_s,lookup_id,v7,v8) {"function":"policy_store_find"}
+  v10:usize = const() {"value":0}
+  v11:bool = compare.ne(v9,v10)
+  branch v11 capacity(lookup_s,lookup_o,v9) missing()
+block capacity(capacity_s:readbuf,capacity_o:mutbuf,capacity_p:usize)
+  v12:usize = call(capacity_s,capacity_p) {"function":"policy_store_group_end"}
+  v13:usize = buffer.len(capacity_o)
+  v14:usize = int.sub.wrap(v12,capacity_p)
+  v15:usize = const() {"value":24}
+  v16:usize = int.add.wrap(v14,v15)
+  v17:bool = compare.ge(v13,v16)
+  v18:usize = const() {"value":1048576}
+  v19:bool = compare.le(v13,v18)
+  v20:bool = bool.and(v17,v19)
+  branch v20 commit(capacity_s,capacity_o,capacity_p,v12) full()
+block commit(commit_s:readbuf,commit_o:mutbuf,commit_p:usize,commit_end:usize)
+  _ = call(commit_s,commit_p,commit_end,commit_o) {"function":"policy_store_emit"}
+  v21:u32 = const() {"value":0}
+  ret(v21)
+block domain(domain_rc:u32)
+  v22:u32 = const() {"value":4096}
+  v23:u32 = bit.or(domain_rc,v22)
+  ret(v23)
+block result(result_value:u32)
+  ret(result_value)
+block missing()
+  v24:u32 = const() {"value":4}
+  ret(v24)
+block full()
+  v25:u32 = const() {"value":6}
+  ret(v25)
+end
+
+fn policy_store_remove(entry_id:readbuf,entry_s:mutbuf,entry_o:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry_id:readbuf,entry_s:mutbuf,entry_o:mutbuf)
+  v1:u32 = call(entry_id) {"function":"id_validate"}
+  v2:u32 = const() {"value":0}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 state(entry_id,entry_s,entry_o) domain(v1)
+block state(state_id:readbuf,state_s:mutbuf,state_o:mutbuf)
+  v4:u32 = call(state_s) {"function":"policy_store_validate"}
+  v5:u32 = const() {"value":0}
+  v6:bool = compare.eq(v4,v5)
+  branch v6 lookup(state_id,state_s,state_o) result(v4)
+block lookup(lookup_id:readbuf,lookup_s:mutbuf,lookup_o:mutbuf)
+  v7:usize = const() {"value":0}
+  v8:usize = buffer.len(lookup_id)
+  v9:usize = call(lookup_s,lookup_id,v7,v8) {"function":"policy_store_find"}
+  v10:usize = const() {"value":0}
+  v11:bool = compare.ne(v9,v10)
+  branch v11 capacity(lookup_s,lookup_o,v9) missing()
+block capacity(capacity_s:mutbuf,capacity_o:mutbuf,capacity_p:usize)
+  v12:usize = call(capacity_s,capacity_p) {"function":"policy_store_group_end"}
+  v13:usize = buffer.len(capacity_o)
+  v14:usize = int.sub.wrap(v12,capacity_p)
+  v15:usize = const() {"value":24}
+  v16:usize = int.add.wrap(v14,v15)
+  v17:bool = compare.ge(v13,v16)
+  v18:usize = const() {"value":1048576}
+  v19:bool = compare.le(v13,v18)
+  v20:bool = bool.and(v17,v19)
+  branch v20 commit(capacity_s,capacity_o,capacity_p,v12) full()
+block commit(commit_s:mutbuf,commit_o:mutbuf,commit_p:usize,commit_end:usize)
+  _ = call(commit_s,commit_p,commit_end,commit_o) {"function":"policy_store_emit"}
+  v21:usize = int.sub.wrap(commit_end,commit_p)
+  v22:usize = call(commit_s,commit_p,commit_end) {"function":"policy_store_range_count"}
+  v23:usize = const() {"value":8}
+  v24:usize = call(commit_s,v23) {"function":"policy_store_read_u32"}
+  v25:usize = const() {"value":16}
+  v26:usize = int.add.wrap(v24,v25)
+  v27:usize = int.sub.wrap(v24,v21)
+  v28:usize = const() {"value":20}
+  v29:usize = call(commit_s,v28) {"function":"policy_store_read_u32"}
+  v30:usize = const() {"value":12}
+  v31:usize = call(commit_s,v30) {"function":"policy_store_read_u32"}
+  v32:usize = int.sub.wrap(v26,commit_end)
+  _ = buffer.move_within(commit_s,commit_p,commit_end,v32)
+  v33:usize = const() {"value":16}
+  v34:usize = int.add.wrap(v27,v33)
+  v35:u8 = const() {"value":0}
+  _ = buffer.fill_range(commit_s,v34,v21,v35)
+  v36:usize = const() {"value":8}
+  _ = call(commit_s,v36,v27) {"function":"policy_store_write_u32"}
+  v37:usize = const() {"value":1}
+  v38:usize = int.sub.wrap(v31,v37)
+  v39:usize = const() {"value":12}
+  _ = call(commit_s,v39,v38) {"function":"policy_store_write_u32"}
+  v40:usize = int.sub.wrap(v29,v22)
+  v41:usize = const() {"value":20}
+  _ = call(commit_s,v41,v40) {"function":"policy_store_write_u32"}
+  v42:u32 = const() {"value":0}
+  ret(v42)
+block domain(domain_rc:u32)
+  v43:u32 = const() {"value":4096}
+  v44:u32 = bit.or(domain_rc,v43)
+  ret(v44)
+block result(result_value:u32)
+  ret(result_value)
+block missing()
+  v45:u32 = const() {"value":4}
+  ret(v45)
+block full()
+  v46:u32 = const() {"value":6}
+  ret(v46)
+end
+
+fn policy_store_authorize(entry_s:readbuf,entry_ids:readbuf,entry_path:readbuf,entry_cap:u8) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_ids:readbuf,entry_path:readbuf,entry_cap:u8)
+  v1:u32 = call(entry_s) {"function":"policy_store_validate"}
+  v2:u32 = const() {"value":0}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 invoke(entry_s,entry_ids,entry_path,entry_cap) bad()
+block invoke(invoke_s:readbuf,invoke_ids:readbuf,invoke_path:readbuf,invoke_cap:u8)
+  v4:usize = const() {"value":16}
+  v5:usize = const() {"value":8}
+  v6:usize = call(invoke_s,v5) {"function":"policy_store_read_u32"}
+  v7:buffer = call(invoke_s,v4,v6) {"function":"policy_store_slice_copy"}
+  v8:readbuf = borrow.read(v7)
+  v9:u32 = call(v8,invoke_ids,invoke_path,invoke_cap) {"function":"policy_authorize"}
+  _ = loan.end(v8)
+  _ = owner.drop(v7)
+  ret(v9)
+block bad()
+  v10:u32 = const() {"value":4}
+  ret(v10)
+end

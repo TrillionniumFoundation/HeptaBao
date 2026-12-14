@@ -41,7 +41,8 @@ native kernel libraries, not a replacement HTTP server or deployment package.
 | Module | HIA behavior | Remaining crate/product work |
 | --- | --- | --- |
 | Domain | Exact Id and CanonicalPath validation, bounded range validation, segment prefix checks, relative offsets, child-path byte construction, checked Tick addition, secret-length validation, range zeroization and equality | Complete JSON API and capacities, owned secret lifecycle, service integration |
-| Policy | Validate full rule/assignment packets and evaluate original default-deny, path-segment and Sudo semantics | Policy store mutations, full server policy language, service integration |
+| Policy | Validate full rule/assignment packets and evaluate original default-deny, path-segment and Sudo semantics | Full server policy language and service integration; bounded store implemented separately |
+| Policy store | Insert/get/remove complete policy values and authorize through the original HIA policy kernel, with sorted IDs and preserved rule order | Capacity above 512 policies, 4096 total rules, 256 assigned IDs or 1 MiB; persistence and primary server integration |
 | Token | Issue/validate/renew/revoke with exact revocation ticks and read-only expiration checks | Token debug redaction and current server integration |
 | Token store | All five collection methods, real TokenId/entity/policy sets, sorted insertion, batch entity revocation and direct HIA lifecycle calls | Capacity above 128 tokens, 64 policies per token or 1 MiB, persistence and current server integration |
 | Domain JSON | Strict original Reject and LastWins semantics in separate entries within the declared profile, decoded UTF-8 strings/keys, complete typed hierarchy and unchanged numeric lexemes | Original capacities and other JSON APIs, numeric conversion, owned secret lifecycle and server integration |
@@ -697,6 +698,24 @@ Core/native cleanup observations. No mismatch was found within this profile.
 The source transformation, exact functions, public ABI and limitations are
 recorded in `tests/domain_json_lastwins_provenance.json` and the companion
 support module. The raw-JSON standalone executable currently exposes Reject.
+
+## Native policy collection
+
+`policy_store_insert`, `policy_store_get`, `policy_store_remove` and
+`policy_store_authorize` implement the four original `PolicyStore` collection
+methods. The HPS1 state embeds the existing complete policy table, keeps IDs
+in bytewise BTreeMap order, and retains each policy's rule order and duplicate
+rules. Reads and removals return complete policy values. Authorization calls
+the existing native `policy_authorize` entry.
+
+The declared profile admits 512 policies, 4096 total rules, 256 assigned IDs,
+and 1 MiB of state including metadata. Duplicate and missing policy errors
+precede additional capacity errors. Failed calls preserve all caller state and
+output; successful removal compacts and clears released state bytes. The
+independent oracle compiles the complete unchanged Rust policy crate and calls
+its actual constructors and collection methods. ABI, errors and boundaries are
+documented in `tests/test_policy_store.py`. The primary server has a separate
+policy implementation whose parser, durability and integration remain open.
 
 ## Native KMS contract catalog
 

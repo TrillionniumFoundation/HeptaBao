@@ -57,7 +57,7 @@
       "status": "native_kernel",
       "legacy_crate": "heptabao-policy",
       "remaining": [
-        "PolicyStore insert/remove and ownership",
+        "persistent policy ownership; bounded PolicyStore collection methods implemented separately",
         "primary server policy language and authorization integration"
       ]
     },
@@ -588,6 +588,25 @@
         "listener configuration selection and original static error presentation",
         "clock/deadline sampling, synchronization, consistency waiting and retry behavior",
         "actual HTTP transport and production entrypoint integration"
+      ]
+    },
+    "policy_store": {
+      "sources": [
+        "hia/src/domain.hepta",
+        "hia/src/policy.hepta",
+        "hia/src/policy_store.hepta"
+      ],
+      "exports": [
+        "policy_store_insert",
+        "policy_store_get",
+        "policy_store_remove",
+        "policy_store_authorize"
+      ],
+      "status": "bounded_native_store",
+      "legacy_crate": "heptabao-policy",
+      "remaining": [
+        "capacity above 512 policies, 4096 total rules, 256 assigned IDs or 1 MiB including metadata",
+        "persistent custody and primary server policy language/authorization integration"
       ]
     }
   },
