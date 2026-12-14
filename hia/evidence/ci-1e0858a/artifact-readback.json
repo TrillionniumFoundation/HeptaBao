@@ -1,0 +1,84 @@
+{
+  "all_producer_members_copied_exactly": 12,
+  "application_sources": 1588,
+  "artifacts": {
+    "consumer": {
+      "bytes": 115467213,
+      "sha256": "1d0123b9a288b5182b70c737ec73423a40109891fb2017a3c6d084c0979d1757"
+    },
+    "producer": {
+      "bytes": 8851075,
+      "sha256": "803bb2c6e60ae3e74aca233dcf0e1fb485f31985dd6ad25e8ec91dca6fb3d221"
+    }
+  },
+  "auditor_setup_attempt": {
+    "exit_code": 1,
+    "job_id": "1a276e911bb-10ced-1b797",
+    "reason": "Versioned auditor used a nonexistent input directory due to filename substitution; failed before reading archives. Input directory corrected; artifact bytes unchanged."
+  },
+  "checks_passed": 21623,
+  "cleanup_wall_limit_seconds": 3,
+  "cold_checks": 5149,
+  "cold_postchecks": 11,
+  "cold_wall_limit_seconds": 180,
+  "cold_wall_seconds": 103.149823023,
+  "compiler_commit": "a4b61a87fb59eaa432f2aa37f43209624c90f853",
+  "compiler_sources": 1151,
+  "elapsed_seconds": 2.874307374469936,
+  "existing_checkout_unchanged": true,
+  "full_product_rust_qualification_claimed": false,
+  "inventory_legacy_rust_files": 1199,
+  "inventory_legacy_rust_lines": 711903,
+  "inventory_workspace_crates": 53,
+  "limitations": [
+    "This audits immutable native CI artifacts and recorded original-oracle results; it does not rerun tests or qualify the whole Rust product.",
+    "Shared final build receipts describe code emission; execution counts come only from the bound 1004-test qualification.",
+    "Compiler process cleanup proves observed final ECHILD and recorded cleanup, not a complete historical descendant inventory."
+  ],
+  "modules": 86,
+  "native_calls_returned": 446173,
+  "original_backend_tests": 3,
+  "previous_audit": {
+    "exit_code": 1,
+    "job_id": "1a276e69296-10ced-1b76d",
+    "reason": "Independent audit used string ordering for per-crate digests; original inventory orders pathlib components. Four digests differed by order only. Dedicated diagnostic verified all 53 with original semantics; only audit sort key changed."
+  },
+  "producer_identity_sha256": "d00986b2220505c4617c820d7763b9f91dee432627cb86a5f38f84d6005c53e4",
+  "producer_manifest_sha256": "e09eec78a524a2512e867e5be84d01c87f36d00936ffe4dc0c55e37e89b83f9a",
+  "producer_original_sources": 1254,
+  "production_entrypoint_migrated": false,
+  "python": "3.12.16",
+  "qualification_sha256": "a185b5143427855d6b33af1dfe8a7907a2e4b466a72474a816ad5a050cc0b544",
+  "run_id": 49414923990,
+  "schema": "heptabao.ci-python312-complete-artifact-audit.v1",
+  "shared_libraries": 40,
+  "source_commit": "1e0858aaf0fae0c1685777a76b6328cf621d95ce",
+  "source_tree": "e35418f145ee8df16a3a5dfb210bdbbb34c1023f",
+  "standalone_executables": 6,
+  "status": "PASS",
+  "tests": 1004,
+  "tests_reexecuted": false,
+  "whole_rewrite_complete": false,
+  "witnesses": [
+    {
+      "bytes": 524665,
+      "path": "audit-v3-member-identities.json",
+      "sha256": "8d61838b877616d4fd548a2645b032915f3031c6d5d5d0ae2cfb199adc9feada"
+    },
+    {
+      "bytes": 697949,
+      "path": "audit-v3-canonical-source-identities.json",
+      "sha256": "ec54fbc6cee2fd615e2aef8095345acc8ff6f2c3ced18fddd9efe745c7761053"
+    },
+    {
+      "bytes": 29710,
+      "path": "audit-v3-module-identities.json",
+      "sha256": "e667add6c5546bb7fa8dd6bc3816b9c68b82b63bf4d9c9fcde87e750c5b281aa"
+    },
+    {
+      "bytes": 40800,
+      "path": "audit-v3-final-artifacts.json",
+      "sha256": "546b23b97bf564f0d7767ec6fdc468ad3089b69efdfbbc581b2cc77e0997ce7a"
+    }
+  ]
+}

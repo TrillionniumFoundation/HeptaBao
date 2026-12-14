@@ -7,16 +7,17 @@ use ring::signature::{Ed25519KeyPair, KeyPair};
 type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
 
 fn fixture(root: &Root) -> TestResult<(Service, String, String, String)> {
-    fixture_with_bootstrap(root, bootstrap)
+    fixture_with_bootstrap(root, bootstrap, false)
 }
 
 fn historical_fixture(root: &Root) -> TestResult<(Service, String, String, String)> {
-    fixture_with_bootstrap(root, crate::service::tests::bootstrap_pre141)
+    fixture_with_bootstrap(root, crate::service::tests::bootstrap_pre141, true)
 }
 
 fn fixture_with_bootstrap(
     root: &Root,
     initialize: fn(&mut Service) -> TestResult<(String, String)>,
+    historical_roles: bool,
 ) -> TestResult<(Service, String, String, String)> {
     let mut service = root.service()?;
     let (key, admin) = initialize(&mut service)?;
@@ -37,11 +38,25 @@ fn fixture_with_bootstrap(
             json!({"role_type":"jwt","user_claim":"sub","bound_audiences":["service"],"token_ttl":60,"token_max_ttl":600}),
         ),
     ] {
-        assert_eq!(
-            call(&mut service, "POST", path, &admin, body).status,
-            204,
-            "{path}"
-        );
+        if historical_roles && let Some(role) = path.strip_prefix("auth/jwt/role/") {
+            // Select the old role before its first publication. A current role
+            // has schema147 policy metadata and cannot be relabelled schema43.
+            crate::service::jwt_policy_tests::historical_role(
+                &mut service,
+                &admin,
+                "",
+                "jwt",
+                role,
+                body,
+                100,
+            )?;
+        } else {
+            assert_eq!(
+                call(&mut service, "POST", path, &admin, body).status,
+                204,
+                "{path}"
+            );
+        }
     }
     let signed = format!("{}.{}", URL_SAFE_NO_PAD.encode(br#"{"alg":"EdDSA","kid":"key"}"#),
         URL_SAFE_NO_PAD.encode(br#"{"iss":"https://issuer.example","aud":"service","sub":"subject","iat":100,"exp":1000}"#));
