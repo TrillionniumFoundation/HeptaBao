@@ -83,11 +83,11 @@ def inventory(root=REPOSITORY_ROOT):
     gates=[
         {'id':'complete-original-behavior','state':'open','reason':'Every original crate still has retained Rust source and no whole-crate replacement evidence.'},
         {'id':'primary-service-entrypoint','state':'open','reason':'The HTTP/TLS/storage/authentication product entrypoint remains Rust.'},
-        {'id':'secret-lifecycle-and-crypto','state':'open','reason':'Owned secret zeroization, crypto providers and persistent key custody are not replaced by byte validators.'},
+        {'id':'secret-lifecycle-and-crypto','state':'open','reason':'Explicit owned SecretValue regions are implemented, but nominal custom Drop, caller custody, crypto providers and persistent key custody remain open.'},
         {'id':'durability-and-ha','state':'open','reason':'Journal, recovery, Raft and provider failure matrices require complete HIA implementations and execution.'},
         {'id':'clients-and-platform-bridges','state':'open','reason':'Android, Chromium, SDK/KMS bridges, clients and SQL lifecycle remain separate migration surfaces.'},
         {'id':'native-platform-matrix','state':'open','reason':'Current kernel backend is Linux x86-64; other supported product targets are not qualified.'},
-        {'id':'remote-ci','state':'requires-current-run-evidence','reason':'A verified complete GitHub HIA run is recorded for e06dd82; every later candidate requires its own source-bound run conclusion.'},
+        {'id':'remote-ci','state':'requires-current-run-evidence','reason':'Verified complete GitHub HIA runs are recorded for e06dd82 and 3c608b4; later candidates require their own source-bound run conclusion.'},
         {'id':'native-service-transport','state':'open','reason':'The current standalone application is a bounded stdin/stdout filter; network, durable filesystem and provider transports are not implemented by that entrypoint.'},
         {'id':'compatibility-and-retirement','state':'open','reason':'Full compatibility acceptance and old-runtime retirement have not been executed.'},
     ]
@@ -100,13 +100,14 @@ def inventory(root=REPOSITORY_ROOT):
             'whole_crates_replaced':0,'registered_native_kernels':len(project['modules']),
             'bounded_native_stores':sum(p['status']=='bounded_native_store' for p in profiles),
             'bounded_native_services':sum(p['status']=='bounded_native_service' for p in profiles),
+            'bounded_native_owned_regions':sum(p['status']=='bounded_owned_region' for p in profiles),
             'native_profiles':profiles,
             'native_hia_source_files':len(hia_sources),
             'native_hia_source_lines':sum(len((root/p).read_bytes().splitlines()) for p in hia_sources),
             'native_hia_function_definitions':sum(len(re.findall(r'^fn ',(root/p).read_text(),re.M)) for p in hia_sources),
             'standalone_entrypoints':project.get('executables',{}),
             'recorded_fresh_compiler_observation':'hia/evidence/cold-29ce89e-ai395/observation.json',
-            'recorded_github_ci_observation':'hia/evidence/ci-e06dd82/observation.json',
+            'recorded_github_ci_observation':'hia/evidence/ci-3c608b4/observation.json',
             'client_bootstrap_tool_source_files_by_suffix':dict(sorted(extensions.items())),
             'open_completion_gates':gates,'crates':crates}
 

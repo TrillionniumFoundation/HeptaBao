@@ -1,0 +1,18 @@
+hia-asm.v1 hepta.hia.program.v8 heptabao_server_http_execution_deadline
+
+fn server_http_execution_deadline_with_response_reserve(now:u64,transport_deadline:u64) -> (u64) effects(trap) entry(entry)
+block entry(now:u64,transport_deadline:u64)
+  expired:bool = compare.lt(transport_deadline,now)
+  branch expired unchanged(transport_deadline) reserve(now,transport_deadline)
+block unchanged(past_deadline:u64)
+  ret(past_deadline)
+block reserve(reserve_now:u64,reserve_deadline:u64)
+  remaining:u64 = int.sub.wrap(reserve_deadline,reserve_now)
+  divisor:u64 = const() {"value":4}
+  quarter:u64 = int.div.checked(remaining,divisor)
+  one_second:u64 = const() {"value":1000000000}
+  below_cap:bool = compare.lt(quarter,one_second)
+  reserved:u64 = select(below_cap,quarter,one_second)
+  execution_deadline:u64 = int.sub.wrap(reserve_deadline,reserved)
+  ret(execution_deadline)
+end

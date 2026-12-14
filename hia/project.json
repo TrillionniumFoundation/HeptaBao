@@ -28,7 +28,7 @@
       "status": "native_kernel",
       "legacy_crate": "heptabao-domain",
       "remaining": [
-        "SecretValue ownership, Drop/Debug and copy lifecycle",
+        "nominal SecretValue ownership and automatic custom Drop; explicit bounded owned-region functions implemented separately",
         "complete domain JSON API and original capacities; bounded Reject and LastWins lexical-tree decoders implemented separately",
         "service integration"
       ]
@@ -696,7 +696,7 @@
         "joint configuration above 1 MiB, control above 512 references and inherited component capacity bounds",
         "persistent/network/crypto/concurrency integration and primary server dispatch",
         "arbitrary external commit callbacks, concurrent intermediate-state visibility and Rust destructor timing",
-        "standalone executable and complete original server migration"
+        "complete standalone handle and primary server migration; bounded resolve_unknown has a separate snapshot executable"
       ]
     },
     "server_consistency_decision": {
@@ -721,6 +721,38 @@
         "admit loop, real Instant sampling, waiting, locking and transport deadlines",
         "forwarding, response-index publication and production listener integration",
         "foreign caller ownership and full consuming Rust Drop equivalence"
+      ]
+    },
+    "domain_secret_owned": {
+      "sources": [
+        "hia/src/domain.hepta",
+        "hia/src/domain_secret_owned.hepta"
+      ],
+      "exports": [
+        "domain_secret_owned_scoped_copy"
+      ],
+      "status": "bounded_owned_region",
+      "legacy_crate": "heptabao-domain",
+      "remaining": [
+        "nominal SecretValue encapsulation and automatic custom Drop across arbitrary callers",
+        "external owner/returned-loan ABI and long-lived foreign owners",
+        "arbitrary Formatter profiles, trap/termination erasure and consuming caller ownership",
+        "KV/ServiceCore/primary-server integration beyond the separately scoped copy entry"
+      ]
+    },
+    "server_http_execution_deadline": {
+      "sources": [
+        "hia/src/server_http_execution_deadline.hepta"
+      ],
+      "exports": [
+        "server_http_execution_deadline_with_response_reserve"
+      ],
+      "status": "native_kernel",
+      "legacy_crate": "heptabao-server",
+      "remaining": [
+        "real monotonic clock sampling, Instant conversion and original call-site integration",
+        "signed/larger Instant domains beyond common-origin u64 nanosecond offsets",
+        "TLS deadline scope, lock expiry checks, cancellation, sleeping and production response writes"
       ]
     }
   },
@@ -789,6 +821,39 @@
         "original larger JSON capacities and remaining Value APIs",
         "atomic owned-buffer API in standalone executable mode",
         "network service and persistent dispatch integration"
+      ]
+    },
+    "service_core_recovery": {
+      "sources": [
+        "hia/src/service_recovery_command.hepta",
+        "hia/src/domain.hepta",
+        "hia/src/token.hepta",
+        "hia/src/token_store.hepta",
+        "hia/src/identity.hepta",
+        "hia/src/namespace.hepta",
+        "hia/src/policy.hepta",
+        "hia/src/policy_store.hepta",
+        "hia/src/mount.hepta",
+        "hia/src/mount_store.hepta",
+        "hia/src/kv.hepta",
+        "hia/src/telemetry.hepta",
+        "hia/src/operator.hepta",
+        "hia/src/service_request_registry.hepta",
+        "hia/src/service_core.hepta"
+      ],
+      "target": "linux-x86_64",
+      "build": "python3 -B -m hia.tools.build_service_recovery_cli --output OUTPUT",
+      "runtime": "standalone HIA ELF",
+      "production_service": false,
+      "input": "HRQ1 reference/resolution plus complete registry, reconciliation, control and initial output snapshots",
+      "output": "HRP1 original status and complete updated snapshots/output; HRE1 for malformed frames",
+      "max_input_bytes": 1048576,
+      "max_output_bytes": 1048576,
+      "one_request_per_process": true,
+      "remaining": [
+        "complete standalone ServiceCore.handle and primary server entrypoint",
+        "original independent ABI maxima above the combined 1 MiB packet",
+        "network transport, persistence, concurrency and actual durable recovery"
       ]
     }
   }

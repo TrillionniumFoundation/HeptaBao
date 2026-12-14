@@ -18,6 +18,7 @@ import unittest
 from .native import NativeModule
 from . import build_cli as cli_builder
 from . import build_json_cli as json_cli_builder
+from . import build_service_recovery_cli as recovery_cli_builder
 from .toolchain import HEPTA_COMMIT, REPOSITORY_ROOT, verify_toolchain
 
 
@@ -29,7 +30,7 @@ def _sources():
     root=REPOSITORY_ROOT
     if any(p.suffix in {'.pyc','.pyo'} for p in (root/'hia').rglob('*') if p.is_file()):
         raise ValueError('Qualification refuses preexisting project bytecode; use a clean source checkout')
-    paths=[p for p in (root/'hia').rglob('*') if p.is_file() and p.suffix in {'.hepta','.py','.json'}]
+    paths=[p for p in (root/'hia').rglob('*') if p.is_file() and p.suffix in {'.hepta','.py','.json','.c','.h'}]
     paths.extend(root/name for name in ('Cargo.toml','Cargo.lock'))
     paths.extend((root/'crates').rglob('*.rs'))
     paths.extend((root/'crates').rglob('Cargo.toml'))
@@ -118,6 +119,7 @@ def main(argv=None):
     original_init=NativeModule.__init__;original_calls=NativeModule.call_many
     original_cli_build=cli_builder.build_cli
     original_json_cli_build=json_cli_builder.build_json_cli
+    original_recovery_cli_build=recovery_cli_builder.build_service_recovery_cli
     def observed_init(self,*a,**kw):
         original_init(self,*a,**kw)
         images.append({'sources':self.sources,'core_sha256':self.program.sha256,
@@ -144,9 +146,12 @@ def main(argv=None):
         executable=original_json_cli_build(*a,**kw)
         receipt=json.loads((executable.parent/'build.json').read_text())
         return observe_executable(executable,json_executable_profile(receipt))
+    def observed_recovery_cli_build(*a,**kw):
+        return observe_executable(original_recovery_cli_build(*a,**kw),'service-core-recovery')
     NativeModule.__init__=observed_init;NativeModule.call_many=observed_calls
     cli_builder.build_cli=observed_cli_build
     json_cli_builder.build_json_cli=observed_json_cli_build
+    recovery_cli_builder.build_service_recovery_cli=observed_recovery_cli_build
     started=datetime.now(timezone.utc).isoformat();clock=time.monotonic()
     try:
         suite=unittest.defaultTestLoader.discover(str(REPOSITORY_ROOT/'hia/tests'),pattern=args.test_file or 'test_*.py')
@@ -156,6 +161,7 @@ def main(argv=None):
         NativeModule.__init__=original_init;NativeModule.call_many=original_calls
         cli_builder.build_cli=original_cli_build
         json_cli_builder.build_json_cli=original_json_cli_build
+        recovery_cli_builder.build_service_recovery_cli=original_recovery_cli_build
     unchanged=before==_sources() and commit==_git('rev-parse','HEAD') and tree==_git('rev-parse','HEAD^{tree}')
     dirty=bool(dirty) or bool(_git('status','--porcelain'))
     passed=complete_success(result,selected_ids) and not dirty and unchanged and (bool(args.test_file) or sum(returned.values())>0)

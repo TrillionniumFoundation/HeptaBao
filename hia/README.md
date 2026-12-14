@@ -1190,3 +1190,33 @@ records the preceding complete suite: 818 tests and 419,054 native calls with
 zero failures, errors or skips, a clean unchanged source tree, and a fresh
 29ce89e cold replay with 5,149 passing checks. This historical receipt identifies
 its exact commit; later source trees need their own qualification.
+
+## Standalone ServiceCore recovery executable
+
+The [recovery process ABI](SERVICE_CORE_RECOVERY_CLI.md) exposes complete bounded
+`resolve_unknown` as a source-bound HIA ELF. Full snapshots retain business-error
+prefix mutations and atomic profile refusals within a combined 1 MiB packet.
+The standard builder reconstructs the verified call closure and records every
+reversible explicit read loan under unchanged compiler limits. CI runs original
+Rust, shared HIA, Core and actual process comparisons and uploads the executable.
+Complete standalone `handle`, the network service and persistent recovery remain open.
+
+## Scoped owned SecretValue and HTTP execution deadlines
+
+`domain_secret_owned` adds internal owner-valued construction, move, clone,
+clone_from, source-bound exposed loans, equality, redacted Debug and explicit
+clear-before-drop. The [owned-region ABI](SECRET_VALUE_OWNED_ABI.md) exposes only
+the scoped borrowed-byte copy entry. Real native allocator observations cover
+1 MiB values and the original MAX+1 constructor rejection. Twenty-seven HIA
+tests and all ten original domain regressions passed. Nominal custom Drop,
+foreign owners, arbitrary formatting and broad storage integration remain open.
+
+`server_http_execution_deadline_with_response_reserve` ports the entire original
+HTTP response-reserve function. It accepts u64 nanosecond offsets from one real
+host-selected monotonic origin. Ten tests include 6,940 original Rust/actual
+Instant comparisons, 24 Core comparisons and the original regression. It does
+not sample clocks or implement admit, locks, sleep or HTTP publication.
+
+The [complete 3c608b4 GitHub run](evidence/ci-3c608b4/observation.json) records
+838 tests and 425,766 native calls with zero failures/errors/skips. This is an
+exact historical source binding, not evidence for later integration changes.

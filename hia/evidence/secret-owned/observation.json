@@ -1,0 +1,81 @@
+{
+  "schema": "heptabao.secret-owned.handoff.v1",
+  "baseline_commit": "e06dd82a307f5a808d25d37d24c4e161f33c7aa8",
+  "compiler_commit": "29ce89eda8ecfaf914f458db23f361bee2314cf7",
+  "status": "PASS",
+  "files": [
+    {
+      "path": "hia/src/domain_secret_owned.hepta",
+      "bytes": 19578,
+      "sha256": "21a3473a649219ea31ee9e2321835144f7b073ad8c94079b5d25213b690a4332"
+    },
+    {
+      "path": "hia/tests/domain_secret_owned_support.hepta",
+      "bytes": 13357,
+      "sha256": "350a78ee7175211b558ba347445a0d23863120b88b8d279eeaf26ca66c2ae1b7"
+    },
+    {
+      "path": "hia/tests/domain_secret_owned_observer.c",
+      "bytes": 4943,
+      "sha256": "f24a335ff3b41cc91c52c9fb860b34fae9718db239b623bc62ba1c8bd1753ec5"
+    },
+    {
+      "path": "hia/tests/test_domain_secret_owned.py",
+      "bytes": 19212,
+      "sha256": "2309240b920c9f67c3e9e01962f56cf6fede3c3b0537438565102c5e1e873374"
+    },
+    {
+      "path": "hia/SECRET_VALUE_OWNED_ABI.md",
+      "bytes": 7938,
+      "sha256": "8fa390ce1f0c9c9585a18def4403b2c659592e6311a6f49c86d35a54a46a9804"
+    },
+    {
+      "path": "hia/tests/secret_value_rust_oracle.py",
+      "bytes": 10560,
+      "sha256": "e0453c5fcb2f7799751e6c839e5eb3d75e0463194ee2764d3052a406c6784ca2"
+    },
+    {
+      "path": "hia/tests/secret_value_oracle_adapter.py",
+      "bytes": 17803,
+      "sha256": "64435d64adee06e2115eba6eb6cbf6b0b06b6537da7b4812e0a4ed2cedb6fca8"
+    },
+    {
+      "path": "hia/tests/test_domain_secret_owned_rust_differential.py",
+      "bytes": 14898,
+      "sha256": "1c740c04ab44b4d068058eb6933d3bfb72c9408c9e5521385fe365a2acf028e6"
+    }
+  ],
+  "registry": {
+    "name": "domain_secret_owned",
+    "sources": [
+      "hia/src/domain.hepta",
+      "hia/src/domain_secret_owned.hepta"
+    ],
+    "exports": [
+      "domain_secret_owned_scoped_copy"
+    ],
+    "tests": [
+      "hia.tests.test_domain_secret_owned",
+      "hia.tests.test_domain_secret_owned_rust_differential"
+    ],
+    "scope": "bounded_owned_region"
+  },
+  "validation": {
+    "native_core_tests": 15,
+    "native_job": "1a274bdff56-10ced-193ab",
+    "rust_differential_tests": 12,
+    "rust_differential_job": "1a274cfef6d-10ced-19561",
+    "original_domain_tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "limitations": [
+    "no automatic nominal custom Drop",
+    "no external owner/loan ABI",
+    "no arbitrary formatter profiles",
+    "no trap/process-abort erasure guarantee",
+    "shared-native free observer does not observe syscall-only munmap",
+    "no whole repository SecretValue replacement"
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "schema": "heptabao.hia.service-recovery-component-observation.v1",
+  "source_baseline_commit": "3c608b417730a3d250c26d6868fb83a97902d623",
+  "source_dirty": true,
+  "component_sources_unchanged_during_run": true,
+  "complete_suite": false,
+  "result": "PASS",
+  "tests_run": 6,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "source_files": {
+    "hia/src/service_recovery_command.hepta": "6cc56be931c083db6fbb0d974d5e46b357607d0251574c6cc5ced5ae3cc2f7f2",
+    "hia/tests/test_service_recovery_cli.py": "646086fbdbd45413b12b07b45871f548e28caa0961f5410a87c694ee914d2160",
+    "hia/tools/build_service_recovery_cli.py": "fd3d0b00c7197dabc20bd32db079b8df6c33ae309d0eb877a5b3353587374ad7"
+  },
+  "resolve_cases": 265,
+  "core_cases": 7,
+  "original_composed_fixtures": 8,
+  "original_rust_tests": 14,
+  "original_rust_test_output": "\nrunning 14 tests\ntest tests::accepted_request_runs_identity_policy_namespace_mount_and_engine ... ok\ntest tests::completed_request_ids_are_non_evicting_and_capacity_fails_closed ... ok\ntest tests::default_deny_and_token_revocation_stop_dispatch ... ok\ntest tests::invalid_input_does_not_grow_the_bounded_request_registry ... ok\ntest tests::invalid_token_cannot_preempt_a_later_authenticated_request_id ... ok\ntest tests::namespace_storage_keys_are_isolated_with_explicit_namespace_policy ... ok\ntest tests::qualified_namespace_policy_denies_cross_principal_access ... ok\ntest tests::recovery_references_disambiguate_cross_principal_unknown_outcomes ... ok\ntest tests::rejected_engine_operation_releases_request_identity_for_a_safe_retry ... ok\ntest tests::rejected_mutation_does_not_evict_a_resolved_request_id ... ok\ntest tests::request_ids_are_scoped_to_authenticated_principal_and_namespace ... ok\ntest tests::request_registry_rejects_zero_capacity ... ok\ntest tests::unknown_after_entry_is_recorded_and_request_is_not_replayed ... ok\ntest tests::unresolved_effects_are_exactly_bound_and_never_evicted ... ok\n\ntest result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+  "elapsed_ns": 10889737197,
+  "job_id": "1a274def34e-10ced-19733",
+  "job_state": "succeeded",
+  "job_exit_code": 0,
+  "full_report_bytes": 191360,
+  "full_report_sha256": "b6c10a69e965d8a295aeff464620c4d43623767d511f27e28b930ea535bc3bd3",
+  "toolchain_commit": "29ce89eda8ecfaf914f458db23f361bee2314cf7",
+  "compiler_sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+  "cold_report_sha256": "cd0521004b829114f84072d08e958de48c1ee05680ec2f4194a3582a1e205b66",
+  "compiler_qualification_mode": "reuse-complete-source-admitted-cold-report",
+  "application_sources": [
+    {
+      "bytes": 8159,
+      "path": "hia/src/service_recovery_command.hepta",
+      "sha256": "6cc56be931c083db6fbb0d974d5e46b357607d0251574c6cc5ced5ae3cc2f7f2"
+    },
+    {
+      "bytes": 22204,
+      "path": "hia/src/domain.hepta",
+      "sha256": "efa25df7af5ae6ddc51af913f73156d52710a4692a50a33bdb5223d840708190"
+    },
+    {
+      "bytes": 16953,
+      "path": "hia/src/token.hepta",
+      "sha256": "eadc393047ec4018af1ec4135c4ae5f10bc5e861fcbd5a072632437621b7c9ef"
+    },
+    {
+      "bytes": 44944,
+      "path": "hia/src/token_store.hepta",
+      "sha256": "b0d89ce51a6bfa7a882483bde3b2f03e8557df94dc0e548cb6f25fcf739337d8"
+    },
+    {
+      "bytes": 75469,
+      "path": "hia/src/identity.hepta",
+      "sha256": "9dd3b9cfa4b437718c47c9b4ed227d20194993e6280af34e163994a78b3c4a2e"
+    },
+    {
+      "bytes": 62979,
+      "path": "hia/src/namespace.hepta",
+      "sha256": "4f4cb929e5a0c00251495214a7350a64abfab1bcbd2fd2982fc0a145b31fc3f3"
+    },
+    {
+      "bytes": 16582,
+      "path": "hia/src/policy.hepta",
+      "sha256": "04f034dcc7b12e8f936246a987a3547e54725bf9d5967ab4a488dabd4a9934a9"
+    },
+    {
+      "bytes": 30936,
+      "path": "hia/src/policy_store.hepta",
+      "sha256": "8d06bfba4af6c5e97802571b3cfb3adf09d7779f509080255b4b70282abb8e2c"
+    },
+    {
+      "bytes": 46846,
+      "path": "hia/src/mount.hepta",
+      "sha256": "3df73c2a1b5184fa4a7868342735db8124e2692f04e1271f2950701d35258681"
+    },
+    {
+      "bytes": 36270,
+      "path": "hia/src/mount_store.hepta",
+      "sha256": "23b53ea0b431902bee1a1532b24175382e289d16f440d208e75f46cda2d2468c"
+    },
+    {
+      "bytes": 63379,
+      "path": "hia/src/kv.hepta",
+      "sha256": "675dcdaa4ed61fc9502fc8c0eb3ca52eafb370444fd82cd733977c573e024af0"
+    },
+    {
+      "bytes": 51389,
+      "path": "hia/src/telemetry.hepta",
+      "sha256": "0d3aa1ab87fedcb47be71d68fb95127345c4729f29deddef92d55b6a31af457a"
+    },
+    {
+      "bytes": 28301,
+      "path": "hia/src/operator.hepta",
+      "sha256": "360af1757bc3f9bf9c4f71b0c5c15aa132ec59013857765d8bbc9fe4d4212af7"
+    },
+    {
+      "bytes": 51891,
+      "path": "hia/src/service_request_registry.hepta",
+      "sha256": "67e0eb64d672a9c804420376a03721ad26ce419423d7feb9751ffb66e5114c18"
+    },
+    {
+      "bytes": 134860,
+      "path": "hia/src/service_core.hepta",
+      "sha256": "380d49a49731da774bff2eaab620b9df7b93479657c93e2e09fcf4c84e8de26c"
+    }
+  ],
+  "executable": {
+    "bytes": 92968,
+    "dynamic_loader": false,
+    "elf_type": "ET_EXEC",
+    "entry": 4194480,
+    "interpreter": null,
+    "libc": false,
+    "machine": "EM_X86_64",
+    "program_headers": [
+      "PT_LOAD_RX",
+      "PT_GNU_STACK_RW"
+    ],
+    "sha256": "b8304da11c723c4449127fa4738e8d5c9ee33711f0c420d5f9cc1d2d69fd427f"
+  },
+  "linked_core_sha256": "500b6eefdd65b362897cc6495937c7d3efae2005650df5b5efe2cde16bcac64e",
+  "linked_assembly_sha256": "8521b8e069144d294d675909ae79a8e157bb995d30456a01dd54d0e092bf4643",
+  "transform": {
+    "blocks": 251,
+    "explicit_call_sites": 40,
+    "explicit_read_arguments": 40,
+    "functions": 51,
+    "instructions": 1726,
+    "reversible_to_original_core": true
+  },
+  "test_correction": {
+    "initial_product_tests": 6,
+    "initial_passed": 5,
+    "initial_failed": 1,
+    "cause": "Test expected allocator activity for five zero-length owners; the admitted compiler creates distinct empty owners without allocating bytes.",
+    "correction": "Assert distinct five allocate(0) owners, matching five zeroed drops, zero live owners/loans/bytes and resource allocation/free counters 0/0.",
+    "initial_test_sha256": "8c57a6f5a2c18c5c8f8d0963e20e6fca31f1dbe69c5a7e2c7ea8d07d0e4c7359",
+    "initial_job_id": "1a274d508e6-10ced-19602"
+  },
+  "claims": {
+    "application_business_logic_in_hia": true,
+    "external_linker_used": false,
+    "fallback_used": false,
+    "full_heptabao_rewrite_complete": false,
+    "hosted_build_and_file_custody": true,
+    "native_hia_compiler_executed": true,
+    "network_service_implemented": false,
+    "original_independent_maximum_buffers": false,
+    "persistent_store_implemented": false,
+    "runtime_libc_required": false,
+    "runtime_python_required": false,
+    "runtime_rust_required": false,
+    "whole_resolve_unknown_closure": true,
+    "whole_service_handle_implemented": false
+  },
+  "limits": [
+    "combined framed request capacity 1 MiB; not independent simultaneous ABI maxima",
+    "complete bounded resolve_unknown only; full handle and production service remain open",
+    "Core clear-before-drop observed; no direct inspection of ELF pages before munmap",
+    "caller buffers, persistence and abnormal termination erasure remain outside this interface"
+  ]
+}

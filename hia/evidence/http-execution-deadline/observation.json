@@ -1,0 +1,35 @@
+{
+  "after": {
+    "crates/heptabao-server/src/http.rs": "7995e9925454ca8c2880ae3ac7e377448cb893d2d1ea087218f23a7260847f50",
+    "hia/src/server_http_execution_deadline.hepta": "f3b54c476596f39fe9665223e5c2a9eb631fd92f01eeae04080a4ebe089a77eb",
+    "hia/tests/server_http_execution_deadline_rust_oracle.py": "49d1f0430354fe082605d933ed288b004a6457d54c63caed80fe635723f369f7",
+    "hia/tests/test_server_http_execution_deadline.py": "8cc2c9f3f14134d9b03a0e7067b2832a1f1766106abae407a942f12301c11750"
+  },
+  "before": {
+    "crates/heptabao-server/src/http.rs": "7995e9925454ca8c2880ae3ac7e377448cb893d2d1ea087218f23a7260847f50",
+    "hia/src/server_http_execution_deadline.hepta": "f3b54c476596f39fe9665223e5c2a9eb631fd92f01eeae04080a4ebe089a77eb",
+    "hia/tests/server_http_execution_deadline_rust_oracle.py": "49d1f0430354fe082605d933ed288b004a6457d54c63caed80fe635723f369f7",
+    "hia/tests/test_server_http_execution_deadline.py": "8cc2c9f3f14134d9b03a0e7067b2832a1f1766106abae407a942f12301c11750"
+  },
+  "core_cases": 24,
+  "differential_cases": 6940,
+  "elapsed_ns": 925370106,
+  "errors": 0,
+  "failures": 0,
+  "repo_head": "e06dd82a307f5a808d25d37d24c4e161f33c7aa8",
+  "review_gzip_sha256": "8c40f53311442f4f8cf70114d9aba799d0bdfbf5702533300c7cbc46c3f4be81",
+  "review_sha256": "1c03e116213b12680b95ea2ef02b00a75f47614b846d45501a187075749111c1",
+  "schema": "heptabao.hia.http-execution-deadline-review.v1",
+  "scope": {
+    "actual_std_instant_oracle": true,
+    "admit_loop_migrated": false,
+    "clock_lock_sleep_substitution": false,
+    "complete_original_function": "http.rs::execution_deadline_with_response_reserve",
+    "production_listener_integrated": false,
+    "representation": "u64 nanoseconds from one host-selected monotonic origin"
+  },
+  "skips": 0,
+  "status": "PASS",
+  "tests_log_sha256": "103db57285262b2dd25801f614dfe5e1f14b655b45044de2d9cbeadb7eeeac19",
+  "tests_run": 10
+}

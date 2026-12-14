@@ -1,0 +1,67 @@
+{
+  "source_commit": "3c608b417730a3d250c26d6868fb83a97902d623",
+  "source_tree": "186677f123faceea666480fea8c80132ae308dcc",
+  "result": "PASS",
+  "complete_suite": true,
+  "source_dirty": false,
+  "source_unchanged_during_run": true,
+  "tests_run": 838,
+  "total_native_calls_returned": 425766,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "whole_rewrite_complete": false,
+  "production_entrypoint_migrated": false,
+  "run_id": 49298029507,
+  "job_id": 151682552232,
+  "artifact_id": 16760063794,
+  "zip_bytes": 99343227,
+  "zip_sha256": "e66e3c17a4b47a90bcbbb8ae8db3dab56c6baf0bb911a402373966fa1a8db2e0",
+  "reports": [
+    {
+      "path": "qualification.json",
+      "bytes": 590794,
+      "sha256": "921a825a52bf3ec25c9e17f8bc63db91439190cfd5e5c28ca20834b3f43d602d"
+    },
+    {
+      "path": "bootstrap/bootstrap.json",
+      "bytes": 2883,
+      "sha256": "27fb3b7084a5e4988e234b090452cfd648fd7f9f96e082afe8af70c771485448"
+    },
+    {
+      "path": "bootstrap/cold.json",
+      "bytes": 134505,
+      "sha256": "4e24f56c2dd4b4f61f13573bd31e3876a34d473a0f6ff1032dcbeaec8082b319"
+    },
+    {
+      "path": "native/build.json",
+      "bytes": 364429,
+      "sha256": "4139dca52d8e2c4f2a7bfc59d16dca915d857295e995757faa234d127553a980"
+    },
+    {
+      "path": "inventory.json",
+      "bytes": 49500,
+      "sha256": "1087de235b9e7d0446f6929ee390fa6636209c191d286b74ac5b063d906c45f9"
+    },
+    {
+      "path": "cli/build.json",
+      "bytes": 5756,
+      "sha256": "73cf98449a716180f17eba57c574628a3cb3a390879f1723ec52dbe6bd863e76"
+    },
+    {
+      "path": "json-cli/build.json",
+      "bytes": 6061,
+      "sha256": "2dfb24714836a0bc11c3cbfaca8cfd4ca925c0f16fe60327018d076de162a568"
+    },
+    {
+      "path": "json-cli-lastwins/build.json",
+      "bytes": 7781,
+      "sha256": "589bee66bc123cfc887bba3a4ae4ab9700ff8c8fa432317d48ae0bd32d14b50a"
+    }
+  ],
+  "compiler_mode": "fresh-source-cold",
+  "compiler_checks": 5149,
+  "compiler_sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+  "schema": "heptabao.github-hia-qualification-observation.v1",
+  "current_tree_equivalence_claimed": false
+}

@@ -75,7 +75,7 @@ cryptographic key custody, wrapped-payload ownership or a server integration.
 | --- | --- |
 | Full original behavior | Map every maintained crate/API and every client/platform surface to its HIA replacement; execute original regressions and independent comparisons. Explicit capacity changes remain API changes. |
 | Primary service | Implement the current `heptabao-server` dispatcher, actual internal auth/ACL, identity, KV, lease, namespace and engine state. Prove that real entrypoints call HIA and that old paths no longer provide the behavior. |
-| Native I/O and transport | Provide bounded network, HTTP/TLS, timer, filesystem and provider transports with declared effects, resource ownership and real process tests. The present standalone ELFs are bounded command and raw-JSON stdin/stdout filters. |
+| Native I/O and transport | Provide bounded network, HTTP/TLS, timer, filesystem and provider transports with declared effects, resource ownership and real process tests. The present standalone ELFs are bounded command, raw-JSON and complete model-recovery snapshot filters. |
 | Secret and crypto ownership | Complete owned secret copying, Drop/zeroization, cryptographic providers, seals/rekey, key custody and plaintext release rules. Erasure of one current state buffer is narrower than erasure of caller copies or old snapshots. |
 | Durability and recovery | Migrate real encrypted durable-service storage, journals, request ledgers, compaction, crash/restart behavior, rollback fences and backup/restore. Coordinator state alone is not a physical backup. |
 | HA and distributed state | Migrate concrete Raft runtime, mTLS peer transport, ReadIndex, membership and snapshots; execute partition, leader-change, duplicate and crash fault cases. |
@@ -105,7 +105,8 @@ functions. Public signatures and original business operations remain unchanged;
 the new source-provenance tests reverse every edit to the exact original bytes.
 The policy witness admits at most 1 MiB of combined framed input. It does not
 establish a production policy CLI, the simultaneous maximum of separate ABI
-buffers, or a standalone ServiceCore/network service. LastWins already executed
+buffers, or a complete standalone ServiceCore/network service. A separate recovery
+executable now runs full bounded resolve_unknown; complete handle remains open. LastWins already executed
 under the earlier pin and uses fixed transport buffers instead of owned buffers.
 
 `bootstrap_cli` retains the complete cold replay, fixed 180-second budget, full
@@ -140,3 +141,18 @@ lease and a non-force update; a changed parent must be inspected and integrated.
 Retained [local evidence](evidence/ee55721007858738b5e6b1a719a27ed286aefed1/README.md)
 describes its recorded candidate. Current source can be later than those
 receipts, so rerun the current gate before claiming its results for a new tree.
+
+## Explicit owned regions and real-time host boundaries
+
+[SecretValue owned-region APIs](SECRET_VALUE_OWNED_ABI.md) now execute internal
+owned construction, copy/move/clone, returned loans and explicit destruction.
+Tests observe initialized logical bytes immediately before actual shared-native
+free. Automatic nominal custom Drop, foreign ownership and abnormal-exit erasure
+remain outside this interface; no original crate is retired by this addition.
+
+The actual HTTP execution-reserve helper now has a full-u64-offset native port,
+compared to the unchanged original function using real std::time::Instant.
+The production admit loop still owns multiple real clock samples, TLS deadline
+scope, Service/HA locks and expiry checks, real observations, sleep after lock
+release, authenticated forwarding, audit and response publication. Arithmetic
+on supplied timestamps does not substitute for those effects.

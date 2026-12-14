@@ -137,6 +137,7 @@ jobs:
           python3 -B -m hia.tools.build_cli --output "$RUNNER_TEMP/heptabao-hia-reports/cli"
           python3 -B -m hia.tools.build_json_cli --output "$RUNNER_TEMP/heptabao-hia-reports/json-cli"
           python3 -B -m hia.tools.build_json_cli --duplicate-policy LastWins --output "$RUNNER_TEMP/heptabao-hia-reports/json-cli-lastwins"
+          python3 -B -m hia.tools.build_service_recovery_cli --output "$RUNNER_TEMP/heptabao-hia-reports/recovery-cli"
           python3 -B -m hia.tools.inventory --output "$RUNNER_TEMP/heptabao-hia-reports/inventory.json"
           git diff --exit-code
       - name: Preserve exact native results and source bindings
