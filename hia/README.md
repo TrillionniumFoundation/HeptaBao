@@ -7,6 +7,12 @@ HeptaBao rewrite and the production entrypoint migration are incomplete.**
 The Rust service remains the product entrypoint. No legacy implementation or
 historical acceptance evidence has been removed by this migration.
 
+The [native journal session](journal/README.md) adds bounded create_new with
+original parent creation, writer fencing, 36-name cleanup and empty-directory
+admission. Component tests passed 42 full pairs, three live-fence cases and 329
+new Core/native phases. Discovery retains 991 methods and adds thirteen; every
+new candidate still requires its own complete source-bound CI qualification.
+
 ## Build and execute
 
 Prerequisites: Linux x86-64, Python 3.11 or newer for compilation and tests,
@@ -14,7 +20,7 @@ Git, and the GNU `ld` linker. The runtime artifacts contain native code for the
 HIA operations; Python is a declared compiler/test transport dependency.
 
 The compiler is pinned to Hepta commit
-[`29ce89eda8ecfaf914f458db23f361bee2314cf7`](https://github.com/TrillionniumFoundation/Hepta/commit/29ce89eda8ecfaf914f458db23f361bee2314cf7).
+[`a4b61a87fb59eaa432f2aa37f43209624c90f853`](https://github.com/TrillionniumFoundation/Hepta/commit/a4b61a87fb59eaa432f2aa37f43209624c90f853).
 Loading checks the exact commit, tracked source and importable untracked files.
 No alternative compiler is selected after a refusal. Use `-B` to avoid adding
 Python bytecode to the compiler checkout.

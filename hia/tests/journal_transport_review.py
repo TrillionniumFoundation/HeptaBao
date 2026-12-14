@@ -168,7 +168,7 @@ def symbolic(row):
             instruction = 'mov'
         else:
             instruction, width, dest, value = args
-            require(instruction in ('add', 'sub', 'cmp'), 'Unsupported immediate operation')
+            require(instruction in ('add', 'or', 'sub', 'cmp'), 'Unsupported immediate operation')
         return normalized(instruction, [register(dest, width), ('imm', value)])
     if op == 'inc':
         width, dest = args
@@ -248,7 +248,7 @@ def assembly_rows(raw):
             if match:
                 rows.append(('lea', (register(args[0]), ('label_address', match[1]))))
                 continue
-        require(op in ('mov', 'xor', 'cmp', 'test', 'sub', 'add', 'inc', 'lea',
+        require(op in ('mov', 'xor', 'cmp', 'test', 'sub', 'add', 'or', 'inc', 'lea',
                        'push', 'pop', 'ret', 'syscall'), 'Unsupported assembly instruction: ' + line)
         rows.append(normalized(op, [operand(value, constants) for value in args]))
     return rows, constants
@@ -322,7 +322,7 @@ def decoded_instruction(text, offset, raw):
             require(op[1:] in CC, 'Unexpected decoded branch condition')
             op = 'j' + CC[op[1:]]
         return op, (('address', int(args[0], 16)),)
-    require(op in ('mov', 'movabs', 'xor', 'cmp', 'test', 'sub', 'add', 'inc',
+    require(op in ('mov', 'movabs', 'xor', 'cmp', 'test', 'sub', 'add', 'or', 'inc',
                    'lea', 'push', 'pop', 'ret', 'retq', 'syscall'), 'Unexpected decoded instruction: ' + text)
     return normalized(op, [operand(value) for value in args])
 

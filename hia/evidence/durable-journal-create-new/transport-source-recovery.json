@@ -1,0 +1,105 @@
+{
+  "schema": "heptabao.journal.create-new.transport-source-recovery.v1",
+  "status": "SOURCE_RECOVERED_AND_STATICALLY_REVERIFIED",
+  "base_commit": "79b533f09156fccae5c84d5880c50c1f55ad1e45",
+  "files": [
+    {
+      "path": "hia/journal/durable_journal_transport_program.py",
+      "bytes": 18476,
+      "sha256": "29837d12e8600d75338c7a54b21abc9f17fc7fde858b1a03fe779bdb22fe5290",
+      "git_blob": "35760b08da481dfd7c732fa80b66d9def18a6e97"
+    },
+    {
+      "path": "hia/journal/generate_durable_journal_transport.py",
+      "bytes": 20507,
+      "sha256": "b11827f6c9d8e40cd114fdf3b6e30d083b101da605b25152fe3d35e01b2f7f52",
+      "git_blob": "45978bf611b7d7d92dfedccda2cc653803cfac42"
+    },
+    {
+      "path": "hia/journal/durable_journal_transport.hepta",
+      "bytes": 183677,
+      "sha256": "18dfbeec86a7d302e09424eb97017e7b810d427bf956838ac4c80c3905814845",
+      "git_blob": "ea0b95a6abae4375a895e1bc2c4e9ace9d11137b"
+    },
+    {
+      "path": "hia/tests/journal_transport_review.py",
+      "bytes": 24245,
+      "sha256": "7c34ff413143a4100602e57db46eba85b20f6d7aee76787032a0248374a15388",
+      "git_blob": "860e4be3b2af702c10e14bd1ab9c56838e1f32ff"
+    },
+    {
+      "path": "hia/tests/fixtures/journal_transport_oracle.S",
+      "bytes": 8452,
+      "sha256": "30a986b39ea6a4147f454fc7724c8f5edebefc6a072ada5e146f3e9940818bd2",
+      "git_blob": "2cc81d911a815492802baf6bc0eba16ab911a141"
+    }
+  ],
+  "remote_directory": "/home/qq/heptabao-hia-3e83c36015e7-20261214/offline-source-recovery/transport/reconstructed",
+  "scope": {
+    "new_native_compilation": false,
+    "new_rust_tests": false,
+    "new_runtime_tests": false,
+    "production_source_no_host_assembled_bytes": true,
+    "old_program_text_hash_claimed": false,
+    "old_assembly_text_hash_claimed": false,
+    "old_encoder_generator_hash_exact": true,
+    "old_generated_hia_hash_exact": true,
+    "old_authoring_metadata_exact": true,
+    "original_old_build_report_unchanged": true
+  },
+  "evidence": {
+    "job": {
+      "id": "1a2768e8606-10ced-1b1f7",
+      "state": "succeeded",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true
+    },
+    "source_reconstruction": {
+      "path": "source-reconstruction.json",
+      "bytes": 2589,
+      "sha256": "52d1c5aadb18f33e36f53a359983c8b2958788eeb8ec20b166d2afb6ae532909"
+    },
+    "independent_objdump_review": {
+      "path": "actual-objdump-review.json",
+      "bytes": 190657,
+      "sha256": "5966d0dd0c558fc5347b17ec93c770aa6d9bd5d2839a0987d729d9c397a59877",
+      "instructions": 459,
+      "all_instruction_semantics": true,
+      "all_resolved_targets": true,
+      "all_policy_bytes": true,
+      "source_and_image_custody_unchanged": true
+    },
+    "authoring": {
+      "path": "durable_journal_transport.authoring.json",
+      "bytes": 1829,
+      "sha256": "04d0c1947d90e56b0525b82d457968449f4ed8ccd665852876849b102b4ced90",
+      "symbols": 59,
+      "rows": 519
+    },
+    "retained_image": {
+      "bytes": 151208,
+      "sha256": "fb572a38f4bb8de8ba85f5e2cd2f561614cf7de5cd0dd031199336bf7af2203f",
+      "policy_offset": 2608,
+      "policy_image_sha256": "f38ffb7d378e36dd97b687010fc7a0b8dd6c9a412d87e09c1d3938a0a9664666"
+    },
+    "instruction_reencoding": {
+      "code_start": 176,
+      "code_end": 2598,
+      "bytes": 2422,
+      "sha256": "1e85f989515fd46da8c2ac2bcb744d93f149d59bc9e6c19def7ae4307a93febd",
+      "mismatches": 0
+    }
+  },
+  "limitations": [
+    "PROGRAM and assembly source text are reconstructed; their new hashes must be bound by any subsequent candidate build.",
+    "No native compiler was rerun by this recovery task. Matching the complete generated HIA source does not rewrite the old retained report."
+  ],
+  "unknown_launch": {
+    "job": "1a2768546b7-10ced-1b186",
+    "state": "retired_unobserved",
+    "future_original_launch_fenced": true,
+    "historical_execution_outcome": "unknown",
+    "fence_sha256": "9d1ac2e2ff38ee43f0e914b8d1252a2aa010d95975e55fb4a5b56d1b3467f993"
+  }
+}
