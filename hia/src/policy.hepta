@@ -1,0 +1,242 @@
+hia-asm.v1 hepta.hia.program.v8 heptabao_policy
+fn policy_read_u16(entry_data:readbuf,entry_at:usize) -> (u32) effects(read,trap) entry(entry)
+block entry(entry_data:readbuf,entry_at:usize)
+  entry_a:u8 = buffer.load(entry_data,entry_at)
+  entry_one:usize = const() {"value":1}
+  entry_next:usize = int.add.wrap(entry_at,entry_one)
+  entry_b:u8 = buffer.load(entry_data,entry_next)
+  entry_lo:u32 = int.cast(entry_a) {"mode":"wrap"}
+  entry_hi:u32 = int.cast(entry_b) {"mode":"wrap"}
+  entry_eight:u32 = const() {"value":8}
+  entry_shifted:u32 = int.shl.checked(entry_hi,entry_eight)
+  entry_result:u32 = bit.or(entry_lo,entry_shifted)
+  ret(entry_result)
+end
+fn policy_read_u32(entry_data:readbuf,entry_at:usize) -> (u32) effects(read,trap) entry(entry)
+block entry(entry_data:readbuf,entry_at:usize)
+  entry_lo:u32 = call(entry_data,entry_at) {"function":"policy_read_u16"}
+  entry_two:usize = const() {"value":2}
+  entry_next:usize = int.add.wrap(entry_at,entry_two)
+  entry_hi:u32 = call(entry_data,entry_next) {"function":"policy_read_u16"}
+  entry_sixteen:u32 = const() {"value":16}
+  entry_shifted:u32 = int.shl.checked(entry_hi,entry_sixteen)
+  entry_result:u32 = bit.or(entry_lo,entry_shifted)
+  ret(entry_result)
+end
+fn policy_range_equal(entry_left:readbuf,entry_lstart:usize,entry_llen:usize,entry_right:readbuf,entry_rstart:usize,entry_rlen:usize) -> (u32) effects(read,trap) entry(entry)
+block entry(entry_left:readbuf,entry_lstart:usize,entry_llen:usize,entry_right:readbuf,entry_rstart:usize,entry_rlen:usize)
+  entry_same:bool = compare.eq(entry_llen,entry_rlen)
+  entry_zero:usize = const() {"value":0}
+  branch entry_same loop(entry_left,entry_lstart,entry_llen,entry_right,entry_rstart,entry_zero) no()
+block loop(loop_left:readbuf,loop_lstart:usize,loop_llen:usize,loop_right:readbuf,loop_rstart:usize,loop_index:usize)
+  loop_more:bool = compare.lt(loop_index,loop_llen)
+  branch loop_more byte(loop_left,loop_lstart,loop_llen,loop_right,loop_rstart,loop_index) yes()
+block byte(byte_left:readbuf,byte_lstart:usize,byte_llen:usize,byte_right:readbuf,byte_rstart:usize,byte_index:usize)
+  byte_li:usize = int.add.wrap(byte_lstart,byte_index)
+  byte_ri:usize = int.add.wrap(byte_rstart,byte_index)
+  byte_a:u8 = buffer.load(byte_left,byte_li)
+  byte_b:u8 = buffer.load(byte_right,byte_ri)
+  byte_same:bool = compare.eq(byte_a,byte_b)
+  byte_one:usize = const() {"value":1}
+  byte_next:usize = int.add.wrap(byte_index,byte_one)
+  branch byte_same loop(byte_left,byte_lstart,byte_llen,byte_right,byte_rstart,byte_next) no()
+block yes()
+  yes_result:u32 = const() {"value":1}
+  ret(yes_result)
+block no()
+  no_result:u32 = const() {"value":0}
+  ret(no_result)
+end
+fn policy_assignments_validate(entry_ids:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(entry_ids:readbuf)
+  entry_size:usize = buffer.len(entry_ids)
+  entry_eight:usize = const() {"value":8}
+  entry_enough:bool = compare.ge(entry_size,entry_eight)
+  branch entry_enough header(entry_ids,entry_size,entry_eight) invalid()
+block header(header_ids:readbuf,header_size:usize,header_start:usize)
+  header_zero:usize = const() {"value":0}
+  header_magic:u32 = call(header_ids,header_zero) {"function":"policy_read_u32"}
+  header_expected:u32 = const() {"value":826360392}
+  header_valid:bool = compare.eq(header_magic,header_expected)
+  header_four:usize = const() {"value":4}
+  header_count:u32 = call(header_ids,header_four) {"function":"policy_read_u32"}
+  header_limit:u32 = const() {"value":256}
+  header_bounded:bool = compare.le(header_count,header_limit)
+  header_ok:bool = bool.and(header_valid,header_bounded)
+  header_n:usize = int.cast(header_count) {"mode":"wrap"}
+  branch header_ok loop(header_ids,header_size,header_start,header_n,header_zero) invalid()
+block loop(loop_ids:readbuf,loop_size:usize,loop_pos:usize,loop_count:usize,loop_index:usize)
+  loop_more:bool = compare.lt(loop_index,loop_count)
+  branch loop_more item(loop_ids,loop_size,loop_pos,loop_count,loop_index) finish(loop_pos,loop_size)
+block item(item_ids:readbuf,item_size:usize,item_pos:usize,item_count:usize,item_index:usize)
+  item_room:bool = compare.lt(item_pos,item_size)
+  branch item_room length(item_ids,item_size,item_pos,item_count,item_index) invalid()
+block length(length_ids:readbuf,length_size:usize,length_pos:usize,length_count:usize,length_index:usize)
+  length_byte:u8 = buffer.load(length_ids,length_pos)
+  length_length:usize = int.cast(length_byte) {"mode":"wrap"}
+  length_one:usize = const() {"value":1}
+  length_start:usize = int.add.wrap(length_pos,length_one)
+  length_remaining:usize = int.sub.wrap(length_size,length_start)
+  length_fits:bool = compare.le(length_length,length_remaining)
+  branch length_fits validate(length_ids,length_size,length_start,length_length,length_count,length_index) invalid()
+block validate(validate_ids:readbuf,validate_size:usize,validate_start:usize,validate_length:usize,validate_count:usize,validate_index:usize)
+  validate_status:u32 = call(validate_ids,validate_start,validate_length) {"function":"id_range_validate"}
+  validate_zero:u32 = const() {"value":0}
+  validate_ok:bool = compare.eq(validate_status,validate_zero)
+  validate_next:usize = int.add.wrap(validate_start,validate_length)
+  validate_one:usize = const() {"value":1}
+  validate_ni:usize = int.add.wrap(validate_index,validate_one)
+  branch validate_ok loop(validate_ids,validate_size,validate_next,validate_count,validate_ni) invalid()
+block finish(finish_pos:usize,finish_size:usize)
+  finish_exact:bool = compare.eq(finish_pos,finish_size)
+  finish_zero:u32 = const() {"value":0}
+  finish_five:u32 = const() {"value":5}
+  finish_result:u32 = select(finish_exact,finish_zero,finish_five)
+  ret(finish_result)
+block invalid()
+  invalid_result:u32 = const() {"value":5}
+  ret(invalid_result)
+end
+fn policy_id_assigned(entry_ids:readbuf,entry_table:readbuf,entry_idstart:usize,entry_idlength:usize) -> (u32) effects(read,trap) entry(entry)
+block entry(entry_ids:readbuf,entry_table:readbuf,entry_idstart:usize,entry_idlength:usize)
+  entry_four:usize = const() {"value":4}
+  entry_count32:u32 = call(entry_ids,entry_four) {"function":"policy_read_u32"}
+  entry_count:usize = int.cast(entry_count32) {"mode":"wrap"}
+  entry_start:usize = const() {"value":8}
+  entry_zero:usize = const() {"value":0}
+  jump loop(entry_ids,entry_table,entry_idstart,entry_idlength,entry_count,entry_start,entry_zero)
+block loop(loop_ids:readbuf,loop_table:readbuf,loop_idstart:usize,loop_idlength:usize,loop_count:usize,loop_pos:usize,loop_index:usize)
+  loop_more:bool = compare.lt(loop_index,loop_count)
+  branch loop_more compare(loop_ids,loop_table,loop_idstart,loop_idlength,loop_count,loop_pos,loop_index) no()
+block compare(compare_ids:readbuf,compare_table:readbuf,compare_idstart:usize,compare_idlength:usize,compare_count:usize,compare_pos:usize,compare_index:usize)
+  compare_byte:u8 = buffer.load(compare_ids,compare_pos)
+  compare_length:usize = int.cast(compare_byte) {"mode":"wrap"}
+  compare_one:usize = const() {"value":1}
+  compare_start:usize = int.add.wrap(compare_pos,compare_one)
+  compare_matches:u32 = call(compare_table,compare_idstart,compare_idlength,compare_ids,compare_start,compare_length) {"function":"policy_range_equal"}
+  compare_yes:u32 = const() {"value":1}
+  compare_same:bool = compare.eq(compare_matches,compare_yes)
+  compare_next:usize = int.add.wrap(compare_start,compare_length)
+  compare_ni:usize = int.add.wrap(compare_index,compare_one)
+  branch compare_same found() loop(compare_ids,compare_table,compare_idstart,compare_idlength,compare_count,compare_next,compare_ni)
+block found()
+  found_result:u32 = const() {"value":1}
+  ret(found_result)
+block no()
+  no_result:u32 = const() {"value":0}
+  ret(no_result)
+end
+fn policy_authorize(entry_table:readbuf,entry_ids:readbuf,entry_path:readbuf,entry_capability:u8) -> (u32) effects(read,trap) entry(entry)
+block entry(entry_table:readbuf,entry_ids:readbuf,entry_path:readbuf,entry_capability:u8)
+  entry_status:u32 = call(entry_path) {"function":"path_validate"}
+  entry_zero:u32 = const() {"value":0}
+  entry_valid:bool = compare.eq(entry_status,entry_zero)
+  branch entry_valid capability_check(entry_table,entry_ids,entry_path,entry_capability) bad_path()
+block capability_check(capability_check_table:readbuf,capability_check_ids:readbuf,capability_check_path:readbuf,capability_check_capability:u8)
+  capability_check_limit:u8 = const() {"value":5}
+  capability_check_valid:bool = compare.le(capability_check_capability,capability_check_limit)
+  branch capability_check_valid assignments(capability_check_table,capability_check_ids,capability_check_path,capability_check_capability) bad_capability()
+block assignments(assignments_table:readbuf,assignments_ids:readbuf,assignments_path:readbuf,assignments_capability:u8)
+  assignments_status:u32 = call(assignments_ids) {"function":"policy_assignments_validate"}
+  assignments_zero:u32 = const() {"value":0}
+  assignments_valid:bool = compare.eq(assignments_status,assignments_zero)
+  branch assignments_valid table_size(assignments_table,assignments_ids,assignments_path,assignments_capability) bad_assignments()
+block table_size(table_size_table:readbuf,table_size_ids:readbuf,table_size_path:readbuf,table_size_capability:u8)
+  table_size_size:usize = buffer.len(table_size_table)
+  table_size_eight:usize = const() {"value":8}
+  table_size_enough:bool = compare.ge(table_size_size,table_size_eight)
+  branch table_size_enough header(table_size_table,table_size_ids,table_size_path,table_size_capability,table_size_size,table_size_eight) bad_table()
+block header(header_table:readbuf,header_ids:readbuf,header_path:readbuf,header_capability:u8,header_size:usize,header_pos:usize)
+  header_zero:usize = const() {"value":0}
+  header_magic:u32 = call(header_table,header_zero) {"function":"policy_read_u32"}
+  header_expected:u32 = const() {"value":827343432}
+  header_valid:bool = compare.eq(header_magic,header_expected)
+  header_four:usize = const() {"value":4}
+  header_count32:u32 = call(header_table,header_four) {"function":"policy_read_u32"}
+  header_limit:u32 = const() {"value":4096}
+  header_bounded:bool = compare.le(header_count32,header_limit)
+  header_ok:bool = bool.and(header_valid,header_bounded)
+  header_count:usize = int.cast(header_count32) {"mode":"wrap"}
+  header_one:u8 = const() {"value":1}
+  header_wanted:u8 = int.shl.checked(header_one,header_capability)
+  header_allowed:u32 = const() {"value":0}
+  branch header_ok rows(header_table,header_ids,header_path,header_wanted,header_size,header_pos,header_count,header_zero,header_allowed) bad_table()
+block rows(rows_table:readbuf,rows_ids:readbuf,rows_path:readbuf,rows_wanted:u8,rows_size:usize,rows_pos:usize,rows_count:usize,rows_index:usize,rows_allowed:u32)
+  rows_more:bool = compare.lt(rows_index,rows_count)
+  branch rows_more room(rows_table,rows_ids,rows_path,rows_wanted,rows_size,rows_pos,rows_count,rows_index,rows_allowed) finish(rows_size,rows_pos,rows_allowed)
+block room(room_table:readbuf,room_ids:readbuf,room_path:readbuf,room_wanted:u8,room_size:usize,room_pos:usize,room_count:usize,room_index:usize,room_allowed:u32)
+  room_remaining:usize = int.sub.wrap(room_size,room_pos)
+  room_four:usize = const() {"value":4}
+  room_enough:bool = compare.ge(room_remaining,room_four)
+  branch room_enough row_header(room_table,room_ids,room_path,room_wanted,room_size,room_pos,room_count,room_index,room_allowed) bad_table()
+block row_header(row_header_table:readbuf,row_header_ids:readbuf,row_header_path:readbuf,row_header_wanted:u8,row_header_size:usize,row_header_pos:usize,row_header_count:usize,row_header_index:usize,row_header_allowed:u32)
+  row_header_idbyte:u8 = buffer.load(row_header_table,row_header_pos)
+  row_header_idlen:usize = int.cast(row_header_idbyte) {"mode":"wrap"}
+  row_header_one:usize = const() {"value":1}
+  row_header_capat:usize = int.add.wrap(row_header_pos,row_header_one)
+  row_header_caps:u8 = buffer.load(row_header_table,row_header_capat)
+  row_header_two:usize = const() {"value":2}
+  row_header_lenat:usize = int.add.wrap(row_header_pos,row_header_two)
+  row_header_len32:u32 = call(row_header_table,row_header_lenat) {"function":"policy_read_u16"}
+  row_header_plen:usize = int.cast(row_header_len32) {"mode":"wrap"}
+  row_header_four:usize = const() {"value":4}
+  row_header_start:usize = int.add.wrap(row_header_pos,row_header_four)
+  row_header_remaining:usize = int.sub.wrap(row_header_size,row_header_start)
+  row_header_total:usize = int.add.wrap(row_header_idlen,row_header_plen)
+  row_header_fits:bool = compare.le(row_header_total,row_header_remaining)
+  row_header_zero:u8 = const() {"value":0}
+  row_header_max:u8 = const() {"value":63}
+  row_header_nonempty:bool = compare.gt(row_header_caps,row_header_zero)
+  row_header_validbits:bool = compare.le(row_header_caps,row_header_max)
+  row_header_validcaps:bool = bool.and(row_header_nonempty,row_header_validbits)
+  row_header_ok:bool = bool.and(row_header_fits,row_header_validcaps)
+  branch row_header_ok row_validate(row_header_table,row_header_ids,row_header_path,row_header_wanted,row_header_size,row_header_start,row_header_count,row_header_index,row_header_allowed,row_header_idlen,row_header_plen,row_header_caps) bad_table()
+block row_validate(row_validate_table:readbuf,row_validate_ids:readbuf,row_validate_path:readbuf,row_validate_wanted:u8,row_validate_size:usize,row_validate_start:usize,row_validate_count:usize,row_validate_index:usize,row_validate_allowed:u32,row_validate_idlen:usize,row_validate_plen:usize,row_validate_caps:u8)
+  row_validate_idstatus:u32 = call(row_validate_table,row_validate_start,row_validate_idlen) {"function":"id_range_validate"}
+  row_validate_pstart:usize = int.add.wrap(row_validate_start,row_validate_idlen)
+  row_validate_pstatus:u32 = call(row_validate_table,row_validate_pstart,row_validate_plen) {"function":"path_range_validate"}
+  row_validate_zero:u32 = const() {"value":0}
+  row_validate_idok:bool = compare.eq(row_validate_idstatus,row_validate_zero)
+  row_validate_pathok:bool = compare.eq(row_validate_pstatus,row_validate_zero)
+  row_validate_valid:bool = bool.and(row_validate_idok,row_validate_pathok)
+  branch row_validate_valid rule(row_validate_table,row_validate_ids,row_validate_path,row_validate_wanted,row_validate_size,row_validate_start,row_validate_count,row_validate_index,row_validate_allowed,row_validate_idlen,row_validate_pstart,row_validate_plen,row_validate_caps) bad_table()
+block rule(rule_table:readbuf,rule_ids:readbuf,rule_path:readbuf,rule_wanted:u8,rule_size:usize,rule_start:usize,rule_count:usize,rule_index:usize,rule_allowed:u32,rule_idlen:usize,rule_pstart:usize,rule_plen:usize,rule_caps:u8)
+  rule_assigned:u32 = call(rule_ids,rule_table,rule_start,rule_idlen) {"function":"policy_id_assigned"}
+  rule_pathsize:usize = buffer.len(rule_path)
+  rule_zero:usize = const() {"value":0}
+  rule_prefix:u32 = call(rule_path,rule_zero,rule_pathsize,rule_table,rule_pstart,rule_plen) {"function":"path_range_matches_prefix"}
+  rule_one:u32 = const() {"value":1}
+  rule_hasid:bool = compare.eq(rule_assigned,rule_one)
+  rule_hasprefix:bool = compare.eq(rule_prefix,rule_one)
+  rule_scoped:bool = bool.and(rule_hasid,rule_hasprefix)
+  rule_sudo:u8 = const() {"value":32}
+  rule_admitted:u8 = bit.or(rule_wanted,rule_sudo)
+  rule_bits:u8 = bit.and(rule_caps,rule_admitted)
+  rule_zbyte:u8 = const() {"value":0}
+  rule_hascap:bool = compare.ne(rule_bits,rule_zbyte)
+  rule_permits:bool = bool.and(rule_scoped,rule_hascap)
+  rule_zeroresult:u32 = const() {"value":0}
+  rule_matched:u32 = select(rule_permits,rule_one,rule_zeroresult)
+  rule_result:u32 = bit.or(rule_allowed,rule_matched)
+  rule_next:usize = int.add.wrap(rule_pstart,rule_plen)
+  rule_step:usize = const() {"value":1}
+  rule_ni:usize = int.add.wrap(rule_index,rule_step)
+  jump rows(rule_table,rule_ids,rule_path,rule_wanted,rule_size,rule_next,rule_count,rule_ni,rule_result)
+block finish(finish_size:usize,finish_pos:usize,finish_allowed:u32)
+  finish_exact:bool = compare.eq(finish_size,finish_pos)
+  finish_bad:u32 = const() {"value":4}
+  finish_result:u32 = select(finish_exact,finish_allowed,finish_bad)
+  ret(finish_result)
+block bad_path()
+  bad_path_result:u32 = const() {"value":2}
+  ret(bad_path_result)
+block bad_capability()
+  bad_capability_result:u32 = const() {"value":3}
+  ret(bad_capability_result)
+block bad_assignments()
+  bad_assignments_result:u32 = const() {"value":5}
+  ret(bad_assignments_result)
+block bad_table()
+  bad_table_result:u32 = const() {"value":4}
+  ret(bad_table_result)
+end

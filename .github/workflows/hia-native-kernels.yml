@@ -1,0 +1,66 @@
+name: HIA native kernels
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'hia/**'
+      - 'crates/heptabao-domain/**'
+      - 'crates/heptabao-lease/**'
+      - 'crates/heptabao-policy/**'
+      - 'crates/heptabao-token/**'
+      - 'crates/heptabao-mount-router/**'
+      - '.github/workflows/hia-native-kernels.yml'
+  pull_request:
+    paths:
+      - 'hia/**'
+      - 'crates/heptabao-domain/**'
+      - 'crates/heptabao-lease/**'
+      - 'crates/heptabao-policy/**'
+      - 'crates/heptabao-token/**'
+      - 'crates/heptabao-mount-router/**'
+      - '.github/workflows/hia-native-kernels.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hia-native-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  native-and-original-rust:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.13'
+      - name: Prepare exact compiler and independent Rust oracle
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B -m hia.tools.toolchain fetch --path "$RUNNER_TEMP/heptabao-hia-toolchain"
+          rustup toolchain install 1.95.0 --profile minimal
+          printf 'HEPTABAO_HIA_TOOLCHAIN=%s\n' "$RUNNER_TEMP/heptabao-hia-toolchain" >> "$GITHUB_ENV"
+          printf 'HEPTABAO_RUSTC=%s\n' "$(rustup which --toolchain 1.95.0 rustc)" >> "$GITHUB_ENV"
+      - name: Execute HIA machine code and original Rust differential cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest discover -s hia/tests -p 'test_*.py' -v
+      - name: Build and bind native artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B -m hia.tools.build --out "$RUNNER_TEMP/heptabao-hia-build"
+          cat "$RUNNER_TEMP/heptabao-hia-build/build.json"
+          git diff --exit-code

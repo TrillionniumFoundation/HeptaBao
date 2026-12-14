@@ -6,18 +6,61 @@
   "hepta_commit": "dafd797f12c3175241d5977166a243db51b2cea7",
   "modules": {
     "domain": {
-      "sources": ["hia/src/domain.hepta"],
-      "exports": ["id_validate", "id_range_validate", "path_validate", "path_range_validate", "path_matches_prefix", "path_range_matches_prefix", "path_relative_offset", "path_range_relative_offset", "path_child", "secret_validate", "secret_length_validate"],
+      "sources": [
+        "hia/src/domain.hepta"
+      ],
+      "exports": [
+        "id_validate",
+        "id_range_validate",
+        "path_validate",
+        "path_range_validate",
+        "path_matches_prefix",
+        "path_range_matches_prefix",
+        "path_relative_offset",
+        "path_range_relative_offset",
+        "path_child",
+        "secret_validate",
+        "secret_length_validate"
+      ],
       "status": "native_kernel",
       "legacy_crate": "heptabao-domain",
-      "remaining": ["Tick object API", "SecretValue ownership and zeroization", "domain JSON parsing", "service integration"]
+      "remaining": [
+        "Tick object API",
+        "SecretValue ownership and zeroization",
+        "domain JSON parsing",
+        "service integration"
+      ]
     },
     "lease": {
-      "sources": ["hia/src/lease.hepta"],
-      "exports": ["transition"],
+      "sources": [
+        "hia/src/lease.hepta"
+      ],
+      "exports": [
+        "transition"
+      ],
       "status": "native_kernel",
       "legacy_crate": "heptabao-lease",
-      "remaining": ["ID lookup and store ownership", "owner and scope metadata", "prefix revocation", "service integration"]
+      "remaining": [
+        "ID lookup and store ownership",
+        "owner and scope metadata",
+        "prefix revocation",
+        "service integration"
+      ]
+    },
+    "policy": {
+      "sources": [
+        "hia/src/domain.hepta",
+        "hia/src/policy.hepta"
+      ],
+      "exports": [
+        "policy_authorize"
+      ],
+      "status": "native_kernel",
+      "legacy_crate": "heptabao-policy",
+      "remaining": [
+        "PolicyStore insert/remove and ownership",
+        "primary server policy language and authorization integration"
+      ]
     }
   }
 }

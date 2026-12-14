@@ -22,7 +22,8 @@ Python bytecode to the compiler checkout.
 ```sh
 python3 -B -m hia.tools.toolchain fetch
 python3 -B -m hia.tools.build --out ../heptabao-hia-build
-python3 -B -m unittest hia.tests.test_domain hia.tests.test_lease hia.tests.test_native_bridge -v
+python3 -B -m unittest hia.tests.test_domain hia.tests.test_lease hia.tests.test_policy hia.tests.test_native_bridge -v
+HEPTABAO_RUSTC=/path/to/rustc python3 -B -m unittest hia.tests.test_rust_differential -v
 ```
 
 `HEPTABAO_HIA_TOOLCHAIN` or `--toolchain` selects an existing checkout of the
@@ -36,6 +37,7 @@ native kernel libraries, not a replacement HTTP server or deployment package.
 | Module | HIA behavior | Remaining crate/product work |
 | --- | --- | --- |
 | Domain | Exact Id and CanonicalPath validation, bounded range validation, segment prefix checks, relative offsets, child-path byte construction, secret-length validation | JSON parser, Tick object API, secret ownership/zeroization, service integration |
+| Policy | Validate full rule/assignment packets and evaluate original default-deny, path-segment and Sudo semantics | Policy store mutations, full server policy language, service integration |
 | Lease | Issue, validate, legacy renew, bounded renew, revoke; full unsigned arithmetic, expiration and generation semantics | ID-indexed store, owner/scope metadata, prefix revocation, service integration |
 
 `hia/project.json` names the supported build entrypoints. Helper symbols are
@@ -80,3 +82,31 @@ Android, Chromium, Go bridges, Python clients, SQL integration and all required
 compatibility lanes also need explicit migration or retained-interface decisions.
 `rewrite_complete` and `production_entrypoint_migrated` stay false until those
 requirements have executable evidence.
+
+## Original-source differential execution
+
+The Rust oracle compiles unchanged domain declarations and entire original
+lease/policy modules. A test-only adapter exposes private lease record bytes and
+calls the real methods. Policy packet marshalling constructs the real
+`PolicyStore`, whose original `authorize` method supplies the business result.
+No Rust code is linked into the HIA artifacts. The oracle requires an explicit
+`HEPTABAO_RUSTC` or an available `rustc`; missing compilation is a failed gate,
+not a skipped success. The local comparison used Rust 1.95.0.
+
+The initial deterministic corpus contains 21,504 cases: 8,192 identifier/path,
+2,048 prefix/relative, 1,024 child-path, 6,144 lease boundary transitions,
+2,048 lease trajectory steps and 2,048 policy cases. Wire-only rejection checks
+compare the test adapter contract; the preserved Rust methods remain the oracle
+for business semantics. Invalid UTF-8 has separate HIA byte-admission tests
+because the original Rust domain API accepts `String`.
+
+The `HIA native kernels` workflow executes the full discovered HIA suite and
+original-source comparisons on Ubuntu x86-64 with the immutable Hepta pin.
+Workflow presence is not evidence that GitHub has allocated a runner or that
+the current remote run passed; inspect the actual run conclusion.
+
+`python3 -B -m hia.tools.inventory` recomputes the complete workspace
+denominator and lists the remaining product gates. `--require-complete`
+currently exits nonzero by design: a green kernel test suite is not full
+rewrite completion. The inventory reports zero whole crates replaced until
+complete replacement and integration have evidence.
