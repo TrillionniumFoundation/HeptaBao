@@ -123,9 +123,38 @@
       "native_job": 152015288652,
       "both_jobs": "success",
       "application_qualification_inferred": false
-    }
+    },
+    "qualification_result": "rejected by unchanged workflow runtime allowlist",
+    "application_candidate_commit": "cbaa7e3b49730bfd37a6b775183794a42a432c7b",
+    "trust_run": 49413759392,
+    "trust_jobs": [
+      152095753462,
+      152095754332
+    ],
+    "each_trust_test_result": {
+      "tests": 97,
+      "failures": 1,
+      "reason": "setup-python version must be a reviewed static version"
+    },
+    "runtime_admission_source": "scripts/workflow_trust_v2.py",
+    "runtime_admission_source_git_blob": "357da6f6b54aad87495e09283ade79723f2436e8",
+    "allowed_versions": [
+      "3.12",
+      "3.13"
+    ],
+    "runtime_admission_rule_changed": false,
+    "whole_workflow_pass_claimed": false
   },
   "whole_rewrite_complete": false,
   "production_entrypoint_migrated": false,
-  "original_rust_product_qualification": "separate runs still pending; not qualified by this application fragment report"
+  "original_rust_product_qualification": "separate runs still pending; not qualified by this application fragment report",
+  "followup_candidate": {
+    "change": "Use the already admitted static Python selection 3.12 for both setup steps.",
+    "new_python_patch_version": "must be observed from actual runner; not inferred",
+    "performance_improvement": "unproven pending fresh exact-candidate execution",
+    "all_compiler_pins_and_limits_unchanged": true,
+    "all_existing_tests_retained": true,
+    "approval_rule_changes": 0,
+    "prior_rejected_proposal_retained": true
+  }
 }
