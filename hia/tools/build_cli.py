@@ -78,6 +78,13 @@ def _check_record_admission(command_source, module_source, name):
         raise ValueError(f"Command {name} admission no longer matches the original HIA transition")
 
 
+def _require_source_identity(raw_sources, identities):
+    expected = [{"path": str(path), "sha256": sha256(raw).hexdigest(), "bytes": len(raw)}
+                for path, raw in raw_sources.items()]
+    if identities != expected:
+        raise ValueError("Linked CLI sources differ from the captured admission inputs")
+
+
 def build_cli(output, *, compiler=None, cold_report=None, toolchain=None, sources=None):
     """Produce one new output directory after complete native compilation."""
     if platform.system() != "Linux" or platform.machine().lower() not in {"x86_64", "amd64"}:
@@ -107,6 +114,7 @@ def build_cli(output, *, compiler=None, cold_report=None, toolchain=None, source
     from tools.qualify_hia_selfhost_cli import inspect_executable
     admitted = admit_cold_build(compiler_bytes, cold_bytes)
     checked, identities = _load_sources(selected)
+    _require_source_identity(raw_sources, identities)
     document = checked.as_dict()
     first = document["functions"][0]
     if (first["name"] != "command" or [p["type"] for p in first["params"]] != ["readbuf", "mutbuf", "mutbuf"]

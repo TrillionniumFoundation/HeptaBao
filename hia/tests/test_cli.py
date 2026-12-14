@@ -439,8 +439,17 @@ class StandaloneCliTests(unittest.TestCase):
         self.assertEqual(compiler.read_bytes(), (output / "compiler.bin").read_bytes())
         self.assertEqual(cold.read_bytes(), (output / "cold.json").read_bytes())
         self.assertEqual(sha256(compiler.read_bytes()).hexdigest(), receipt["compiler_sha256"])
+        retained = output / "nested-qualification.json"
+        self.assertEqual(str(retained), receipt["nested_report"])
+        self.assertEqual(receipt["nested_report_sha256"], sha256(retained.read_bytes()).hexdigest())
         self.assertEqual(receipt, json.loads((output / "bootstrap.json").read_text()))
         self.assertFalse((output / "cold.cold").exists(), "Reuse must not pretend to have run a new replay")
+        second = self.work / "verified-reuse-independent"
+        again = bootstrap_cli(second, reuse_compiler=output / "compiler.bin",
+                              reuse_cold_report=output / "cold.json")
+        self.assertEqual(str(retained), again["nested_report_origin"])
+        self.assertEqual(cold.read_bytes(), (second / "cold.json").read_bytes())
+        self.assertEqual(retained.read_bytes(), (second / "nested-qualification.json").read_bytes())
 
     def diagnose_application_process_syscalls(self):
         """Optional ptrace diagnostic; explicitly invoked, never a skipped gate.

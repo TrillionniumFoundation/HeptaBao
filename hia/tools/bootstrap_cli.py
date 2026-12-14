@@ -31,6 +31,17 @@ import platform
 from hia.tools.toolchain import HEPTA_COMMIT, load_toolchain, verify_toolchain
 
 
+def _read_nested_evidence(source_cold, result, *, reused):
+    """Use a byte-bound retained copy; never rewrite the original cold report."""
+    declared = Path(result["nested_report"]).resolve()
+    retained = source_cold.parent / "nested-qualification.json"
+    selected = retained if reused and retained.exists() else declared
+    raw = selected.read_bytes()
+    if sha256(raw).hexdigest() != result["nested_report_sha256"]:
+        raise ValueError("Retained nested qualification hash differs from the cold report")
+    return selected, raw
+
+
 def _publish_completed(output, toolchain, *, reuse_compiler=None, reuse_cold_report=None):
     """Admit the actual cold evidence before exposing a compiler selection."""
     from tools.build_hia_json_preflight import admit_cold_build, current_sources
@@ -45,10 +56,10 @@ def _publish_completed(output, toolchain, *, reuse_compiler=None, reuse_cold_rep
     cold_bytes, compiler_bytes = source_cold.read_bytes(), generated.read_bytes()
     sources = admit_cold_build(compiler_bytes, cold_bytes)
     result = json.loads(cold_bytes)
-    nested = Path(result["nested_report"]).resolve()
-    if not reused and nested != (output / "cold.cold" / "qualification.json").resolve():
+    declared_nested = Path(result["nested_report"]).resolve()
+    if not reused and declared_nested != (output / "cold.cold" / "qualification.json").resolve():
         raise ValueError("Cold replay nested report is not the retained bootstrap evidence")
-    nested_bytes = nested.read_bytes()
+    nested, nested_bytes = _read_nested_evidence(source_cold, result, reused=reused)
     nested_result = json.loads(nested_bytes)
     if (sha256(nested_bytes).hexdigest() != result["nested_report_sha256"]
             or nested_result.get("status") != "SELF_HOSTED_FIXED_CORE_PASS"
@@ -62,7 +73,8 @@ def _publish_completed(output, toolchain, *, reuse_compiler=None, reuse_cold_rep
         raise ValueError("Pinned compiler source changed before compiler publication")
     compiler = output / "compiler.bin"
     receipt_path = output / "bootstrap.json"
-    if compiler.exists() or receipt_path.exists():
+    retained_nested = output / "nested-qualification.json"
+    if compiler.exists() or receipt_path.exists() or retained_nested.exists():
         raise FileExistsError("A bootstrap compiler or receipt already exists")
     receipt = {
         "schema": "heptabao.hia.cli-bootstrap.v1",
@@ -77,6 +89,9 @@ def _publish_completed(output, toolchain, *, reuse_compiler=None, reuse_cold_rep
         "cold_report_origin": str(source_cold),
         "cold_report_sha256": sha256(cold_bytes).hexdigest(),
         "nested_report_sha256": result["nested_report_sha256"],
+        "nested_report": str(retained_nested),
+        "nested_report_origin": str(nested),
+        "nested_report_declared_origin": str(declared_nested),
         "nested_checks_passed": len(nested_result["checks"]),
         "nested_checks_total": len(nested_result["checks"]),
         "profile": result["profile"],
@@ -93,7 +108,7 @@ def _publish_completed(output, toolchain, *, reuse_compiler=None, reuse_cold_rep
     }
     created = []
     try:
-        files = [(compiler, compiler_bytes)]
+        files = [(compiler, compiler_bytes), (retained_nested, nested_bytes)]
         if reused:
             files.append((cold, cold_bytes))
         files.append((receipt_path, (json.dumps(receipt, indent=2, sort_keys=True) + "\n").encode()))

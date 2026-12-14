@@ -41,6 +41,9 @@ native kernel libraries, not a replacement HTTP server or deployment package.
 | Token | Issue/validate/renew/revoke with exact revocation ticks and read-only expiration checks | Token ID store, metadata, entity revocation, service integration |
 | Mount | Namespace-scoped longest-prefix routing, complete snapshot validation and route metadata | Store mutations, service integration |
 | Retention | Full policy checks, saturating prune count and begin/seal/verify/fail backup coordinator with actual digest/receipt bytes | Physical backups, persistence, scheduler and service integration |
+| Telemetry | Exact event labels, canonical last-value-wins inputs, all event getters, ordered append/count/get/events | Capacity above 128 events, current server metrics and durable audit integration |
+| KV | Full bounded version history: CAS write/read/current/delete/undelete/destroy/list, actual values, compaction and tail erasure | Capacity above 1 MiB including metadata, durable encryption, concurrency and current server integration |
+| Mount store | All four store methods, complete metadata, sorted insertion/removal, capacity reuse and original HIA route calls | Capacity above 512 mounts or 1 MiB, persistence and current server integration |
 | Identity | All nine store methods: real entity/group/alias/policy bytes, bidirectional memberships, disabled state and sorted effective policy union | Capacity above 128 relation rows, persistence and server authorization integration |
 | Namespace | Bounded full store: root/create/get/disable/seal, legacy and strict resolution, complete path qualification and sorted ID results | Capacity above 32 namespaces, persistence and main server integration |
 | Protocol | Canonical target bytes, complete query validation/sorting, canonical comparison, methods and operation classification | HTTP framing, headers, deadlines, secret Drop and server integration |
@@ -235,3 +238,37 @@ idempotent when capacity is full. `tests/test_identity.py` defines every wire
 field; new profile errors 8/9/10 distinguish wire, capacity and output extent
 from original errors 1..7. The complete original Rust identity module supplies
 7,168 differential results, comparing full state and output bytes.
+
+## Packed KV and mount stores
+
+The KV profile stores real paths, ticks, versions and binary values. Failed CAS
+publishes no ghost key. Batch destruction prechecks every requested version,
+counts duplicates once, compacts removed bytes and zeroes the released tail.
+Listing preserves original inclusion of deleted/destroyed keys. The 1 MiB state
+limit includes metadata: a maximum-size 1 MiB secret cannot fit and receives
+capacity result 259. Caller inputs and earlier snapshots remain caller-owned;
+current-state erasure does not claim destruction of every copy. The 5,376 Rust
+comparisons exclude domain Drop/JSON while using the original entire KV module.
+
+The HMS1 mount store wraps the existing HBM1 table. HIA owned buffers and loans
+call the original HIA route function directly for snapshot admission and routing.
+The store supports mount, set_enabled, unmount and route, complete plugin metadata,
+saturating generations and actual capacity reuse. Its 5,120 Rust comparisons
+check complete states/results and failure atomicity. Maximum combined tests use
+512 records with all ID, namespace, path and plugin fields at their limits.
+
+Full formats and profile errors are documented in `tests/test_kv.py` and
+`tests/test_mount_store.py`. The [migration gates](MIGRATION_GATES.md) distinguish
+these standalone crate profiles from the primary server's actual runtime owners.
+
+## Bounded telemetry events and storage
+
+The event constructor retains actual name and label bytes, applies the exact
+six-key allowlist and preserves BTreeMap last-value-wins input semantics. All
+720 six-label permutations and all 64 subsets execute in native tests. Label
+values keep the original domain ID rules. The HBT1 store preserves event order
+and duplicates, validates its complete snapshot, and returns actual event bytes.
+The profile has 1..128 events. Its 7,168 original-Rust comparisons cover event
+construction/getters, complete stores, continuous appends and malformed state.
+`tests/test_telemetry.py` defines the HBL1/HBE1/HBT1/HBS1 packets. This in-memory
+store is separate from current server metrics or a durable audit sink.

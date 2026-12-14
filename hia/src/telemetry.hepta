@@ -1,0 +1,1158 @@
+hia-asm.v1 hepta.hia.program.v8 heptabao_telemetry
+fn telemetry_read_u16(data:readbuf,at:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(data:readbuf,at:usize)
+  v_1:usize = const() {"value":0}
+  v_2:usize = int.add.wrap(at,v_1)
+  v_3:u8 = buffer.load(data,v_2)
+  v_4:usize = int.cast(v_3) {"mode":"wrap"}
+  v_5:usize = const() {"value":1}
+  v_6:usize = int.add.wrap(at,v_5)
+  v_7:u8 = buffer.load(data,v_6)
+  v_8:usize = int.cast(v_7) {"mode":"wrap"}
+  v_9:usize = const() {"value":8}
+  v_10:usize = int.shl.checked(v_8,v_9)
+  v_11:usize = bit.or(v_4,v_10)
+  ret(v_11)
+end
+fn telemetry_write_u16(data:mutbuf,at:usize,value:usize) -> () effects(write,trap) entry(entry)
+block entry(data:mutbuf,at:usize,value:usize)
+  v_1:u8 = int.cast(value) {"mode":"wrap"}
+  _ = buffer.store(data,at,v_1)
+  v_3:usize = const() {"value":1}
+  v_4:usize = int.add.wrap(at,v_3)
+  v_5:usize = const() {"value":8}
+  v_6:usize = int.shr.checked(value,v_5)
+  v_7:u8 = int.cast(v_6) {"mode":"wrap"}
+  _ = buffer.store(data,v_4,v_7)
+  ret()
+end
+fn telemetry_zero(data:readbuf,at:usize,length:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(data:readbuf,at:usize,length:usize)
+  v_1:usize = int.add.wrap(at,length)
+  jump loop(data,at,v_1)
+block loop(loop_data:readbuf,loop_at:usize,loop_end:usize)
+  v_2:bool = compare.lt(loop_at,loop_end)
+  branch v_2 byte(loop_data,loop_at,loop_end) yes()
+block byte(byte_data:readbuf,byte_at:usize,byte_end:usize)
+  v_3:u8 = buffer.load(byte_data,byte_at)
+  v_4:usize = const() {"value":1}
+  v_5:usize = int.add.wrap(byte_at,v_4)
+  v_6:u8 = const() {"value":0}
+  v_7:bool = compare.eq(v_3,v_6)
+  branch v_7 loop(byte_data,v_5,byte_end) no()
+block yes()
+  v_8:bool = const() {"value":true}
+  ret(v_8)
+block no()
+  v_9:bool = const() {"value":false}
+  ret(v_9)
+end
+fn telemetry_clear(data:mutbuf,at:usize,length:usize) -> () effects(read,write,trap) entry(entry)
+block entry(data:mutbuf,at:usize,length:usize)
+  v_1:usize = int.add.wrap(at,length)
+  jump loop(data,at,v_1)
+block loop(loop_data:mutbuf,loop_at:usize,loop_end:usize)
+  v_2:bool = compare.lt(loop_at,loop_end)
+  branch v_2 byte(loop_data,loop_at,loop_end) done()
+block byte(byte_data:mutbuf,byte_at:usize,byte_end:usize)
+  v_3:u8 = const() {"value":0}
+  _ = buffer.store(byte_data,byte_at,v_3)
+  v_5:usize = const() {"value":1}
+  v_6:usize = int.add.wrap(byte_at,v_5)
+  jump loop(byte_data,v_6,byte_end)
+block done()
+  ret()
+end
+fn telemetry_id_field(data:readbuf,at:usize,length:usize,optional:bool) -> (bool) effects(read,trap) entry(entry)
+block entry(data:readbuf,at:usize,length:usize,optional:bool)
+  v_1:usize = const() {"value":64}
+  v_2:bool = compare.le(length,v_1)
+  branch v_2 padding(data,at,length,optional) no()
+block padding(padding_data:readbuf,padding_at:usize,padding_length:usize,padding_optional:bool)
+  v_3:usize = int.add.wrap(padding_at,padding_length)
+  v_4:usize = const() {"value":64}
+  v_5:usize = int.sub.wrap(v_4,padding_length)
+  v_6:bool = call(padding_data,v_3,v_5) {"function":"telemetry_zero"}
+  branch v_6 value(padding_data,padding_at,padding_length,padding_optional) no()
+block value(value_data:readbuf,value_at:usize,value_length:usize,value_optional:bool)
+  v_7:usize = const() {"value":0}
+  v_8:bool = compare.eq(value_length,v_7)
+  v_9:bool = bool.and(v_8,value_optional)
+  branch v_9 yes() validate(value_data,value_at,value_length,value_optional)
+block validate(validate_data:readbuf,validate_at:usize,validate_length:usize,validate_optional:bool)
+  v_10:u32 = call(validate_data,validate_at,validate_length) {"function":"id_range_validate"}
+  v_11:u32 = const() {"value":0}
+  v_12:bool = compare.eq(v_10,v_11)
+  ret(v_12)
+block yes()
+  v_13:bool = const() {"value":true}
+  ret(v_13)
+block no()
+  v_14:bool = const() {"value":false}
+  ret(v_14)
+end
+fn telemetry_slot(index:usize) -> (usize) effects() entry(entry)
+block entry(index:usize)
+  v_1:usize = const() {"value":852}
+  v_2:usize = int.mul.wrap(index,v_1)
+  v_3:usize = const() {"value":16}
+  v_4:usize = int.add.wrap(v_2,v_3)
+  ret(v_4)
+end
+fn telemetry_label_slot(data:readbuf,at:usize,length:usize) -> (u32) effects(read,trap) entry(entry)
+block entry(data:readbuf,at:usize,length:usize)
+  jump length0(data,at,length)
+block length0(length0_data:readbuf,length0_at:usize,length0_length:usize)
+  v_1:usize = const() {"value":7}
+  v_2:bool = compare.eq(length0_length,v_1)
+  branch v_2 key0(length0_data,length0_at,length0_length) length1(length0_data,length0_at,length0_length)
+block key0(key0_data:readbuf,key0_at:usize,key0_length:usize)
+  v_3:usize = const() {"value":0}
+  v_4:usize = int.add.wrap(key0_at,v_3)
+  v_5:u8 = buffer.load(key0_data,v_4)
+  v_6:u8 = const() {"value":98}
+  v_7:bool = compare.eq(v_5,v_6)
+  v_8:usize = const() {"value":1}
+  v_9:usize = int.add.wrap(key0_at,v_8)
+  v_10:u8 = buffer.load(key0_data,v_9)
+  v_11:u8 = const() {"value":97}
+  v_12:bool = compare.eq(v_10,v_11)
+  v_13:usize = const() {"value":2}
+  v_14:usize = int.add.wrap(key0_at,v_13)
+  v_15:u8 = buffer.load(key0_data,v_14)
+  v_16:u8 = const() {"value":99}
+  v_17:bool = compare.eq(v_15,v_16)
+  v_18:usize = const() {"value":3}
+  v_19:usize = int.add.wrap(key0_at,v_18)
+  v_20:u8 = buffer.load(key0_data,v_19)
+  v_21:u8 = const() {"value":107}
+  v_22:bool = compare.eq(v_20,v_21)
+  v_23:usize = const() {"value":4}
+  v_24:usize = int.add.wrap(key0_at,v_23)
+  v_25:u8 = buffer.load(key0_data,v_24)
+  v_26:u8 = const() {"value":101}
+  v_27:bool = compare.eq(v_25,v_26)
+  v_28:usize = const() {"value":5}
+  v_29:usize = int.add.wrap(key0_at,v_28)
+  v_30:u8 = buffer.load(key0_data,v_29)
+  v_31:u8 = const() {"value":110}
+  v_32:bool = compare.eq(v_30,v_31)
+  v_33:usize = const() {"value":6}
+  v_34:usize = int.add.wrap(key0_at,v_33)
+  v_35:u8 = buffer.load(key0_data,v_34)
+  v_36:u8 = const() {"value":100}
+  v_37:bool = compare.eq(v_35,v_36)
+  v_38:bool = bool.and(v_7,v_12)
+  v_39:bool = bool.and(v_38,v_17)
+  v_40:bool = bool.and(v_39,v_22)
+  v_41:bool = bool.and(v_40,v_27)
+  v_42:bool = bool.and(v_41,v_32)
+  v_43:bool = bool.and(v_42,v_37)
+  branch v_43 found0() length1(key0_data,key0_at,key0_length)
+block found0()
+  v_44:u32 = const() {"value":0}
+  ret(v_44)
+block length1(length1_data:readbuf,length1_at:usize,length1_length:usize)
+  v_45:usize = const() {"value":17}
+  v_46:bool = compare.eq(length1_length,v_45)
+  branch v_46 key1(length1_data,length1_at,length1_length) length2(length1_data,length1_at,length1_length)
+block key1(key1_data:readbuf,key1_at:usize,key1_length:usize)
+  v_47:usize = const() {"value":0}
+  v_48:usize = int.add.wrap(key1_at,v_47)
+  v_49:u8 = buffer.load(key1_data,v_48)
+  v_50:u8 = const() {"value":103}
+  v_51:bool = compare.eq(v_49,v_50)
+  v_52:usize = const() {"value":1}
+  v_53:usize = int.add.wrap(key1_at,v_52)
+  v_54:u8 = buffer.load(key1_data,v_53)
+  v_55:u8 = const() {"value":101}
+  v_56:bool = compare.eq(v_54,v_55)
+  v_57:usize = const() {"value":2}
+  v_58:usize = int.add.wrap(key1_at,v_57)
+  v_59:u8 = buffer.load(key1_data,v_58)
+  v_60:u8 = const() {"value":110}
+  v_61:bool = compare.eq(v_59,v_60)
+  v_62:usize = const() {"value":3}
+  v_63:usize = int.add.wrap(key1_at,v_62)
+  v_64:u8 = buffer.load(key1_data,v_63)
+  v_65:u8 = const() {"value":101}
+  v_66:bool = compare.eq(v_64,v_65)
+  v_67:usize = const() {"value":4}
+  v_68:usize = int.add.wrap(key1_at,v_67)
+  v_69:u8 = buffer.load(key1_data,v_68)
+  v_70:u8 = const() {"value":114}
+  v_71:bool = compare.eq(v_69,v_70)
+  v_72:usize = const() {"value":5}
+  v_73:usize = int.add.wrap(key1_at,v_72)
+  v_74:u8 = buffer.load(key1_data,v_73)
+  v_75:u8 = const() {"value":97}
+  v_76:bool = compare.eq(v_74,v_75)
+  v_77:usize = const() {"value":6}
+  v_78:usize = int.add.wrap(key1_at,v_77)
+  v_79:u8 = buffer.load(key1_data,v_78)
+  v_80:u8 = const() {"value":116}
+  v_81:bool = compare.eq(v_79,v_80)
+  v_82:usize = const() {"value":7}
+  v_83:usize = int.add.wrap(key1_at,v_82)
+  v_84:u8 = buffer.load(key1_data,v_83)
+  v_85:u8 = const() {"value":105}
+  v_86:bool = compare.eq(v_84,v_85)
+  v_87:usize = const() {"value":8}
+  v_88:usize = int.add.wrap(key1_at,v_87)
+  v_89:u8 = buffer.load(key1_data,v_88)
+  v_90:u8 = const() {"value":111}
+  v_91:bool = compare.eq(v_89,v_90)
+  v_92:usize = const() {"value":9}
+  v_93:usize = int.add.wrap(key1_at,v_92)
+  v_94:u8 = buffer.load(key1_data,v_93)
+  v_95:u8 = const() {"value":110}
+  v_96:bool = compare.eq(v_94,v_95)
+  v_97:usize = const() {"value":10}
+  v_98:usize = int.add.wrap(key1_at,v_97)
+  v_99:u8 = buffer.load(key1_data,v_98)
+  v_100:u8 = const() {"value":95}
+  v_101:bool = compare.eq(v_99,v_100)
+  v_102:usize = const() {"value":11}
+  v_103:usize = int.add.wrap(key1_at,v_102)
+  v_104:u8 = buffer.load(key1_data,v_103)
+  v_105:u8 = const() {"value":98}
+  v_106:bool = compare.eq(v_104,v_105)
+  v_107:usize = const() {"value":12}
+  v_108:usize = int.add.wrap(key1_at,v_107)
+  v_109:u8 = buffer.load(key1_data,v_108)
+  v_110:u8 = const() {"value":117}
+  v_111:bool = compare.eq(v_109,v_110)
+  v_112:usize = const() {"value":13}
+  v_113:usize = int.add.wrap(key1_at,v_112)
+  v_114:u8 = buffer.load(key1_data,v_113)
+  v_115:u8 = const() {"value":99}
+  v_116:bool = compare.eq(v_114,v_115)
+  v_117:usize = const() {"value":14}
+  v_118:usize = int.add.wrap(key1_at,v_117)
+  v_119:u8 = buffer.load(key1_data,v_118)
+  v_120:u8 = const() {"value":107}
+  v_121:bool = compare.eq(v_119,v_120)
+  v_122:usize = const() {"value":15}
+  v_123:usize = int.add.wrap(key1_at,v_122)
+  v_124:u8 = buffer.load(key1_data,v_123)
+  v_125:u8 = const() {"value":101}
+  v_126:bool = compare.eq(v_124,v_125)
+  v_127:usize = const() {"value":16}
+  v_128:usize = int.add.wrap(key1_at,v_127)
+  v_129:u8 = buffer.load(key1_data,v_128)
+  v_130:u8 = const() {"value":116}
+  v_131:bool = compare.eq(v_129,v_130)
+  v_132:bool = bool.and(v_51,v_56)
+  v_133:bool = bool.and(v_132,v_61)
+  v_134:bool = bool.and(v_133,v_66)
+  v_135:bool = bool.and(v_134,v_71)
+  v_136:bool = bool.and(v_135,v_76)
+  v_137:bool = bool.and(v_136,v_81)
+  v_138:bool = bool.and(v_137,v_86)
+  v_139:bool = bool.and(v_138,v_91)
+  v_140:bool = bool.and(v_139,v_96)
+  v_141:bool = bool.and(v_140,v_101)
+  v_142:bool = bool.and(v_141,v_106)
+  v_143:bool = bool.and(v_142,v_111)
+  v_144:bool = bool.and(v_143,v_116)
+  v_145:bool = bool.and(v_144,v_121)
+  v_146:bool = bool.and(v_145,v_126)
+  v_147:bool = bool.and(v_146,v_131)
+  branch v_147 found1() length2(key1_data,key1_at,key1_length)
+block found1()
+  v_148:u32 = const() {"value":1}
+  ret(v_148)
+block length2(length2_data:readbuf,length2_at:usize,length2_length:usize)
+  v_149:usize = const() {"value":4}
+  v_150:bool = compare.eq(length2_length,v_149)
+  branch v_150 key2(length2_data,length2_at,length2_length) length3(length2_data,length2_at,length2_length)
+block key2(key2_data:readbuf,key2_at:usize,key2_length:usize)
+  v_151:usize = const() {"value":0}
+  v_152:usize = int.add.wrap(key2_at,v_151)
+  v_153:u8 = buffer.load(key2_data,v_152)
+  v_154:u8 = const() {"value":107}
+  v_155:bool = compare.eq(v_153,v_154)
+  v_156:usize = const() {"value":1}
+  v_157:usize = int.add.wrap(key2_at,v_156)
+  v_158:u8 = buffer.load(key2_data,v_157)
+  v_159:u8 = const() {"value":105}
+  v_160:bool = compare.eq(v_158,v_159)
+  v_161:usize = const() {"value":2}
+  v_162:usize = int.add.wrap(key2_at,v_161)
+  v_163:u8 = buffer.load(key2_data,v_162)
+  v_164:u8 = const() {"value":110}
+  v_165:bool = compare.eq(v_163,v_164)
+  v_166:usize = const() {"value":3}
+  v_167:usize = int.add.wrap(key2_at,v_166)
+  v_168:u8 = buffer.load(key2_data,v_167)
+  v_169:u8 = const() {"value":100}
+  v_170:bool = compare.eq(v_168,v_169)
+  v_171:bool = bool.and(v_155,v_160)
+  v_172:bool = bool.and(v_171,v_165)
+  v_173:bool = bool.and(v_172,v_170)
+  branch v_173 found2() length3(key2_data,key2_at,key2_length)
+block found2()
+  v_174:u32 = const() {"value":2}
+  ret(v_174)
+block length3(length3_data:readbuf,length3_at:usize,length3_length:usize)
+  v_175:usize = const() {"value":9}
+  v_176:bool = compare.eq(length3_length,v_175)
+  branch v_176 key3(length3_data,length3_at,length3_length) length4(length3_data,length3_at,length3_length)
+block key3(key3_data:readbuf,key3_at:usize,key3_length:usize)
+  v_177:usize = const() {"value":0}
+  v_178:usize = int.add.wrap(key3_at,v_177)
+  v_179:u8 = buffer.load(key3_data,v_178)
+  v_180:u8 = const() {"value":111}
+  v_181:bool = compare.eq(v_179,v_180)
+  v_182:usize = const() {"value":1}
+  v_183:usize = int.add.wrap(key3_at,v_182)
+  v_184:u8 = buffer.load(key3_data,v_183)
+  v_185:u8 = const() {"value":112}
+  v_186:bool = compare.eq(v_184,v_185)
+  v_187:usize = const() {"value":2}
+  v_188:usize = int.add.wrap(key3_at,v_187)
+  v_189:u8 = buffer.load(key3_data,v_188)
+  v_190:u8 = const() {"value":101}
+  v_191:bool = compare.eq(v_189,v_190)
+  v_192:usize = const() {"value":3}
+  v_193:usize = int.add.wrap(key3_at,v_192)
+  v_194:u8 = buffer.load(key3_data,v_193)
+  v_195:u8 = const() {"value":114}
+  v_196:bool = compare.eq(v_194,v_195)
+  v_197:usize = const() {"value":4}
+  v_198:usize = int.add.wrap(key3_at,v_197)
+  v_199:u8 = buffer.load(key3_data,v_198)
+  v_200:u8 = const() {"value":97}
+  v_201:bool = compare.eq(v_199,v_200)
+  v_202:usize = const() {"value":5}
+  v_203:usize = int.add.wrap(key3_at,v_202)
+  v_204:u8 = buffer.load(key3_data,v_203)
+  v_205:u8 = const() {"value":116}
+  v_206:bool = compare.eq(v_204,v_205)
+  v_207:usize = const() {"value":6}
+  v_208:usize = int.add.wrap(key3_at,v_207)
+  v_209:u8 = buffer.load(key3_data,v_208)
+  v_210:u8 = const() {"value":105}
+  v_211:bool = compare.eq(v_209,v_210)
+  v_212:usize = const() {"value":7}
+  v_213:usize = int.add.wrap(key3_at,v_212)
+  v_214:u8 = buffer.load(key3_data,v_213)
+  v_215:u8 = const() {"value":111}
+  v_216:bool = compare.eq(v_214,v_215)
+  v_217:usize = const() {"value":8}
+  v_218:usize = int.add.wrap(key3_at,v_217)
+  v_219:u8 = buffer.load(key3_data,v_218)
+  v_220:u8 = const() {"value":110}
+  v_221:bool = compare.eq(v_219,v_220)
+  v_222:bool = bool.and(v_181,v_186)
+  v_223:bool = bool.and(v_222,v_191)
+  v_224:bool = bool.and(v_223,v_196)
+  v_225:bool = bool.and(v_224,v_201)
+  v_226:bool = bool.and(v_225,v_206)
+  v_227:bool = bool.and(v_226,v_211)
+  v_228:bool = bool.and(v_227,v_216)
+  v_229:bool = bool.and(v_228,v_221)
+  branch v_229 found3() length4(key3_data,key3_at,key3_length)
+block found3()
+  v_230:u32 = const() {"value":3}
+  ret(v_230)
+block length4(length4_data:readbuf,length4_at:usize,length4_length:usize)
+  v_231:usize = const() {"value":7}
+  v_232:bool = compare.eq(length4_length,v_231)
+  branch v_232 key4(length4_data,length4_at,length4_length) length5(length4_data,length4_at,length4_length)
+block key4(key4_data:readbuf,key4_at:usize,key4_length:usize)
+  v_233:usize = const() {"value":0}
+  v_234:usize = int.add.wrap(key4_at,v_233)
+  v_235:u8 = buffer.load(key4_data,v_234)
+  v_236:u8 = const() {"value":111}
+  v_237:bool = compare.eq(v_235,v_236)
+  v_238:usize = const() {"value":1}
+  v_239:usize = int.add.wrap(key4_at,v_238)
+  v_240:u8 = buffer.load(key4_data,v_239)
+  v_241:u8 = const() {"value":117}
+  v_242:bool = compare.eq(v_240,v_241)
+  v_243:usize = const() {"value":2}
+  v_244:usize = int.add.wrap(key4_at,v_243)
+  v_245:u8 = buffer.load(key4_data,v_244)
+  v_246:u8 = const() {"value":116}
+  v_247:bool = compare.eq(v_245,v_246)
+  v_248:usize = const() {"value":3}
+  v_249:usize = int.add.wrap(key4_at,v_248)
+  v_250:u8 = buffer.load(key4_data,v_249)
+  v_251:u8 = const() {"value":99}
+  v_252:bool = compare.eq(v_250,v_251)
+  v_253:usize = const() {"value":4}
+  v_254:usize = int.add.wrap(key4_at,v_253)
+  v_255:u8 = buffer.load(key4_data,v_254)
+  v_256:u8 = const() {"value":111}
+  v_257:bool = compare.eq(v_255,v_256)
+  v_258:usize = const() {"value":5}
+  v_259:usize = int.add.wrap(key4_at,v_258)
+  v_260:u8 = buffer.load(key4_data,v_259)
+  v_261:u8 = const() {"value":109}
+  v_262:bool = compare.eq(v_260,v_261)
+  v_263:usize = const() {"value":6}
+  v_264:usize = int.add.wrap(key4_at,v_263)
+  v_265:u8 = buffer.load(key4_data,v_264)
+  v_266:u8 = const() {"value":101}
+  v_267:bool = compare.eq(v_265,v_266)
+  v_268:bool = bool.and(v_237,v_242)
+  v_269:bool = bool.and(v_268,v_247)
+  v_270:bool = bool.and(v_269,v_252)
+  v_271:bool = bool.and(v_270,v_257)
+  v_272:bool = bool.and(v_271,v_262)
+  v_273:bool = bool.and(v_272,v_267)
+  branch v_273 found4() length5(key4_data,key4_at,key4_length)
+block found4()
+  v_274:u32 = const() {"value":4}
+  ret(v_274)
+block length5(length5_data:readbuf,length5_at:usize,length5_length:usize)
+  v_275:usize = const() {"value":5}
+  v_276:bool = compare.eq(length5_length,v_275)
+  branch v_276 key5(length5_data,length5_at,length5_length) length6(length5_data,length5_at,length5_length)
+block key5(key5_data:readbuf,key5_at:usize,key5_length:usize)
+  v_277:usize = const() {"value":0}
+  v_278:usize = int.add.wrap(key5_at,v_277)
+  v_279:u8 = buffer.load(key5_data,v_278)
+  v_280:u8 = const() {"value":115}
+  v_281:bool = compare.eq(v_279,v_280)
+  v_282:usize = const() {"value":1}
+  v_283:usize = int.add.wrap(key5_at,v_282)
+  v_284:u8 = buffer.load(key5_data,v_283)
+  v_285:u8 = const() {"value":116}
+  v_286:bool = compare.eq(v_284,v_285)
+  v_287:usize = const() {"value":2}
+  v_288:usize = int.add.wrap(key5_at,v_287)
+  v_289:u8 = buffer.load(key5_data,v_288)
+  v_290:u8 = const() {"value":97}
+  v_291:bool = compare.eq(v_289,v_290)
+  v_292:usize = const() {"value":3}
+  v_293:usize = int.add.wrap(key5_at,v_292)
+  v_294:u8 = buffer.load(key5_data,v_293)
+  v_295:u8 = const() {"value":116}
+  v_296:bool = compare.eq(v_294,v_295)
+  v_297:usize = const() {"value":4}
+  v_298:usize = int.add.wrap(key5_at,v_297)
+  v_299:u8 = buffer.load(key5_data,v_298)
+  v_300:u8 = const() {"value":101}
+  v_301:bool = compare.eq(v_299,v_300)
+  v_302:bool = bool.and(v_281,v_286)
+  v_303:bool = bool.and(v_302,v_291)
+  v_304:bool = bool.and(v_303,v_296)
+  v_305:bool = bool.and(v_304,v_301)
+  branch v_305 found5() length6(key5_data,key5_at,key5_length)
+block found5()
+  v_306:u32 = const() {"value":5}
+  ret(v_306)
+block length6(length6_data:readbuf,length6_at:usize,length6_length:usize)
+  v_307:u32 = const() {"value":255}
+  ret(v_307)
+end
+fn telemetry_labels_validate(labels:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(labels:readbuf)
+  v_1:usize = buffer.len(labels)
+  v_2:usize = const() {"value":8}
+  v_3:bool = compare.ge(v_1,v_2)
+  branch v_3 header(labels,v_1) invalid()
+block header(header_labels:readbuf,header_size:usize)
+  v_4:usize = const() {"value":4}
+  v_5:usize = call(header_labels,v_4) {"function":"telemetry_read_u16"}
+  v_6:usize = const() {"value":256}
+  v_7:bool = compare.le(v_5,v_6)
+  v_8:usize = const() {"value":6}
+  v_9:usize = const() {"value":2}
+  v_10:bool = call(header_labels,v_8,v_9) {"function":"telemetry_zero"}
+  v_11:usize = const() {"value":0}
+  v_12:u8 = buffer.load(header_labels,v_11)
+  v_13:u8 = const() {"value":72}
+  v_14:bool = compare.eq(v_12,v_13)
+  v_15:usize = const() {"value":1}
+  v_16:u8 = buffer.load(header_labels,v_15)
+  v_17:u8 = const() {"value":66}
+  v_18:bool = compare.eq(v_16,v_17)
+  v_19:usize = const() {"value":2}
+  v_20:u8 = buffer.load(header_labels,v_19)
+  v_21:u8 = const() {"value":76}
+  v_22:bool = compare.eq(v_20,v_21)
+  v_23:usize = const() {"value":3}
+  v_24:u8 = buffer.load(header_labels,v_23)
+  v_25:u8 = const() {"value":49}
+  v_26:bool = compare.eq(v_24,v_25)
+  v_27:bool = bool.and(v_7,v_10)
+  v_28:bool = bool.and(v_27,v_14)
+  v_29:bool = bool.and(v_28,v_18)
+  v_30:bool = bool.and(v_29,v_22)
+  v_31:bool = bool.and(v_30,v_26)
+  v_32:usize = const() {"value":0}
+  v_33:usize = const() {"value":8}
+  v_34:bool = const() {"value":false}
+  branch v_31 loop(header_labels,header_size,v_5,v_32,v_33,v_34) invalid()
+block loop(loop_labels:readbuf,loop_size:usize,loop_count:usize,loop_index:usize,loop_pos:usize,loop_forbidden:bool)
+  v_35:bool = compare.lt(loop_index,loop_count)
+  branch v_35 room(loop_labels,loop_size,loop_count,loop_index,loop_pos,loop_forbidden) finish(loop_labels,loop_size,loop_count,loop_index,loop_pos,loop_forbidden)
+block room(room_labels:readbuf,room_size:usize,room_count:usize,room_index:usize,room_pos:usize,room_forbidden:bool)
+  v_36:usize = int.sub.wrap(room_size,room_pos)
+  v_37:usize = const() {"value":2}
+  v_38:bool = compare.ge(v_36,v_37)
+  branch v_38 lengths(room_labels,room_size,room_count,room_index,room_pos,room_forbidden) invalid()
+block lengths(lengths_labels:readbuf,lengths_size:usize,lengths_count:usize,lengths_index:usize,lengths_pos:usize,lengths_forbidden:bool)
+  v_39:usize = const() {"value":0}
+  v_40:usize = int.add.wrap(lengths_pos,v_39)
+  v_41:u8 = buffer.load(lengths_labels,v_40)
+  v_42:usize = int.cast(v_41) {"mode":"wrap"}
+  v_43:usize = const() {"value":1}
+  v_44:usize = int.add.wrap(lengths_pos,v_43)
+  v_45:u8 = buffer.load(lengths_labels,v_44)
+  v_46:usize = int.cast(v_45) {"mode":"wrap"}
+  v_47:usize = const() {"value":2}
+  v_48:usize = int.add.wrap(lengths_pos,v_47)
+  v_49:usize = int.add.wrap(v_42,v_46)
+  v_50:usize = int.add.wrap(v_48,v_49)
+  v_51:bool = compare.le(v_50,lengths_size)
+  branch v_51 key(lengths_labels,lengths_size,lengths_count,lengths_index,lengths_pos,lengths_forbidden,v_42,v_46,v_50) invalid()
+block key(key_labels:readbuf,key_size:usize,key_count:usize,key_index:usize,key_pos:usize,key_forbidden:bool,key_kl:usize,key_vl:usize,key_end:usize)
+  v_52:usize = const() {"value":2}
+  v_53:usize = int.add.wrap(key_pos,v_52)
+  v_54:u32 = call(key_labels,v_53,key_kl) {"function":"id_range_validate"}
+  v_55:u32 = const() {"value":0}
+  v_56:bool = compare.eq(v_54,v_55)
+  branch v_56 value(key_labels,key_size,key_count,key_index,key_pos,key_forbidden,key_kl,key_vl,key_end) domain(v_54)
+block value(value_labels:readbuf,value_size:usize,value_count:usize,value_index:usize,value_pos:usize,value_forbidden:bool,value_kl:usize,value_vl:usize,value_end:usize)
+  v_57:usize = const() {"value":2}
+  v_58:usize = int.add.wrap(value_pos,v_57)
+  v_59:usize = int.add.wrap(v_58,value_kl)
+  v_60:u32 = call(value_labels,v_59,value_vl) {"function":"id_range_validate"}
+  v_61:u32 = const() {"value":0}
+  v_62:bool = compare.eq(v_60,v_61)
+  branch v_62 allowlist(value_labels,value_size,value_count,value_index,value_pos,value_forbidden,value_kl,value_vl,value_end) domain(v_60)
+block allowlist(allowlist_labels:readbuf,allowlist_size:usize,allowlist_count:usize,allowlist_index:usize,allowlist_pos:usize,allowlist_forbidden:bool,allowlist_kl:usize,allowlist_vl:usize,allowlist_end:usize)
+  v_63:usize = const() {"value":2}
+  v_64:usize = int.add.wrap(allowlist_pos,v_63)
+  v_65:u32 = call(allowlist_labels,v_64,allowlist_kl) {"function":"telemetry_label_slot"}
+  v_66:u32 = const() {"value":255}
+  v_67:bool = compare.eq(v_65,v_66)
+  v_68:bool = bool.or(allowlist_forbidden,v_67)
+  v_69:usize = const() {"value":1}
+  v_70:usize = int.add.wrap(allowlist_index,v_69)
+  jump loop(allowlist_labels,allowlist_size,allowlist_count,v_70,allowlist_end,v_68)
+block finish(finish_labels:readbuf,finish_size:usize,finish_count:usize,finish_index:usize,finish_pos:usize,finish_forbidden:bool)
+  v_71:bool = compare.eq(finish_pos,finish_size)
+  branch v_71 result(finish_forbidden) invalid()
+block result(result_forbidden:bool)
+  v_72:u32 = const() {"value":1}
+  v_73:u32 = const() {"value":0}
+  v_74:u32 = select(result_forbidden,v_72,v_73)
+  ret(v_74)
+block domain(domain_status:u32)
+  v_75:u32 = const() {"value":4096}
+  v_76:u32 = bit.or(domain_status,v_75)
+  ret(v_76)
+block invalid()
+  v_77:u32 = const() {"value":2}
+  ret(v_77)
+end
+fn telemetry_last_label(labels:readbuf,wanted:u32) -> (usize) effects(read,trap) entry(entry)
+block entry(labels:readbuf,wanted:u32)
+  v_1:usize = const() {"value":4}
+  v_2:usize = call(labels,v_1) {"function":"telemetry_read_u16"}
+  v_3:usize = const() {"value":0}
+  v_4:usize = const() {"value":8}
+  v_5:usize = const() {"value":0}
+  jump loop(labels,wanted,v_2,v_3,v_4,v_5)
+block loop(loop_labels:readbuf,loop_wanted:u32,loop_count:usize,loop_index:usize,loop_pos:usize,loop_last:usize)
+  v_6:bool = compare.lt(loop_index,loop_count)
+  branch v_6 pair(loop_labels,loop_wanted,loop_count,loop_index,loop_pos,loop_last) done(loop_last)
+block pair(pair_labels:readbuf,pair_wanted:u32,pair_count:usize,pair_index:usize,pair_pos:usize,pair_last:usize)
+  v_7:usize = const() {"value":0}
+  v_8:usize = int.add.wrap(pair_pos,v_7)
+  v_9:u8 = buffer.load(pair_labels,v_8)
+  v_10:usize = int.cast(v_9) {"mode":"wrap"}
+  v_11:usize = const() {"value":1}
+  v_12:usize = int.add.wrap(pair_pos,v_11)
+  v_13:u8 = buffer.load(pair_labels,v_12)
+  v_14:usize = int.cast(v_13) {"mode":"wrap"}
+  v_15:usize = const() {"value":2}
+  v_16:usize = int.add.wrap(pair_pos,v_15)
+  v_17:u32 = call(pair_labels,v_16,v_10) {"function":"telemetry_label_slot"}
+  v_18:bool = compare.eq(v_17,pair_wanted)
+  v_19:usize = select(v_18,pair_pos,pair_last)
+  v_20:usize = const() {"value":2}
+  v_21:usize = int.add.wrap(pair_pos,v_20)
+  v_22:usize = int.add.wrap(v_10,v_14)
+  v_23:usize = int.add.wrap(v_21,v_22)
+  v_24:usize = const() {"value":1}
+  v_25:usize = int.add.wrap(pair_index,v_24)
+  jump loop(pair_labels,pair_wanted,pair_count,v_25,v_23,v_19)
+block done(done_last:usize)
+  ret(done_last)
+end
+fn telemetry_event_new(name:readbuf,labels:readbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(name:readbuf,labels:readbuf,output:mutbuf)
+  v_1:u32 = call(name) {"function":"id_validate"}
+  v_2:u32 = const() {"value":0}
+  v_3:bool = compare.eq(v_1,v_2)
+  branch v_3 labels_check(name,labels,output) domain(v_1)
+block labels_check(labels_check_name:readbuf,labels_check_labels:readbuf,labels_check_output:mutbuf)
+  v_4:u32 = call(labels_check_labels) {"function":"telemetry_labels_validate"}
+  v_5:u32 = const() {"value":0}
+  v_6:bool = compare.eq(v_4,v_5)
+  branch v_6 output_check(labels_check_name,labels_check_labels,labels_check_output) error(v_4)
+block output_check(output_check_name:readbuf,output_check_labels:readbuf,output_check_output:mutbuf)
+  v_7:usize = buffer.len(output_check_output)
+  v_8:usize = const() {"value":852}
+  v_9:bool = compare.ge(v_7,v_8)
+  branch v_9 initialize(output_check_name,output_check_labels,output_check_output) short_output()
+block initialize(initialize_name:readbuf,initialize_labels:readbuf,initialize_output:mutbuf)
+  v_10:usize = const() {"value":0}
+  v_11:usize = const() {"value":852}
+  _ = call(initialize_output,v_10,v_11) {"function":"telemetry_clear"}
+  v_13:usize = const() {"value":0}
+  v_14:u8 = const() {"value":72}
+  _ = buffer.store(initialize_output,v_13,v_14)
+  v_16:usize = const() {"value":1}
+  v_17:u8 = const() {"value":66}
+  _ = buffer.store(initialize_output,v_16,v_17)
+  v_19:usize = const() {"value":2}
+  v_20:u8 = const() {"value":69}
+  _ = buffer.store(initialize_output,v_19,v_20)
+  v_22:usize = const() {"value":3}
+  v_23:u8 = const() {"value":49}
+  _ = buffer.store(initialize_output,v_22,v_23)
+  v_25:usize = buffer.len(initialize_name)
+  v_26:usize = const() {"value":4}
+  v_27:u8 = int.cast(v_25) {"mode":"wrap"}
+  _ = buffer.store(initialize_output,v_26,v_27)
+  v_29:usize = const() {"value":8}
+  v_30:usize = const() {"value":0}
+  _ = buffer.copy_range(initialize_output,initialize_name,v_29,v_30,v_25)
+  v_32:usize = const() {"value":0}
+  v_33:usize = const() {"value":0}
+  jump loop(initialize_name,initialize_labels,initialize_output,v_32,v_33)
+block loop(loop_name:readbuf,loop_labels:readbuf,loop_output:mutbuf,loop_key:usize,loop_written:usize)
+  v_34:usize = const() {"value":6}
+  v_35:bool = compare.lt(loop_key,v_34)
+  branch v_35 lookup(loop_name,loop_labels,loop_output,loop_key,loop_written) done(loop_output,loop_written)
+block lookup(lookup_name:readbuf,lookup_labels:readbuf,lookup_output:mutbuf,lookup_key:usize,lookup_written:usize)
+  v_36:u32 = int.cast(lookup_key) {"mode":"wrap"}
+  v_37:usize = call(lookup_labels,v_36) {"function":"telemetry_last_label"}
+  v_38:usize = const() {"value":0}
+  v_39:bool = compare.eq(v_37,v_38)
+  branch v_39 next(lookup_name,lookup_labels,lookup_output,lookup_key,lookup_written) write(lookup_name,lookup_labels,lookup_output,lookup_key,lookup_written,v_37)
+block write(write_name:readbuf,write_labels:readbuf,write_output:mutbuf,write_key:usize,write_written:usize,write_p:usize)
+  v_40:usize = const() {"value":0}
+  v_41:usize = int.add.wrap(write_p,v_40)
+  v_42:u8 = buffer.load(write_labels,v_41)
+  v_43:usize = int.cast(v_42) {"mode":"wrap"}
+  v_44:usize = const() {"value":1}
+  v_45:usize = int.add.wrap(write_p,v_44)
+  v_46:u8 = buffer.load(write_labels,v_45)
+  v_47:usize = int.cast(v_46) {"mode":"wrap"}
+  v_48:usize = const() {"value":130}
+  v_49:usize = int.mul.wrap(write_written,v_48)
+  v_50:usize = const() {"value":72}
+  v_51:usize = int.add.wrap(v_49,v_50)
+  v_52:u8 = int.cast(v_43) {"mode":"wrap"}
+  _ = buffer.store(write_output,v_51,v_52)
+  v_54:usize = const() {"value":1}
+  v_55:usize = int.add.wrap(v_51,v_54)
+  v_56:u8 = int.cast(v_47) {"mode":"wrap"}
+  _ = buffer.store(write_output,v_55,v_56)
+  v_58:usize = const() {"value":2}
+  v_59:usize = int.add.wrap(v_51,v_58)
+  v_60:usize = const() {"value":2}
+  v_61:usize = int.add.wrap(write_p,v_60)
+  _ = buffer.copy_range(write_output,write_labels,v_59,v_61,v_43)
+  v_63:usize = const() {"value":66}
+  v_64:usize = int.add.wrap(v_51,v_63)
+  v_65:usize = const() {"value":2}
+  v_66:usize = int.add.wrap(write_p,v_65)
+  v_67:usize = int.add.wrap(v_66,v_43)
+  _ = buffer.copy_range(write_output,write_labels,v_64,v_67,v_47)
+  v_69:usize = const() {"value":1}
+  v_70:usize = int.add.wrap(write_written,v_69)
+  jump next(write_name,write_labels,write_output,write_key,v_70)
+block next(next_name:readbuf,next_labels:readbuf,next_output:mutbuf,next_key:usize,next_written:usize)
+  v_71:usize = const() {"value":1}
+  v_72:usize = int.add.wrap(next_key,v_71)
+  jump loop(next_name,next_labels,next_output,v_72,next_written)
+block done(done_output:mutbuf,done_count:usize)
+  v_73:usize = const() {"value":5}
+  v_74:u8 = int.cast(done_count) {"mode":"wrap"}
+  _ = buffer.store(done_output,v_73,v_74)
+  v_76:u32 = const() {"value":0}
+  ret(v_76)
+block domain(domain_status:u32)
+  v_77:u32 = const() {"value":4096}
+  v_78:u32 = bit.or(domain_status,v_77)
+  ret(v_78)
+block error(error_status:u32)
+  ret(error_status)
+block short_output()
+  v_79:u32 = const() {"value":4}
+  ret(v_79)
+end
+fn telemetry_event_range_validate(data:readbuf,at:usize,length:usize) -> (u32) effects(read,trap) entry(entry)
+block entry(data:readbuf,at:usize,length:usize)
+  v_1:bool = call(data,at,length) {"function":"domain_range_fits"}
+  v_2:usize = const() {"value":852}
+  v_3:bool = compare.eq(length,v_2)
+  v_4:bool = bool.and(v_1,v_3)
+  branch v_4 header(data,at) invalid()
+block header(header_data:readbuf,header_at:usize)
+  v_5:usize = const() {"value":4}
+  v_6:usize = int.add.wrap(header_at,v_5)
+  v_7:u8 = buffer.load(header_data,v_6)
+  v_8:usize = int.cast(v_7) {"mode":"wrap"}
+  v_9:usize = const() {"value":5}
+  v_10:usize = int.add.wrap(header_at,v_9)
+  v_11:u8 = buffer.load(header_data,v_10)
+  v_12:usize = int.cast(v_11) {"mode":"wrap"}
+  v_13:usize = const() {"value":6}
+  v_14:bool = compare.le(v_12,v_13)
+  v_15:usize = const() {"value":6}
+  v_16:usize = int.add.wrap(header_at,v_15)
+  v_17:usize = const() {"value":2}
+  v_18:bool = call(header_data,v_16,v_17) {"function":"telemetry_zero"}
+  v_19:usize = const() {"value":8}
+  v_20:usize = int.add.wrap(header_at,v_19)
+  v_21:bool = const() {"value":false}
+  v_22:bool = call(header_data,v_20,v_8,v_21) {"function":"telemetry_id_field"}
+  v_23:usize = const() {"value":0}
+  v_24:usize = int.add.wrap(header_at,v_23)
+  v_25:u8 = buffer.load(header_data,v_24)
+  v_26:u8 = const() {"value":72}
+  v_27:bool = compare.eq(v_25,v_26)
+  v_28:usize = const() {"value":1}
+  v_29:usize = int.add.wrap(header_at,v_28)
+  v_30:u8 = buffer.load(header_data,v_29)
+  v_31:u8 = const() {"value":66}
+  v_32:bool = compare.eq(v_30,v_31)
+  v_33:usize = const() {"value":2}
+  v_34:usize = int.add.wrap(header_at,v_33)
+  v_35:u8 = buffer.load(header_data,v_34)
+  v_36:u8 = const() {"value":69}
+  v_37:bool = compare.eq(v_35,v_36)
+  v_38:usize = const() {"value":3}
+  v_39:usize = int.add.wrap(header_at,v_38)
+  v_40:u8 = buffer.load(header_data,v_39)
+  v_41:u8 = const() {"value":49}
+  v_42:bool = compare.eq(v_40,v_41)
+  v_43:bool = bool.and(v_14,v_18)
+  v_44:bool = bool.and(v_43,v_22)
+  v_45:bool = bool.and(v_44,v_27)
+  v_46:bool = bool.and(v_45,v_32)
+  v_47:bool = bool.and(v_46,v_37)
+  v_48:bool = bool.and(v_47,v_42)
+  v_49:usize = const() {"value":0}
+  v_50:u32 = const() {"value":0}
+  branch v_48 loop(header_data,header_at,v_12,v_49,v_50) invalid()
+block loop(loop_data:readbuf,loop_at:usize,loop_count:usize,loop_index:usize,loop_previous:u32)
+  v_51:bool = compare.lt(loop_index,loop_count)
+  branch v_51 pair(loop_data,loop_at,loop_count,loop_index,loop_previous) unused(loop_data,loop_at,loop_count,loop_index,loop_previous)
+block pair(pair_data:readbuf,pair_at:usize,pair_count:usize,pair_index:usize,pair_previous:u32)
+  v_52:usize = const() {"value":72}
+  v_53:usize = int.add.wrap(pair_at,v_52)
+  v_54:usize = const() {"value":130}
+  v_55:usize = int.mul.wrap(pair_index,v_54)
+  v_56:usize = int.add.wrap(v_53,v_55)
+  v_57:usize = const() {"value":0}
+  v_58:usize = int.add.wrap(v_56,v_57)
+  v_59:u8 = buffer.load(pair_data,v_58)
+  v_60:usize = int.cast(v_59) {"mode":"wrap"}
+  v_61:usize = const() {"value":1}
+  v_62:usize = int.add.wrap(v_56,v_61)
+  v_63:u8 = buffer.load(pair_data,v_62)
+  v_64:usize = int.cast(v_63) {"mode":"wrap"}
+  v_65:usize = const() {"value":2}
+  v_66:usize = int.add.wrap(v_56,v_65)
+  v_67:bool = const() {"value":false}
+  v_68:bool = call(pair_data,v_66,v_60,v_67) {"function":"telemetry_id_field"}
+  v_69:usize = const() {"value":66}
+  v_70:usize = int.add.wrap(v_56,v_69)
+  v_71:bool = const() {"value":false}
+  v_72:bool = call(pair_data,v_70,v_64,v_71) {"function":"telemetry_id_field"}
+  v_73:bool = bool.and(v_68,v_72)
+  branch v_73 allowlist(pair_data,pair_at,pair_count,pair_index,pair_previous,v_56,v_60) invalid()
+block allowlist(allowlist_data:readbuf,allowlist_at:usize,allowlist_count:usize,allowlist_index:usize,allowlist_previous:u32,allowlist_p:usize,allowlist_kl:usize)
+  v_74:usize = const() {"value":2}
+  v_75:usize = int.add.wrap(allowlist_p,v_74)
+  v_76:u32 = call(allowlist_data,v_75,allowlist_kl) {"function":"telemetry_label_slot"}
+  v_77:usize = const() {"value":0}
+  v_78:bool = compare.eq(allowlist_index,v_77)
+  v_79:bool = compare.gt(v_76,allowlist_previous)
+  v_80:bool = bool.or(v_78,v_79)
+  v_81:u32 = const() {"value":6}
+  v_82:bool = compare.lt(v_76,v_81)
+  v_83:bool = bool.and(v_82,v_80)
+  v_84:usize = const() {"value":1}
+  v_85:usize = int.add.wrap(allowlist_index,v_84)
+  branch v_83 loop(allowlist_data,allowlist_at,allowlist_count,v_85,v_76) invalid()
+block unused(unused_data:readbuf,unused_at:usize,unused_count:usize,unused_index:usize,unused_previous:u32)
+  v_86:usize = const() {"value":72}
+  v_87:usize = int.add.wrap(unused_at,v_86)
+  v_88:usize = const() {"value":130}
+  v_89:usize = int.mul.wrap(unused_count,v_88)
+  v_90:usize = int.add.wrap(v_87,v_89)
+  v_91:usize = const() {"value":6}
+  v_92:usize = int.sub.wrap(v_91,unused_count)
+  v_93:usize = const() {"value":130}
+  v_94:usize = int.mul.wrap(v_92,v_93)
+  v_95:bool = call(unused_data,v_90,v_94) {"function":"telemetry_zero"}
+  branch v_95 valid() invalid()
+block valid()
+  v_96:u32 = const() {"value":0}
+  ret(v_96)
+block invalid()
+  v_97:u32 = const() {"value":2}
+  ret(v_97)
+end
+fn telemetry_event_validate(event:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(event:readbuf)
+  v_1:usize = buffer.len(event)
+  v_2:usize = const() {"value":0}
+  v_3:u32 = call(event,v_2,v_1) {"function":"telemetry_event_range_validate"}
+  ret(v_3)
+end
+fn telemetry_validate(state:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(state:readbuf)
+  v_1:usize = buffer.len(state)
+  v_2:usize = const() {"value":16}
+  v_3:bool = compare.ge(v_1,v_2)
+  branch v_3 header(state,v_1) invalid()
+block header(header_state:readbuf,header_size:usize)
+  v_4:usize = const() {"value":4}
+  v_5:usize = call(header_state,v_4) {"function":"telemetry_read_u16"}
+  v_6:usize = const() {"value":6}
+  v_7:usize = call(header_state,v_6) {"function":"telemetry_read_u16"}
+  v_8:usize = const() {"value":1}
+  v_9:bool = compare.ge(v_5,v_8)
+  v_10:usize = const() {"value":128}
+  v_11:bool = compare.le(v_5,v_10)
+  v_12:bool = compare.le(v_7,v_5)
+  v_13:usize = call(v_5) {"function":"telemetry_slot"}
+  v_14:bool = compare.eq(header_size,v_13)
+  v_15:usize = const() {"value":8}
+  v_16:usize = const() {"value":8}
+  v_17:bool = call(header_state,v_15,v_16) {"function":"telemetry_zero"}
+  v_18:usize = const() {"value":0}
+  v_19:u8 = buffer.load(header_state,v_18)
+  v_20:u8 = const() {"value":72}
+  v_21:bool = compare.eq(v_19,v_20)
+  v_22:usize = const() {"value":1}
+  v_23:u8 = buffer.load(header_state,v_22)
+  v_24:u8 = const() {"value":66}
+  v_25:bool = compare.eq(v_23,v_24)
+  v_26:usize = const() {"value":2}
+  v_27:u8 = buffer.load(header_state,v_26)
+  v_28:u8 = const() {"value":84}
+  v_29:bool = compare.eq(v_27,v_28)
+  v_30:usize = const() {"value":3}
+  v_31:u8 = buffer.load(header_state,v_30)
+  v_32:u8 = const() {"value":49}
+  v_33:bool = compare.eq(v_31,v_32)
+  v_34:bool = bool.and(v_9,v_11)
+  v_35:bool = bool.and(v_34,v_12)
+  v_36:bool = bool.and(v_35,v_14)
+  v_37:bool = bool.and(v_36,v_17)
+  v_38:bool = bool.and(v_37,v_21)
+  v_39:bool = bool.and(v_38,v_25)
+  v_40:bool = bool.and(v_39,v_29)
+  v_41:bool = bool.and(v_40,v_33)
+  v_42:usize = const() {"value":0}
+  branch v_41 loop(header_state,v_5,v_7,v_42) invalid()
+block loop(loop_state:readbuf,loop_capacity:usize,loop_count:usize,loop_index:usize)
+  v_43:bool = compare.lt(loop_index,loop_count)
+  branch v_43 event(loop_state,loop_capacity,loop_count,loop_index) unused(loop_state,loop_capacity,loop_count,loop_index)
+block event(event_state:readbuf,event_capacity:usize,event_count:usize,event_index:usize)
+  v_44:usize = call(event_index) {"function":"telemetry_slot"}
+  v_45:usize = const() {"value":852}
+  v_46:u32 = call(event_state,v_44,v_45) {"function":"telemetry_event_range_validate"}
+  v_47:u32 = const() {"value":0}
+  v_48:bool = compare.eq(v_46,v_47)
+  v_49:usize = const() {"value":1}
+  v_50:usize = int.add.wrap(event_index,v_49)
+  branch v_48 loop(event_state,event_capacity,event_count,v_50) invalid()
+block unused(unused_state:readbuf,unused_capacity:usize,unused_count:usize,unused_index:usize)
+  v_51:usize = call(unused_count) {"function":"telemetry_slot"}
+  v_52:usize = int.sub.wrap(unused_capacity,unused_count)
+  v_53:usize = const() {"value":852}
+  v_54:usize = int.mul.wrap(v_52,v_53)
+  v_55:bool = call(unused_state,v_51,v_54) {"function":"telemetry_zero"}
+  branch v_55 valid() invalid()
+block valid()
+  v_56:u32 = const() {"value":0}
+  ret(v_56)
+block invalid()
+  v_57:u32 = const() {"value":2}
+  ret(v_57)
+end
+fn telemetry_record(state:mutbuf,event:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,event:readbuf)
+  v_1:u32 = call(event) {"function":"telemetry_event_validate"}
+  v_2:u32 = const() {"value":0}
+  v_3:bool = compare.eq(v_1,v_2)
+  branch v_3 state_check(state,event) invalid()
+block state_check(state_check_state:mutbuf,state_check_event:readbuf)
+  v_4:u32 = call(state_check_state) {"function":"telemetry_validate"}
+  v_5:u32 = const() {"value":0}
+  v_6:bool = compare.eq(v_4,v_5)
+  branch v_6 capacity_check(state_check_state,state_check_event) invalid()
+block capacity_check(capacity_check_state:mutbuf,capacity_check_event:readbuf)
+  v_7:usize = const() {"value":4}
+  v_8:usize = call(capacity_check_state,v_7) {"function":"telemetry_read_u16"}
+  v_9:usize = const() {"value":6}
+  v_10:usize = call(capacity_check_state,v_9) {"function":"telemetry_read_u16"}
+  v_11:bool = compare.lt(v_10,v_8)
+  branch v_11 record(capacity_check_state,capacity_check_event,v_10) capacity()
+block record(record_state:mutbuf,record_event:readbuf,record_count:usize)
+  v_12:usize = call(record_count) {"function":"telemetry_slot"}
+  v_13:usize = const() {"value":0}
+  v_14:usize = const() {"value":852}
+  _ = buffer.copy_range(record_state,record_event,v_12,v_13,v_14)
+  v_16:usize = const() {"value":6}
+  v_17:usize = const() {"value":1}
+  v_18:usize = int.add.wrap(record_count,v_17)
+  _ = call(record_state,v_16,v_18) {"function":"telemetry_write_u16"}
+  v_20:u32 = const() {"value":0}
+  ret(v_20)
+block invalid()
+  v_21:u32 = const() {"value":2}
+  ret(v_21)
+block capacity()
+  v_22:u32 = const() {"value":3}
+  ret(v_22)
+end
+fn telemetry_count(state:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(state:readbuf)
+  v_1:u32 = call(state) {"function":"telemetry_validate"}
+  v_2:u32 = const() {"value":0}
+  v_3:bool = compare.eq(v_1,v_2)
+  branch v_3 count(state) invalid()
+block count(count_state:readbuf)
+  v_4:usize = const() {"value":6}
+  v_5:usize = call(count_state,v_4) {"function":"telemetry_read_u16"}
+  v_6:u32 = int.cast(v_5) {"mode":"wrap"}
+  ret(v_6)
+block invalid()
+  v_7:u32 = const() {"value":2147483650}
+  ret(v_7)
+end
+fn telemetry_get(state:readbuf,index:u32,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:readbuf,index:u32,output:mutbuf)
+  v_1:u32 = call(state) {"function":"telemetry_validate"}
+  v_2:u32 = const() {"value":0}
+  v_3:bool = compare.eq(v_1,v_2)
+  branch v_3 index_check(state,index,output) invalid()
+block index_check(index_check_state:readbuf,index_check_index:u32,index_check_output:mutbuf)
+  v_4:usize = const() {"value":6}
+  v_5:usize = call(index_check_state,v_4) {"function":"telemetry_read_u16"}
+  v_6:usize = int.cast(index_check_index) {"mode":"wrap"}
+  v_7:bool = compare.lt(v_6,v_5)
+  branch v_7 output_check(index_check_state,index_check_index,index_check_output) range()
+block output_check(output_check_state:readbuf,output_check_index:u32,output_check_output:mutbuf)
+  v_8:usize = buffer.len(output_check_output)
+  v_9:usize = const() {"value":852}
+  v_10:bool = compare.ge(v_8,v_9)
+  branch v_10 write(output_check_state,output_check_index,output_check_output) short_output()
+block write(write_state:readbuf,write_index:u32,write_output:mutbuf)
+  v_11:usize = int.cast(write_index) {"mode":"wrap"}
+  v_12:usize = call(v_11) {"function":"telemetry_slot"}
+  v_13:usize = const() {"value":0}
+  v_14:usize = const() {"value":852}
+  _ = buffer.copy_range(write_output,write_state,v_13,v_12,v_14)
+  v_16:u32 = const() {"value":0}
+  ret(v_16)
+block invalid()
+  v_17:u32 = const() {"value":2}
+  ret(v_17)
+block range()
+  v_18:u32 = const() {"value":5}
+  ret(v_18)
+block short_output()
+  v_19:u32 = const() {"value":4}
+  ret(v_19)
+end
+fn telemetry_events(state:readbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:readbuf,output:mutbuf)
+  v_1:u32 = call(state) {"function":"telemetry_validate"}
+  v_2:u32 = const() {"value":0}
+  v_3:bool = compare.eq(v_1,v_2)
+  branch v_3 output_check(state,output) invalid()
+block output_check(output_check_state:readbuf,output_check_output:mutbuf)
+  v_4:usize = const() {"value":6}
+  v_5:usize = call(output_check_state,v_4) {"function":"telemetry_read_u16"}
+  v_6:usize = const() {"value":852}
+  v_7:usize = int.mul.wrap(v_5,v_6)
+  v_8:usize = const() {"value":8}
+  v_9:usize = int.add.wrap(v_7,v_8)
+  v_10:usize = buffer.len(output_check_output)
+  v_11:bool = compare.ge(v_10,v_9)
+  branch v_11 write(output_check_state,output_check_output,v_5,v_7,v_9) short_output()
+block write(write_state:readbuf,write_output:mutbuf,write_count:usize,write_payload:usize,write_needed:usize)
+  v_12:usize = const() {"value":0}
+  v_13:usize = const() {"value":8}
+  _ = call(write_output,v_12,v_13) {"function":"telemetry_clear"}
+  v_15:usize = const() {"value":0}
+  v_16:u8 = const() {"value":72}
+  _ = buffer.store(write_output,v_15,v_16)
+  v_18:usize = const() {"value":1}
+  v_19:u8 = const() {"value":66}
+  _ = buffer.store(write_output,v_18,v_19)
+  v_21:usize = const() {"value":2}
+  v_22:u8 = const() {"value":83}
+  _ = buffer.store(write_output,v_21,v_22)
+  v_24:usize = const() {"value":3}
+  v_25:u8 = const() {"value":49}
+  _ = buffer.store(write_output,v_24,v_25)
+  v_27:usize = const() {"value":4}
+  _ = call(write_output,v_27,write_count) {"function":"telemetry_write_u16"}
+  v_29:usize = const() {"value":8}
+  v_30:usize = const() {"value":16}
+  _ = buffer.copy_range(write_output,write_state,v_29,v_30,write_payload)
+  v_32:u32 = int.cast(write_needed) {"mode":"wrap"}
+  ret(v_32)
+block invalid()
+  v_33:u32 = const() {"value":2147483650}
+  ret(v_33)
+block short_output()
+  v_34:u32 = const() {"value":2147483652}
+  ret(v_34)
+end
+fn telemetry_event_name(event:readbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(event:readbuf,output:mutbuf)
+  v_1:u32 = call(event) {"function":"telemetry_event_validate"}
+  v_2:u32 = const() {"value":0}
+  v_3:bool = compare.eq(v_1,v_2)
+  branch v_3 output_check(event,output) invalid()
+block output_check(output_check_event:readbuf,output_check_output:mutbuf)
+  v_4:usize = const() {"value":4}
+  v_5:usize = const() {"value":0}
+  v_6:usize = int.add.wrap(v_4,v_5)
+  v_7:u8 = buffer.load(output_check_event,v_6)
+  v_8:usize = int.cast(v_7) {"mode":"wrap"}
+  v_9:usize = buffer.len(output_check_output)
+  v_10:bool = compare.ge(v_9,v_8)
+  branch v_10 write(output_check_event,output_check_output,v_8) short_output()
+block write(write_event:readbuf,write_output:mutbuf,write_length:usize)
+  v_11:usize = const() {"value":0}
+  v_12:usize = const() {"value":8}
+  _ = buffer.copy_range(write_output,write_event,v_11,v_12,write_length)
+  v_14:u32 = int.cast(write_length) {"mode":"wrap"}
+  ret(v_14)
+block invalid()
+  v_15:u32 = const() {"value":2147483650}
+  ret(v_15)
+block short_output()
+  v_16:u32 = const() {"value":2147483652}
+  ret(v_16)
+end
+fn telemetry_event_labels(event:readbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(event:readbuf,output:mutbuf)
+  v_1:u32 = call(event) {"function":"telemetry_event_validate"}
+  v_2:u32 = const() {"value":0}
+  v_3:bool = compare.eq(v_1,v_2)
+  branch v_3 start(event,output) invalid()
+block start(start_event:readbuf,start_output:mutbuf)
+  v_4:usize = const() {"value":5}
+  v_5:usize = const() {"value":0}
+  v_6:usize = int.add.wrap(v_4,v_5)
+  v_7:u8 = buffer.load(start_event,v_6)
+  v_8:usize = int.cast(v_7) {"mode":"wrap"}
+  v_9:usize = const() {"value":0}
+  v_10:usize = const() {"value":8}
+  jump size_loop(start_event,start_output,v_8,v_9,v_10)
+block size_loop(size_loop_event:readbuf,size_loop_output:mutbuf,size_loop_count:usize,size_loop_index:usize,size_loop_needed:usize)
+  v_11:bool = compare.lt(size_loop_index,size_loop_count)
+  branch v_11 pair_size(size_loop_event,size_loop_output,size_loop_count,size_loop_index,size_loop_needed) output_check(size_loop_event,size_loop_output,size_loop_count,size_loop_index,size_loop_needed)
+block pair_size(pair_size_event:readbuf,pair_size_output:mutbuf,pair_size_count:usize,pair_size_index:usize,pair_size_needed:usize)
+  v_12:usize = const() {"value":130}
+  v_13:usize = int.mul.wrap(pair_size_index,v_12)
+  v_14:usize = const() {"value":72}
+  v_15:usize = int.add.wrap(v_13,v_14)
+  v_16:usize = const() {"value":0}
+  v_17:usize = int.add.wrap(v_15,v_16)
+  v_18:u8 = buffer.load(pair_size_event,v_17)
+  v_19:usize = int.cast(v_18) {"mode":"wrap"}
+  v_20:usize = const() {"value":1}
+  v_21:usize = int.add.wrap(v_15,v_20)
+  v_22:u8 = buffer.load(pair_size_event,v_21)
+  v_23:usize = int.cast(v_22) {"mode":"wrap"}
+  v_24:usize = int.add.wrap(v_19,v_23)
+  v_25:usize = const() {"value":2}
+  v_26:usize = int.add.wrap(v_24,v_25)
+  v_27:usize = int.add.wrap(pair_size_needed,v_26)
+  v_28:usize = const() {"value":1}
+  v_29:usize = int.add.wrap(pair_size_index,v_28)
+  jump size_loop(pair_size_event,pair_size_output,pair_size_count,v_29,v_27)
+block output_check(output_check_event:readbuf,output_check_output:mutbuf,output_check_count:usize,output_check_index:usize,output_check_needed:usize)
+  v_30:usize = buffer.len(output_check_output)
+  v_31:bool = compare.ge(v_30,output_check_needed)
+  branch v_31 initialize(output_check_event,output_check_output,output_check_count,output_check_index,output_check_needed) short_output()
+block initialize(initialize_event:readbuf,initialize_output:mutbuf,initialize_count:usize,initialize_index:usize,initialize_needed:usize)
+  v_32:usize = const() {"value":0}
+  v_33:usize = const() {"value":8}
+  _ = call(initialize_output,v_32,v_33) {"function":"telemetry_clear"}
+  v_35:usize = const() {"value":0}
+  v_36:u8 = const() {"value":72}
+  _ = buffer.store(initialize_output,v_35,v_36)
+  v_38:usize = const() {"value":1}
+  v_39:u8 = const() {"value":66}
+  _ = buffer.store(initialize_output,v_38,v_39)
+  v_41:usize = const() {"value":2}
+  v_42:u8 = const() {"value":76}
+  _ = buffer.store(initialize_output,v_41,v_42)
+  v_44:usize = const() {"value":3}
+  v_45:u8 = const() {"value":49}
+  _ = buffer.store(initialize_output,v_44,v_45)
+  v_47:usize = const() {"value":4}
+  _ = call(initialize_output,v_47,initialize_count) {"function":"telemetry_write_u16"}
+  v_49:usize = const() {"value":0}
+  v_50:usize = const() {"value":8}
+  jump write_loop(initialize_event,initialize_output,initialize_count,v_49,initialize_needed,v_50)
+block write_loop(write_loop_event:readbuf,write_loop_output:mutbuf,write_loop_count:usize,write_loop_index:usize,write_loop_needed:usize,write_loop_pos:usize)
+  v_51:bool = compare.lt(write_loop_index,write_loop_count)
+  branch v_51 pair_write(write_loop_event,write_loop_output,write_loop_count,write_loop_index,write_loop_needed,write_loop_pos) done(write_loop_needed)
+block pair_write(pair_write_event:readbuf,pair_write_output:mutbuf,pair_write_count:usize,pair_write_index:usize,pair_write_needed:usize,pair_write_pos:usize)
+  v_52:usize = const() {"value":130}
+  v_53:usize = int.mul.wrap(pair_write_index,v_52)
+  v_54:usize = const() {"value":72}
+  v_55:usize = int.add.wrap(v_53,v_54)
+  v_56:usize = const() {"value":0}
+  v_57:usize = int.add.wrap(v_55,v_56)
+  v_58:u8 = buffer.load(pair_write_event,v_57)
+  v_59:usize = int.cast(v_58) {"mode":"wrap"}
+  v_60:usize = const() {"value":1}
+  v_61:usize = int.add.wrap(v_55,v_60)
+  v_62:u8 = buffer.load(pair_write_event,v_61)
+  v_63:usize = int.cast(v_62) {"mode":"wrap"}
+  v_64:u8 = int.cast(v_59) {"mode":"wrap"}
+  _ = buffer.store(pair_write_output,pair_write_pos,v_64)
+  v_66:usize = const() {"value":1}
+  v_67:usize = int.add.wrap(pair_write_pos,v_66)
+  v_68:u8 = int.cast(v_63) {"mode":"wrap"}
+  _ = buffer.store(pair_write_output,v_67,v_68)
+  v_70:usize = const() {"value":2}
+  v_71:usize = int.add.wrap(pair_write_pos,v_70)
+  v_72:usize = const() {"value":2}
+  v_73:usize = int.add.wrap(v_55,v_72)
+  _ = buffer.copy_range(pair_write_output,pair_write_event,v_71,v_73,v_59)
+  v_75:usize = const() {"value":2}
+  v_76:usize = int.add.wrap(pair_write_pos,v_75)
+  v_77:usize = int.add.wrap(v_76,v_59)
+  v_78:usize = const() {"value":66}
+  v_79:usize = int.add.wrap(v_55,v_78)
+  _ = buffer.copy_range(pair_write_output,pair_write_event,v_77,v_79,v_63)
+  v_81:usize = const() {"value":1}
+  v_82:usize = int.add.wrap(pair_write_index,v_81)
+  v_83:usize = int.add.wrap(v_77,v_63)
+  jump write_loop(pair_write_event,pair_write_output,pair_write_count,v_82,pair_write_needed,v_83)
+block done(done_needed:usize)
+  v_84:u32 = int.cast(done_needed) {"mode":"wrap"}
+  ret(v_84)
+block invalid()
+  v_85:u32 = const() {"value":2147483650}
+  ret(v_85)
+block short_output()
+  v_86:u32 = const() {"value":2147483652}
+  ret(v_86)
+end

@@ -90,8 +90,7 @@
       "status": "native_kernel",
       "legacy_crate": "heptabao-mount-router",
       "remaining": [
-        "mount/set_enabled/unmount store mutations",
-        "service integration"
+        "current server integration; standalone bounded store implemented separately"
       ]
     },
     "retention": {
@@ -161,6 +160,63 @@
       "remaining": [
         "capacity above the explicit 128-relation-row profile",
         "persistent ownership and server authorization integration"
+      ]
+    },
+    "kv": {
+      "sources": [
+        "hia/src/domain.hepta",
+        "hia/src/kv.hepta"
+      ],
+      "exports": [
+        "kv_init",
+        "kv_validate",
+        "kv_apply"
+      ],
+      "status": "bounded_native_store",
+      "legacy_crate": "heptabao-kv-engine",
+      "remaining": [
+        "capacity above 1 MiB including keys and version metadata",
+        "caller-owned input and old-snapshot secret lifecycle",
+        "persistent encryption, concurrency and current server KV integration"
+      ]
+    },
+    "mount_store": {
+      "sources": [
+        "hia/src/domain.hepta",
+        "hia/src/mount.hepta",
+        "hia/src/mount_store.hepta"
+      ],
+      "exports": [
+        "mount_store_transition"
+      ],
+      "status": "bounded_native_store",
+      "legacy_crate": "heptabao-mount-router",
+      "remaining": [
+        "capacity above 512 mounts or 1 MiB including metadata",
+        "persistent custody and current server mount integration"
+      ]
+    },
+    "telemetry": {
+      "sources": [
+        "hia/src/domain.hepta",
+        "hia/src/telemetry.hepta"
+      ],
+      "exports": [
+        "telemetry_event_new",
+        "telemetry_event_validate",
+        "telemetry_event_name",
+        "telemetry_event_labels",
+        "telemetry_validate",
+        "telemetry_record",
+        "telemetry_count",
+        "telemetry_get",
+        "telemetry_events"
+      ],
+      "status": "bounded_native_store",
+      "legacy_crate": "heptabao-telemetry",
+      "remaining": [
+        "capacity above 128 events",
+        "persistent audit and current server metrics integration"
       ]
     }
   },

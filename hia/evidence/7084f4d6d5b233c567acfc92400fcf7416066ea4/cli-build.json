@@ -1,0 +1,143 @@
+{
+  "application_sources": [
+    {
+      "bytes": 33708,
+      "path": "/workspace/scratch/97f6fa5501d1/heptabao-hia-batch5-replay/hia/src/command.hepta",
+      "sha256": "3df6033945008d1d463ba64a4c4435bcc39ac3b3f210713ce6af6fc2013db567"
+    },
+    {
+      "bytes": 22204,
+      "path": "/workspace/scratch/97f6fa5501d1/heptabao-hia-batch5-replay/hia/src/domain.hepta",
+      "sha256": "efa25df7af5ae6ddc51af913f73156d52710a4692a50a33bdb5223d840708190"
+    },
+    {
+      "bytes": 31855,
+      "path": "/workspace/scratch/97f6fa5501d1/heptabao-hia-batch5-replay/hia/src/lease.hepta",
+      "sha256": "18a2fa7e75cfe6251dbde1ee3b3c333e12e34bb44cfb27d0146f81eacf8fdfde"
+    },
+    {
+      "bytes": 16953,
+      "path": "/workspace/scratch/97f6fa5501d1/heptabao-hia-batch5-replay/hia/src/token.hepta",
+      "sha256": "eadc393047ec4018af1ec4135c4ae5f10bc5e861fcbd5a072632437621b7c9ef"
+    },
+    {
+      "bytes": 22492,
+      "path": "/workspace/scratch/97f6fa5501d1/heptabao-hia-batch5-replay/hia/src/retention.hepta",
+      "sha256": "174f743863a1b7e068606139338fe4069891af7f6e78ee68d3cc69c787d2041d"
+    }
+  ],
+  "claims": {
+    "application_dispatch_and_validation_in_hia": true,
+    "external_linker_used": false,
+    "fallback_used": false,
+    "full_heptabao_rewrite_complete": false,
+    "hosted_build_and_file_custody": true,
+    "native_hia_compiler_executed": true,
+    "network_service_implemented": false,
+    "persistent_store_implemented": false,
+    "runtime_libc_required": false,
+    "runtime_python_required": false,
+    "runtime_rust_required": false
+  },
+  "cold_report_sha256": "4791908f9be0ae90417423d99f914eb932aa3b2037dc4d6d27c376b4841794d5",
+  "cold_source_manifest_sha256": "b8474bdd94fce4d6e4f9ace554ad4f535739be73dc0239bc1766d428ff772329",
+  "commands": {
+    "1": "id_validate",
+    "2": "path_validate",
+    "3": "path_matches_prefix",
+    "4": "path_relative_offset",
+    "5": "single_record_lease_transition",
+    "6": "single_record_token_transition",
+    "7": "backup_coordinator_transition"
+  },
+  "compiler_sha256": "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+  "executable": {
+    "bytes": 95134,
+    "dynamic_loader": false,
+    "elf_type": "ET_EXEC",
+    "entry": 4194480,
+    "interpreter": null,
+    "libc": false,
+    "machine": "EM_X86_64",
+    "program_headers": [
+      "PT_LOAD_RX",
+      "PT_GNU_STACK_RW"
+    ],
+    "sha256": "6311e6674122986f68df51bea0c5cd9e36710774f536a8331d301f4968ae89d3"
+  },
+  "linked_assembly_sha256": "3864c0fdc690fcd0345578505d238960a4774742c36818b0b58e097ec5d4d624",
+  "linked_core_sha256": "025404e3f02ac012eaebed35cf350586dc2bca42280f8cacef11a3a1bc011a2a",
+  "native_compile_receipt": {
+    "abi_status": 0,
+    "artifact_sha256": "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+    "case": "heptabao-command",
+    "core_u32": 95134,
+    "forbidden_compiler_modules_loaded": [],
+    "format": "flat-x86-64",
+    "image_sha256": "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+    "input_bytes": 127032,
+    "input_sha256": "3864c0fdc690fcd0345578505d238960a4774742c36818b0b58e097ec5d4d624",
+    "limits": {
+      "address_bytes": 268435456,
+      "core_dumpable": false,
+      "cpu_seconds": 10,
+      "output_capacity": 1048576,
+      "stack_bytes": 8388608,
+      "workspace_bytes": 1048576
+    },
+    "loader_operations": "copy; sealed shared loader or RW-to-RX mmap; fixed ABI call",
+    "native_elapsed_ns": 285991578,
+    "output_sha256": "e129ac306ba8a477e58d5810244b4994fcbf00f6599cd2680f25e59fe5162bb4",
+    "output_unchanged": false,
+    "produced_bytes": 95134,
+    "produced_image": "/tmp/heptabao-hia-cli-build-23_2lyd5/heptabao-command.elf",
+    "produced_sha256": "6311e6674122986f68df51bea0c5cd9e36710774f536a8331d301f4968ae89d3",
+    "result_u64": 95134,
+    "return_encoding": "zero-extended-u32",
+    "runner_sha256": "1d298396e97b6d362bcd51121eff1d2f411305133fadb1c974477b2dd9052c29",
+    "source_sha256": "3864c0fdc690fcd0345578505d238960a4774742c36818b0b58e097ec5d4d624",
+    "source_unchanged": true,
+    "status": "returned",
+    "wall_elapsed_ns": 369882341,
+    "workspace_header": {
+      "0": 127032,
+      "1024": 59,
+      "104": 0,
+      "112": 1669,
+      "16": 0,
+      "224": 545,
+      "24": 127032,
+      "248": 23582,
+      "40": 0,
+      "48": 2,
+      "56": 95134,
+      "64": 59,
+      "72": 58,
+      "8": 0,
+      "80": 345,
+      "88": 344,
+      "96": 4
+    }
+  },
+  "request": "HBAOCMD1 + little-endian u32(op,a_bytes,b_bytes,0) + a + b",
+  "response": "HBAORES1 + little-endian u32(core_status,payload_bytes) + payload",
+  "schema": "heptabao.hia.kernel-cli-build.v1",
+  "status": "NATIVE_KERNEL_CLI_BUILT",
+  "toolchain_commit": "dafd797f12c3175241d5977166a243db51b2cea7",
+  "transport": {
+    "exit_codes": {
+      "capacity": 3,
+      "invalid_envelope": 2,
+      "io_or_mmap_failure": 4,
+      "success": 0,
+      "unexpected_argument": 64
+    },
+    "input_limit": 1048576,
+    "output_limit": 1048576,
+    "owner": "Hepta selfhost_exec",
+    "sigpipe": "inherited; a closed output pipe may terminate with SIGPIPE",
+    "source": "tools/hia_selfhost_cli.py",
+    "source_sha256": "bad278f878746841f284a290bcaef473b309b4eb13ef126f81e7de0c88c6d02f",
+    "workspace_bytes": 1048576
+  }
+}

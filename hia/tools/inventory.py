@@ -5,6 +5,7 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path
+import re
 import subprocess
 import tomllib
 from .toolchain import REPOSITORY_ROOT
@@ -18,14 +19,47 @@ def inventory(root=REPOSITORY_ROOT):
     for pattern in manifest['workspace']['members']:
         members.extend(p for p in root.glob(pattern) if (p/'Cargo.toml').is_file())
     if len(set(members))!=len(members):raise ValueError('Duplicate workspace members')
+    manifests={p.resolve():tomllib.loads((p/'Cargo.toml').read_text()) for p in members}
+    packages={path:data['package']['name'] for path,data in manifests.items()}
+    graph={name:set() for name in packages.values()}
+    for path,data in manifests.items():
+        tables=[data.get('dependencies',{})]
+        tables.extend(target.get('dependencies',{}) for target in data.get('target',{}).values())
+        for table in tables:
+            for dependency,spec in table.items():
+                if not isinstance(spec,dict):continue
+                base=path
+                if spec.get('workspace'):
+                    spec=manifest['workspace'].get('dependencies',{}).get(dependency,{})
+                    base=root
+                if not isinstance(spec,dict) or 'path' not in spec:continue
+                target=(base/spec['path']).resolve()
+                if target in packages:graph[packages[path]].add(packages[target])
+    runtime=set();pending=['heptabao-server']
+    while pending:
+        name=pending.pop()
+        if name not in runtime:
+            runtime.add(name);pending.extend(graph[name]-runtime)
     kernels={}
+    profiles=[]
+    hia_sources=set()
     for name,item in project['modules'].items():
         for source in item['sources']:
             p=root/source
             if not p.is_relative_to(root) or not p.is_file() or p.suffix!='.hepta':
                 raise ValueError(f'Invalid HIA source: {source}')
+            hia_sources.add(source)
         if not item['remaining']:raise ValueError('Kernel status cannot silently become complete')
         kernels.setdefault(item['legacy_crate'],[]).append(name)
+        profiles.append({'module':name,'legacy_crate':item['legacy_crate'],
+                         'status':item['status'],'public_exports':item['exports'],
+                         'remaining':item['remaining']})
+    for executable in project.get('executables',{}).values():
+        for source in executable['sources']:
+            p=(root/source).resolve()
+            if not p.is_relative_to(root) or not p.is_file() or p.suffix!='.hepta':
+                raise ValueError(f'Invalid executable HIA source: {source}')
+            hia_sources.add(source)
     crates=[]
     for member in sorted(members):
         cargo=tomllib.loads((member/'Cargo.toml').read_text())
@@ -37,6 +71,7 @@ def inventory(root=REPOSITORY_ROOT):
         crates.append({'crate':name,'path':str(member.relative_to(root)),
             'rust_files':len(sources),'rust_lines':sum(len(p.read_bytes().splitlines()) for p in sources),
             'source_sha256':digest.hexdigest(),'native_kernels':sorted(kernels.get(name,[])),
+            'in_primary_server_dependency_closure':name in runtime,
             'crate_replaced':False,'production_integration_verified':False})
     if set(kernels)-{row['crate'] for row in crates}:raise ValueError('HIA module names an unknown original crate')
     extensions=Counter()
@@ -52,13 +87,23 @@ def inventory(root=REPOSITORY_ROOT):
         {'id':'durability-and-ha','state':'open','reason':'Journal, recovery, Raft and provider failure matrices require complete HIA implementations and execution.'},
         {'id':'clients-and-platform-bridges','state':'open','reason':'Android, Chromium, SDK/KMS bridges, clients and SQL lifecycle remain separate migration surfaces.'},
         {'id':'native-platform-matrix','state':'open','reason':'Current kernel backend is Linux x86-64; other supported product targets are not qualified.'},
+        {'id':'fresh-compiler-and-remote-ci','state':'requires-current-run-evidence','reason':'A retained complete compiler qualification and local native results do not establish fresh cold replay or a remote CI conclusion.'},
+        {'id':'native-service-transport','state':'open','reason':'The current standalone application is a bounded stdin/stdout filter; network, durable filesystem and provider transports are not implemented by that entrypoint.'},
         {'id':'compatibility-and-retirement','state':'open','reason':'Full compatibility acceptance and old-runtime retirement have not been executed.'},
     ]
     return {'schema':'heptabao.hia-migration-inventory.v1','rewrite_complete':False,
             'production_entrypoint_migrated':False,'workspace_crates':len(crates),
+            'primary_server_dependency_crates':len(runtime),
+            'native_profiles_in_primary_server_crates':[p['module'] for p in profiles if p['legacy_crate'] in runtime],
             'legacy_rust_files':sum(c['rust_files'] for c in crates),
             'legacy_rust_lines_including_tests':sum(c['rust_lines'] for c in crates),
             'whole_crates_replaced':0,'registered_native_kernels':len(project['modules']),
+            'bounded_native_stores':sum(p['status']=='bounded_native_store' for p in profiles),
+            'native_profiles':profiles,
+            'native_hia_source_files':len(hia_sources),
+            'native_hia_source_lines':sum(len((root/p).read_bytes().splitlines()) for p in hia_sources),
+            'native_hia_function_definitions':sum(len(re.findall(r'^fn ',(root/p).read_text(),re.M)) for p in hia_sources),
+            'standalone_entrypoints':project.get('executables',{}),
             'client_bootstrap_tool_source_files_by_suffix':dict(sorted(extensions.items())),
             'open_completion_gates':gates,'crates':crates}
 

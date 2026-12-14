@@ -1,0 +1,77 @@
+# Full rewrite completion gates
+
+The executable registry is [project.json](project.json). Run
+`python3 -B -m hia.tools.inventory --output INVENTORY.json` to recompute source
+counts, supported HIA profiles and the primary server's actual Cargo dependency
+closure. A profile's passing tests establish the behavior that those tests
+executed. They do not establish replacement of an entire product or platform.
+
+## Source owners and integration
+
+The starting repository at `80f3725694008349f2e756ae5177ee1825521fa8`
+has 53 Rust workspace crates and 1,199 Rust files under `crates/`, containing
+711,903 physical lines including tests. The normal and target-specific path
+dependency closure of `heptabao-server` has 12 crates. Development dependencies
+are excluded. The [current runtime map](../docs/modules/CURRENT_RUNTIME_MAP.md)
+identifies each actual owner.
+
+Most initial HIA modules port standalone contract/model crates. In particular,
+the running server's identity, KV, lease, namespace, token, policy and HTTP
+implementations are internal server modules, separate from similarly named
+workspace crates. The full rewrite must migrate both maintained surfaces and
+their consumers. No percentage derived from module count or source lines is
+accepted as product completion.
+
+## Outstanding product gates
+
+| Gate | Concrete work and evidence needed |
+| --- | --- |
+| Full original behavior | Map every maintained crate/API and every client/platform surface to its HIA replacement; execute original regressions and independent comparisons. Explicit capacity changes remain API changes. |
+| Primary service | Implement the current `heptabao-server` dispatcher, actual internal auth/ACL, identity, KV, lease, namespace and engine state. Prove that real entrypoints call HIA and that old paths no longer provide the behavior. |
+| Native I/O and transport | Provide bounded network, HTTP/TLS, timer, filesystem and provider transports with declared effects, resource ownership and real process tests. The present standalone ELF is a bounded stdin/stdout filter. |
+| Secret and crypto ownership | Complete owned secret copying, Drop/zeroization, cryptographic providers, seals/rekey, key custody and plaintext release rules. Erasure of one current state buffer is narrower than erasure of caller copies or old snapshots. |
+| Durability and recovery | Migrate real encrypted durable-service storage, journals, request ledgers, compaction, crash/restart behavior, rollback fences and backup/restore. Coordinator state alone is not a physical backup. |
+| HA and distributed state | Migrate concrete Raft runtime, mTLS peer transport, ReadIndex, membership and snapshots; execute partition, leader-change, duplicate and crash fault cases. |
+| Provider and plugin compatibility | Preserve current KMS/Wrapper/gRPC, plugin process custody, PostgreSQL and online authentication protocols, including refusal, timeout, restart and cleanup semantics. |
+| Client and platform boundaries | Migrate or explicitly retain supported Android, Chromium, Python SDK/CLI, Go bridge and SQL lifecycle owners. Execute real consumer contracts and the supported OS/architecture matrix. |
+| Full acceptance and retirement | Run product compatibility/recovery/security gates on the replacement entrypoint, bind receipts to the exact candidate, and satisfy the repository's closure contract before retiring maintained legacy code. |
+
+The [closure operating contract](../docs/execution/HEPTABAO_BLOCKER_CLOSURE_OPERATING_CONTRACT_V1.md)
+continues to govern evidence. Kernel successes, queued jobs, historical passes,
+new fixtures, source counts and local green reports cannot substitute for the
+missing product observations.
+
+## Compiler and runtime boundaries
+
+The compiler is pinned to Hepta
+[`dafd797f12c3175241d5977166a243db51b2cea7`](https://github.com/TrillionniumFoundation/Hepta/tree/dafd797f12c3175241d5977166a243db51b2cea7).
+Shared kernel libraries use its checked native backend and declared libc memory
+imports. The standalone lifecycle filter uses the admitted selfhost compiler
+and its fixed `selfhost_exec` syscall transport. These are distinct artifact
+profiles; a shared-library allocation test does not certify the standalone
+filter or a future network transport.
+
+`bootstrap_cli` retains the upstream complete cold replay, fixed 180-second
+budget, full qualification families and cleanup checks. A local fresh replay
+timed out after 16 of 38 phases and published no compiler. An existing complete
+same-pin qualification was separately admitted, including its retained nested
+report, for actual CLI builds. Explicit reuse is labelled as reuse. Fresh
+reproducibility requires its own successful current execution.
+
+GitHub Actions has a separate required observation: inspect the actual workflow
+run conclusion for the candidate. A workflow definition or queued run is not a
+remote pass. Local qualification receipts record source commit/tree, source
+hashes, native image hashes, observed tests and failures; they retain
+`whole_rewrite_complete=false` and `production_entrypoint_migrated=false`.
+
+## Verification and publication
+
+Each code batch is compiled and exercised before moving `main`. The GitHub Git
+data tree must equal the locally committed tree. When qualification uses a
+candidate GitHub commit before the ref update, a clean detached checkout of that
+exact commit supplies the source binding. Publication uses an expected-parent
+lease and a non-force update; a changed parent must be inspected and integrated.
+
+Retained [local evidence](evidence/ee55721007858738b5e6b1a719a27ed286aefed1/README.md)
+describes its recorded candidate. Current source can be later than those
+receipts, so rerun the current gate before claiming its results for a new tree.

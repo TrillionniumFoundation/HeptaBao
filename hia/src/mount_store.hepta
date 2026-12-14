@@ -1,0 +1,915 @@
+hia-asm.v1 hepta.hia.program.v8 heptabao_mount_store
+
+fn mount_store_read_u16(entry_s:readbuf,entry_p:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize)
+  v1:u32 = call(entry_s,entry_p) {"function":"mount_read_u16"}
+  v2:usize = int.cast(v1) {"mode":"wrap"}
+  ret(v2)
+end
+
+fn mount_store_read_u32(entry_s:readbuf,entry_p:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize)
+  v1:u32 = call(entry_s,entry_p) {"function":"mount_read_u32"}
+  v2:usize = int.cast(v1) {"mode":"wrap"}
+  ret(v2)
+end
+
+fn mount_store_read_u64(entry_s:readbuf,entry_p:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize)
+  v1:u64 = call(entry_s,entry_p) {"function":"mount_read_u64"}
+  ret(v1)
+end
+
+fn mount_store_write_u16(entry_s:mutbuf,entry_p:usize,entry_v:usize) -> () effects(write,trap) entry(entry)
+block entry(entry_s:mutbuf,entry_p:usize,entry_v:usize)
+  v1:u8 = int.cast(entry_v) {"mode":"wrap"}
+  _ = buffer.store(entry_s,entry_p,v1)
+  v3:usize = const() {"value":1}
+  v4:usize = int.add.wrap(entry_p,v3)
+  v5:usize = const() {"value":8}
+  v6:usize = int.shr.checked(entry_v,v5)
+  v7:u8 = int.cast(v6) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v4,v7)
+  ret()
+end
+
+fn mount_store_write_u32(entry_s:mutbuf,entry_p:usize,entry_v:usize) -> () effects(write,trap) entry(entry)
+block entry(entry_s:mutbuf,entry_p:usize,entry_v:usize)
+  v1:u32 = int.cast(entry_v) {"mode":"wrap"}
+  _ = call(entry_s,entry_p,v1) {"function":"mount_write_u32"}
+  ret()
+end
+
+fn mount_store_write_u64(entry_s:mutbuf,entry_p:usize,entry_v:u64) -> () effects(write,trap) entry(entry)
+block entry(entry_s:mutbuf,entry_p:usize,entry_v:u64)
+  _ = call(entry_s,entry_p,entry_v) {"function":"mount_write_u64"}
+  ret()
+end
+
+fn mount_store_copy(entry_s:readbuf,entry_o:mutbuf,entry_p:usize,entry_q:usize,entry_n:usize) -> () effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_o:mutbuf,entry_p:usize,entry_q:usize,entry_n:usize)
+  _ = buffer.copy_range(entry_o,entry_s,entry_q,entry_p,entry_n)
+  ret()
+end
+
+fn mount_store_zero(entry_s:readbuf,entry_p:usize,entry_n:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize,entry_n:usize)
+  v1:usize = const() {"value":0}
+  jump loop(entry_s,entry_p,entry_n,v1)
+block loop(loop_s:readbuf,loop_p:usize,loop_n:usize,loop_i:usize)
+  v2:bool = compare.eq(loop_i,loop_n)
+  branch v2 yes() byte(loop_s,loop_p,loop_n,loop_i)
+block byte(byte_s:readbuf,byte_p:usize,byte_n:usize,byte_i:usize)
+  v3:usize = int.add.wrap(byte_p,byte_i)
+  v4:u8 = buffer.load(byte_s,v3)
+  v5:u8 = const() {"value":0}
+  v6:bool = compare.eq(v4,v5)
+  v7:usize = const() {"value":1}
+  v8:usize = int.add.wrap(byte_i,v7)
+  branch v6 loop(byte_s,byte_p,byte_n,v8) no()
+block yes()
+  v9:bool = const() {"value":true}
+  ret(v9)
+block no()
+  v10:bool = const() {"value":false}
+  ret(v10)
+end
+
+fn mount_store_less(entry_a:readbuf,entry_ap:usize,entry_an:usize,entry_b:readbuf,entry_bp:usize,entry_bn:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_a:readbuf,entry_ap:usize,entry_an:usize,entry_b:readbuf,entry_bp:usize,entry_bn:usize)
+  v1:usize = const() {"value":0}
+  jump loop(entry_a,entry_ap,entry_an,entry_b,entry_bp,entry_bn,v1)
+block loop(loop_a:readbuf,loop_ap:usize,loop_an:usize,loop_b:readbuf,loop_bp:usize,loop_bn:usize,loop_i:usize)
+  v2:bool = compare.lt(loop_i,loop_an)
+  v3:bool = compare.lt(loop_i,loop_bn)
+  v4:bool = bool.and(v2,v3)
+  branch v4 byte(loop_a,loop_ap,loop_an,loop_b,loop_bp,loop_bn,loop_i) end(loop_a,loop_ap,loop_an,loop_b,loop_bp,loop_bn)
+block byte(byte_a:readbuf,byte_ap:usize,byte_an:usize,byte_b:readbuf,byte_bp:usize,byte_bn:usize,byte_i:usize)
+  v5:usize = int.add.wrap(byte_ap,byte_i)
+  v6:u8 = buffer.load(byte_a,v5)
+  v7:usize = int.add.wrap(byte_bp,byte_i)
+  v8:u8 = buffer.load(byte_b,v7)
+  v9:bool = compare.eq(v6,v8)
+  v10:usize = const() {"value":1}
+  v11:usize = int.add.wrap(byte_i,v10)
+  v12:bool = compare.lt(v6,v8)
+  branch v9 loop(byte_a,byte_ap,byte_an,byte_b,byte_bp,byte_bn,v11) answer(v12)
+block answer(answer_v:bool)
+  ret(answer_v)
+block end(end_a:readbuf,end_ap:usize,end_an:usize,end_b:readbuf,end_bp:usize,end_bn:usize)
+  v13:bool = compare.lt(end_an,end_bn)
+  ret(v13)
+end
+
+fn mount_store_slice_copy(entry_s:readbuf,entry_p:usize,entry_n:usize) -> (buffer) effects(alloc,read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize,entry_n:usize)
+  v1:buffer = buffer.new(entry_n)
+  v2:mutbuf = borrow.mut(v1)
+  v3:usize = const() {"value":0}
+  _ = buffer.copy_range(v2,entry_s,v3,entry_p,entry_n)
+  _ = loan.end(v2)
+  ret(v1)
+end
+
+fn mount_store_validate_table(entry_s:readbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry_s:readbuf)
+  v1:usize = const() {"value":8}
+  v2:usize = call(entry_s,v1) {"function":"mount_store_read_u32"}
+  v3:usize = const() {"value":16}
+  v4:buffer = call(entry_s,v3,v2) {"function":"mount_store_slice_copy"}
+  v5:usize = const() {"value":1}
+  v6:buffer = buffer.new(v5)
+  v7:usize = const() {"value":1}
+  v8:buffer = buffer.new(v7)
+  v9:usize = const() {"value":40}
+  v10:buffer = buffer.new(v9)
+  v11:mutbuf = borrow.mut(v6)
+  v12:usize = const() {"value":0}
+  v13:u8 = const() {"value":97}
+  _ = buffer.store(v11,v12,v13)
+  _ = loan.end(v11)
+  v16:mutbuf = borrow.mut(v8)
+  v17:usize = const() {"value":0}
+  v18:u8 = const() {"value":47}
+  _ = buffer.store(v16,v17,v18)
+  _ = loan.end(v16)
+  v21:readbuf = borrow.read(v4)
+  v22:readbuf = borrow.read(v6)
+  v23:readbuf = borrow.read(v8)
+  v24:mutbuf = borrow.mut(v10)
+  v25:u32 = call(v21,v22,v23,v24) {"function":"mount_route"}
+  _ = loan.end(v21)
+  _ = loan.end(v22)
+  _ = loan.end(v23)
+  _ = loan.end(v24)
+  _ = owner.drop(v4)
+  _ = owner.drop(v6)
+  _ = owner.drop(v8)
+  _ = owner.drop(v10)
+  v34:u32 = const() {"value":1}
+  v35:bool = compare.le(v25,v34)
+  v36:u32 = const() {"value":0}
+  v37:u32 = const() {"value":6}
+  v38:u32 = select(v35,v36,v37)
+  ret(v38)
+end
+
+fn mount_store_validate(entry_s:readbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry_s:readbuf)
+  v1:usize = buffer.len(entry_s)
+  v2:usize = const() {"value":24}
+  v3:bool = compare.ge(v1,v2)
+  branch v3 header(entry_s) bad()
+block header(header_s:readbuf)
+  v4:usize = const() {"value":4}
+  v5:usize = call(header_s,v4) {"function":"mount_store_read_u32"}
+  v6:usize = const() {"value":8}
+  v7:usize = call(header_s,v6) {"function":"mount_store_read_u32"}
+  v8:usize = const() {"value":0}
+  v9:u8 = buffer.load(header_s,v8)
+  v10:u8 = const() {"value":72}
+  v11:bool = compare.eq(v9,v10)
+  v12:usize = const() {"value":1}
+  v13:u8 = buffer.load(header_s,v12)
+  v14:u8 = const() {"value":77}
+  v15:bool = compare.eq(v13,v14)
+  v16:usize = const() {"value":2}
+  v17:u8 = buffer.load(header_s,v16)
+  v18:u8 = const() {"value":83}
+  v19:bool = compare.eq(v17,v18)
+  v20:usize = const() {"value":3}
+  v21:u8 = buffer.load(header_s,v20)
+  v22:u8 = const() {"value":49}
+  v23:bool = compare.eq(v21,v22)
+  v24:usize = const() {"value":8}
+  v25:bool = compare.ge(v5,v24)
+  v26:usize = const() {"value":1048560}
+  v27:bool = compare.le(v5,v26)
+  v28:usize = buffer.len(header_s)
+  v29:usize = const() {"value":16}
+  v30:usize = int.add.wrap(v5,v29)
+  v31:bool = compare.eq(v28,v30)
+  v32:usize = const() {"value":8}
+  v33:bool = compare.ge(v7,v32)
+  v34:bool = compare.le(v7,v5)
+  v35:usize = const() {"value":12}
+  v36:usize = const() {"value":4}
+  v37:bool = call(header_s,v35,v36) {"function":"mount_store_zero"}
+  v38:bool = bool.and(v11,v15)
+  v39:bool = bool.and(v38,v19)
+  v40:bool = bool.and(v39,v23)
+  v41:bool = bool.and(v40,v25)
+  v42:bool = bool.and(v41,v27)
+  v43:bool = bool.and(v42,v31)
+  v44:bool = bool.and(v43,v33)
+  v45:bool = bool.and(v44,v34)
+  v46:bool = bool.and(v45,v37)
+  branch v46 tail(header_s) bad()
+block tail(tail_s:readbuf)
+  v47:usize = const() {"value":4}
+  v48:usize = call(tail_s,v47) {"function":"mount_store_read_u32"}
+  v49:usize = const() {"value":8}
+  v50:usize = call(tail_s,v49) {"function":"mount_store_read_u32"}
+  v51:usize = const() {"value":16}
+  v52:usize = int.add.wrap(v50,v51)
+  v53:usize = int.sub.wrap(v48,v50)
+  v54:bool = call(tail_s,v52,v53) {"function":"mount_store_zero"}
+  branch v54 table(tail_s) bad()
+block table(table_s:readbuf)
+  v55:u32 = call(table_s) {"function":"mount_store_validate_table"}
+  ret(v55)
+block bad()
+  v56:u32 = const() {"value":6}
+  ret(v56)
+end
+
+fn mount_store_id_field(entry_q:readbuf,entry_p:usize,entry_n:usize,entry_required:bool) -> (u32) effects(read,trap) entry(entry)
+block entry(entry_q:readbuf,entry_p:usize,entry_n:usize,entry_required:bool)
+  v1:usize = const() {"value":64}
+  v2:bool = compare.le(entry_n,v1)
+  branch v2 padding(entry_q,entry_p,entry_n,entry_required) bad()
+block padding(padding_q:readbuf,padding_p:usize,padding_n:usize,padding_required:bool)
+  v3:usize = int.add.wrap(padding_p,padding_n)
+  v4:usize = const() {"value":64}
+  v5:usize = int.sub.wrap(v4,padding_n)
+  v6:bool = call(padding_q,v3,v5) {"function":"mount_store_zero"}
+  branch v6 which(padding_q,padding_p,padding_n,padding_required) bad()
+block which(which_q:readbuf,which_p:usize,which_n:usize,which_required:bool)
+  branch which_required parse(which_q,which_p,which_n,which_required) unused(which_q,which_p,which_n,which_required)
+block unused(unused_q:readbuf,unused_p:usize,unused_n:usize,unused_required:bool)
+  v7:usize = const() {"value":0}
+  v8:bool = compare.eq(unused_n,v7)
+  branch v8 ok() bad()
+block parse(parse_q:readbuf,parse_p:usize,parse_n:usize,parse_required:bool)
+  v9:u32 = call(parse_q,parse_p,parse_n) {"function":"id_range_validate"}
+  v10:u32 = const() {"value":0}
+  v11:bool = compare.eq(v9,v10)
+  v12:u32 = const() {"value":4096}
+  v13:u32 = bit.or(v9,v12)
+  v14:u32 = select(v11,v9,v13)
+  ret(v14)
+block ok()
+  v15:u32 = const() {"value":0}
+  ret(v15)
+block bad()
+  v16:u32 = const() {"value":6}
+  ret(v16)
+end
+
+fn mount_store_path_field(entry_q:readbuf,entry_p:usize,entry_n:usize,entry_required:bool) -> (u32) effects(read,trap) entry(entry)
+block entry(entry_q:readbuf,entry_p:usize,entry_n:usize,entry_required:bool)
+  v1:usize = const() {"value":1024}
+  v2:bool = compare.le(entry_n,v1)
+  branch v2 padding(entry_q,entry_p,entry_n,entry_required) bad()
+block padding(padding_q:readbuf,padding_p:usize,padding_n:usize,padding_required:bool)
+  v3:usize = int.add.wrap(padding_p,padding_n)
+  v4:usize = const() {"value":1024}
+  v5:usize = int.sub.wrap(v4,padding_n)
+  v6:bool = call(padding_q,v3,v5) {"function":"mount_store_zero"}
+  branch v6 which(padding_q,padding_p,padding_n,padding_required) bad()
+block which(which_q:readbuf,which_p:usize,which_n:usize,which_required:bool)
+  branch which_required parse(which_q,which_p,which_n,which_required) unused(which_q,which_p,which_n,which_required)
+block unused(unused_q:readbuf,unused_p:usize,unused_n:usize,unused_required:bool)
+  v7:usize = const() {"value":0}
+  v8:bool = compare.eq(unused_n,v7)
+  branch v8 ok() bad()
+block parse(parse_q:readbuf,parse_p:usize,parse_n:usize,parse_required:bool)
+  v9:u32 = call(parse_q,parse_p,parse_n) {"function":"path_range_validate"}
+  v10:u32 = const() {"value":0}
+  v11:bool = compare.eq(v9,v10)
+  v12:u32 = const() {"value":4096}
+  v13:u32 = bit.or(v9,v12)
+  v14:u32 = select(v11,v9,v13)
+  ret(v14)
+block ok()
+  v15:u32 = const() {"value":0}
+  ret(v15)
+block bad()
+  v16:u32 = const() {"value":6}
+  ret(v16)
+end
+
+fn mount_store_request_valid(entry_q:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(entry_q:readbuf)
+  v1:usize = buffer.len(entry_q)
+  v2:usize = const() {"value":1224}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 header(entry_q) bad()
+block header(header_q:readbuf)
+  v4:usize = const() {"value":0}
+  v5:u8 = buffer.load(header_q,v4)
+  v6:usize = const() {"value":3}
+  v7:u8 = buffer.load(header_q,v6)
+  v8:usize = const() {"value":5}
+  v9:u8 = buffer.load(header_q,v8)
+  v10:u8 = const() {"value":1}
+  v11:bool = compare.ge(v5,v10)
+  v12:u8 = const() {"value":4}
+  v13:bool = compare.le(v5,v12)
+  v14:u8 = const() {"value":1}
+  v15:bool = compare.le(v7,v14)
+  v16:u8 = const() {"value":1}
+  v17:bool = compare.le(v9,v16)
+  v18:u8 = const() {"value":1}
+  v19:bool = compare.eq(v5,v18)
+  v20:u8 = const() {"value":0}
+  v21:bool = compare.eq(v7,v20)
+  v22:bool = bool.or(v19,v21)
+  v23:u8 = const() {"value":2}
+  v24:bool = compare.eq(v5,v23)
+  v25:u8 = const() {"value":0}
+  v26:bool = compare.eq(v9,v25)
+  v27:bool = bool.or(v24,v26)
+  v28:bool = bool.and(v11,v13)
+  v29:bool = bool.and(v28,v15)
+  v30:bool = bool.and(v29,v17)
+  v31:bool = bool.and(v30,v22)
+  v32:bool = bool.and(v31,v27)
+  branch v32 identifier(header_q) bad()
+block identifier(identifier_q:readbuf)
+  v33:usize = const() {"value":0}
+  v34:u8 = buffer.load(identifier_q,v33)
+  v35:u8 = const() {"value":3}
+  v36:bool = compare.le(v34,v35)
+  v37:usize = const() {"value":8}
+  v38:usize = const() {"value":1}
+  v39:u8 = buffer.load(identifier_q,v38)
+  v40:usize = int.cast(v39) {"mode":"wrap"}
+  v41:u32 = call(identifier_q,v37,v40,v36) {"function":"mount_store_id_field"}
+  v42:u32 = const() {"value":0}
+  v43:bool = compare.eq(v41,v42)
+  branch v43 namespace(identifier_q) result(v41)
+block namespace(namespace_q:readbuf)
+  v44:usize = const() {"value":0}
+  v45:u8 = buffer.load(namespace_q,v44)
+  v46:u8 = const() {"value":1}
+  v47:bool = compare.eq(v45,v46)
+  v48:u8 = const() {"value":4}
+  v49:bool = compare.eq(v45,v48)
+  v50:bool = bool.or(v47,v49)
+  v51:usize = const() {"value":72}
+  v52:usize = const() {"value":2}
+  v53:u8 = buffer.load(namespace_q,v52)
+  v54:usize = int.cast(v53) {"mode":"wrap"}
+  v55:u32 = call(namespace_q,v51,v54,v50) {"function":"mount_store_id_field"}
+  v56:u32 = const() {"value":0}
+  v57:bool = compare.eq(v55,v56)
+  branch v57 path(namespace_q) result(v55)
+block path(path_q:readbuf)
+  v58:usize = const() {"value":0}
+  v59:u8 = buffer.load(path_q,v58)
+  v60:u8 = const() {"value":1}
+  v61:bool = compare.eq(v59,v60)
+  v62:u8 = const() {"value":4}
+  v63:bool = compare.eq(v59,v62)
+  v64:bool = bool.or(v61,v63)
+  v65:usize = const() {"value":136}
+  v66:usize = const() {"value":6}
+  v67:usize = call(path_q,v66) {"function":"mount_store_read_u16"}
+  v68:u32 = call(path_q,v65,v67,v64) {"function":"mount_store_path_field"}
+  v69:u32 = const() {"value":0}
+  v70:bool = compare.eq(v68,v69)
+  branch v70 plugin(path_q) result(v68)
+block plugin(plugin_q:readbuf)
+  v71:usize = const() {"value":3}
+  v72:u8 = buffer.load(plugin_q,v71)
+  v73:u8 = const() {"value":1}
+  v74:bool = compare.eq(v72,v73)
+  v75:usize = const() {"value":1160}
+  v76:usize = const() {"value":4}
+  v77:u8 = buffer.load(plugin_q,v76)
+  v78:usize = int.cast(v77) {"mode":"wrap"}
+  v79:u32 = call(plugin_q,v75,v78,v74) {"function":"mount_store_id_field"}
+  ret(v79)
+block result(result_v:u32)
+  ret(result_v)
+block bad()
+  v80:u32 = const() {"value":6}
+  ret(v80)
+end
+
+fn mount_store_row_end(entry_s:readbuf,entry_p:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize)
+  v1:usize = const() {"value":16}
+  v2:usize = int.add.wrap(entry_p,v1)
+  v3:usize = const() {"value":0}
+  v4:usize = int.add.wrap(entry_p,v3)
+  v5:u8 = buffer.load(entry_s,v4)
+  v6:usize = int.cast(v5) {"mode":"wrap"}
+  v7:usize = int.add.wrap(v2,v6)
+  v8:usize = const() {"value":1}
+  v9:usize = int.add.wrap(entry_p,v8)
+  v10:u8 = buffer.load(entry_s,v9)
+  v11:usize = int.cast(v10) {"mode":"wrap"}
+  v12:usize = int.add.wrap(v7,v11)
+  v13:usize = const() {"value":3}
+  v14:usize = int.add.wrap(entry_p,v13)
+  v15:u8 = buffer.load(entry_s,v14)
+  v16:usize = int.cast(v15) {"mode":"wrap"}
+  v17:usize = int.add.wrap(v12,v16)
+  v18:usize = const() {"value":6}
+  v19:usize = int.add.wrap(entry_p,v18)
+  v20:usize = call(entry_s,v19) {"function":"mount_store_read_u16"}
+  v21:usize = int.add.wrap(v17,v20)
+  ret(v21)
+end
+
+fn mount_store_find_id(entry_q:readbuf,entry_s:readbuf) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:readbuf)
+  v1:usize = const() {"value":24}
+  jump loop(entry_q,entry_s,v1)
+block loop(loop_q:readbuf,loop_s:readbuf,loop_p:usize)
+  v2:usize = const() {"value":8}
+  v3:usize = call(loop_s,v2) {"function":"mount_store_read_u32"}
+  v4:usize = const() {"value":16}
+  v5:usize = int.add.wrap(v3,v4)
+  v6:bool = compare.lt(loop_p,v5)
+  branch v6 row(loop_q,loop_s,loop_p) missing()
+block row(row_q:readbuf,row_s:readbuf,row_p:usize)
+  v7:usize = const() {"value":8}
+  v8:usize = const() {"value":1}
+  v9:u8 = buffer.load(row_q,v8)
+  v10:usize = int.cast(v9) {"mode":"wrap"}
+  v11:usize = const() {"value":16}
+  v12:usize = int.add.wrap(row_p,v11)
+  v13:u8 = buffer.load(row_s,row_p)
+  v14:usize = int.cast(v13) {"mode":"wrap"}
+  v15:u32 = call(row_q,v7,v10,row_s,v12,v14) {"function":"mount_range_equal"}
+  v16:u32 = const() {"value":1}
+  v17:bool = compare.eq(v15,v16)
+  v18:usize = call(row_s,row_p) {"function":"mount_store_row_end"}
+  branch v17 found(row_p) loop(row_q,row_s,v18)
+block found(found_p:usize)
+  ret(found_p)
+block missing()
+  v19:usize = const() {"value":0}
+  ret(v19)
+end
+
+fn mount_store_find_insert(entry_q:readbuf,entry_s:readbuf) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:readbuf)
+  v1:usize = const() {"value":24}
+  jump loop(entry_q,entry_s,v1)
+block loop(loop_q:readbuf,loop_s:readbuf,loop_p:usize)
+  v2:usize = const() {"value":8}
+  v3:usize = call(loop_s,v2) {"function":"mount_store_read_u32"}
+  v4:usize = const() {"value":16}
+  v5:usize = int.add.wrap(v3,v4)
+  v6:bool = compare.lt(loop_p,v5)
+  branch v6 row(loop_q,loop_s,loop_p) found(loop_p)
+block row(row_q:readbuf,row_s:readbuf,row_p:usize)
+  v7:usize = const() {"value":8}
+  v8:usize = const() {"value":1}
+  v9:u8 = buffer.load(row_q,v8)
+  v10:usize = int.cast(v9) {"mode":"wrap"}
+  v11:usize = const() {"value":16}
+  v12:usize = int.add.wrap(row_p,v11)
+  v13:u8 = buffer.load(row_s,row_p)
+  v14:usize = int.cast(v13) {"mode":"wrap"}
+  v15:bool = call(row_q,v7,v10,row_s,v12,v14) {"function":"mount_store_less"}
+  v16:usize = call(row_s,row_p) {"function":"mount_store_row_end"}
+  branch v15 found(row_p) loop(row_q,row_s,v16)
+block found(found_p:usize)
+  ret(found_p)
+end
+
+fn mount_store_duplicate_path(entry_q:readbuf,entry_s:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:readbuf)
+  v1:usize = const() {"value":24}
+  jump loop(entry_q,entry_s,v1)
+block loop(loop_q:readbuf,loop_s:readbuf,loop_p:usize)
+  v2:usize = const() {"value":8}
+  v3:usize = call(loop_s,v2) {"function":"mount_store_read_u32"}
+  v4:usize = const() {"value":16}
+  v5:usize = int.add.wrap(v3,v4)
+  v6:bool = compare.lt(loop_p,v5)
+  branch v6 row(loop_q,loop_s,loop_p) no()
+block row(row_q:readbuf,row_s:readbuf,row_p:usize)
+  v7:usize = const() {"value":16}
+  v8:usize = int.add.wrap(row_p,v7)
+  v9:u8 = buffer.load(row_s,row_p)
+  v10:usize = int.cast(v9) {"mode":"wrap"}
+  v11:usize = int.add.wrap(v8,v10)
+  v12:usize = const() {"value":1}
+  v13:usize = int.add.wrap(row_p,v12)
+  v14:u8 = buffer.load(row_s,v13)
+  v15:usize = int.cast(v14) {"mode":"wrap"}
+  v16:usize = int.add.wrap(v11,v15)
+  v17:usize = const() {"value":72}
+  v18:usize = const() {"value":2}
+  v19:u8 = buffer.load(row_q,v18)
+  v20:usize = int.cast(v19) {"mode":"wrap"}
+  v21:u32 = call(row_q,v17,v20,row_s,v11,v15) {"function":"mount_range_equal"}
+  v22:usize = const() {"value":136}
+  v23:usize = const() {"value":6}
+  v24:usize = call(row_q,v23) {"function":"mount_store_read_u16"}
+  v25:usize = const() {"value":6}
+  v26:usize = int.add.wrap(row_p,v25)
+  v27:usize = call(row_s,v26) {"function":"mount_store_read_u16"}
+  v28:u32 = call(row_q,v22,v24,row_s,v16,v27) {"function":"mount_range_equal"}
+  v29:u32 = const() {"value":1}
+  v30:bool = compare.eq(v21,v29)
+  v31:u32 = const() {"value":1}
+  v32:bool = compare.eq(v28,v31)
+  v33:bool = bool.and(v30,v32)
+  v34:usize = call(row_s,row_p) {"function":"mount_store_row_end"}
+  branch v33 yes() loop(row_q,row_s,v34)
+block yes()
+  v35:bool = const() {"value":true}
+  ret(v35)
+block no()
+  v36:bool = const() {"value":false}
+  ret(v36)
+end
+
+fn mount_store_request_row_size(entry_q:readbuf) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_q:readbuf)
+  v1:usize = const() {"value":16}
+  v2:usize = const() {"value":1}
+  v3:u8 = buffer.load(entry_q,v2)
+  v4:usize = int.cast(v3) {"mode":"wrap"}
+  v5:usize = int.add.wrap(v1,v4)
+  v6:usize = const() {"value":2}
+  v7:u8 = buffer.load(entry_q,v6)
+  v8:usize = int.cast(v7) {"mode":"wrap"}
+  v9:usize = int.add.wrap(v5,v8)
+  v10:usize = const() {"value":4}
+  v11:u8 = buffer.load(entry_q,v10)
+  v12:usize = int.cast(v11) {"mode":"wrap"}
+  v13:usize = int.add.wrap(v9,v12)
+  v14:usize = const() {"value":6}
+  v15:usize = call(entry_q,v14) {"function":"mount_store_read_u16"}
+  v16:usize = int.add.wrap(v13,v15)
+  ret(v16)
+end
+
+fn mount_store_emit_unit(entry_o:mutbuf) -> () effects(read,write,trap) entry(entry)
+block entry(entry_o:mutbuf)
+  v1:u8 = const() {"value":0}
+  _ = buffer.fill(entry_o,v1)
+  ret()
+end
+
+fn mount_store_emit_mount(entry_s:readbuf,entry_p:usize,entry_o:mutbuf) -> () effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize,entry_o:mutbuf)
+  v1:usize = call(entry_s,entry_p) {"function":"mount_store_row_end"}
+  v2:usize = int.sub.wrap(v1,entry_p)
+  _ = call(entry_o) {"function":"mount_store_emit_unit"}
+  v4:usize = const() {"value":0}
+  v5:u8 = const() {"value":1}
+  _ = buffer.store(entry_o,v4,v5)
+  v7:usize = const() {"value":8}
+  _ = call(entry_o,v7,v2) {"function":"mount_store_write_u32"}
+  v9:usize = const() {"value":16}
+  _ = call(entry_s,entry_o,entry_p,v9,v2) {"function":"mount_store_copy"}
+  ret()
+end
+
+fn mount_store_mount(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf)
+  v1:usize = call(entry_q,entry_s) {"function":"mount_store_find_id"}
+  v2:usize = const() {"value":0}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 path(entry_q,entry_s,entry_o) duplicate()
+block path(path_q:readbuf,path_s:mutbuf,path_o:mutbuf)
+  v4:bool = call(path_q,path_s) {"function":"mount_store_duplicate_path"}
+  branch v4 duplicate_path() capacity(path_q,path_s,path_o)
+block capacity(capacity_q:readbuf,capacity_s:mutbuf,capacity_o:mutbuf)
+  v5:usize = call(capacity_q) {"function":"mount_store_request_row_size"}
+  v6:usize = const() {"value":8}
+  v7:usize = call(capacity_s,v6) {"function":"mount_store_read_u32"}
+  v8:usize = const() {"value":4}
+  v9:usize = call(capacity_s,v8) {"function":"mount_store_read_u32"}
+  v10:usize = const() {"value":20}
+  v11:usize = call(capacity_s,v10) {"function":"mount_store_read_u32"}
+  v12:usize = int.add.wrap(v7,v5)
+  v13:bool = compare.le(v12,v9)
+  v14:usize = const() {"value":512}
+  v15:bool = compare.lt(v11,v14)
+  v16:bool = bool.and(v13,v15)
+  branch v16 commit(capacity_q,capacity_s,capacity_o) full()
+block commit(commit_q:readbuf,commit_s:mutbuf,commit_o:mutbuf)
+  v17:usize = call(commit_q,commit_s) {"function":"mount_store_find_insert"}
+  v18:usize = call(commit_q) {"function":"mount_store_request_row_size"}
+  v19:usize = const() {"value":8}
+  v20:usize = call(commit_s,v19) {"function":"mount_store_read_u32"}
+  v21:usize = const() {"value":16}
+  v22:usize = int.add.wrap(v20,v21)
+  v23:usize = int.add.wrap(v17,v18)
+  v24:usize = int.sub.wrap(v22,v17)
+  _ = buffer.move_within(commit_s,v23,v17,v24)
+  v26:usize = const() {"value":1}
+  v27:u8 = buffer.load(commit_q,v26)
+  v28:usize = int.cast(v27) {"mode":"wrap"}
+  v29:usize = const() {"value":2}
+  v30:u8 = buffer.load(commit_q,v29)
+  v31:usize = int.cast(v30) {"mode":"wrap"}
+  v32:usize = const() {"value":4}
+  v33:u8 = buffer.load(commit_q,v32)
+  v34:usize = int.cast(v33) {"mode":"wrap"}
+  v35:usize = const() {"value":6}
+  v36:usize = call(commit_q,v35) {"function":"mount_store_read_u16"}
+  v37:usize = const() {"value":3}
+  v38:u8 = buffer.load(commit_q,v37)
+  v39:u8 = int.cast(v28) {"mode":"wrap"}
+  v40:u8 = int.cast(v31) {"mode":"wrap"}
+  v41:u8 = int.cast(v34) {"mode":"wrap"}
+  v42:u8 = const() {"value":1}
+  v43:u8 = const() {"value":0}
+  v44:usize = const() {"value":0}
+  v45:usize = int.add.wrap(v17,v44)
+  _ = buffer.store(commit_s,v45,v39)
+  v47:usize = const() {"value":1}
+  v48:usize = int.add.wrap(v17,v47)
+  _ = buffer.store(commit_s,v48,v40)
+  v50:usize = const() {"value":2}
+  v51:usize = int.add.wrap(v17,v50)
+  _ = buffer.store(commit_s,v51,v38)
+  v53:usize = const() {"value":3}
+  v54:usize = int.add.wrap(v17,v53)
+  _ = buffer.store(commit_s,v54,v41)
+  v56:usize = const() {"value":4}
+  v57:usize = int.add.wrap(v17,v56)
+  _ = buffer.store(commit_s,v57,v42)
+  v59:usize = const() {"value":5}
+  v60:usize = int.add.wrap(v17,v59)
+  _ = buffer.store(commit_s,v60,v43)
+  v62:usize = const() {"value":6}
+  v63:usize = int.add.wrap(v17,v62)
+  _ = call(commit_s,v63,v36) {"function":"mount_store_write_u16"}
+  v65:usize = const() {"value":8}
+  v66:usize = int.add.wrap(v17,v65)
+  v67:u64 = const() {"value":1}
+  _ = call(commit_s,v66,v67) {"function":"mount_store_write_u64"}
+  v69:usize = const() {"value":16}
+  v70:usize = int.add.wrap(v17,v69)
+  v71:usize = int.add.wrap(v70,v28)
+  v72:usize = int.add.wrap(v71,v31)
+  v73:usize = int.add.wrap(v72,v36)
+  v74:usize = const() {"value":8}
+  _ = call(commit_q,commit_s,v74,v70,v28) {"function":"mount_store_copy"}
+  v76:usize = const() {"value":72}
+  _ = call(commit_q,commit_s,v76,v71,v31) {"function":"mount_store_copy"}
+  v78:usize = const() {"value":136}
+  _ = call(commit_q,commit_s,v78,v72,v36) {"function":"mount_store_copy"}
+  v80:usize = const() {"value":1160}
+  _ = call(commit_q,commit_s,v80,v73,v34) {"function":"mount_store_copy"}
+  v82:usize = const() {"value":8}
+  v83:usize = int.add.wrap(v20,v18)
+  _ = call(commit_s,v82,v83) {"function":"mount_store_write_u32"}
+  v85:usize = const() {"value":20}
+  v86:usize = const() {"value":20}
+  v87:usize = call(commit_s,v86) {"function":"mount_store_read_u32"}
+  v88:usize = const() {"value":1}
+  v89:usize = int.add.wrap(v87,v88)
+  _ = call(commit_s,v85,v89) {"function":"mount_store_write_u32"}
+  _ = call(commit_s,v17,commit_o) {"function":"mount_store_emit_mount"}
+  v92:u32 = const() {"value":0}
+  ret(v92)
+block duplicate()
+  v93:u32 = const() {"value":1}
+  ret(v93)
+block duplicate_path()
+  v94:u32 = const() {"value":2}
+  ret(v94)
+block full()
+  v95:u32 = const() {"value":7}
+  ret(v95)
+end
+
+fn mount_store_set_enabled(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf)
+  v1:usize = call(entry_q,entry_s) {"function":"mount_store_find_id"}
+  v2:usize = const() {"value":0}
+  v3:bool = compare.ne(v1,v2)
+  branch v3 change(entry_q,entry_s,entry_o,v1) missing()
+block change(change_q:readbuf,change_s:mutbuf,change_o:mutbuf,change_p:usize)
+  v4:usize = const() {"value":5}
+  v5:u8 = buffer.load(change_q,v4)
+  v6:usize = const() {"value":4}
+  v7:usize = int.add.wrap(change_p,v6)
+  v8:u8 = buffer.load(change_s,v7)
+  v9:bool = compare.ne(v5,v8)
+  branch v9 commit(change_q,change_s,change_o,change_p) unchanged()
+block commit(commit_q:readbuf,commit_s:mutbuf,commit_o:mutbuf,commit_p:usize)
+  v10:usize = const() {"value":4}
+  v11:usize = int.add.wrap(commit_p,v10)
+  v12:usize = const() {"value":5}
+  v13:u8 = buffer.load(commit_q,v12)
+  _ = buffer.store(commit_s,v11,v13)
+  v15:usize = const() {"value":8}
+  v16:usize = int.add.wrap(commit_p,v15)
+  v17:u64 = call(commit_s,v16) {"function":"mount_store_read_u64"}
+  v18:u64 = const() {"value":18446744073709551615}
+  v19:u64 = const() {"value":1}
+  v20:u64 = int.add.wrap(v17,v19)
+  v21:usize = const() {"value":8}
+  v22:usize = int.add.wrap(commit_p,v21)
+  v23:bool = compare.eq(v17,v18)
+  v24:u64 = select(v23,v18,v20)
+  _ = call(commit_s,v22,v24) {"function":"mount_store_write_u64"}
+  _ = call(commit_o) {"function":"mount_store_emit_unit"}
+  v27:u32 = const() {"value":0}
+  ret(v27)
+block missing()
+  v28:u32 = const() {"value":3}
+  ret(v28)
+block unchanged()
+  v29:u32 = const() {"value":5}
+  ret(v29)
+end
+
+fn mount_store_unmount(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf)
+  v1:usize = call(entry_q,entry_s) {"function":"mount_store_find_id"}
+  v2:usize = const() {"value":0}
+  v3:bool = compare.ne(v1,v2)
+  branch v3 commit(entry_q,entry_s,entry_o,v1) missing()
+block commit(commit_q:readbuf,commit_s:mutbuf,commit_o:mutbuf,commit_p:usize)
+  v4:usize = call(commit_s,commit_p) {"function":"mount_store_row_end"}
+  v5:usize = int.sub.wrap(v4,commit_p)
+  v6:usize = const() {"value":8}
+  v7:usize = call(commit_s,v6) {"function":"mount_store_read_u32"}
+  v8:usize = const() {"value":16}
+  v9:usize = int.add.wrap(v7,v8)
+  v10:usize = int.sub.wrap(v7,v5)
+  _ = call(commit_s,commit_p,commit_o) {"function":"mount_store_emit_mount"}
+  v12:usize = int.sub.wrap(v9,v4)
+  _ = buffer.move_within(commit_s,commit_p,v4,v12)
+  v14:usize = const() {"value":16}
+  v15:usize = int.add.wrap(v10,v14)
+  v16:u8 = const() {"value":0}
+  _ = buffer.fill_range(commit_s,v15,v5,v16)
+  v18:usize = const() {"value":8}
+  _ = call(commit_s,v18,v10) {"function":"mount_store_write_u32"}
+  v20:usize = const() {"value":20}
+  v21:usize = const() {"value":20}
+  v22:usize = call(commit_s,v21) {"function":"mount_store_read_u32"}
+  v23:usize = const() {"value":1}
+  v24:usize = int.sub.wrap(v22,v23)
+  _ = call(commit_s,v20,v24) {"function":"mount_store_write_u32"}
+  v26:u32 = const() {"value":0}
+  ret(v26)
+block missing()
+  v27:u32 = const() {"value":3}
+  ret(v27)
+end
+
+fn mount_store_route_probe(entry_q:readbuf,entry_s:readbuf,entry_o:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:readbuf,entry_o:mutbuf)
+  v1:usize = const() {"value":16}
+  v2:usize = const() {"value":8}
+  v3:usize = call(entry_s,v2) {"function":"mount_store_read_u32"}
+  v4:buffer = call(entry_s,v1,v3) {"function":"mount_store_slice_copy"}
+  v5:usize = const() {"value":72}
+  v6:usize = const() {"value":2}
+  v7:u8 = buffer.load(entry_q,v6)
+  v8:usize = int.cast(v7) {"mode":"wrap"}
+  v9:buffer = call(entry_q,v5,v8) {"function":"mount_store_slice_copy"}
+  v10:usize = const() {"value":136}
+  v11:usize = const() {"value":6}
+  v12:usize = call(entry_q,v11) {"function":"mount_store_read_u16"}
+  v13:buffer = call(entry_q,v10,v12) {"function":"mount_store_slice_copy"}
+  v14:readbuf = borrow.read(v4)
+  v15:readbuf = borrow.read(v9)
+  v16:readbuf = borrow.read(v13)
+  v17:u32 = call(v14,v15,v16,entry_o) {"function":"mount_route"}
+  _ = loan.end(v14)
+  _ = loan.end(v15)
+  _ = loan.end(v16)
+  _ = owner.drop(v4)
+  _ = owner.drop(v9)
+  _ = owner.drop(v13)
+  ret(v17)
+end
+
+fn mount_store_route_commit(entry_q:readbuf,entry_s:readbuf,entry_o:mutbuf) -> () effects(read,write,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:readbuf,entry_o:mutbuf)
+  v1:usize = const() {"value":4}
+  v2:usize = call(entry_o,v1) {"function":"mount_store_read_u32"}
+  v3:usize = const() {"value":16}
+  v4:usize = int.add.wrap(v2,v3)
+  v5:usize = const() {"value":8}
+  v6:usize = call(entry_o,v5) {"function":"mount_store_read_u32"}
+  v7:usize = const() {"value":12}
+  v8:usize = call(entry_o,v7) {"function":"mount_store_read_u32"}
+  v9:usize = const() {"value":16}
+  v10:usize = call(entry_o,v9) {"function":"mount_store_read_u32"}
+  v11:usize = const() {"value":16}
+  v12:usize = int.add.wrap(v10,v11)
+  v13:usize = const() {"value":20}
+  v14:usize = call(entry_o,v13) {"function":"mount_store_read_u32"}
+  v15:usize = const() {"value":24}
+  v16:usize = call(entry_o,v15) {"function":"mount_store_read_u32"}
+  v17:usize = const() {"value":136}
+  v18:usize = int.add.wrap(v16,v17)
+  v19:usize = const() {"value":28}
+  v20:usize = call(entry_o,v19) {"function":"mount_store_read_u32"}
+  v21:usize = const() {"value":32}
+  v22:u64 = call(entry_o,v21) {"function":"mount_store_read_u64"}
+  _ = call(entry_o) {"function":"mount_store_emit_unit"}
+  v24:usize = const() {"value":0}
+  v25:u8 = const() {"value":2}
+  _ = buffer.store(entry_o,v24,v25)
+  v27:usize = int.add.wrap(v6,v14)
+  v28:usize = int.add.wrap(v27,v20)
+  v29:usize = const() {"value":16}
+  v30:usize = int.add.wrap(v28,v29)
+  v31:usize = const() {"value":8}
+  _ = call(entry_o,v31,v30) {"function":"mount_store_write_u32"}
+  v33:usize = const() {"value":16}
+  v34:u8 = int.cast(v6) {"mode":"wrap"}
+  _ = buffer.store(entry_o,v33,v34)
+  v36:usize = const() {"value":17}
+  v37:u8 = int.cast(v14) {"mode":"wrap"}
+  _ = buffer.store(entry_o,v36,v37)
+  v39:usize = const() {"value":18}
+  v40:u8 = int.cast(v8) {"mode":"wrap"}
+  _ = buffer.store(entry_o,v39,v40)
+  v42:usize = const() {"value":20}
+  _ = call(entry_o,v42,v20) {"function":"mount_store_write_u16"}
+  v44:usize = const() {"value":24}
+  _ = call(entry_o,v44,v22) {"function":"mount_store_write_u64"}
+  v46:usize = const() {"value":32}
+  _ = call(entry_s,entry_o,v4,v46,v6) {"function":"mount_store_copy"}
+  v48:usize = const() {"value":32}
+  v49:usize = int.add.wrap(v6,v48)
+  _ = call(entry_s,entry_o,v12,v49,v14) {"function":"mount_store_copy"}
+  v51:usize = int.add.wrap(v6,v14)
+  v52:usize = const() {"value":32}
+  v53:usize = int.add.wrap(v51,v52)
+  _ = call(entry_q,entry_o,v18,v53,v20) {"function":"mount_store_copy"}
+  ret()
+end
+
+fn mount_store_route(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf)
+  v1:u32 = call(entry_q,entry_s,entry_o) {"function":"mount_store_route_probe"}
+  v2:u32 = const() {"value":0}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 commit(entry_q,entry_s,entry_o) error(v1)
+block commit(commit_q:readbuf,commit_s:mutbuf,commit_o:mutbuf)
+  _ = call(commit_q,commit_s,commit_o) {"function":"mount_store_route_commit"}
+  v5:u32 = const() {"value":0}
+  ret(v5)
+block error(error_v:u32)
+  v6:u32 = const() {"value":1}
+  v7:bool = compare.eq(error_v,v6)
+  v8:u32 = const() {"value":4}
+  v9:u32 = const() {"value":6}
+  v10:u32 = select(v7,v8,v9)
+  ret(v10)
+end
+
+fn mount_store_transition(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf)
+  v1:usize = buffer.len(entry_o)
+  v2:usize = const() {"value":1280}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 request(entry_q,entry_s,entry_o) bad()
+block request(request_q:readbuf,request_s:mutbuf,request_o:mutbuf)
+  v4:u32 = call(request_q) {"function":"mount_store_request_valid"}
+  v5:u32 = const() {"value":0}
+  v6:bool = compare.eq(v4,v5)
+  branch v6 state(request_q,request_s,request_o) result(v4)
+block state(state_q:readbuf,state_s:mutbuf,state_o:mutbuf)
+  v7:u32 = call(state_s) {"function":"mount_store_validate"}
+  v8:u32 = const() {"value":0}
+  v9:bool = compare.eq(v7,v8)
+  branch v9 op1(state_q,state_s,state_o) result(v7)
+block op1(op1_q:readbuf,op1_s:mutbuf,op1_o:mutbuf)
+  v10:usize = const() {"value":0}
+  v11:u8 = buffer.load(op1_q,v10)
+  v12:u8 = const() {"value":1}
+  v13:bool = compare.eq(v11,v12)
+  branch v13 run1(op1_q,op1_s,op1_o) op2(op1_q,op1_s,op1_o)
+block run1(run1_q:readbuf,run1_s:mutbuf,run1_o:mutbuf)
+  v14:u32 = call(run1_q,run1_s,run1_o) {"function":"mount_store_mount"}
+  ret(v14)
+block op2(op2_q:readbuf,op2_s:mutbuf,op2_o:mutbuf)
+  v15:usize = const() {"value":0}
+  v16:u8 = buffer.load(op2_q,v15)
+  v17:u8 = const() {"value":2}
+  v18:bool = compare.eq(v16,v17)
+  branch v18 run2(op2_q,op2_s,op2_o) op3(op2_q,op2_s,op2_o)
+block run2(run2_q:readbuf,run2_s:mutbuf,run2_o:mutbuf)
+  v19:u32 = call(run2_q,run2_s,run2_o) {"function":"mount_store_set_enabled"}
+  ret(v19)
+block op3(op3_q:readbuf,op3_s:mutbuf,op3_o:mutbuf)
+  v20:usize = const() {"value":0}
+  v21:u8 = buffer.load(op3_q,v20)
+  v22:u8 = const() {"value":3}
+  v23:bool = compare.eq(v21,v22)
+  branch v23 run3(op3_q,op3_s,op3_o) op4(op3_q,op3_s,op3_o)
+block run3(run3_q:readbuf,run3_s:mutbuf,run3_o:mutbuf)
+  v24:u32 = call(run3_q,run3_s,run3_o) {"function":"mount_store_unmount"}
+  ret(v24)
+block op4(op4_q:readbuf,op4_s:mutbuf,op4_o:mutbuf)
+  v25:u32 = call(op4_q,op4_s,op4_o) {"function":"mount_store_route"}
+  ret(v25)
+block result(result_v:u32)
+  ret(result_v)
+block bad()
+  v26:u32 = const() {"value":6}
+  ret(v26)
+end
