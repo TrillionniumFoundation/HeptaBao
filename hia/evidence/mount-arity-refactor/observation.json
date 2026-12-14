@@ -1,0 +1,127 @@
+{
+  "after_sha256": "237176daec7d1491b0e41193a267b48f2703394770fdb73749f406535de2340a",
+  "application_baseline": "3c608b417730a3d250c26d6868fb83a97902d623",
+  "before_sha256": "3df73c2a1b5184fa4a7868342735db8124e2692f04e1271f2950701d35258681",
+  "canonical_change": "Extract original read-only scalar row validation; recompute validated immutable metadata; retain exact public signature and business predicates.",
+  "canonical_source_selfhost_compile_claimed": false,
+  "compiler": {
+    "cold_report_sha256": "cd0521004b829114f84072d08e958de48c1ee05680ec2f4194a3582a1e205b66",
+    "compiler_sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+    "nested_checks": 5149,
+    "nested_report_sha256": "ce22ae26833f540eb36733b72ec140b289c7ec7ba29c20b9b06960edbd9e0013",
+    "new_fresh_cold_replay_claimed": false,
+    "qualification_mode": "reused-complete-cold",
+    "source_files": 1138
+  },
+  "complete_service_graph": {
+    "after": {
+      "blocks": 1568,
+      "core_sha256": "c9d15091fac0ff90a9596252a1049d2aad442bc1fe7d165d63e6e82f3f66baf3",
+      "functions": 322,
+      "operations": 10366
+    },
+    "before": {
+      "blocks": 1565,
+      "core_sha256": "d2554f878e7985831a16a4dc0a26955aa8335b46c476a6814b4e75cafd4a5726",
+      "functions": 321,
+      "operations": 10339
+    }
+  },
+  "evidence_compressed_sha256": "395e5dae01b61508f9ba5168e374f684a723daaea1d453c649f685280d64d34f",
+  "evidence_uncompressed_sha256": "0b5e2952d3d926a410fd64677cc5a5d9eb32f07927312dab880178925ac0ce3c",
+  "full_service_selfhost_claimed": false,
+  "native_compile": {
+    "after_diagnostic": 25,
+    "after_remaining_preexisting_implicit_calls": 6,
+    "before_diagnostic": 15,
+    "elf_bytes": 58657,
+    "elf_sha256": "211fd4ec52ce8fea714809e477ce39d971e59a3030345fb548eacd2375b5aa48",
+    "explicit_reborrow_control_compiled": true
+  },
+  "new_packed_state_or_buffer": false,
+  "parameters": {
+    "complete_service_graph_maximum_after": {
+      "block": 15,
+      "edge": 15,
+      "function": 15,
+      "operation": 15,
+      "output": 1
+    },
+    "mount_route_and_helper_maximum": 13,
+    "original_wide_blocks": 7
+  },
+  "production_entrypoint_added": false,
+  "regressions_per_version": {
+    "core_calls": 13,
+    "errors": 0,
+    "failures": 0,
+    "native_calls": 8966,
+    "ordered_full_input_output_sha256": "15065d7f27965e7ce3799783e9dbe40a3cdfe226634b3993bfe0558963d34f0c",
+    "skips": 0,
+    "tests": 42
+  },
+  "retained_initial_failure": "Raw concatenation had blank separator lines rejected with diagnostic45; corrected only by verified canonical rendering. Both attempts retained.",
+  "schema": "heptabao.mount-arity.observation.v1",
+  "standalone_control": {
+    "additional_framer_core_and_elf_calls": 5,
+    "all_pass": true,
+    "combined_frame_limit": 1048576,
+    "core_mount_calls": 3,
+    "core_steps_per_call": 1000000,
+    "fixture_elf_calls": 3548,
+    "maximum_observed_combined_frame_bytes": 631948,
+    "original_rust_regression_tests": 3,
+    "seconds_per_execution": 5,
+    "tests": 18
+  },
+  "toolchain_commit": "29ce89eda8ecfaf914f458db23f361bee2314cf7",
+  "toolchain_pin_limit_or_budget_changed": false,
+  "unchanged_original_callsites": [
+    {
+      "block": "entry",
+      "function": "mount_store_validate_table",
+      "op_index": 24,
+      "operation": {
+        "args": [
+          "v21",
+          "v22",
+          "v23",
+          "v24"
+        ],
+        "attrs": {
+          "function": "mount_route"
+        },
+        "op": "call",
+        "out": [
+          {
+            "name": "v25",
+            "type": "u32"
+          }
+        ]
+      }
+    },
+    {
+      "block": "entry",
+      "function": "mount_store_route_probe",
+      "op_index": 16,
+      "operation": {
+        "args": [
+          "v14",
+          "v15",
+          "v16",
+          "entry_o"
+        ],
+        "attrs": {
+          "function": "mount_route"
+        },
+        "op": "call",
+        "out": [
+          {
+            "name": "v17",
+            "type": "u32"
+          }
+        ]
+      }
+    }
+  ]
+}

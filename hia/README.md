@@ -1220,3 +1220,21 @@ not sample clocks or implement admit, locks, sleep or HTTP publication.
 The [complete 3c608b4 GitHub run](evidence/ci-3c608b4/observation.json) records
 838 tests and 425,766 native calls with zero failures/errors/skips. This is an
 exact historical source binding, not evidence for later integration changes.
+
+## Mount route arity and full native qualification
+
+The mount router now extracts its original ordered row validation into a
+read-only scalar helper. The complete ServiceCore graph verifies within the
+unchanged 16-argument domain; no public signature, state layout, original
+callsite or compiler limit changed. The retained
+[mount evidence](evidence/mount-arity-refactor/README.md) records before/after
+native, original Rust, Core and independent ELF-control observations.
+Function/instruction limits and typed module linking remain separate work.
+
+The recorded predecessor
+[25451a4](https://github.com/TrillionniumFoundation/HeptaBao/commit/25451a4a50eededeb6b0951384dadb5dbf7422f1)
+passed [GitHub run 49308568089](https://github.com/TrillionniumFoundation/HeptaBao/actions/runs/49308568089):
+881 tests, 435,063 native calls and a fresh-source compiler replay with all
+5,149 checks passing. [Its receipt](evidence/ci-25451a4/observation.json)
+binds that exact commit/tree, full downloaded artifact and report hashes.
+Those historical results do not qualify a later source tree.

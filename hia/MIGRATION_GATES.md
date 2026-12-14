@@ -156,3 +156,21 @@ The production admit loop still owns multiple real clock samples, TLS deadline
 scope, Service/HA locks and expiry checks, real observations, sleep after lock
 release, authenticated forwarding, audit and response publication. Arithmetic
 on supplied timestamps does not substitute for those effects.
+
+## Complete-ServiceCore compilation blockers
+
+The original mount router carried up to 23 values across seven blocks.
+The source-preserving extraction now reduces the route/helper to at most
+13 block/edge parameters. All 14 source modules verify together, with every
+function/block/edge/operation arity at most 15. The
+[reconstruction and execution evidence](evidence/mount-arity-refactor/README.md)
+retains both original callsites, every public signature, the original validation
+order and the complete original source identity. CI also rejects a changed
+validation predicate even if its candidate source hash is updated.
+
+This closes the mount block-width obstacle within the existing 16-argument
+domain. The complete graph still contains 322 functions and 10,366 operations.
+The current selfhost module limits of 128 functions and 8,192 instructions
+remain unchanged. Natural typed object production/linking, explicit read
+reborrows at existing mutable-to-read-only calls, and execution of full handle
+through the resulting standalone artifact remain required observations.

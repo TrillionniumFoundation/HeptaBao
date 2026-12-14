@@ -1,0 +1,184 @@
+{
+  "allocator_c_source_sha256": "f24a335ff3b41cc91c52c9fb860b34fae9718db239b623bc62ba1c8bd1753ec5",
+  "artifact_id": 16764274538,
+  "bootstrap": {
+    "bootstrap_inputs": [
+      "CPython executable and standard library",
+      "GNU ld",
+      "libc",
+      "kernel",
+      "hardware"
+    ],
+    "cold_checks": {
+      "export_manifest_matches_qualification": true,
+      "isolated_python_without_site": true,
+      "nested_full_qualification_pass": true,
+      "nested_process_exit_zero": true,
+      "no_ancestor_git_identity": true,
+      "no_bytecode_cache_created": true,
+      "no_inherited_home_or_python_cache": true,
+      "no_inherited_seed_or_successor_images": true,
+      "origin_hashes_preserved": true,
+      "owned_process_tree_cleanup_confirmed": true,
+      "source_export_hashes_preserved": true
+    },
+    "cold_report": "/home/runner/work/_temp/heptabao-hia-reports/bootstrap/cold.json",
+    "cold_report_origin": "/home/runner/work/_temp/heptabao-hia-reports/bootstrap/cold.json",
+    "cold_report_sha256": "ce321bee6f09bac5f41cf7d94e95aa7668dc35d1e84031201dd99a8c59761cd0",
+    "compiler": "/home/runner/work/_temp/heptabao-hia-reports/bootstrap/compiler.bin",
+    "compiler_origin": "/home/runner/work/_temp/heptabao-hia-reports/bootstrap/cold.cold/qualification.evidence/B3.image.bin",
+    "compiler_sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+    "environment": {
+      "HEPTABAO_HIA_COLD_REPORT": "/home/runner/work/_temp/heptabao-hia-reports/bootstrap/cold.json",
+      "HEPTABAO_HIA_COMPILER": "/home/runner/work/_temp/heptabao-hia-reports/bootstrap/compiler.bin"
+    },
+    "fallback_used": false,
+    "generation_sha256": [
+      "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+      "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+      "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9"
+    ],
+    "modified_generation_sha256": [
+      "3eefe26bcc78bcbf653aa78771aa35a5820207ae13d433d885f1b67ee48374ae",
+      "1c41d50b27904eb38abc53ec7b7ebd1c67f38958dc8088a2a7dedc544e2dc689",
+      "1c41d50b27904eb38abc53ec7b7ebd1c67f38958dc8088a2a7dedc544e2dc689"
+    ],
+    "nested_checks_passed": 5149,
+    "nested_checks_total": 5149,
+    "nested_report": "/home/runner/work/_temp/heptabao-hia-reports/bootstrap/nested-qualification.json",
+    "nested_report_declared_origin": "/home/runner/work/_temp/heptabao-hia-reports/bootstrap/cold.cold/qualification.json",
+    "nested_report_origin": "/home/runner/work/_temp/heptabao-hia-reports/bootstrap/cold.cold/qualification.json",
+    "nested_report_sha256": "1e3c9b968a5a16a9dc2676d0b4c8fae4e2dfab39573e12efccc40f466f05e407",
+    "preexisting_image_used": false,
+    "profile": "selfhost-core-linux-x86_64-v93-owned-buffer-exec",
+    "qualification_mode": "fresh-source-cold",
+    "qualified_image_is_hosted_seed": false,
+    "schema": "heptabao.hia.cli-bootstrap.v1",
+    "source_files": 1138,
+    "status": "PINNED_COLD_COMPILER_QUALIFIED",
+    "toolchain": "/home/runner/work/_temp/heptabao-hia-toolchain",
+    "toolchain_commit": "29ce89eda8ecfaf914f458db23f361bee2314cf7"
+  },
+  "cold_keys": [
+    "checks",
+    "cleanup_wall_limit_seconds",
+    "generation_sha256",
+    "isolation",
+    "modified_generation_sha256",
+    "nested_report",
+    "nested_report_sha256",
+    "process_owner",
+    "profile",
+    "qualification_wall_limit_seconds",
+    "returncode",
+    "schema",
+    "seed_sha256",
+    "source_manifest",
+    "status",
+    "wall_elapsed_ns"
+  ],
+  "cold_summary": {
+    "cleanup_wall_limit_seconds": 3,
+    "nested_report": "/home/runner/work/_temp/heptabao-hia-reports/bootstrap/cold.cold/qualification.json",
+    "nested_report_sha256": "1e3c9b968a5a16a9dc2676d0b4c8fae4e2dfab39573e12efccc40f466f05e407",
+    "profile": "selfhost-core-linux-x86_64-v93-owned-buffer-exec",
+    "qualification_wall_limit_seconds": 180,
+    "returncode": 0,
+    "schema": "hepta.hia.selfhost-cold-replay.v1",
+    "seed_sha256": "901a26a3ca1c2e94e3d89c95d158605e416bdb8ea33a05a23db4b085e0a2132c",
+    "status": "COLD_SELFHOST_REPLAY_PASS",
+    "wall_elapsed_ns": 109285541859
+  },
+  "complete_suite": true,
+  "errors": 0,
+  "failures": 0,
+  "inventory": {
+    "bounded_native_owned_regions": 1,
+    "native_hia_function_definitions": 832,
+    "native_hia_source_files": 50,
+    "production_entrypoint_migrated": false,
+    "registered_native_kernels": 40,
+    "rewrite_complete": false,
+    "whole_crates_replaced": 0
+  },
+  "job_id": 151719613679,
+  "native_calls": 435063,
+  "recovery_executable": {
+    "bytes": 92968,
+    "dynamic_loader": false,
+    "elf_type": "ET_EXEC",
+    "entry": 4194480,
+    "interpreter": null,
+    "libc": false,
+    "machine": "EM_X86_64",
+    "program_headers": [
+      "PT_LOAD_RX",
+      "PT_GNU_STACK_RW"
+    ],
+    "sha256": "b8304da11c723c4449127fa4738e8d5c9ee33711f0c420d5f9cc1d2d69fd427f"
+  },
+  "reports": {
+    "bootstrap/bootstrap.json": {
+      "bytes": 2883,
+      "sha256": "1659bd794409fa62ecad9843f42c3cdb13809c011a89831461712161edc29c99"
+    },
+    "bootstrap/cold.json": {
+      "bytes": 134505,
+      "sha256": "ce321bee6f09bac5f41cf7d94e95aa7668dc35d1e84031201dd99a8c59761cd0"
+    },
+    "cli/build.json": {
+      "bytes": 5756,
+      "sha256": "db7305ad35bc6b4ecdb28e22c290d5534e7656c1525eaf27869ecdb883af8446"
+    },
+    "inventory.json": {
+      "bytes": 52393,
+      "sha256": "ce960301eb2e16c9830e3b503f1d94b3d23b15d3d2bec713498bb78d202057c4"
+    },
+    "json-cli-lastwins/build.json": {
+      "bytes": 7781,
+      "sha256": "b87afe1debac783e94ea01140f8d043768ce9aa5bf603a92b8a8d49e59e7db0b"
+    },
+    "json-cli/build.json": {
+      "bytes": 6060,
+      "sha256": "d213b439a957ad21182655404d91f596683f10b9ac1a6425217d7cfc842a2ff9"
+    },
+    "native/build.json": {
+      "bytes": 379385,
+      "sha256": "c77be38df1a57d88ebc4081cc6357aed6b189514ffc26f1c681a0a2fe3612723"
+    },
+    "qualification.json": {
+      "bytes": 622497,
+      "sha256": "a3e76e2e490b14dee18a806fa9e41346bceb19bf3c8a99ea237e286a50d1072c"
+    },
+    "recovery-cli/build.json": {
+      "bytes": 69454,
+      "sha256": "74e201edf5765581a8601fa06efa7cb5ff6c67867d49ba2d3c62c868025687a8"
+    }
+  },
+  "result": "PASS",
+  "run_id": 49308568089,
+  "skipped": 0,
+  "source_commit": "25451a4a50eededeb6b0951384dadb5dbf7422f1",
+  "source_dirty": false,
+  "source_tree": "59f795f5396aa0ad5a76a018a873df0cf4ed10fc",
+  "source_unchanged_during_run": true,
+  "standalone_profiles": [
+    "domain-lifecycle-time",
+    "raw-json-lastwins",
+    "raw-json-reject",
+    "service-core-recovery"
+  ],
+  "tests_run": 881,
+  "zip_bytes": 99765830,
+  "zip_sha256": "7e50df7c20e44ba28b9eb925749dde172903f9dc2af450ddc6df963f14f239bf",
+  "compiler_mode": "fresh-source-cold",
+  "compiler_checks": 5149,
+  "compiler_sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+  "cold_elapsed_seconds": 109.285541859,
+  "workflow_trust": {
+    "run_id": 49308568233,
+    "exact_head_job_id": 151719626768,
+    "prospective_merge_job_id": 151719627054,
+    "both_conclusions": "success"
+  }
+}
