@@ -1,0 +1,487 @@
+hia-asm.v1 hepta.hia.program.v8 heptabao_retention
+
+fn retention_policy_validate(policy:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(policy:readbuf)
+  length:usize = buffer.len(policy)
+  expected:usize = const() {"value":32}
+  fits:bool = compare.eq(length,expected)
+  branch fits fields(policy) invalid_wire()
+block fields(f_policy:readbuf)
+  offset0:usize = const() {"value":0}
+  offset8:usize = const() {"value":8}
+  offset16:usize = const() {"value":16}
+  offset24:usize = const() {"value":24}
+  versions:u64 = call(f_policy,offset0) {"function":"retention_read_request_u64"}
+  events:u64 = call(f_policy,offset8) {"function":"retention_read_request_u64"}
+  backup:u64 = call(f_policy,offset16) {"function":"retention_read_request_u64"}
+  drill:u64 = call(f_policy,offset24) {"function":"retention_read_request_u64"}
+  zero:u64 = const() {"value":0}
+  versions_valid:bool = compare.ne(versions,zero)
+  events_valid:bool = compare.ne(events,zero)
+  backup_valid:bool = compare.ne(backup,zero)
+  drill_valid:bool = compare.ne(drill,zero)
+  ordering_valid:bool = compare.ge(drill,backup)
+  counts_valid:bool = bool.and(versions_valid,events_valid)
+  intervals_valid:bool = bool.and(backup_valid,drill_valid)
+  nonzero:bool = bool.and(counts_valid,intervals_valid)
+  valid:bool = bool.and(nonzero,ordering_valid)
+  success:u32 = const() {"value":0}
+  invalid_policy:u32 = const() {"value":1}
+  result:u32 = select(valid,success,invalid_policy)
+  ret(result)
+block invalid_wire()
+  wire_code:u32 = const() {"value":5}
+  ret(wire_code)
+end
+
+fn retention_versions_to_prune(maximum:usize,current:usize) -> (usize) effects() entry(entry)
+block entry(maximum:usize,current:usize)
+  enough:bool = compare.ge(current,maximum)
+  difference:usize = int.sub.wrap(current,maximum)
+  zero:usize = const() {"value":0}
+  result:usize = select(enough,difference,zero)
+  ret(result)
+end
+
+fn retention_policy_prune(policy:readbuf,current:usize,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(policy:readbuf,current:usize,output:mutbuf)
+  policy_length:usize = buffer.len(policy)
+  output_length:usize = buffer.len(output)
+  policy_size:usize = const() {"value":32}
+  output_size:usize = const() {"value":8}
+  policy_fits:bool = compare.eq(policy_length,policy_size)
+  output_fits:bool = compare.eq(output_length,output_size)
+  fits:bool = bool.and(policy_fits,output_fits)
+  branch fits calculate(policy,current,output) invalid_wire()
+block calculate(c_policy:readbuf,c_current:usize,c_output:mutbuf)
+  offset:usize = const() {"value":0}
+  maximum_word:u64 = call(c_policy,offset) {"function":"retention_read_request_u64"}
+  maximum:usize = int.cast(maximum_word) {"mode":"wrap"}
+  pruned:usize = call(maximum,c_current) {"function":"retention_versions_to_prune"}
+  result_word:u64 = int.cast(pruned) {"mode":"wrap"}
+  _ = call(c_output,offset,result_word) {"function":"retention_write_record_u64"}
+  success:u32 = const() {"value":0}
+  ret(success)
+block invalid_wire()
+  wire_code:u32 = const() {"value":5}
+  ret(wire_code)
+end
+
+fn retention_transition(request:readbuf,record:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(request:readbuf,record:mutbuf)
+  request_length:usize = buffer.len(request)
+  record_length:usize = buffer.len(record)
+  request_size:usize = const() {"value":64}
+  record_size:usize = const() {"value":80}
+  request_fits:bool = compare.eq(request_length,request_size)
+  record_fits:bool = compare.eq(record_length,record_size)
+  lengths_fit:bool = bool.and(request_fits,record_fits)
+  branch lengths_fit request_wire(request,record) invalid_wire()
+block request_wire(q_request:readbuf,q_record:mutbuf)
+  q_zero:usize = const() {"value":0}
+  q_tail:usize = const() {"value":24}
+  q_header:u64 = call(q_request,q_zero) {"function":"retention_read_request_u64"}
+  q_tail_word:u64 = call(q_request,q_tail) {"function":"retention_read_request_u64"}
+  q_shift:u64 = const() {"value":8}
+  q_reserved:u64 = int.shr.checked(q_header,q_shift)
+  q_all_reserved:u64 = bit.or(q_reserved,q_tail_word)
+  q_zero_word:u64 = const() {"value":0}
+  q_reserved_valid:bool = compare.eq(q_all_reserved,q_zero_word)
+  q_operation:u8 = buffer.load(q_request,q_zero)
+  q_min:u8 = const() {"value":1}
+  q_max:u8 = const() {"value":4}
+  q_lower:bool = compare.ge(q_operation,q_min)
+  q_upper:bool = compare.le(q_operation,q_max)
+  q_operation_valid:bool = bool.and(q_lower,q_upper)
+  q_valid:bool = bool.and(q_reserved_valid,q_operation_valid)
+  branch q_valid record_wire(q_request,q_record) invalid_wire()
+block record_wire(r_request:readbuf,r_record:mutbuf)
+  r_zero:usize = const() {"value":0}
+  r_one:usize = const() {"value":1}
+  r_two:usize = const() {"value":2}
+  r_three:usize = const() {"value":3}
+  r_header:u64 = call(r_record,r_zero) {"function":"retention_read_record_u64"}
+  r_shift:u64 = const() {"value":32}
+  r_reserved:u64 = int.shr.checked(r_header,r_shift)
+  r_zero_word:u64 = const() {"value":0}
+  r_reserved_valid:bool = compare.eq(r_reserved,r_zero_word)
+  r_state:u8 = buffer.load(r_record,r_zero)
+  r_progress:u8 = buffer.load(r_record,r_one)
+  r_started:u8 = buffer.load(r_record,r_two)
+  r_receipt:u8 = buffer.load(r_record,r_three)
+  r_state_max:u8 = const() {"value":4}
+  r_bool_max:u8 = const() {"value":1}
+  r_state_valid:bool = compare.le(r_state,r_state_max)
+  r_progress_valid:bool = compare.le(r_progress,r_bool_max)
+  r_started_valid:bool = compare.le(r_started,r_bool_max)
+  r_receipt_valid:bool = compare.le(r_receipt,r_bool_max)
+  r_valid1:bool = bool.and(r_reserved_valid,r_state_valid)
+  r_valid2:bool = bool.and(r_progress_valid,r_started_valid)
+  r_valid3:bool = bool.and(r_valid1,r_valid2)
+  r_valid4:bool = bool.and(r_valid3,r_receipt_valid)
+  branch r_valid4 optional_fields(r_request,r_record) invalid_wire()
+block optional_fields(o_request:readbuf,o_record:mutbuf)
+  o_one:usize = const() {"value":1}
+  o_two:usize = const() {"value":2}
+  o_offset16:usize = const() {"value":16}
+  o_offset24:usize = const() {"value":24}
+  o_progress:u8 = buffer.load(o_record,o_one)
+  o_started:u8 = buffer.load(o_record,o_two)
+  o_progress_value:u64 = call(o_record,o_offset16) {"function":"retention_read_record_u64"}
+  o_started_value:u64 = call(o_record,o_offset24) {"function":"retention_read_record_u64"}
+  o_true:u8 = const() {"value":1}
+  o_zero:u64 = const() {"value":0}
+  o_has_progress:bool = compare.eq(o_progress,o_true)
+  o_has_started:bool = compare.eq(o_started,o_true)
+  o_progress_empty:bool = compare.eq(o_progress_value,o_zero)
+  o_started_empty:bool = compare.eq(o_started_value,o_zero)
+  o_progress_valid:bool = bool.or(o_has_progress,o_progress_empty)
+  o_started_valid:bool = bool.or(o_has_started,o_started_empty)
+  o_valid:bool = bool.and(o_progress_valid,o_started_valid)
+  branch o_valid receipt_wire(o_request,o_record) invalid_wire()
+block receipt_wire(c_request:readbuf,c_record:mutbuf)
+  c_three:usize = const() {"value":3}
+  c_flag:u8 = buffer.load(c_record,c_three)
+  c_true:u8 = const() {"value":1}
+  c_present:bool = compare.eq(c_flag,c_true)
+  branch c_present dispatch(c_request,c_record) receipt_absent(c_request,c_record)
+block receipt_absent(a_request:readbuf,a_record:mutbuf)
+  a_start:usize = const() {"value":32}
+  a_end:usize = const() {"value":80}
+  a_zero:u8 = const() {"value":0}
+  jump scan_absent(a_request,a_record,a_start,a_end,a_zero)
+block scan_absent(s_request:readbuf,s_record:mutbuf,s_index:usize,s_end:usize,s_accumulator:u8)
+  s_more:bool = compare.lt(s_index,s_end)
+  branch s_more absent_byte(s_request,s_record,s_index,s_end,s_accumulator) absent_result(s_request,s_record,s_accumulator)
+block absent_byte(b_request:readbuf,b_record:mutbuf,b_index:usize,b_end:usize,b_accumulator:u8)
+  b_byte:u8 = buffer.load(b_record,b_index)
+  b_next_accumulator:u8 = bit.or(b_accumulator,b_byte)
+  b_one:usize = const() {"value":1}
+  b_next_index:usize = int.add.wrap(b_index,b_one)
+  jump scan_absent(b_request,b_record,b_next_index,b_end,b_next_accumulator)
+block absent_result(e_request:readbuf,e_record:mutbuf,e_accumulator:u8)
+  e_zero:u8 = const() {"value":0}
+  e_valid:bool = compare.eq(e_accumulator,e_zero)
+  branch e_valid dispatch(e_request,e_record) invalid_wire()
+block dispatch(d_request:readbuf,d_record:mutbuf)
+  d_zero:usize = const() {"value":0}
+  d_operation:u8 = buffer.load(d_request,d_zero)
+  d_begin:u8 = const() {"value":1}
+  d_is_begin:bool = compare.eq(d_operation,d_begin)
+  branch d_is_begin begin(d_request,d_record) choose_seal(d_request,d_record,d_operation)
+block choose_seal(k_request:readbuf,k_record:mutbuf,k_operation:u8)
+  k_seal:u8 = const() {"value":2}
+  k_is_seal:bool = compare.eq(k_operation,k_seal)
+  branch k_is_seal seal(k_request,k_record) choose_verify(k_request,k_record,k_operation)
+block choose_verify(v_request:readbuf,v_record:mutbuf,v_operation:u8)
+  v_verify:u8 = const() {"value":3}
+  v_is_verify:bool = compare.eq(v_operation,v_verify)
+  branch v_is_verify verify(v_request,v_record) fail(v_record)
+block begin(i_request:readbuf,i_record:mutbuf)
+  i_result:u32 = call(i_request,i_record) {"function":"retention_begin"}
+  ret(i_result)
+block seal(l_request:readbuf,l_record:mutbuf)
+  l_result:u32 = call(l_request,l_record) {"function":"retention_seal"}
+  ret(l_result)
+block verify(w_request:readbuf,w_record:mutbuf)
+  w_result:u32 = call(w_request,w_record) {"function":"retention_verify"}
+  ret(w_result)
+block fail(f_record:mutbuf)
+  f_result:u32 = call(f_record) {"function":"retention_fail"}
+  ret(f_result)
+block invalid_wire()
+  wire_code:u32 = const() {"value":5}
+  ret(wire_code)
+end
+
+fn retention_begin(request:readbuf,record:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(request:readbuf,record:mutbuf)
+  zero:usize = const() {"value":0}
+  state:u8 = buffer.load(record,zero)
+  idle:u8 = const() {"value":0}
+  verified:u8 = const() {"value":3}
+  failed:u8 = const() {"value":4}
+  is_idle:bool = compare.eq(state,idle)
+  is_verified:bool = compare.eq(state,verified)
+  is_failed:bool = compare.eq(state,failed)
+  allowed1:bool = bool.or(is_idle,is_verified)
+  allowed:bool = bool.or(allowed1,is_failed)
+  branch allowed commit(request,record) invalid_transition()
+block commit(c_request:readbuf,c_record:mutbuf)
+  source_offset:usize = const() {"value":8}
+  now_offset:usize = const() {"value":16}
+  source_generation:u64 = call(c_request,source_offset) {"function":"retention_read_request_u64"}
+  now:u64 = call(c_request,now_offset) {"function":"retention_read_request_u64"}
+  zero_offset:usize = const() {"value":0}
+  progress_flag_offset:usize = const() {"value":1}
+  started_flag_offset:usize = const() {"value":2}
+  receipt_flag_offset:usize = const() {"value":3}
+  progress_offset:usize = const() {"value":16}
+  started_offset:usize = const() {"value":24}
+  snapshotting:u8 = const() {"value":1}
+  present:u8 = const() {"value":1}
+  absent:u8 = const() {"value":0}
+  _ = buffer.store(c_record,zero_offset,snapshotting)
+  _ = buffer.store(c_record,progress_flag_offset,present)
+  _ = buffer.store(c_record,started_flag_offset,present)
+  _ = buffer.store(c_record,receipt_flag_offset,absent)
+  _ = call(c_record,progress_offset,source_generation) {"function":"retention_write_record_u64"}
+  _ = call(c_record,started_offset,now) {"function":"retention_write_record_u64"}
+  _ = call(c_record) {"function":"retention_clear_receipt"}
+  success:u32 = const() {"value":0}
+  ret(success)
+block invalid_transition()
+  transition_code:u32 = const() {"value":2}
+  ret(transition_code)
+end
+
+fn retention_seal(request:readbuf,record:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(request:readbuf,record:mutbuf)
+  zero:usize = const() {"value":0}
+  state:u8 = buffer.load(record,zero)
+  snapshotting:u8 = const() {"value":1}
+  allowed:bool = compare.eq(state,snapshotting)
+  branch allowed digest_check(request,record) invalid_transition()
+block digest_check(d_request:readbuf,d_record:mutbuf)
+  nonzero:bool = call(d_request) {"function":"retention_digest_nonzero"}
+  branch nonzero option_check(d_request,d_record) invalid_digest()
+block option_check(o_request:readbuf,o_record:mutbuf)
+  progress_offset:usize = const() {"value":1}
+  started_offset:usize = const() {"value":2}
+  progress:u8 = buffer.load(o_record,progress_offset)
+  started:u8 = buffer.load(o_record,started_offset)
+  present:u8 = const() {"value":1}
+  has_progress:bool = compare.eq(progress,present)
+  has_started:bool = compare.eq(started,present)
+  options_present:bool = bool.and(has_progress,has_started)
+  branch options_present commit(o_request,o_record) invalid_transition()
+block commit(c_request:readbuf,c_record:mutbuf)
+  progress_value_offset:usize = const() {"value":16}
+  started_value_offset:usize = const() {"value":24}
+  generation_offset:usize = const() {"value":8}
+  receipt_source_offset:usize = const() {"value":32}
+  receipt_started_offset:usize = const() {"value":40}
+  receipt_digest_offset:usize = const() {"value":48}
+  request_digest_offset:usize = const() {"value":32}
+  digest_size:usize = const() {"value":32}
+  source_generation:u64 = call(c_record,progress_value_offset) {"function":"retention_read_record_u64"}
+  started_at:u64 = call(c_record,started_value_offset) {"function":"retention_read_record_u64"}
+  generation:u64 = call(c_record,generation_offset) {"function":"retention_read_record_u64"}
+  next_generation:u64 = call(generation) {"function":"retention_saturating_increment"}
+  _ = call(c_record,receipt_source_offset,source_generation) {"function":"retention_write_record_u64"}
+  _ = call(c_record,receipt_started_offset,started_at) {"function":"retention_write_record_u64"}
+  _ = buffer.copy_range(c_record,c_request,receipt_digest_offset,request_digest_offset,digest_size)
+  _ = call(c_record,generation_offset,next_generation) {"function":"retention_write_record_u64"}
+  receipt_flag_offset:usize = const() {"value":3}
+  receipt_present:u8 = const() {"value":1}
+  _ = buffer.store(c_record,receipt_flag_offset,receipt_present)
+  sealed:u8 = const() {"value":2}
+  success:u32 = const() {"value":0}
+  result:u32 = call(c_record,sealed,success) {"function":"retention_set_state"}
+  ret(result)
+block invalid_transition()
+  transition_code:u32 = const() {"value":2}
+  ret(transition_code)
+block invalid_digest()
+  digest_code:u32 = const() {"value":3}
+  ret(digest_code)
+end
+
+fn retention_verify(request:readbuf,record:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(request:readbuf,record:mutbuf)
+  zero:usize = const() {"value":0}
+  state:u8 = buffer.load(record,zero)
+  sealed:u8 = const() {"value":2}
+  allowed:bool = compare.eq(state,sealed)
+  branch allowed receipt_check(request,record) invalid_transition()
+block receipt_check(r_request:readbuf,r_record:mutbuf)
+  receipt_offset:usize = const() {"value":3}
+  receipt_flag:u8 = buffer.load(r_record,receipt_offset)
+  present:u8 = const() {"value":1}
+  has_receipt:bool = compare.eq(receipt_flag,present)
+  branch has_receipt compare_digest(r_request,r_record) invalid_transition()
+block compare_digest(c_request:readbuf,c_record:mutbuf)
+  equal:bool = call(c_request,c_record) {"function":"retention_digest_equal"}
+  verified:u8 = const() {"value":3}
+  failed:u8 = const() {"value":4}
+  next_state:u8 = select(equal,verified,failed)
+  success:u32 = const() {"value":0}
+  mismatch:u32 = const() {"value":4}
+  status:u32 = select(equal,success,mismatch)
+  result:u32 = call(c_record,next_state,status) {"function":"retention_set_state"}
+  ret(result)
+block invalid_transition()
+  transition_code:u32 = const() {"value":2}
+  ret(transition_code)
+end
+
+fn retention_fail(record:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(record:mutbuf)
+  zero:usize = const() {"value":0}
+  state:u8 = buffer.load(record,zero)
+  snapshotting:u8 = const() {"value":1}
+  allowed:bool = compare.eq(state,snapshotting)
+  branch allowed commit(record) invalid_transition()
+block commit(c_record:mutbuf)
+  failed:u8 = const() {"value":4}
+  success:u32 = const() {"value":0}
+  result:u32 = call(c_record,failed,success) {"function":"retention_set_state"}
+  ret(result)
+block invalid_transition()
+  transition_code:u32 = const() {"value":2}
+  ret(transition_code)
+end
+
+fn retention_set_state(record:mutbuf,state:u8,status:u32) -> (u32) effects(write,trap) entry(entry)
+block entry(record:mutbuf,state:u8,status:u32)
+  zero:usize = const() {"value":0}
+  _ = buffer.store(record,zero,state)
+  ret(status)
+end
+
+fn retention_saturating_increment(value:u64) -> (u64) effects() entry(entry)
+block entry(value:u64)
+  maximum:u64 = const() {"value":18446744073709551615}
+  one:u64 = const() {"value":1}
+  full:bool = compare.eq(value,maximum)
+  incremented:u64 = int.add.wrap(value,one)
+  result:u64 = select(full,maximum,incremented)
+  ret(result)
+end
+
+fn retention_clear_receipt(record:mutbuf) -> () effects(write,trap) entry(entry)
+block entry(record:mutbuf)
+  start:usize = const() {"value":32}
+  jump loop(record,start)
+block loop(l_record:mutbuf,l_index:usize)
+  end:usize = const() {"value":80}
+  more:bool = compare.lt(l_index,end)
+  branch more clear_byte(l_record,l_index) done()
+block clear_byte(c_record:mutbuf,c_index:usize)
+  zero:u8 = const() {"value":0}
+  _ = buffer.store(c_record,c_index,zero)
+  one:usize = const() {"value":1}
+  next_index:usize = int.add.wrap(c_index,one)
+  jump loop(c_record,next_index)
+block done()
+  ret()
+end
+
+fn retention_digest_nonzero(request:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(request:readbuf)
+  start:usize = const() {"value":32}
+  zero:u8 = const() {"value":0}
+  jump loop(request,start,zero)
+block loop(l_request:readbuf,l_index:usize,l_accumulator:u8)
+  end:usize = const() {"value":64}
+  more:bool = compare.lt(l_index,end)
+  branch more read_byte(l_request,l_index,l_accumulator) done(l_accumulator)
+block read_byte(r_request:readbuf,r_index:usize,r_accumulator:u8)
+  byte:u8 = buffer.load(r_request,r_index)
+  next_accumulator:u8 = bit.or(r_accumulator,byte)
+  one:usize = const() {"value":1}
+  next_index:usize = int.add.wrap(r_index,one)
+  jump loop(r_request,next_index,next_accumulator)
+block done(accumulator:u8)
+  zero_byte:u8 = const() {"value":0}
+  nonzero:bool = compare.ne(accumulator,zero_byte)
+  ret(nonzero)
+end
+
+fn retention_digest_equal(request:readbuf,record:mutbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(request:readbuf,record:mutbuf)
+  start:usize = const() {"value":0}
+  zero:u8 = const() {"value":0}
+  jump loop(request,record,start,zero)
+block loop(l_request:readbuf,l_record:mutbuf,l_index:usize,l_difference:u8)
+  length:usize = const() {"value":32}
+  more:bool = compare.lt(l_index,length)
+  branch more compare_byte(l_request,l_record,l_index,l_difference) done(l_difference)
+block compare_byte(c_request:readbuf,c_record:mutbuf,c_index:usize,c_difference:u8)
+  request_start:usize = const() {"value":32}
+  record_start:usize = const() {"value":48}
+  request_at:usize = int.add.wrap(c_index,request_start)
+  record_at:usize = int.add.wrap(c_index,record_start)
+  request_byte:u8 = buffer.load(c_request,request_at)
+  record_byte:u8 = buffer.load(c_record,record_at)
+  difference:u8 = bit.xor(request_byte,record_byte)
+  next_difference:u8 = bit.or(c_difference,difference)
+  one:usize = const() {"value":1}
+  next_index:usize = int.add.wrap(c_index,one)
+  jump loop(c_request,c_record,next_index,next_difference)
+block done(final_difference:u8)
+  zero_byte:u8 = const() {"value":0}
+  equal:bool = compare.eq(final_difference,zero_byte)
+  ret(equal)
+end
+
+fn retention_read_request_u64(input:readbuf,offset:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(input:readbuf,offset:usize)
+  zero_index:usize = const() {"value":0}
+  zero_word:u64 = const() {"value":0}
+  jump loop(input,offset,zero_index,zero_word)
+block loop(l_input:readbuf,l_offset:usize,l_index:usize,l_word:u64)
+  length:usize = const() {"value":8}
+  more:bool = compare.lt(l_index,length)
+  branch more read_byte(l_input,l_offset,l_index,l_word) done(l_word)
+block read_byte(r_input:readbuf,r_offset:usize,r_index:usize,r_word:u64)
+  at:usize = int.add.wrap(r_offset,r_index)
+  byte:u8 = buffer.load(r_input,at)
+  wide:u64 = int.cast(byte) {"mode":"wrap"}
+  wide_index:u64 = int.cast(r_index) {"mode":"wrap"}
+  bits:u64 = const() {"value":8}
+  shift:u64 = int.mul.wrap(wide_index,bits)
+  shifted:u64 = int.shl.checked(wide,shift)
+  next_word:u64 = bit.or(r_word,shifted)
+  one:usize = const() {"value":1}
+  next_index:usize = int.add.wrap(r_index,one)
+  jump loop(r_input,r_offset,next_index,next_word)
+block done(result:u64)
+  ret(result)
+end
+
+fn retention_read_record_u64(input:mutbuf,offset:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(input:mutbuf,offset:usize)
+  zero_index:usize = const() {"value":0}
+  zero_word:u64 = const() {"value":0}
+  jump loop(input,offset,zero_index,zero_word)
+block loop(l_input:mutbuf,l_offset:usize,l_index:usize,l_word:u64)
+  length:usize = const() {"value":8}
+  more:bool = compare.lt(l_index,length)
+  branch more read_byte(l_input,l_offset,l_index,l_word) done(l_word)
+block read_byte(r_input:mutbuf,r_offset:usize,r_index:usize,r_word:u64)
+  at:usize = int.add.wrap(r_offset,r_index)
+  byte:u8 = buffer.load(r_input,at)
+  wide:u64 = int.cast(byte) {"mode":"wrap"}
+  wide_index:u64 = int.cast(r_index) {"mode":"wrap"}
+  bits:u64 = const() {"value":8}
+  shift:u64 = int.mul.wrap(wide_index,bits)
+  shifted:u64 = int.shl.checked(wide,shift)
+  next_word:u64 = bit.or(r_word,shifted)
+  one:usize = const() {"value":1}
+  next_index:usize = int.add.wrap(r_index,one)
+  jump loop(r_input,r_offset,next_index,next_word)
+block done(result:u64)
+  ret(result)
+end
+
+fn retention_write_record_u64(output:mutbuf,offset:usize,word:u64) -> () effects(write,trap) entry(entry)
+block entry(output:mutbuf,offset:usize,word:u64)
+  zero_index:usize = const() {"value":0}
+  jump loop(output,offset,zero_index,word)
+block loop(l_output:mutbuf,l_offset:usize,l_index:usize,l_word:u64)
+  length:usize = const() {"value":8}
+  more:bool = compare.lt(l_index,length)
+  branch more write_byte(l_output,l_offset,l_index,l_word) done()
+block write_byte(w_output:mutbuf,w_offset:usize,w_index:usize,w_word:u64)
+  at:usize = int.add.wrap(w_offset,w_index)
+  byte:u8 = int.cast(w_word) {"mode":"wrap"}
+  _ = buffer.store(w_output,at,byte)
+  bits:u64 = const() {"value":8}
+  remaining:u64 = int.shr.checked(w_word,bits)
+  one:usize = const() {"value":1}
+  next_index:usize = int.add.wrap(w_index,one)
+  jump loop(w_output,w_offset,next_index,remaining)
+block done()
+  ret()
+end

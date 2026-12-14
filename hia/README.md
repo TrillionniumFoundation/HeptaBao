@@ -36,8 +36,11 @@ native kernel libraries, not a replacement HTTP server or deployment package.
 
 | Module | HIA behavior | Remaining crate/product work |
 | --- | --- | --- |
-| Domain | Exact Id and CanonicalPath validation, bounded range validation, segment prefix checks, relative offsets, child-path byte construction, secret-length validation | JSON parser, Tick object API, secret ownership/zeroization, service integration |
+| Domain | Exact Id and CanonicalPath validation, bounded range validation, segment prefix checks, relative offsets, child-path byte construction, checked Tick addition, secret-length validation, range zeroization and equality | JSON parser, owned secret lifecycle, service integration |
 | Policy | Validate full rule/assignment packets and evaluate original default-deny, path-segment and Sudo semantics | Policy store mutations, full server policy language, service integration |
+| Token | Issue/validate/renew/revoke with exact revocation ticks and read-only expiration checks | Token ID store, metadata, entity revocation, service integration |
+| Mount | Namespace-scoped longest-prefix routing, complete snapshot validation and route metadata | Store mutations, service integration |
+| Retention | Full policy checks, saturating prune count and begin/seal/verify/fail backup coordinator with actual digest/receipt bytes | Physical backups, persistence, scheduler and service integration |
 | Lease | Issue, validate, legacy renew, bounded renew, revoke; full unsigned arithmetic, expiration and generation semantics | ID-indexed store, owner/scope metadata, prefix revocation, service integration |
 
 `hia/project.json` names the supported build entrypoints. Helper symbols are
@@ -110,3 +113,38 @@ denominator and lists the remaining product gates. `--require-complete`
 currently exits nonzero by design: a green kernel test suite is not full
 rewrite completion. The inventory reports zero whole crates replaced until
 complete replacement and integration have evidence.
+
+## Memory and token semantics
+
+`tick_checked_add` writes an eight-byte unsigned result only after validating
+the output extent and checking the full `u64` sum. `secret_zeroize` clears the
+provided byte range; this is a primitive, not an assertion that every secret
+copy in the Rust service has been erased. `secret_equal` visits all bytes for
+equal-length inputs and does not exit early on byte differences. No timing
+side-channel or whole-process zeroization guarantee is inferred from that loop.
+
+Token validation and renewal preserve the original nonsticky expiry: an expired
+check leaves the token record unchanged, unlike lease validation. A separate
+revocation flag distinguishes `Some(0)` from no revocation. The token oracle
+compiles the original `TokenStore` methods and compares entire records. Mount
+routing preserves namespace scope, enabled state, longest segment prefix,
+backend/plugin identity, generation and the relative-path offset. Its snapshot
+parser refuses all malformed trailing rows before writing output.
+
+For a source-bound report of every discovered test and every completed native
+bridge call, run:
+
+```sh
+HEPTABAO_RUSTC=/path/to/rustc python3 -B -m hia.tools.qualify --output ../heptabao-hia-qualification.json
+```
+
+A passing qualification requires executed tests, zero failures/errors/skips,
+actual native calls and unchanged checked source during the run. The report
+keeps `whole_rewrite_complete=false` and records a dirty working tree explicitly.
+
+The token corpus adds 7,168 original-Rust comparisons; retention adds 7,680
+(policy, prune, full coordinator transitions and continuous trajectories).
+Retention handles all 32 digest bytes and preserves failure-side mutations: a
+verify mismatch changes the state to Failed while preserving the receipt;
+only successful seal increments generation. These are backup coordination
+semantics and do not claim that a real backup was generated or restored.

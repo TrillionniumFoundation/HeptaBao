@@ -10,6 +10,7 @@ on:
       - 'crates/heptabao-policy/**'
       - 'crates/heptabao-token/**'
       - 'crates/heptabao-mount-router/**'
+      - 'crates/heptabao-retention/**'
       - '.github/workflows/hia-native-kernels.yml'
   pull_request:
     paths:
@@ -19,6 +20,7 @@ on:
       - 'crates/heptabao-policy/**'
       - 'crates/heptabao-token/**'
       - 'crates/heptabao-mount-router/**'
+      - 'crates/heptabao-retention/**'
       - '.github/workflows/hia-native-kernels.yml'
   workflow_dispatch:
 
@@ -56,11 +58,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -B -m unittest discover -s hia/tests -p 'test_*.py' -v
+          python3 -B -m hia.tools.qualify --output "$RUNNER_TEMP/heptabao-hia-reports/qualification.json"
       - name: Build and bind native artifacts
         shell: bash
         run: |
           set -euo pipefail
-          python3 -B -m hia.tools.build --out "$RUNNER_TEMP/heptabao-hia-build"
-          cat "$RUNNER_TEMP/heptabao-hia-build/build.json"
+          python3 -B -m hia.tools.build --out "$RUNNER_TEMP/heptabao-hia-reports/native"
+          python3 -B -m hia.tools.inventory --output "$RUNNER_TEMP/heptabao-hia-reports/inventory.json"
           git diff --exit-code
+      - name: Preserve exact native results and source bindings
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: hia-native-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/heptabao-hia-reports/
+          if-no-files-found: error
+          retention-days: 14

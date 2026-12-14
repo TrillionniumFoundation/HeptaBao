@@ -149,6 +149,11 @@
       "file": "native-historical-restore-recovery.yml",
       "location": "workflow.jobs.scoped-recovery-macos.steps[8]",
       "path": "${{ runner.temp }}/heptabao-native-recovery-reports/"
+    },
+    {
+      "file": "hia-native-kernels.yml",
+      "location": "workflow.jobs.native-and-original-rust.steps[5]",
+      "path": "${{ runner.temp }}/heptabao-hia-reports/"
     }
   ]
 }

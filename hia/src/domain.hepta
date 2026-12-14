@@ -388,3 +388,81 @@ block entry(input:readbuf)
   result:u32 = call(length) {"function":"secret_length_validate"}
   ret(result)
 end
+fn tick_checked_add(now:u64,delta:u64,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(now:u64,delta:u64,output:mutbuf)
+ extent:usize = buffer.len(output)
+ eight:usize = const() {"value":8}
+ extent_ok:bool = compare.eq(extent,eight)
+ branch extent_ok checked(now,delta,output) bad_extent()
+block checked(c_now:u64,c_delta:u64,c_output:mutbuf)
+ sum:u64 = int.add.wrap(c_now,c_delta)
+ overflow:bool = compare.lt(sum,c_now)
+ zero:usize = const() {"value":0}
+ shift:u64 = const() {"value":0}
+ branch overflow too_large() write_word(c_output,sum,zero,shift)
+block write_word(w_output:mutbuf,w_sum:u64,w_index:usize,w_shift:u64)
+ shifted:u64 = int.shr.checked(w_sum,w_shift)
+ byte:u8 = int.cast(shifted) {"mode":"wrap"}
+ _ = buffer.store(w_output,w_index,byte)
+ one:usize = const() {"value":1}
+ next:usize = int.add.wrap(w_index,one)
+ end:usize = const() {"value":8}
+ more:bool = compare.lt(next,end)
+ eightbits:u64 = const() {"value":8}
+ next_shift:u64 = int.add.wrap(w_shift,eightbits)
+ branch more write_word(w_output,w_sum,next,next_shift) done()
+block done()
+ success:u32 = const() {"value":0}
+ ret(success)
+block too_large()
+ error:u32 = const() {"value":12}
+ ret(error)
+block bad_extent()
+ invalid:u32 = const() {"value":256}
+ ret(invalid)
+end
+fn secret_zeroize(secret:mutbuf) -> (u32) effects(write) entry(entry)
+block entry(secret:mutbuf)
+ extent:usize = buffer.len(secret)
+ limit:usize = const() {"value":1048576}
+ admitted:bool = compare.le(extent,limit)
+ branch admitted wipe(secret) refused()
+block wipe(w_secret:mutbuf)
+ zero:u8 = const() {"value":0}
+ _ = buffer.fill(w_secret,zero)
+ success:u32 = const() {"value":0}
+ ret(success)
+block refused()
+ error:u32 = const() {"value":11}
+ ret(error)
+end
+fn secret_equal(left:readbuf,right:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(left:readbuf,right:readbuf)
+ leftlen:usize = buffer.len(left)
+ rightlen:usize = buffer.len(right)
+ same:bool = compare.eq(leftlen,rightlen)
+ zero:usize = const() {"value":0}
+ difference:u8 = const() {"value":0}
+ branch same loop(left,right,leftlen,zero,difference) unequal()
+block loop(l_left:readbuf,l_right:readbuf,l_length:usize,l_index:usize,l_difference:u8)
+ more:bool = compare.lt(l_index,l_length)
+ branch more compare_byte(l_left,l_right,l_length,l_index,l_difference) finish(l_difference)
+block compare_byte(c_left:readbuf,c_right:readbuf,c_length:usize,c_index:usize,c_difference:u8)
+ a:u8 = buffer.load(c_left,c_index)
+ b:u8 = buffer.load(c_right,c_index)
+ x:u8 = bit.xor(a,b)
+ total:u8 = bit.or(c_difference,x)
+ one:usize = const() {"value":1}
+ next:usize = int.add.wrap(c_index,one)
+ jump loop(c_left,c_right,c_length,next,total)
+block finish(f_difference:u8)
+ finish_zero:u8 = const() {"value":0}
+ samebytes:bool = compare.eq(f_difference,finish_zero)
+ yes:u32 = const() {"value":1}
+ no:u32 = const() {"value":0}
+ result:u32 = select(samebytes,yes,no)
+ ret(result)
+block unequal()
+ result_no:u32 = const() {"value":0}
+ ret(result_no)
+end

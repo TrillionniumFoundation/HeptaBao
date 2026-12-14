@@ -1,0 +1,362 @@
+hia-asm.v1 hepta.hia.program.v8 heptabao_token
+
+fn token_transition(request:readbuf,record:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(request:readbuf,record:mutbuf)
+  request_length:usize = buffer.len(request)
+  record_length:usize = buffer.len(record)
+  request_size:usize = const() {"value":32}
+  record_size:usize = const() {"value":40}
+  request_fits:bool = compare.eq(request_length,request_size)
+  record_fits:bool = compare.eq(record_length,record_size)
+  lengths_fit:bool = bool.and(request_fits,record_fits)
+  branch lengths_fit request_wire(request,record) invalid_wire()
+block request_wire(q_request:readbuf,q_record:mutbuf)
+  q_zero:usize = const() {"value":0}
+  q_one:usize = const() {"value":1}
+  q_tail:usize = const() {"value":24}
+  q_header:u64 = call(q_request,q_zero) {"function":"token_read_request_u64"}
+  q_tail_word:u64 = call(q_request,q_tail) {"function":"token_read_request_u64"}
+  q_shift:u64 = const() {"value":16}
+  q_reserved:u64 = int.shr.checked(q_header,q_shift)
+  q_reserved_all:u64 = bit.or(q_reserved,q_tail_word)
+  q_zero_word:u64 = const() {"value":0}
+  q_reserved_valid:bool = compare.eq(q_reserved_all,q_zero_word)
+  q_operation:u8 = buffer.load(q_request,q_zero)
+  q_renewable:u8 = buffer.load(q_request,q_one)
+  q_min_operation:u8 = const() {"value":1}
+  q_max_operation:u8 = const() {"value":4}
+  q_bool_max:u8 = const() {"value":1}
+  q_lower:bool = compare.ge(q_operation,q_min_operation)
+  q_upper:bool = compare.le(q_operation,q_max_operation)
+  q_operation_valid:bool = bool.and(q_lower,q_upper)
+  q_renewable_valid:bool = compare.le(q_renewable,q_bool_max)
+  q_fields_valid:bool = bool.and(q_operation_valid,q_renewable_valid)
+  q_valid:bool = bool.and(q_reserved_valid,q_fields_valid)
+  branch q_valid record_wire(q_request,q_record) invalid_wire()
+block record_wire(r_request:readbuf,r_record:mutbuf)
+  r_zero:usize = const() {"value":0}
+  r_one:usize = const() {"value":1}
+  r_two:usize = const() {"value":2}
+  r_header:u64 = call(r_record,r_zero) {"function":"token_read_record_u64"}
+  r_shift:u64 = const() {"value":24}
+  r_reserved:u64 = int.shr.checked(r_header,r_shift)
+  r_zero_word:u64 = const() {"value":0}
+  r_reserved_valid:bool = compare.eq(r_reserved,r_zero_word)
+  r_present:u8 = buffer.load(r_record,r_zero)
+  r_revoked:u8 = buffer.load(r_record,r_one)
+  r_renewable:u8 = buffer.load(r_record,r_two)
+  r_bool_max:u8 = const() {"value":1}
+  r_present_valid:bool = compare.le(r_present,r_bool_max)
+  r_revoked_valid:bool = compare.le(r_revoked,r_bool_max)
+  r_renewable_valid:bool = compare.le(r_renewable,r_bool_max)
+  r_flags_valid:bool = bool.and(r_present_valid,r_revoked_valid)
+  r_all_flags:bool = bool.and(r_flags_valid,r_renewable_valid)
+  r_valid:bool = bool.and(r_reserved_valid,r_all_flags)
+  branch r_valid presence(r_request,r_record) invalid_wire()
+block presence(p_request:readbuf,p_record:mutbuf)
+  p_zero:usize = const() {"value":0}
+  p_flag:u8 = buffer.load(p_record,p_zero)
+  p_absent:u8 = const() {"value":0}
+  p_is_absent:bool = compare.eq(p_flag,p_absent)
+  branch p_is_absent absent_record(p_request,p_record) present_record(p_request,p_record)
+block absent_record(a_request:readbuf,a_record:mutbuf)
+  a_offset0:usize = const() {"value":0}
+  a_offset8:usize = const() {"value":8}
+  a_offset16:usize = const() {"value":16}
+  a_offset24:usize = const() {"value":24}
+  a_offset32:usize = const() {"value":32}
+  a_word0:u64 = call(a_record,a_offset0) {"function":"token_read_record_u64"}
+  a_word8:u64 = call(a_record,a_offset8) {"function":"token_read_record_u64"}
+  a_word16:u64 = call(a_record,a_offset16) {"function":"token_read_record_u64"}
+  a_word24:u64 = call(a_record,a_offset24) {"function":"token_read_record_u64"}
+  a_word32:u64 = call(a_record,a_offset32) {"function":"token_read_record_u64"}
+  a_or1:u64 = bit.or(a_word0,a_word8)
+  a_or2:u64 = bit.or(a_or1,a_word16)
+  a_or3:u64 = bit.or(a_or2,a_word24)
+  a_or4:u64 = bit.or(a_or3,a_word32)
+  a_zero:u64 = const() {"value":0}
+  a_valid:bool = compare.eq(a_or4,a_zero)
+  branch a_valid dispatch(a_request,a_record) invalid_wire()
+block present_record(e_request:readbuf,e_record:mutbuf)
+  e_offset24:usize = const() {"value":24}
+  e_generation:u64 = call(e_record,e_offset24) {"function":"token_read_record_u64"}
+  e_zero:u64 = const() {"value":0}
+  e_generation_valid:bool = compare.ne(e_generation,e_zero)
+  branch e_generation_valid revocation_wire(e_request,e_record) invalid_wire()
+block revocation_wire(v_request:readbuf,v_record:mutbuf)
+  v_one:usize = const() {"value":1}
+  v_offset32:usize = const() {"value":32}
+  v_revoked:u8 = buffer.load(v_record,v_one)
+  v_revoked_at:u64 = call(v_record,v_offset32) {"function":"token_read_record_u64"}
+  v_true:u8 = const() {"value":1}
+  v_zero:u64 = const() {"value":0}
+  v_has_time:bool = compare.eq(v_revoked,v_true)
+  v_empty_time:bool = compare.eq(v_revoked_at,v_zero)
+  v_valid:bool = bool.or(v_has_time,v_empty_time)
+  branch v_valid dispatch(v_request,v_record) invalid_wire()
+block dispatch(d_request:readbuf,d_record:mutbuf)
+  d_zero:usize = const() {"value":0}
+  d_operation:u8 = buffer.load(d_request,d_zero)
+  d_issue:u8 = const() {"value":1}
+  d_is_issue:bool = compare.eq(d_operation,d_issue)
+  branch d_is_issue issue(d_request,d_record) choose_validate(d_request,d_record,d_operation)
+block choose_validate(c_request:readbuf,c_record:mutbuf,c_operation:u8)
+  c_validate:u8 = const() {"value":2}
+  c_is_validate:bool = compare.eq(c_operation,c_validate)
+  branch c_is_validate validate(c_request,c_record) choose_renew(c_request,c_record,c_operation)
+block choose_renew(n_request:readbuf,n_record:mutbuf,n_operation:u8)
+  n_renew:u8 = const() {"value":3}
+  n_is_renew:bool = compare.eq(n_operation,n_renew)
+  branch n_is_renew renew(n_request,n_record) revoke(n_request,n_record)
+block issue(i_request:readbuf,i_record:mutbuf)
+  i_result:u32 = call(i_request,i_record) {"function":"token_issue_record"}
+  ret(i_result)
+block validate(l_request:readbuf,l_record:mutbuf)
+  l_result:u32 = call(l_request,l_record) {"function":"token_validate_record"}
+  ret(l_result)
+block renew(w_request:readbuf,w_record:mutbuf)
+  w_result:u32 = call(w_request,w_record) {"function":"token_renew_record"}
+  ret(w_result)
+block revoke(k_request:readbuf,k_record:mutbuf)
+  k_result:u32 = call(k_request,k_record) {"function":"token_revoke_record"}
+  ret(k_result)
+block invalid_wire()
+  invalid_wire_code:u32 = const() {"value":7}
+  ret(invalid_wire_code)
+end
+
+fn token_issue_record(request:readbuf,record:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(request:readbuf,record:mutbuf)
+  ttl_offset:usize = const() {"value":16}
+  ttl:u64 = call(request,ttl_offset) {"function":"token_read_request_u64"}
+  zero_ttl:u64 = const() {"value":0}
+  ttl_empty:bool = compare.eq(ttl,zero_ttl)
+  branch ttl_empty invalid_ttl() duplicate_check(request,record,ttl)
+block duplicate_check(d_request:readbuf,d_record:mutbuf,d_ttl:u64)
+  d_zero:usize = const() {"value":0}
+  d_present:u8 = buffer.load(d_record,d_zero)
+  d_true:u8 = const() {"value":1}
+  d_duplicate:bool = compare.eq(d_present,d_true)
+  branch d_duplicate duplicate() deadline_check(d_request,d_record,d_ttl)
+block deadline_check(c_request:readbuf,c_record:mutbuf,c_ttl:u64)
+  issued_offset:usize = const() {"value":8}
+  issued_at:u64 = call(c_request,issued_offset) {"function":"token_read_request_u64"}
+  deadline:u64 = int.add.wrap(issued_at,c_ttl)
+  overflow:bool = compare.lt(deadline,issued_at)
+  branch overflow invalid_ttl() commit(c_request,c_record,issued_at,deadline)
+block commit(w_request:readbuf,w_record:mutbuf,w_issued:u64,w_expires:u64)
+  w_zero:usize = const() {"value":0}
+  w_one:usize = const() {"value":1}
+  w_two:usize = const() {"value":2}
+  w_offset8:usize = const() {"value":8}
+  w_offset16:usize = const() {"value":16}
+  w_offset24:usize = const() {"value":24}
+  w_offset32:usize = const() {"value":32}
+  w_present:u8 = const() {"value":1}
+  w_not_revoked:u8 = const() {"value":0}
+  w_renewable:u8 = buffer.load(w_request,w_one)
+  w_generation:u64 = const() {"value":1}
+  w_no_time:u64 = const() {"value":0}
+  _ = buffer.store(w_record,w_zero,w_present)
+  _ = buffer.store(w_record,w_one,w_not_revoked)
+  _ = buffer.store(w_record,w_two,w_renewable)
+  _ = call(w_record,w_offset8,w_issued) {"function":"token_write_record_u64"}
+  _ = call(w_record,w_offset16,w_expires) {"function":"token_write_record_u64"}
+  _ = call(w_record,w_offset24,w_generation) {"function":"token_write_record_u64"}
+  _ = call(w_record,w_offset32,w_no_time) {"function":"token_write_record_u64"}
+  success:u32 = const() {"value":0}
+  ret(success)
+block invalid_ttl()
+  ttl_code:u32 = const() {"value":1}
+  ret(ttl_code)
+block duplicate()
+  duplicate_code:u32 = const() {"value":2}
+  ret(duplicate_code)
+end
+
+fn token_validate_record(request:readbuf,record:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(request:readbuf,record:mutbuf)
+  zero:usize = const() {"value":0}
+  present:u8 = buffer.load(record,zero)
+  absent:u8 = const() {"value":0}
+  missing_record:bool = compare.eq(present,absent)
+  branch missing_record missing() revocation_check(request,record)
+block revocation_check(r_request:readbuf,r_record:mutbuf)
+  r_one:usize = const() {"value":1}
+  r_revoked:u8 = buffer.load(r_record,r_one)
+  r_true:u8 = const() {"value":1}
+  r_is_revoked:bool = compare.eq(r_revoked,r_true)
+  branch r_is_revoked revoked() expiration_check(r_request,r_record)
+block expiration_check(e_request:readbuf,e_record:mutbuf)
+  e_now_offset:usize = const() {"value":8}
+  e_expires_offset:usize = const() {"value":16}
+  e_now:u64 = call(e_request,e_now_offset) {"function":"token_read_request_u64"}
+  e_expires:u64 = call(e_record,e_expires_offset) {"function":"token_read_record_u64"}
+  e_is_expired:bool = compare.ge(e_now,e_expires)
+  expired_code:u32 = const() {"value":5}
+  success_code:u32 = const() {"value":0}
+  result:u32 = select(e_is_expired,expired_code,success_code)
+  ret(result)
+block missing()
+  missing_code:u32 = const() {"value":3}
+  ret(missing_code)
+block revoked()
+  revoked_code:u32 = const() {"value":4}
+  ret(revoked_code)
+end
+
+fn token_renew_record(request:readbuf,record:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(request:readbuf,record:mutbuf)
+  ttl_offset:usize = const() {"value":16}
+  ttl:u64 = call(request,ttl_offset) {"function":"token_read_request_u64"}
+  zero_ttl:u64 = const() {"value":0}
+  ttl_empty:bool = compare.eq(ttl,zero_ttl)
+  branch ttl_empty invalid_ttl() validity_check(request,record,ttl)
+block validity_check(v_request:readbuf,v_record:mutbuf,v_ttl:u64)
+  v_status:u32 = call(v_request,v_record) {"function":"token_validate_record"}
+  v_zero:u32 = const() {"value":0}
+  v_valid:bool = compare.eq(v_status,v_zero)
+  branch v_valid renewable_check(v_request,v_record,v_ttl) rejected(v_status)
+block rejected(error_code:u32)
+  ret(error_code)
+block renewable_check(r_request:readbuf,r_record:mutbuf,r_ttl:u64)
+  r_two:usize = const() {"value":2}
+  r_renewable:u8 = buffer.load(r_record,r_two)
+  r_true:u8 = const() {"value":1}
+  r_can_renew:bool = compare.eq(r_renewable,r_true)
+  branch r_can_renew deadline_check(r_request,r_record,r_ttl) not_renewable()
+block deadline_check(d_request:readbuf,d_record:mutbuf,d_ttl:u64)
+  now_offset:usize = const() {"value":8}
+  now:u64 = call(d_request,now_offset) {"function":"token_read_request_u64"}
+  deadline:u64 = int.add.wrap(now,d_ttl)
+  overflow:bool = compare.lt(deadline,now)
+  branch overflow invalid_ttl() commit(d_record,deadline)
+block commit(c_record:mutbuf,c_deadline:u64)
+  expires_offset:usize = const() {"value":16}
+  _ = call(c_record,expires_offset,c_deadline) {"function":"token_write_record_u64"}
+  _ = call(c_record) {"function":"token_advance_generation"}
+  success_code:u32 = const() {"value":0}
+  ret(success_code)
+block invalid_ttl()
+  ttl_code:u32 = const() {"value":1}
+  ret(ttl_code)
+block not_renewable()
+  renewable_code:u32 = const() {"value":6}
+  ret(renewable_code)
+end
+
+fn token_revoke_record(request:readbuf,record:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(request:readbuf,record:mutbuf)
+  zero:usize = const() {"value":0}
+  present:u8 = buffer.load(record,zero)
+  absent:u8 = const() {"value":0}
+  missing_record:bool = compare.eq(present,absent)
+  branch missing_record missing() revocation_check(request,record)
+block revocation_check(r_request:readbuf,r_record:mutbuf)
+  r_one:usize = const() {"value":1}
+  r_revoked:u8 = buffer.load(r_record,r_one)
+  r_true:u8 = const() {"value":1}
+  r_is_revoked:bool = compare.eq(r_revoked,r_true)
+  branch r_is_revoked revoked() commit(r_request,r_record)
+block commit(c_request:readbuf,c_record:mutbuf)
+  c_one:usize = const() {"value":1}
+  now_offset:usize = const() {"value":8}
+  revoked_offset:usize = const() {"value":32}
+  now:u64 = call(c_request,now_offset) {"function":"token_read_request_u64"}
+  revoked_flag:u8 = const() {"value":1}
+  _ = buffer.store(c_record,c_one,revoked_flag)
+  _ = call(c_record,revoked_offset,now) {"function":"token_write_record_u64"}
+  _ = call(c_record) {"function":"token_advance_generation"}
+  success_code:u32 = const() {"value":0}
+  ret(success_code)
+block missing()
+  missing_code:u32 = const() {"value":3}
+  ret(missing_code)
+block revoked()
+  revoked_code:u32 = const() {"value":4}
+  ret(revoked_code)
+end
+
+fn token_advance_generation(record:mutbuf) -> () effects(read,write,trap) entry(entry)
+block entry(record:mutbuf)
+  generation_offset:usize = const() {"value":24}
+  generation:u64 = call(record,generation_offset) {"function":"token_read_record_u64"}
+  one:u64 = const() {"value":1}
+  maximum:u64 = const() {"value":18446744073709551615}
+  at_maximum:bool = compare.eq(generation,maximum)
+  advanced:u64 = int.add.wrap(generation,one)
+  next_generation:u64 = select(at_maximum,maximum,advanced)
+  _ = call(record,generation_offset,next_generation) {"function":"token_write_record_u64"}
+  ret()
+end
+
+fn token_read_request_u64(input:readbuf,offset:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(input:readbuf,offset:usize)
+  zero_index:usize = const() {"value":0}
+  zero_word:u64 = const() {"value":0}
+  jump loop(input,offset,zero_index,zero_word)
+block loop(l_input:readbuf,l_offset:usize,l_index:usize,l_word:u64)
+  length:usize = const() {"value":8}
+  more:bool = compare.lt(l_index,length)
+  branch more read_byte(l_input,l_offset,l_index,l_word) done(l_word)
+block read_byte(r_input:readbuf,r_offset:usize,r_index:usize,r_word:u64)
+  at:usize = int.add.wrap(r_offset,r_index)
+  byte:u8 = buffer.load(r_input,at)
+  wide:u64 = int.cast(byte) {"mode":"wrap"}
+  wide_index:u64 = int.cast(r_index) {"mode":"wrap"}
+  bits:u64 = const() {"value":8}
+  shift:u64 = int.mul.wrap(wide_index,bits)
+  shifted:u64 = int.shl.checked(wide,shift)
+  next_word:u64 = bit.or(r_word,shifted)
+  one:usize = const() {"value":1}
+  next_index:usize = int.add.wrap(r_index,one)
+  jump loop(r_input,r_offset,next_index,next_word)
+block done(result:u64)
+  ret(result)
+end
+
+fn token_read_record_u64(input:mutbuf,offset:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(input:mutbuf,offset:usize)
+  zero_index:usize = const() {"value":0}
+  zero_word:u64 = const() {"value":0}
+  jump loop(input,offset,zero_index,zero_word)
+block loop(l_input:mutbuf,l_offset:usize,l_index:usize,l_word:u64)
+  length:usize = const() {"value":8}
+  more:bool = compare.lt(l_index,length)
+  branch more read_byte(l_input,l_offset,l_index,l_word) done(l_word)
+block read_byte(r_input:mutbuf,r_offset:usize,r_index:usize,r_word:u64)
+  at:usize = int.add.wrap(r_offset,r_index)
+  byte:u8 = buffer.load(r_input,at)
+  wide:u64 = int.cast(byte) {"mode":"wrap"}
+  wide_index:u64 = int.cast(r_index) {"mode":"wrap"}
+  bits:u64 = const() {"value":8}
+  shift:u64 = int.mul.wrap(wide_index,bits)
+  shifted:u64 = int.shl.checked(wide,shift)
+  next_word:u64 = bit.or(r_word,shifted)
+  one:usize = const() {"value":1}
+  next_index:usize = int.add.wrap(r_index,one)
+  jump loop(r_input,r_offset,next_index,next_word)
+block done(result:u64)
+  ret(result)
+end
+
+fn token_write_record_u64(output:mutbuf,offset:usize,word:u64) -> () effects(write,trap) entry(entry)
+block entry(output:mutbuf,offset:usize,word:u64)
+  zero_index:usize = const() {"value":0}
+  jump loop(output,offset,zero_index,word)
+block loop(l_output:mutbuf,l_offset:usize,l_index:usize,l_word:u64)
+  length:usize = const() {"value":8}
+  more:bool = compare.lt(l_index,length)
+  branch more write_byte(l_output,l_offset,l_index,l_word) done()
+block write_byte(w_output:mutbuf,w_offset:usize,w_index:usize,w_word:u64)
+  at:usize = int.add.wrap(w_offset,w_index)
+  byte:u8 = int.cast(w_word) {"mode":"wrap"}
+  _ = buffer.store(w_output,at,byte)
+  bits:u64 = const() {"value":8}
+  remaining:u64 = int.shr.checked(w_word,bits)
+  one:usize = const() {"value":1}
+  next_index:usize = int.add.wrap(w_index,one)
+  jump loop(w_output,w_offset,next_index,remaining)
+block done()
+  ret()
+end

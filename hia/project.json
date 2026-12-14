@@ -20,13 +20,15 @@
         "path_range_relative_offset",
         "path_child",
         "secret_validate",
-        "secret_length_validate"
+        "secret_length_validate",
+        "tick_checked_add",
+        "secret_zeroize",
+        "secret_equal"
       ],
       "status": "native_kernel",
       "legacy_crate": "heptabao-domain",
       "remaining": [
-        "Tick object API",
-        "SecretValue ownership and zeroization",
+        "SecretValue ownership, Drop/Debug and copy lifecycle",
         "domain JSON parsing",
         "service integration"
       ]
@@ -60,6 +62,53 @@
       "remaining": [
         "PolicyStore insert/remove and ownership",
         "primary server policy language and authorization integration"
+      ]
+    },
+    "token": {
+      "sources": [
+        "hia/src/token.hepta"
+      ],
+      "exports": [
+        "token_transition"
+      ],
+      "status": "native_kernel",
+      "legacy_crate": "heptabao-token",
+      "remaining": [
+        "TokenId store and entity/policy metadata",
+        "revoke_entity collection scan",
+        "Debug redaction and service integration"
+      ]
+    },
+    "mount": {
+      "sources": [
+        "hia/src/domain.hepta",
+        "hia/src/mount.hepta"
+      ],
+      "exports": [
+        "mount_route"
+      ],
+      "status": "native_kernel",
+      "legacy_crate": "heptabao-mount-router",
+      "remaining": [
+        "mount/set_enabled/unmount store mutations",
+        "service integration"
+      ]
+    },
+    "retention": {
+      "sources": [
+        "hia/src/retention.hepta"
+      ],
+      "exports": [
+        "retention_policy_validate",
+        "retention_versions_to_prune",
+        "retention_policy_prune",
+        "retention_transition"
+      ],
+      "status": "native_kernel",
+      "legacy_crate": "heptabao-retention",
+      "remaining": [
+        "physical backup generation and custody",
+        "scheduler, persistence and service integration"
       ]
     }
   }
