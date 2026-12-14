@@ -14,7 +14,7 @@ Git, and the GNU `ld` linker. The runtime artifacts contain native code for the
 HIA operations; Python is a declared compiler/test transport dependency.
 
 The compiler is pinned to Hepta commit
-[`29ce89eda8ecfaf914f458db23f361bee2314cf7`](https://github.com/TrillionniumFoundation/Hepta/commit/29ce89eda8ecfaf914f458db23f361bee2314cf7).
+[`a4b61a87fb59eaa432f2aa37f43209624c90f853`](https://github.com/TrillionniumFoundation/Hepta/commit/a4b61a87fb59eaa432f2aa37f43209624c90f853).
 Loading checks the exact commit, tracked source and importable untracked files.
 No alternative compiler is selected after a refusal. Use `-B` to avoid adding
 Python bytecode to the compiler checkout.

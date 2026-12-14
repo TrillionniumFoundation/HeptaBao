@@ -5,7 +5,7 @@ assembly is only an independent review oracle; this module contains no
 preassembled machine-code template and the native builder does not read it.
 """
 
-ASSEMBLY_ORACLE_SHA256 = 'cb5dbfbb5dbf2cc686053ac89dec177c64322cce4590293c795a889a39fa6ef6'
+ASSEMBLY_ORACLE_SHA256 = 'ac19ee6e1f45c5e1e8f1a0e18ebfd6ae1485bcd1cb1a7a378a203b00b5557e5d'
 
 ABI_CONSTANTS = {'COMPONENT': 131072, 'REQUEST': 262144, 'REPLY': 262176, 'LEAF': 262192, 'OUTPUT_BYTES': 262208, 'WORK': 266240, 'CFG': 267264, 'MAPSIZE': 270336, 'RESULT': 96, 'FLAGS': 104, 'REPLYLEN': 112, 'IO_LENGTH': 128, 'EXIT_STATUS': 136, 'STAT': 256}
 
@@ -100,6 +100,10 @@ PROGRAM = [
     ('jcc', 'e', 'release_root'),  # je release_root
     ('alu_imm', 'cmp', 32, 'rax', 18),  # cmp eax,18
     ('jcc', 'e', 'stat_root'),  # je stat_root
+    ('alu_imm', 'cmp', 32, 'rax', 19),  # cmp eax,19
+    ('jcc', 'e', 'unlink_temp'),  # je unlink_temp
+    ('alu_imm', 'cmp', 32, 'rax', 20),  # cmp eax,20
+    ('jcc', 'e', 'sync_root'),  # je sync_root
     ('jmp', 'internal_error'),  # jmp internal_error
     ('label', 'observe'),  # observe:
     ('store', 64, 'rax', 'rbp', None, 266336),  # mov [rbp+WORK+RESULT],rax
@@ -174,6 +178,18 @@ PROGRAM = [
     ('load', 64, 'rax', 'rbp', None, 266776),  # mov rax,[rbp+WORK+536]
     ('store', 64, 'rax', 'rbp', None, 266760),  # mov [rbp+WORK+520],rax
     ('jmp', 'sleep_next'),  # jmp sleep_next
+    ('label', 'unlink_temp'),  # unlink_temp:
+    ('rr', 'mov', 64, 'rdi', 'r14'),  # mov rdi,r14
+    ('lea', 64, 'rsi', 'rbp', None, 131072),  # lea rsi,[rbp+COMPONENT]
+    ('rr', 'xor', 32, 'rdx', 'rdx'),  # xor edx,edx
+    ('mov_imm', 32, 'rax', 263),  # mov eax,263
+    ('syscall',),  # syscall
+    ('jmp', 'observe'),  # jmp observe
+    ('label', 'sync_root'),  # sync_root:
+    ('rr', 'mov', 64, 'rdi', 'r14'),  # mov rdi,r14
+    ('mov_imm', 32, 'rax', 74),  # mov eax,74
+    ('syscall',),  # syscall
+    ('jmp', 'observe'),  # jmp observe
     ('label', 'open_journal'),  # open_journal:
     ('rr', 'mov', 64, 'rdi', 'r14'),  # mov rdi,r14
     ('lea', 64, 'rsi', 'rbp', None, 262192),  # lea rsi,[rbp+LEAF]

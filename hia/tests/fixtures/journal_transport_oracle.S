@@ -112,6 +112,10 @@ policy_hole: .long 0
  je release_root
  cmp eax,18
  je stat_root
+ cmp eax,19
+ je unlink_temp
+ cmp eax,20
+ je sync_root
  jmp internal_error
 observe:
  mov [rbp+WORK+RESULT],rax
@@ -187,6 +191,19 @@ sleep_next:
  mov rax,[rbp+WORK+536]
  mov [rbp+WORK+520],rax
  jmp sleep_next
+/* Report unlinkat and fsync exactly once; HIA owns their error/retry policy. */
+unlink_temp:
+ mov rdi,r14
+ lea rsi,[rbp+COMPONENT]
+ xor edx,edx
+ mov eax,263
+ syscall
+ jmp observe
+sync_root:
+ mov rdi,r14
+ mov eax,74
+ syscall
+ jmp observe
 open_journal:
  mov rdi,r14
  lea rsi,[rbp+LEAF]

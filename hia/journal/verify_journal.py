@@ -462,16 +462,16 @@ class JournalTests(unittest.TestCase):
                 changed = b'opaXue-sealed-fixture'
                 self.assertEqual(self.compare(aa, bb, 3), (0, len(changed), changed)); self.compare(aa, bb, 4)
 
-    def test_23_constructor_cleanup_difference_remains_explicit(self):
+    def test_23_constructor_cleanup_matches_original(self):
         with roots() as (a, b):
             for root in (a, b): (root / 'journal.tmp').write_bytes(b'stale-temp')
             aa, bb = self.sessions(a, b)
             with aa, bb:
                 self.assertEqual(aa.initial, (0, 0, b'')); self.assertEqual(aa.initial, bb.initial)
-                self.assertTrue((a / 'journal.tmp').exists()); self.assertFalse((b / 'journal.tmp').exists())
+                self.assertFalse((a / 'journal.tmp').exists()); self.assertFalse((b / 'journal.tmp').exists())
                 self.compare(aa, bb, 4)
-            OBSERVATIONS.append({'operation': 'known-constructor-scope-boundary',
-                'native_stale_temp_retained': True, 'original_rust_stale_temp_removed': True,
+            OBSERVATIONS.append({'operation': 'constructor-cleanup-equivalence',
+                'native_stale_temp_retained': False, 'original_rust_stale_temp_removed': True,
                 'full_FileBackend_open_equivalence_claimed': False})
 
 
