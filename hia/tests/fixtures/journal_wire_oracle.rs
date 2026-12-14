@@ -36,12 +36,18 @@ fn u64_at(bytes: &[u8], offset: usize) -> u64 {
 
 fn session() -> io::Result<i32> {
     let args = std::env::args_os().collect::<Vec<_>>();
-    if args.len() != 2 {
+    let create_new = args.len() == 3 && args[2] == "--create-new";
+    if args.len() != 2 && !create_new {
         return Ok(64);
     }
     let mut input = io::stdin().lock();
     let mut output = io::stdout().lock();
-    let mut backend = match FileBackend::open(&args[1]) {
+    let opened = if create_new {
+        FileBackend::create_new(&args[1])
+    } else {
+        FileBackend::open(&args[1])
+    };
+    let mut backend = match opened {
         Ok(value) => value,
         Err(error) => {
             reply(&mut output, status(error), 0, &[])?;

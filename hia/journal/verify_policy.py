@@ -90,7 +90,7 @@ def main():
 
     exercise('short output atomic refusal', 0, out_size=OUT-1, action=0xffffffff, unchanged=True)
     exercise('short state atomic refusal', 0, work_size=1023, action=0xffffffff, unchanged=True)
-    for phase in (12, 27, MASK): exercise('unknown phase '+str(phase), phase, action=0xffffffff, unchanged=True)
+    for phase in (12, 42, MASK): exercise('unknown phase '+str(phase), phase, action=0xffffffff, unchanged=True)
     for root in (b'', b'relative', b'/' * 131072): exercise('root profile '+str(len(root)), 0, root=root, action=17, status=1)
     exercise('absolute root begins exists', 0, action=18, expect={0: 25})
     for errno in (2, 4, 13, 20, 36): exercise('exists negative '+str(errno), 25, result=-errno, action=17, status=1)

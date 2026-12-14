@@ -1,0 +1,333 @@
+{
+  "schema": "heptabao.journal.create-new.recovered-real-sessions.v2",
+  "original_summary_bytes_unavailable": true,
+  "original_summary_bytes_reproduced": false,
+  "prior_review_recovered": true,
+  "fresh_ci_artifact_readback": false,
+  "new_runtime_test_executions": 0,
+  "note": "This newly serialized receipt recovers the recorded prior review after the transient execution environment was lost. It does not reproduce or claim the SHA256 of the lost summary. Each section identifies whether it was recovered from prior review notes or reread from retained original evidence.",
+  "evidence_basis": "The original v1 and v2 retained gzip archives were decoded from preserved bytes; gzip CRC/length and tar checksums were checked, and every recorded member was rehashed against the original archive manifests. Reports and source bytes were reread. No runtime case was rerun.",
+  "current_recovery_observations": {
+    "original_members_rehashed": 78,
+    "original_strace_files_rehashed": 68,
+    "new_runtime_test_executions": 0,
+    "new_syscall_trace_execution": false
+  },
+  "v1": {
+    "job_id": "1a27663fab8-10ced-1b02c",
+    "status": "FAIL",
+    "exit_code": 1,
+    "tests_run": 12,
+    "selected_methods": [
+      "test_01_empty_existing_and_missing_directories_preserve_mode",
+      "test_02_raw_path_parent_and_creation_side_effects",
+      "test_03_invalid_root_types_and_followed_ancestor_creation",
+      "test_04_nonempty_names_types_and_bytes_survive_cleanup",
+      "test_05_only_reserved_names_become_empty",
+      "test_06_cleanup_error_precedes_nonempty_and_keeps_prefix",
+      "test_07_success_keeps_fence_until_explicit_close",
+      "test_08_no_implicit_artifact_initialization",
+      "test_09_actual_mkdir_order_and_enum_after_cleanup",
+      "test_10_getdents_eintr_eio_enoent_and_scan_close",
+      "test_11_mkdir_error_does_not_retry_or_remove_prefix",
+      "test_12_enum_flags_and_open_failures_release_only_owned_descriptors"
+    ],
+    "failures": [
+      [
+        "test_01_empty_existing_and_missing_directories_preserve_mode (__main__.CreateNewTests.test_01_empty_existing_and_missing_directories_preserve_mode) (kind='existing')",
+        "Traceback (most recent call last):\n  File \"/home/qq/heptabao-hia-3e83c36015e7-20261214/journal-create-new-sessions-v1/verify_create_new.py\", line 135, in test_01_empty_existing_and_missing_directories_preserve_mode\n    self.assertEqual(stat.S_IMODE(root.stat().st_mode), 0o701 if kind == 'existing' else 0o750)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 448 != 449\n"
+      ],
+      [
+        "test_02_raw_path_parent_and_creation_side_effects (__main__.CreateNewTests.test_02_raw_path_parent_and_creation_side_effects) (tail='a/.')",
+        "Traceback (most recent call last):\n  File \"/home/qq/heptabao-hia-3e83c36015e7-20261214/journal-create-new-sessions-v1/verify_create_new.py\", line 144, in test_02_raw_path_parent_and_creation_side_effects\n    self.run_pair(bases, roots, 'path-' + str(len(ROWS)), expected)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/heptabao-hia-3e83c36015e7-20261214/journal-create-new-sessions-v1/verify_create_new.py\", line 102, in run_pair\n    self.assertEqual(session.initial, (expected, 0, b'')); responses.append(session.initial)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Tuples differ: (5, 0, b'') != (0, 0, b'')\n\nFirst differing element 0:\n5\n0\n\n- (5, 0, b'')\n+ (0, 0, b'')\n"
+      ]
+    ],
+    "errors": [],
+    "skips": [],
+    "paired_observation_count": 41,
+    "live_fence_observation_count": 3,
+    "raw_session_event_count": 225,
+    "trace_count": 28,
+    "source_and_executables_unchanged": true,
+    "source_and_executables": {
+      "/home/qq/heptabao-hia-3e83c36015e7-20261214/journal-create-new-sessions-v1/native-create-new-v1/heptabao-journal": {
+        "bytes": 150775,
+        "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/journal-create-new-sessions-v1/native-create-new-v1/heptabao-journal",
+        "sha256": "59361eb16f7854c41a202eafa9d0533c512faa985b9b564d59e4d1a414cf5fef"
+      },
+      "/home/qq/heptabao-hia-3e83c36015e7-20261214/journal-create-new-sessions-v1/verify_create_new.py": {
+        "bytes": 22797,
+        "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/journal-create-new-sessions-v1/verify_create_new.py",
+        "sha256": "0fb3b7458a9aa5b8491639e722ab1aa79d13fc78cee28e78461791054a7fbea6"
+      },
+      "/home/qq/heptabao-hia-3e83c36015e7-20261214/journal-create-new-sessions-v1/verify_journal.py": {
+        "bytes": 30289,
+        "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/journal-create-new-sessions-v1/verify_journal.py",
+        "sha256": "b5126804b2bcf87c7437b2609f87511e1fe2074029b11e12707ce146c88657f6"
+      },
+      "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-create-new-wire-v1/component-receipt.json": {
+        "bytes": 8201,
+        "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-create-new-wire-v1/component-receipt.json",
+        "sha256": "866d5b4f616ba3665e6d2254a92e62fb2aa990b72b240a59e33fd7a9d6ddb17e"
+      },
+      "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-create-new-wire-v1/durable-journal-create-new-rust-oracle": {
+        "bytes": 21984264,
+        "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-create-new-wire-v1/durable-journal-create-new-rust-oracle",
+        "sha256": "7ea4ccddfa9f7a9bda22cf072e5776eb305bafd5f7fb7934bd6797eaa4e5cc09"
+      }
+    },
+    "original_report": {
+      "bytes": 132191,
+      "sha256": "6af26bb451c2deb97ac6303041f514338ea51e509901f6819a2de6157fe0b563"
+    },
+    "retained_archive": {
+      "bytes": 116929,
+      "sha256": "d73c777a6804a52647e77f5688091bb9f038df1238261def5680aa3622671586"
+    },
+    "archive_members_rehashed_now": 34,
+    "scope": {
+      "fresh_candidate_original_rust_producer_claimed": false,
+      "runtime_PATH": "",
+      "runtime_timeout_seconds_per_exchange": 5,
+      "whole_backend_replaced": false,
+      "production_server_activated": false
+    }
+  },
+  "v2": {
+    "job_id": "1a27669f410-10ced-1b06b",
+    "status": "PASS",
+    "exit_code": 0,
+    "tests_run": 12,
+    "selected_methods": [
+      "test_01_empty_existing_and_missing_directories_preserve_mode",
+      "test_02_raw_path_parent_and_creation_side_effects",
+      "test_03_invalid_root_types_and_followed_ancestor_creation",
+      "test_04_nonempty_names_types_and_bytes_survive_cleanup",
+      "test_05_only_reserved_names_become_empty",
+      "test_06_cleanup_error_precedes_nonempty_and_keeps_prefix",
+      "test_07_success_keeps_fence_until_explicit_close",
+      "test_08_no_implicit_artifact_initialization",
+      "test_09_actual_mkdir_order_and_enum_after_cleanup",
+      "test_10_getdents_eintr_eio_enoent_and_scan_close",
+      "test_11_mkdir_error_does_not_retry_or_remove_prefix",
+      "test_12_enum_flags_and_open_failures_release_only_owned_descriptors"
+    ],
+    "failures": [],
+    "errors": [],
+    "skips": [],
+    "paired_observation_count": 42,
+    "live_fence_observation_count": 3,
+    "raw_session_event_count": 228,
+    "trace_count": 40,
+    "source_and_executables_unchanged": true,
+    "source_and_executables": {
+      "/home/qq/heptabao-hia-3e83c36015e7-20261214/journal-create-new-sessions-v2/native-create-new-v2/heptabao-journal": {
+        "bytes": 151208,
+        "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/journal-create-new-sessions-v2/native-create-new-v2/heptabao-journal",
+        "sha256": "fb572a38f4bb8de8ba85f5e2cd2f561614cf7de5cd0dd031199336bf7af2203f"
+      },
+      "/home/qq/heptabao-hia-3e83c36015e7-20261214/journal-create-new-sessions-v2/verify_create_new.py": {
+        "bytes": 23484,
+        "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/journal-create-new-sessions-v2/verify_create_new.py",
+        "sha256": "8540243614f4dc05ca78b8dcfed4958c948922fa6aeab329f559f06ace2850fa"
+      },
+      "/home/qq/heptabao-hia-3e83c36015e7-20261214/journal-create-new-sessions-v2/verify_journal.py": {
+        "bytes": 30289,
+        "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/journal-create-new-sessions-v2/verify_journal.py",
+        "sha256": "b5126804b2bcf87c7437b2609f87511e1fe2074029b11e12707ce146c88657f6"
+      },
+      "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-create-new-wire-v1/component-receipt.json": {
+        "bytes": 8201,
+        "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-create-new-wire-v1/component-receipt.json",
+        "sha256": "866d5b4f616ba3665e6d2254a92e62fb2aa990b72b240a59e33fd7a9d6ddb17e"
+      },
+      "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-create-new-wire-v1/durable-journal-create-new-rust-oracle": {
+        "bytes": 21984264,
+        "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-create-new-wire-v1/durable-journal-create-new-rust-oracle",
+        "sha256": "7ea4ccddfa9f7a9bda22cf072e5776eb305bafd5f7fb7934bd6797eaa4e5cc09"
+      }
+    },
+    "original_report": {
+      "bytes": 136593,
+      "sha256": "ba6db7daf9723dc547008c61c0a5f9ae45d7bc99f1280846248bd2adae01e3d9"
+    },
+    "retained_archive": {
+      "bytes": 75034,
+      "sha256": "6fe844c4422db2a47b026078041ff6bf8449ef6f6007059bca7c33e111f6c6b6"
+    },
+    "archive_members_rehashed_now": 44,
+    "scope": {
+      "fresh_candidate_original_rust_producer_claimed": false,
+      "runtime_PATH": "",
+      "runtime_timeout_seconds_per_exchange": 5,
+      "whole_backend_replaced": false,
+      "production_server_activated": false
+    }
+  },
+  "v1_failures_retained": {
+    "mode_precondition": "The v1 fixture requested mkdir mode 0701 but runner umask 0077 produced 0700; v2 explicitly chmods the existing root to 0701 before execution.",
+    "literal_trailing_dot": "The v1 fixture expected success for the literal a/. path. An independent two-implementation diagnostic observed Io=5 and no a directory for both implementations. v2 uses that observed expectation and preserves the literal path.",
+    "original_v1_status_rewritten": false
+  },
+  "independent_trailing_dot_diagnostic": {
+    "job_id": "1a2766828e1-10ced-1b051",
+    "identity": {
+      "bytes": 3272,
+      "sha256": "d462cd891e5fd17e5b3b28d8aa30416246a66a62471566257f86f4636b4da53c",
+      "git_blob_sha": "77ddf16e62141dd2297ffe6f5a2047fbd0113c7a"
+    },
+    "rows": [
+      {
+        "after": {
+          "a_exists": false,
+          "a_is_directory": false,
+          "children": []
+        },
+        "before": {
+          "a_exists": false,
+          "children": []
+        },
+        "close": null,
+        "initial": {
+          "body_hex": "",
+          "length": 0,
+          "status": 5
+        },
+        "literal_argument": "/home/qq/heptabao-hia-3e83c36015e7-20261214/audit-create-new-dot-v1/native-private/a/.",
+        "returncode": 0,
+        "role": "native"
+      },
+      {
+        "after": {
+          "a_exists": false,
+          "a_is_directory": false,
+          "children": []
+        },
+        "before": {
+          "a_exists": false,
+          "children": []
+        },
+        "close": null,
+        "initial": {
+          "body_hex": "",
+          "length": 0,
+          "status": 5
+        },
+        "literal_argument": "/home/qq/heptabao-hia-3e83c36015e7-20261214/audit-create-new-dot-v1/rust-private/a/.",
+        "returncode": 0,
+        "role": "rust"
+      }
+    ],
+    "source_and_executables": {
+      "fixture": {
+        "bytes": 30289,
+        "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/journal-create-new-sessions-v1/verify_journal.py",
+        "sha256": "b5126804b2bcf87c7437b2609f87511e1fe2074029b11e12707ce146c88657f6"
+      },
+      "native": {
+        "bytes": 150775,
+        "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/journal-create-new-sessions-v1/native-create-new-v1/heptabao-journal",
+        "sha256": "59361eb16f7854c41a202eafa9d0533c512faa985b9b564d59e4d1a414cf5fef"
+      },
+      "receipt": {
+        "bytes": 8201,
+        "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-create-new-wire-v1/component-receipt.json",
+        "sha256": "866d5b4f616ba3665e6d2254a92e62fb2aa990b72b240a59e33fd7a9d6ddb17e"
+      },
+      "rust": {
+        "bytes": 21984264,
+        "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-create-new-wire-v1/durable-journal-create-new-rust-oracle",
+        "sha256": "7ea4ccddfa9f7a9bda22cf072e5776eb305bafd5f7fb7934bd6797eaa4e5cc09"
+      }
+    },
+    "source_and_executables_unchanged": true,
+    "actual_executions": 2,
+    "counts_added_to_v2_tests": false
+  },
+  "original_rust_component": {
+    "receipt_sha256": "866d5b4f616ba3665e6d2254a92e62fb2aa990b72b240a59e33fd7a9d6ddb17e",
+    "rustc_verbose_version": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8\n",
+    "rustc": {
+      "bytes": 645016,
+      "ctime_ns": 1793943115461388300,
+      "dev": 66306,
+      "inode": 46421614,
+      "mode": 448,
+      "mtime_ns": 1793943106605461200,
+      "nlink": 1,
+      "path": "/home/qq/.rustup/toolchains/1.98.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "sha256": "3690cc576ede140504698405d5d8fa3826aaadbe71699c6c4ed0a565d6f493e2"
+    },
+    "executable": {
+      "bytes": 21984264,
+      "ctime_ns": 1797282458697007000,
+      "dev": 66306,
+      "inode": 62589290,
+      "mode": 448,
+      "mtime_ns": 1797282458694007300,
+      "nlink": 1,
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-create-new-wire-v1/durable-journal-create-new-rust-oracle",
+      "sha256": "7ea4ccddfa9f7a9bda22cf072e5776eb305bafd5f7fb7934bd6797eaa4e5cc09"
+    },
+    "wire": {
+      "bytes": 4247,
+      "ctime_ns": 1797282457294781700,
+      "dev": 66306,
+      "inode": 62589284,
+      "mode": 384,
+      "mtime_ns": 1797282457294781700,
+      "nlink": 1,
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-create-new-wire-v1/journal_wire_oracle.rs",
+      "sha256": "80eed91f549cd1a07107b00fae3ce3c575cfdb30b6ade0572ed61b3a8dabee5d"
+    },
+    "rlib": {
+      "bytes": 19783690,
+      "ctime_ns": 1797277253867286300,
+      "dev": 66306,
+      "inode": 73188896,
+      "mode": 384,
+      "mtime_ns": 1797277253851286300,
+      "nlink": 2,
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/journal-qualified-e947/oracle-work/oracle-target-portable/debug/deps/libheptabao_durable_service-d19da18a9a903fc8.rlib",
+      "sha256": "4ca4a1460fc42f58f845408612cc2e73c0f8ba585d86fdc537eb84fb83c5a6ba"
+    },
+    "original_checkout": {
+      "commit": "e947b0ba6cd8d7fc6b44efb4fb45a492f2c2b4ff",
+      "tree": "5334c68ef36af6c6fc840fb5d2a17e582eb155b8"
+    },
+    "original_backend_sha256": "5b76115a11625e18142ebbc2a04ca4c21d88f2c73735b354cb8c5e35eda29f87",
+    "original_source_file_count": 1254,
+    "dependency_file_count": 156,
+    "original_source_unchanged": true,
+    "dependency_identities_unchanged": true,
+    "compiled_backend_original_plus_observer_exact": true,
+    "new_candidate_full_rust_producer": false,
+    "new_original_regression_run": false,
+    "original_regression_result_reused": 3,
+    "scope": "New test-only open/create_new wire linked to the existing qualified original e947 Rust library; not a new full producer qualification"
+  },
+  "prior_independent_trace_review": {
+    "status": "PASS",
+    "trace_files": 68,
+    "evidence_basis": "Retained prior independent semantic review; the original trace bytes were rehashed again during recovery.",
+    "checked": [
+      "Both implementations' actual HJR1 replies and exits",
+      "Observed syscall names and ordinals for injected errors",
+      "Reserved 36-name cleanup and 33 immutable directory-sync calls",
+      "mkdir errors are not retried and created prefixes survive",
+      "getdents EINTR retry, EIO and ENOENT behavior",
+      "All six nonempty directory entry kinds stop at the first buffer; no extra metadata query follows the first non-dot entry",
+      "Scan/root descriptor release occurs before failure ACK; successful root owner retains its fence until explicit close"
+    ],
+    "physical_crash_test_claimed": false
+  },
+  "scope_limits": {
+    "complete_candidate_qualification_claimed": false,
+    "production_server_activated": false,
+    "whole_backend_replaced": false,
+    "injected_syscall_failure_is_not_physical_disk_failure": true,
+    "python_implements_directory_creation_or_cleanup": false,
+    "runtime_PATH": "",
+    "runtime_timeout_seconds_per_exchange": 5
+  }
+}
