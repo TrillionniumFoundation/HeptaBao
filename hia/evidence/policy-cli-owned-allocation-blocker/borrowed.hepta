@@ -1,0 +1,9 @@
+hia-asm.v1 hepta.hia.program.v8 selfhost_exec
+fn command(input:readbuf,output:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,work:mutbuf)
+  zero:usize = const() {"value":0}
+  value:u8 = buffer.load(input,zero)
+  _ = buffer.store(output,zero,value)
+  result:u32 = const() {"value":1}
+  ret(result)
+end

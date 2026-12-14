@@ -1,0 +1,20 @@
+{
+  "schema": "heptabao.exact-candidate-artifact-admission.v1",
+  "source_commit": "80c97f02c7d42260fe9a060ce161912875e8cb46",
+  "source_tree": "f7655fa2471f8a8298415e3475ecfe4e1411249d",
+  "qualification_sha256": "7c36a75868fa170898c87e7d69b45bdc7910deb8ff419f211abf96d2870376be",
+  "result": "PASS",
+  "tests": 599,
+  "native_calls": 348803,
+  "modules": 27,
+  "exports": 105,
+  "exact_standalone_profiles": [
+    "domain-lifecycle-time",
+    "raw-json-reject"
+  ],
+  "all_library_sources_match_qualification": true,
+  "manifest_matches_qualification": true,
+  "source_clean_and_unchanged": true,
+  "full_rewrite_complete": false,
+  "production_entrypoint_migrated": false
+}

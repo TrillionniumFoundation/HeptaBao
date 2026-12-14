@@ -1,0 +1,1174 @@
+{
+  "bounded_native_stores": 10,
+  "client_bootstrap_tool_source_files_by_suffix": {
+    ".go": 6,
+    ".java": 29,
+    ".js": 7,
+    ".mjs": 7,
+    ".py": 49,
+    ".sql": 7
+  },
+  "crates": [
+    {
+      "crate": "heptabao-agent",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-agent",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 429,
+      "source_sha256": "cca0b318de21fa48c368b0d3cdf0dab9216f3189ca6de900bf54af7c621f5138"
+    },
+    {
+      "crate": "heptabao-agent-renderer",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-agent-renderer",
+      "production_integration_verified": false,
+      "rust_files": 3,
+      "rust_lines": 290,
+      "source_sha256": "0e1b1d2b9b3578cab00e3fbb0f3e75a4512df09faba1a1c95ed600303eabed1f"
+    },
+    {
+      "crate": "heptabao-authbus-contracts",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-authbus-contracts",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 815,
+      "source_sha256": "12a8884a212f4c5e61240f12f0b7b23d756c82362f6948c0ffc6941f3f9a4a73"
+    },
+    {
+      "crate": "heptabao-barrier-api",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-barrier-api",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 555,
+      "source_sha256": "6e617ac43af1b9826d1fe3ed64311df31b7e3b6590806ed5cd52a1d6e8eaf690"
+    },
+    {
+      "crate": "heptabao-cli-contracts",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-cli-contracts",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 323,
+      "source_sha256": "570feeb5f1f954ce24d0ab7069eaba01f0a9c8138531afce432585177107fcd4"
+    },
+    {
+      "crate": "heptabao-client-contracts",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-client-contracts",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 88,
+      "source_sha256": "e8462c83c3f5f0cf25d13c6d58235d39dd64d2ae692b7d9bc2d00c48258b5222"
+    },
+    {
+      "crate": "heptabao-compatibility",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-compatibility",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 503,
+      "source_sha256": "f336035f679414363cd17bc66228fce117620cd22acd188cb4bd8fc2ab5e4aa4"
+    },
+    {
+      "crate": "heptabao-credential-broker",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-credential-broker",
+      "production_integration_verified": false,
+      "rust_files": 5,
+      "rust_lines": 2071,
+      "source_sha256": "96efd4593b18f64e4888ee7fe568082827c7dc884c3ddc0f6d35fe68d4f05c24"
+    },
+    {
+      "crate": "heptabao-darwin-vnode-events",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": true,
+      "native_kernels": [],
+      "path": "crates/heptabao-darwin-vnode-events",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 346,
+      "source_sha256": "ea7d4dac3334f1d7aa50dbe534b95c7f189a9fc11e9986d46eeb640b7458d654"
+    },
+    {
+      "crate": "heptabao-domain",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": true,
+      "native_kernels": [
+        "domain",
+        "domain_json",
+        "domain_json_lastwins"
+      ],
+      "path": "crates/heptabao-domain",
+      "production_integration_verified": false,
+      "rust_files": 4,
+      "rust_lines": 751,
+      "source_sha256": "a245a923a2a372acc1856f0524eedba972c0b75d7c767bae61f370d6cfc53566"
+    },
+    {
+      "crate": "heptabao-durable-core",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-durable-core",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 658,
+      "source_sha256": "8733a9d925f8f16120525dd0fa8ef648273b74dadd453533c9811e4d306e349f"
+    },
+    {
+      "crate": "heptabao-durable-service",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": true,
+      "native_kernels": [],
+      "path": "crates/heptabao-durable-service",
+      "production_integration_verified": false,
+      "rust_files": 58,
+      "rust_lines": 27817,
+      "source_sha256": "656c5072a8a390abdf9bffc84cb9f304511903901222441941a3b0808d1b1ab9"
+    },
+    {
+      "crate": "heptabao-filesystem-guard",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": true,
+      "native_kernels": [],
+      "path": "crates/heptabao-filesystem-guard",
+      "production_integration_verified": false,
+      "rust_files": 15,
+      "rust_lines": 4473,
+      "source_sha256": "1c3f02cf5074b6656ed4b426cf45ea60a692c19a21c6932cc1c739266fdc065d"
+    },
+    {
+      "crate": "heptabao-governance",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-governance",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 243,
+      "source_sha256": "972f4becdb2c03e3be8e3d93e89211d4898ccb3f294df675b09edbefa35813e7"
+    },
+    {
+      "crate": "heptabao-ha-contracts",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-ha-contracts",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 206,
+      "source_sha256": "316abc8ced251f240c4974c582b2ba4fda05a313c287d55d0f36a57775e20fa6"
+    },
+    {
+      "crate": "heptabao-ha-service",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": true,
+      "native_kernels": [],
+      "path": "crates/heptabao-ha-service",
+      "production_integration_verified": false,
+      "rust_files": 37,
+      "rust_lines": 20297,
+      "source_sha256": "cdf464293df89dec346528897c24b3490779e75905ee9b051c03576308449227"
+    },
+    {
+      "crate": "heptabao-identity",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [
+        "identity"
+      ],
+      "path": "crates/heptabao-identity",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 240,
+      "source_sha256": "4fab79d4c53e9a00cf2eb7bfa716faf8324d4400c893c6d667fdb491eba717b4"
+    },
+    {
+      "crate": "heptabao-journal-api",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-journal-api",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 322,
+      "source_sha256": "7c28b9428b0c5870469c0f8f4f20f87d49fcde09baaaef2e09fc8a7382d2e289"
+    },
+    {
+      "crate": "heptabao-journaled-core",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-journaled-core",
+      "production_integration_verified": false,
+      "rust_files": 2,
+      "rust_lines": 1866,
+      "source_sha256": "de5330ce4af0e93ac859db0d93d86fbb169b9d56d3ec025bd22d8723c3b43dff"
+    },
+    {
+      "crate": "heptabao-key-lifecycle",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-key-lifecycle",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 842,
+      "source_sha256": "00c40d9f39d060314090ad154d1deddb8afdb3f2076e2134044004f0ff8853bc"
+    },
+    {
+      "crate": "heptabao-kms-contracts",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": true,
+      "native_kernels": [
+        "kms_contracts"
+      ],
+      "path": "crates/heptabao-kms-contracts",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 480,
+      "source_sha256": "096ee8001d6debd4e08872be70bd05893fb65a8c6b99607395dbfe0c61469005"
+    },
+    {
+      "crate": "heptabao-kv-engine",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [
+        "kv"
+      ],
+      "path": "crates/heptabao-kv-engine",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 362,
+      "source_sha256": "c1b3fb5b2b601ab33b86c5ee74230102fb8cbc93df9270da5313623200de6700"
+    },
+    {
+      "crate": "heptabao-lease",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [
+        "lease",
+        "lease_store"
+      ],
+      "path": "crates/heptabao-lease",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 400,
+      "source_sha256": "6541cd20c5b295829abf97c961fd983ddea4e40f4f23efe911ba125b7bdb0900"
+    },
+    {
+      "crate": "heptabao-linux-parent-death",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": true,
+      "native_kernels": [],
+      "path": "crates/heptabao-linux-parent-death",
+      "production_integration_verified": false,
+      "rust_files": 2,
+      "rust_lines": 150,
+      "source_sha256": "766f76f183233fb1068d0ede1cb8f15a4067a8449e95eb1866890eddddcf670e"
+    },
+    {
+      "crate": "heptabao-migration",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-migration",
+      "production_integration_verified": false,
+      "rust_files": 5,
+      "rust_lines": 3475,
+      "source_sha256": "e5f157ca9fff358e0311848deae0bc47d6eafea1d835a8bf1218f9f9310ba1e4"
+    },
+    {
+      "crate": "heptabao-mount-router",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [
+        "mount",
+        "mount_store"
+      ],
+      "path": "crates/heptabao-mount-router",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 247,
+      "source_sha256": "75b9e1948a035016ebc8f55b22d6f12220cfbab8a79b4ea83e0a7431f12505e7"
+    },
+    {
+      "crate": "heptabao-namespace",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [
+        "namespace"
+      ],
+      "path": "crates/heptabao-namespace",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 324,
+      "source_sha256": "84cc5b7bc6187745b2775ca7702e908aa31698daac8b6829a7263cf7c40f5f30"
+    },
+    {
+      "crate": "heptabao-openbao-grpc",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": true,
+      "native_kernels": [],
+      "path": "crates/heptabao-openbao-grpc",
+      "production_integration_verified": false,
+      "rust_files": 9,
+      "rust_lines": 4262,
+      "source_sha256": "ce08db8b588c1c23296c07a8fbcb573be99242b74fc13ff2dd6682e036bcb9d5"
+    },
+    {
+      "crate": "heptabao-operation-ledger",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-operation-ledger",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 1312,
+      "source_sha256": "b426a90a1b80d6e0eae63edac69515b7b3401110da027f7f6d640f694407ebc0"
+    },
+    {
+      "crate": "heptabao-operator-api",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-operator-api",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 200,
+      "source_sha256": "5f9612d1ce396f5e2a14ef5141477c66e714b5b48f6798335a7b50624d14350f"
+    },
+    {
+      "crate": "heptabao-oracle-observer",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-oracle-observer",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 281,
+      "source_sha256": "9fd965245645497f9b20a567156b086620008e14de740d3a0bbbda9c07011687"
+    },
+    {
+      "crate": "heptabao-p0-server",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-p0-server",
+      "production_integration_verified": false,
+      "rust_files": 3,
+      "rust_lines": 2179,
+      "source_sha256": "e7ed03f7a60a547a1370a35250b38ef5a4d3a981893d1caa750ebf63deb59296"
+    },
+    {
+      "crate": "heptabao-personal-edge",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-personal-edge",
+      "production_integration_verified": false,
+      "rust_files": 5,
+      "rust_lines": 1108,
+      "source_sha256": "574ec4cfb78630af4f6c050eaffaf1d023eb21b36e707eacfebbc15d5f420d3e"
+    },
+    {
+      "crate": "heptabao-personal-vault",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-personal-vault",
+      "production_integration_verified": false,
+      "rust_files": 6,
+      "rust_lines": 2026,
+      "source_sha256": "d0f45e2c987e15f599278af7e7a60bc4740f3b60b9fd2644ecd91b204d038bbf"
+    },
+    {
+      "crate": "heptabao-platform-bakeoff",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-platform-bakeoff",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 380,
+      "source_sha256": "a5e20cedf9b9f8a519be054f1145d1da0bf39e3a0afd4388e5c0644b333d6159"
+    },
+    {
+      "crate": "heptabao-platform-contracts",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-platform-contracts",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 609,
+      "source_sha256": "03e947bb89e59f3ad17d6555e1426432b51a5e6476067fb814ea4a1c07b3f3eb"
+    },
+    {
+      "crate": "heptabao-plugin-contracts",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": true,
+      "native_kernels": [
+        "plugin_contracts",
+        "plugin_paths"
+      ],
+      "path": "crates/heptabao-plugin-contracts",
+      "production_integration_verified": false,
+      "rust_files": 2,
+      "rust_lines": 427,
+      "source_sha256": "71f0851dbf2fe1662e5d78d75134b9026e2510a1a7c03302db66df0f6bdb47a7"
+    },
+    {
+      "crate": "heptabao-plugin-host",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": true,
+      "native_kernels": [
+        "plugin_manifest"
+      ],
+      "path": "crates/heptabao-plugin-host",
+      "production_integration_verified": false,
+      "rust_files": 22,
+      "rust_lines": 8653,
+      "source_sha256": "41c813c457aa71072b061608b14f7953142ff4ae3a6c57bc1e392007c09e236a"
+    },
+    {
+      "crate": "heptabao-policy",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [
+        "policy"
+      ],
+      "path": "crates/heptabao-policy",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 191,
+      "source_sha256": "4630f53b32250d25d8fb75c2d17fa98b2e7cc2cdf3b6cbc2caa0d1c50f56e09b"
+    },
+    {
+      "crate": "heptabao-protocol",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [
+        "protocol"
+      ],
+      "path": "crates/heptabao-protocol",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 994,
+      "source_sha256": "39c78dd8e1b62834b1a1002a8bac6f89bb49a57b944a3346240f23f500ee0a5f"
+    },
+    {
+      "crate": "heptabao-proxy",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-proxy",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 394,
+      "source_sha256": "e806685b0d39568b76afaf2164ac53b1474e9c00bf1c6d054fb89bfa7b4e82dd"
+    },
+    {
+      "crate": "heptabao-raft-runtime",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": true,
+      "native_kernels": [],
+      "path": "crates/heptabao-raft-runtime",
+      "production_integration_verified": false,
+      "rust_files": 68,
+      "rust_lines": 29897,
+      "source_sha256": "e180f4cf4cf1e4a21305c9458e14944662bbc8aafe9df53065906a4157df1b6f"
+    },
+    {
+      "crate": "heptabao-recovery-core",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-recovery-core",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 1977,
+      "source_sha256": "7879339b7f485aba27c29b4fc8436b1e7c02b6daee2060022c3d61f166f9f3ca"
+    },
+    {
+      "crate": "heptabao-retention",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [
+        "retention"
+      ],
+      "path": "crates/heptabao-retention",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 199,
+      "source_sha256": "2d10892323bd793ceb0e6057879c96b120ac8034f8e07e15d270c8eaad17df3e"
+    },
+    {
+      "crate": "heptabao-rollback-anchor",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-rollback-anchor",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 1001,
+      "source_sha256": "11a297c9243f9bfff413b28da33bc49f39cc2b1084adab23659cec6d577af3e1"
+    },
+    {
+      "crate": "heptabao-runtime-service",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-runtime-service",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 1158,
+      "source_sha256": "e90f8941f857f26cf2292360cacc03f6d4ead2ce60ee24d19b050c95a07be004"
+    },
+    {
+      "crate": "heptabao-server",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": true,
+      "native_kernels": [
+        "server_acl",
+        "server_auth_admission",
+        "server_http",
+        "server_policy_constraints",
+        "server_policy_evaluation",
+        "server_policy_template",
+        "server_policy_time"
+      ],
+      "path": "crates/heptabao-server",
+      "production_integration_verified": false,
+      "rust_files": 917,
+      "rust_lines": 581387,
+      "source_sha256": "7f5135210bf743b9ab0dcedc9d9578c3792d2d97b8cbc1922e7e9112286eba83"
+    },
+    {
+      "crate": "heptabao-service-core",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-service-core",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 1376,
+      "source_sha256": "b715bbcd79f3bcfdbef1c84d402f492fc501aad8f50096a44ce82f8f8953cf67"
+    },
+    {
+      "crate": "heptabao-single-node-journal",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-single-node-journal",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 1220,
+      "source_sha256": "dc53be58dfd625b0960e017fcac674e8a34f3d8675a780cbf021adb1a25737e9"
+    },
+    {
+      "crate": "heptabao-single-node-store",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-single-node-store",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 1364,
+      "source_sha256": "d5fc528e7fa27b9c49927124217174d752715c86d6c7f7f17897c15a126c0457"
+    },
+    {
+      "crate": "heptabao-storage-api",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [],
+      "path": "crates/heptabao-storage-api",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 418,
+      "source_sha256": "b787ec4dfab58e9d2d419a3552a97c410568e22b82a6930d67d217fbab455fa4"
+    },
+    {
+      "crate": "heptabao-telemetry",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [
+        "telemetry"
+      ],
+      "path": "crates/heptabao-telemetry",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 100,
+      "source_sha256": "e27da37a3d7a44c0c404386b9ac2b645b7cf7578817b04ac53d9488b798c242f"
+    },
+    {
+      "crate": "heptabao-token",
+      "crate_replaced": false,
+      "in_primary_server_dependency_closure": false,
+      "native_kernels": [
+        "token",
+        "token_store"
+      ],
+      "path": "crates/heptabao-token",
+      "production_integration_verified": false,
+      "rust_files": 1,
+      "rust_lines": 217,
+      "source_sha256": "b6eee651157e2bf8b0793249ea5de7b918ad6a415c672671a1bc703beed2b436"
+    }
+  ],
+  "legacy_rust_files": 1199,
+  "legacy_rust_lines_including_tests": 711903,
+  "native_hia_function_definitions": 560,
+  "native_hia_source_files": 31,
+  "native_hia_source_lines": 42129,
+  "native_profiles": [
+    {
+      "legacy_crate": "heptabao-domain",
+      "module": "domain",
+      "public_exports": [
+        "id_validate",
+        "id_range_validate",
+        "path_validate",
+        "path_range_validate",
+        "path_matches_prefix",
+        "path_range_matches_prefix",
+        "path_relative_offset",
+        "path_range_relative_offset",
+        "path_child",
+        "secret_validate",
+        "secret_length_validate",
+        "tick_checked_add",
+        "secret_zeroize",
+        "secret_equal"
+      ],
+      "remaining": [
+        "SecretValue ownership, Drop/Debug and copy lifecycle",
+        "complete domain JSON API and original capacities; bounded Reject and LastWins lexical-tree decoders implemented separately",
+        "service integration"
+      ],
+      "status": "native_kernel"
+    },
+    {
+      "legacy_crate": "heptabao-lease",
+      "module": "lease",
+      "public_exports": [
+        "transition"
+      ],
+      "remaining": [
+        "current server lease integration; bounded metadata and prefix revocation store implemented separately"
+      ],
+      "status": "native_kernel"
+    },
+    {
+      "legacy_crate": "heptabao-policy",
+      "module": "policy",
+      "public_exports": [
+        "policy_authorize"
+      ],
+      "remaining": [
+        "PolicyStore insert/remove and ownership",
+        "primary server policy language and authorization integration"
+      ],
+      "status": "native_kernel"
+    },
+    {
+      "legacy_crate": "heptabao-token",
+      "module": "token",
+      "public_exports": [
+        "token_transition"
+      ],
+      "remaining": [
+        "TokenId debug redaction and current server integration; bounded metadata store implemented separately"
+      ],
+      "status": "native_kernel"
+    },
+    {
+      "legacy_crate": "heptabao-mount-router",
+      "module": "mount",
+      "public_exports": [
+        "mount_route"
+      ],
+      "remaining": [
+        "current server integration; standalone bounded store implemented separately"
+      ],
+      "status": "native_kernel"
+    },
+    {
+      "legacy_crate": "heptabao-retention",
+      "module": "retention",
+      "public_exports": [
+        "retention_policy_validate",
+        "retention_versions_to_prune",
+        "retention_policy_prune",
+        "retention_transition"
+      ],
+      "remaining": [
+        "physical backup generation and custody",
+        "scheduler, persistence and service integration"
+      ],
+      "status": "native_kernel"
+    },
+    {
+      "legacy_crate": "heptabao-protocol",
+      "module": "protocol",
+      "public_exports": [
+        "target_validate",
+        "target_canonicalize",
+        "target_matches_canonical",
+        "method_parse",
+        "method_render",
+        "classify_operation",
+        "operation_flags"
+      ],
+      "remaining": [
+        "HTTP framing and headers",
+        "request deadlines and secret ownership/Drop",
+        "server integration"
+      ],
+      "status": "native_kernel"
+    },
+    {
+      "legacy_crate": "heptabao-namespace",
+      "module": "namespace",
+      "public_exports": [
+        "namespace_transition"
+      ],
+      "remaining": [
+        "capacity above the explicit 32-slot native profile",
+        "persistent ownership and server integration"
+      ],
+      "status": "bounded_native_store"
+    },
+    {
+      "legacy_crate": "heptabao-identity",
+      "module": "identity",
+      "public_exports": [
+        "identity_validate",
+        "identity_transition"
+      ],
+      "remaining": [
+        "capacity above the explicit 128-relation-row profile",
+        "persistent ownership and server authorization integration"
+      ],
+      "status": "bounded_native_store"
+    },
+    {
+      "legacy_crate": "heptabao-kv-engine",
+      "module": "kv",
+      "public_exports": [
+        "kv_init",
+        "kv_validate",
+        "kv_apply"
+      ],
+      "remaining": [
+        "capacity above 1 MiB including keys and version metadata",
+        "caller-owned input and old-snapshot secret lifecycle",
+        "persistent encryption, concurrency and current server KV integration"
+      ],
+      "status": "bounded_native_store"
+    },
+    {
+      "legacy_crate": "heptabao-mount-router",
+      "module": "mount_store",
+      "public_exports": [
+        "mount_store_transition"
+      ],
+      "remaining": [
+        "capacity above 512 mounts or 1 MiB including metadata",
+        "persistent custody and current server mount integration"
+      ],
+      "status": "bounded_native_store"
+    },
+    {
+      "legacy_crate": "heptabao-telemetry",
+      "module": "telemetry",
+      "public_exports": [
+        "telemetry_event_new",
+        "telemetry_event_validate",
+        "telemetry_event_name",
+        "telemetry_event_labels",
+        "telemetry_validate",
+        "telemetry_record",
+        "telemetry_count",
+        "telemetry_get",
+        "telemetry_events"
+      ],
+      "remaining": [
+        "capacity above 128 events",
+        "persistent audit and current server metrics integration"
+      ],
+      "status": "bounded_native_store"
+    },
+    {
+      "legacy_crate": "heptabao-token",
+      "module": "token_store",
+      "public_exports": [
+        "token_store_transition"
+      ],
+      "remaining": [
+        "capacity above 128 tokens, 64 policies per token or 1 MiB including metadata",
+        "TokenId debug redaction, persistent custody and current server token integration"
+      ],
+      "status": "bounded_native_store"
+    },
+    {
+      "legacy_crate": "heptabao-server",
+      "module": "server_acl",
+      "public_exports": [
+        "server_acl_validate_path",
+        "server_acl_path_matches",
+        "server_acl_priority",
+        "server_acl_validate_table",
+        "server_acl_evaluate",
+        "server_acl_inspect_rules"
+      ],
+      "remaining": [
+        "JSON/HCL policy parser and authoritative Identity projection",
+        "parameter and principal authorization composition; capability/wrapping, template and time composition is implemented in the separate bounded evaluation profile",
+        "namespace, token and principal constraints, capacity above 4096 rendered rules or 1 MiB and current server route integration"
+      ],
+      "status": "native_kernel"
+    },
+    {
+      "legacy_crate": "heptabao-lease",
+      "module": "lease_store",
+      "public_exports": [
+        "lease_store_transition"
+      ],
+      "remaining": [
+        "capacity above 512 records or 1 MiB including metadata",
+        "persistent custody and current server lease integration"
+      ],
+      "status": "bounded_native_store"
+    },
+    {
+      "legacy_crate": "heptabao-plugin-contracts",
+      "module": "plugin_paths",
+      "public_exports": [
+        "plugin_paths_valid_root",
+        "plugin_paths_valid",
+        "plugin_paths_root_matches",
+        "plugin_paths_matches",
+        "plugin_paths_request_path"
+      ],
+      "remaining": [
+        "capacity above 4096 ordered patterns or 1 MiB",
+        "metadata JSON parsing, identity admission, plugin process custody and current server SDK routing integration"
+      ],
+      "status": "native_kernel"
+    },
+    {
+      "legacy_crate": "heptabao-plugin-contracts",
+      "module": "plugin_contracts",
+      "public_exports": [
+        "plugin_contracts_descriptor",
+        "plugin_contracts_registry"
+      ],
+      "remaining": [
+        "registry capacity above 512 descriptors or 1 MiB including metadata",
+        "generic PluginCallOutcome payload ownership, persistent registry and current server integration"
+      ],
+      "status": "bounded_native_store"
+    },
+    {
+      "legacy_crate": "heptabao-server",
+      "module": "server_policy_constraints",
+      "public_exports": [
+        "server_constraints_validate_value",
+        "server_constraints_validate_table",
+        "server_constraints_deep_equal",
+        "server_constraints_value_matches",
+        "server_constraints_parameters",
+        "server_constraints_wrapping",
+        "server_constraints_evaluate"
+      ],
+      "remaining": [
+        "JSON/HCL parsing and original serialized-JSON size admission; parameter composition with template and timed selection beyond the implemented wrapping evaluation",
+        "capacity above 4096 rules/nodes, depth 32, 1 MiB or 16384 bytes per typed candidate",
+        "principal exemptions, capability admission and current server authorization integration"
+      ],
+      "status": "native_kernel"
+    },
+    {
+      "legacy_crate": "heptabao-server",
+      "module": "server_policy_time",
+      "public_exports": [
+        "server_policy_time_apply"
+      ],
+      "remaining": [
+        "JSON/HCL/RFC3339 parsing, strict-future policy write admission and real clock capture/advancement",
+        "lease-record admission, current server authentication and clock custody; bounded policy/template evaluation is implemented separately"
+      ],
+      "status": "native_kernel"
+    },
+    {
+      "legacy_crate": "heptabao-server",
+      "module": "server_http",
+      "public_exports": [
+        "server_http_uri_escapes",
+        "server_http_decode_query",
+        "server_http_decode_logical_path",
+        "server_http_media_type_is",
+        "server_http_json_body_limit"
+      ],
+      "remaining": [
+        "input capacity above 1 MiB; Unicode classifier profile pinned to actual Rust 1.95.0 Unicode 17.0.0",
+        "request-head/header/framing, JSON, authentication, consistency tokens, sockets/TLS and response writing",
+        "original Rust zeroize Drop and production HTTP transport integration"
+      ],
+      "status": "native_kernel"
+    },
+    {
+      "legacy_crate": "heptabao-plugin-host",
+      "module": "plugin_manifest",
+      "public_exports": [
+        "plugin_manifest_limits",
+        "plugin_manifest_sandbox",
+        "plugin_manifest_new",
+        "plugin_manifest_operation",
+        "plugin_manifest_environment_new",
+        "plugin_manifest_environment_insert",
+        "plugin_manifest_environment_validate"
+      ],
+      "remaining": [
+        "caller copy/secret lifecycle, persistent configuration and current server integration",
+        "executable verification, plugin process custody, provider transport and execution/reconciliation"
+      ],
+      "status": "bounded_native_store"
+    },
+    {
+      "legacy_crate": "heptabao-server",
+      "module": "server_policy_template",
+      "public_exports": [
+        "server_policy_template_parse_selector",
+        "server_policy_template_selectors",
+        "server_policy_template_validate_policy_path",
+        "server_policy_template_render",
+        "server_policy_template_render_with_options",
+        "server_policy_template_values_validate"
+      ],
+      "remaining": [
+        "authoritative Identity projection and current server authorization entrypoint; bounded policy-stage composition is implemented separately",
+        "capacity above 4096 binding rows or 1 MiB; caller-owned snapshot secret lifecycle",
+        "policy parser, persistent identity state and production entrypoint integration"
+      ],
+      "status": "native_kernel"
+    },
+    {
+      "legacy_crate": "heptabao-server",
+      "module": "server_auth_admission",
+      "public_exports": [
+        "server_auth_admission_checked_expiry",
+        "server_auth_admission_unlimited_zero",
+        "server_auth_admission_require_auth_revision",
+        "server_auth_admission_require_absent_auth_revision",
+        "server_auth_admission_next_auth_revision",
+        "server_auth_admission_normalize_ttl"
+      ],
+      "remaining": [
+        "JSON field parsing, actual mount revision CAS transactions and token lifecycle/authorization",
+        "clock capture, persistent custody and current server integration"
+      ],
+      "status": "native_kernel"
+    },
+    {
+      "legacy_crate": "heptabao-domain",
+      "module": "domain_json",
+      "public_exports": [
+        "domain_json_decode"
+      ],
+      "remaining": [
+        "capacity above 512 KiB input, 8192 value nodes or value depth 32; original 16/32 MiB entrypoints",
+        "deserialize, HA response helpers, requires_lossless_format and Rust Number conversion/classification; LastWins is a separate native entry",
+        "caller-owned input/arena lifecycle, Sensitive/Zeroizing/Drop equivalence and current server integration"
+      ],
+      "status": "native_kernel"
+    },
+    {
+      "legacy_crate": "heptabao-kms-contracts",
+      "module": "kms_contracts",
+      "public_exports": [
+        "kms_catalog_init",
+        "kms_catalog_validate",
+        "kms_catalog_apply",
+        "kms_key_version",
+        "kms_wrapped_length_validate",
+        "kms_context_validate",
+        "kms_retry_disposition"
+      ],
+      "remaining": [
+        "catalog capacity above 512 records, persistent custody and current server integration",
+        "actual provider calls, wrapped payload ownership and cryptographic operations",
+        "complete SecretValue, WrappedValue and Rust zeroization/Drop lifecycle",
+        "execution, retry scheduling and reconciliation transport beyond the pure disposition decision"
+      ],
+      "status": "bounded_native_store"
+    },
+    {
+      "legacy_crate": "heptabao-domain",
+      "module": "domain_json_lastwins",
+      "public_exports": [
+        "domain_json_lastwins_decode"
+      ],
+      "remaining": [
+        "original 16/32 MiB capacities, input nodes above 8192 or value depth above 32",
+        "Rust Number conversion, deserialize, HA response helpers and lossless-format decisions",
+        "temporal Sensitive/Zeroizing/Drop equivalence, trap/termination erasure and caller-owned input lifecycle",
+        "standalone LastWins entry and current server integration"
+      ],
+      "status": "native_kernel"
+    },
+    {
+      "legacy_crate": "heptabao-server",
+      "module": "server_policy_evaluation",
+      "public_exports": [
+        "server_policy_evaluation_apply",
+        "server_policy_evaluation_snapshot_validate",
+        "server_policy_evaluation_request_validate",
+        "server_policy_evaluation_default"
+      ],
+      "remaining": [
+        "policy JSON/HCL write API, full Policy/Principal/Identity ownership and authoritative live identity projection",
+        "capacity above 128 policies, 1024 rules, 1 MiB snapshot/request or 128 identity binding entries/16384 bytes",
+        "parameter constraints, control groups, namespace and principal exemptions beyond the two selected policy-stage methods",
+        "clock sampling, persistence, transport and production entrypoint integration"
+      ],
+      "status": "native_kernel"
+    }
+  ],
+  "native_profiles_in_primary_server_crates": [
+    "domain",
+    "server_acl",
+    "plugin_paths",
+    "plugin_contracts",
+    "server_policy_constraints",
+    "server_policy_time",
+    "server_http",
+    "plugin_manifest",
+    "server_policy_template",
+    "server_auth_admission",
+    "domain_json",
+    "kms_contracts",
+    "domain_json_lastwins",
+    "server_policy_evaluation"
+  ],
+  "open_completion_gates": [
+    {
+      "id": "complete-original-behavior",
+      "reason": "Every original crate still has retained Rust source and no whole-crate replacement evidence.",
+      "state": "open"
+    },
+    {
+      "id": "primary-service-entrypoint",
+      "reason": "The HTTP/TLS/storage/authentication product entrypoint remains Rust.",
+      "state": "open"
+    },
+    {
+      "id": "secret-lifecycle-and-crypto",
+      "reason": "Owned secret zeroization, crypto providers and persistent key custody are not replaced by byte validators.",
+      "state": "open"
+    },
+    {
+      "id": "durability-and-ha",
+      "reason": "Journal, recovery, Raft and provider failure matrices require complete HIA implementations and execution.",
+      "state": "open"
+    },
+    {
+      "id": "clients-and-platform-bridges",
+      "reason": "Android, Chromium, SDK/KMS bridges, clients and SQL lifecycle remain separate migration surfaces.",
+      "state": "open"
+    },
+    {
+      "id": "native-platform-matrix",
+      "reason": "Current kernel backend is Linux x86-64; other supported product targets are not qualified.",
+      "state": "open"
+    },
+    {
+      "id": "remote-ci",
+      "reason": "The recorded fresh cold replay on ai395 and local native results do not establish a remote GitHub CI conclusion.",
+      "state": "requires-current-run-evidence"
+    },
+    {
+      "id": "native-service-transport",
+      "reason": "The current standalone application is a bounded stdin/stdout filter; network, durable filesystem and provider transports are not implemented by that entrypoint.",
+      "state": "open"
+    },
+    {
+      "id": "compatibility-and-retirement",
+      "reason": "Full compatibility acceptance and old-runtime retirement have not been executed.",
+      "state": "open"
+    }
+  ],
+  "primary_server_dependency_crates": 12,
+  "production_entrypoint_migrated": false,
+  "recorded_fresh_compiler_observation": "hia/evidence/cold-dafd797-ai395/observation.json",
+  "registered_native_kernels": 27,
+  "rewrite_complete": false,
+  "schema": "heptabao.hia-migration-inventory.v1",
+  "standalone_entrypoints": {
+    "json_decoder": {
+      "build": "python3 -B -m hia.tools.build_json_cli --output OUTPUT",
+      "dynamic_hia_allocations": 0,
+      "input": "raw JSON UTF-8 bytes; Reject duplicate policy",
+      "max_input_bytes": 524288,
+      "max_value_depth": 32,
+      "max_value_nodes": 8192,
+      "output": "HIADATA1 arena; preserve input for numeric and literal byte ranges",
+      "production_service": false,
+      "remaining": [
+        "LastWins process entrypoint",
+        "original larger JSON capacities and remaining Value APIs",
+        "network service and persistent dispatch integration"
+      ],
+      "root_depth": 0,
+      "runtime": "standalone HIA ELF",
+      "sources": [
+        "hia/src/json_command.hepta",
+        "hia/src/domain_json_parser.hepta"
+      ],
+      "target": "linux-x86_64"
+    },
+    "kernel_filter": {
+      "build": "python3 -B -m hia.tools.build_cli --output OUTPUT",
+      "commands": [
+        "domain values",
+        "single-record lease lifecycle",
+        "single-record token lifecycle",
+        "backup coordinator",
+        "explicit primary-server policy/token time requests"
+      ],
+      "production_service": false,
+      "runtime": "standalone HIA ELF",
+      "sources": [
+        "hia/src/command.hepta",
+        "hia/src/domain.hepta",
+        "hia/src/lease.hepta",
+        "hia/src/token.hepta",
+        "hia/src/retention.hepta",
+        "hia/src/server_policy_time.hepta"
+      ],
+      "target": "linux-x86_64"
+    }
+  },
+  "whole_crates_replaced": 0,
+  "workspace_crates": 53
+}

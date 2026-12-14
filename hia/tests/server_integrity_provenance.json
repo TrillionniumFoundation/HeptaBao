@@ -1,0 +1,126 @@
+{
+  "business_source": "hia/src/server_integrity.hepta",
+  "business_source_sha256": "2ff5a6b579a8049499b3f196d75cbb027964b8d999d22af42ac6778377921ac4",
+  "constant_time_equivalence_claimed": false,
+  "durable_domain_plus_payload_maximum": 524288,
+  "function_sources": [
+    {
+      "local_function": "server_integrity_sha256_0",
+      "local_sha256": "94c612340cac0118ada959746bd8940226ead7ed96c4349f624ab825757f3180",
+      "source_function": "f0",
+      "source_sha256": "036e9b84f6e2cd5a9501fb15439480559ed93fb2c6f8b3e9538bc38ee3683e84"
+    },
+    {
+      "local_function": "server_integrity_sha256_1",
+      "local_sha256": "cb1b3443bc93d24342a9d42b10c5f2d106030500233b7c2642013e193363c570",
+      "source_function": "f1",
+      "source_sha256": "dd2830f32fdeb0a372a8b60d49f8bc97a62a14103a91d956041a07453fbbfa1d"
+    },
+    {
+      "local_function": "server_integrity_sha256_2",
+      "local_sha256": "d8b66afca8caaf2513ad137a412becdb205142f5a0bbd0c8f489ab50d65401fa",
+      "source_function": "f2",
+      "source_sha256": "7997ea5fa2975279aac9f53d13cef7a6e92c5809884aa423c8b975df0634512f"
+    },
+    {
+      "local_function": "server_integrity_sha256_3",
+      "local_sha256": "186e8a7d3e67fa33ac21f2636c4391ef9ae64f86949cf054f2445f06452bafa9",
+      "source_function": "f3",
+      "source_sha256": "645225c98daa0fec06c1c4f4b48bb0d8608aa83af50cda914d93b5e3c223f576"
+    },
+    {
+      "local_function": "server_integrity_sha256_4",
+      "local_sha256": "22c362818478b9dbadbda97273d1026468e99e196866fdb6e76350e42405a81a",
+      "source_function": "f4",
+      "source_sha256": "1e080360c07726bd5785ef189f87a88ce9a57c962942060876c08ef00b06074b"
+    }
+  ],
+  "hmac_algorithm_branch": "sha2-256",
+  "local_sha256": "162cf83595b05eb6b24f2e65e39d1916c546670f40e181c8a23a1a8fbad8df92",
+  "local_source": "hia/src/server_integrity_sha256.hepta",
+  "maximum_input_bytes": 524288,
+  "name_mapping": {
+    "f0": "server_integrity_sha256_0",
+    "f1": "server_integrity_sha256_1",
+    "f2": "server_integrity_sha256_2",
+    "f3": "server_integrity_sha256_3",
+    "f4": "server_integrity_sha256_4"
+  },
+  "only_header_definition_and_call_names_changed": true,
+  "original_business_spans": [
+    {
+      "business_bytes_modified": false,
+      "end_byte": 110369,
+      "label": "durable",
+      "source": "crates/heptabao-durable-service/src/lib.rs",
+      "source_sha256": "b1f09fa710eafc0042a977e71e91c2df0a2b59142b568fd15003737cfd606c90",
+      "span_bytes": 1070,
+      "span_sha256": "943ee150fcf4c7b5f863af913d5e448f9f74ecebee16ae7013a8907e36d3d237",
+      "start_byte": 109299
+    },
+    {
+      "business_bytes_modified": false,
+      "end_byte": 7563,
+      "label": "snapshot",
+      "source": "crates/heptabao-server/src/snapshot_archive.rs",
+      "source_sha256": "77c9565ac4efcfe8d387ae7955c4c977bdd4913bcf770981a9b28facdeb2313d",
+      "span_bytes": 311,
+      "span_sha256": "24a1667e93e5dbbf061c42fddba9070d08ed60a2cd0d1817922ef8d91f2263e0",
+      "start_byte": 7252
+    },
+    {
+      "business_bytes_modified": false,
+      "end_byte": 22573,
+      "label": "engine_error",
+      "source": "crates/heptabao-server/src/engines.rs",
+      "source_sha256": "c207ecd95e3fcd1e8f54b7cc638626b863683273b6b89f017d01a2abbb3bdda8",
+      "span_bytes": 481,
+      "span_sha256": "dc85acd970481d885b213e1bf8f75b5caf7e1e31e4f053f4d7972cfbab3d79c1",
+      "start_byte": 22092
+    },
+    {
+      "business_bytes_modified": false,
+      "end_byte": 82956,
+      "label": "transit",
+      "source": "crates/heptabao-server/src/engines/transit.rs",
+      "source_sha256": "9852ceddf1b6d6fcb876c6ac73aea5a9bbc6805cd5e03dc4ce98ce83ad58570d",
+      "span_bytes": 1615,
+      "span_sha256": "7ca61cba548337b632a3b07d6e878ba7f1d2baeae8dff430f7cc4504483c8656",
+      "start_byte": 81341
+    }
+  ],
+  "provider_key_custody_or_server_dispatch_migrated": false,
+  "public_owner_helpers": {
+    "server_integrity_durable_digest32": "heptabao-durable-service::digest32",
+    "server_integrity_hmac_sha256_tag": "heptabao-server::engines::transit::hmac_tag [sha2-256]",
+    "server_integrity_hmac_sha256_verify": "heptabao-server::engines::transit::hmac_verify [sha2-256]",
+    "server_integrity_recovery_reference": "heptabao-durable-service::recovery_reference",
+    "server_integrity_snapshot_sums": "heptabao-server::snapshot_archive::{hex,sums}"
+  },
+  "remapping_occurrences": {
+    "f0": {
+      "calls": 0,
+      "definition": 1
+    },
+    "f1": {
+      "calls": 1,
+      "definition": 1
+    },
+    "f2": {
+      "calls": 10,
+      "definition": 1
+    },
+    "f3": {
+      "calls": 23,
+      "definition": 1
+    },
+    "f4": {
+      "calls": 82,
+      "definition": 1
+    }
+  },
+  "schema": "heptabao.server-integrity-provenance.v1",
+  "upstream_commit": "dafd797f12c3175241d5977166a243db51b2cea7",
+  "upstream_sha256": "93e97ac37f91fea4e0fa927f1af3b197bff31fb5f8edd2bfd4e70566fdc23c80",
+  "upstream_source": "examples/hia_bootstrap/sha256.hepta"
+}

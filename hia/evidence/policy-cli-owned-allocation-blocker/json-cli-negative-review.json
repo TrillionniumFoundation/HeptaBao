@@ -1,0 +1,17 @@
+{
+  "cold_report": "/workspace/scratch/97f6fa5501d1/cli-bootstrap-reused-final/cold.json",
+  "compiler": "/workspace/scratch/97f6fa5501d1/cli-bootstrap-reused-final/compiler.bin",
+  "existing_failed_candidate_evidence_modified": false,
+  "files": {
+    "hia/tests/test_json_cli.py": "5c26bd3efe4bcd3112453e12ad32b62d7ca461abe7d012b6cc8fae91bfdbecdb",
+    "hia/tools/build_json_cli.py": "c0e625969a346ee798d89a565223e25d56d59be410294ecb30db64651c8624d2",
+    "hia/tools/toolchain.py": "229540b416a8114f543e41952f59b89681b606069e0ff01dd9306be3d29551cc"
+  },
+  "observation": "Real selected checkout captured before clearing all env; default checkout patched nonexistent; explicit checkout passed; compiler admission ValueError checked; compile_stage.assert_not_called; no publication; existing destination bytes unchanged.",
+  "observed_command": "python -B -m unittest -v hia.tests.test_json_cli.StandaloneJsonCliTests.test_missing_admission_and_existing_destination_do_not_publish",
+  "observed_exit_code": 0,
+  "observed_seconds_from_unittest": 13.347,
+  "observed_tests": 1,
+  "schema": "heptabao.json-cli-missing-admission-independent-review.v1",
+  "whole_candidate_qualification_claimed": false
+}

@@ -46,6 +46,7 @@ native kernel libraries, not a replacement HTTP server or deployment package.
 | Token store | All five collection methods, real TokenId/entity/policy sets, sorted insertion, batch entity revocation and direct HIA lifecycle calls | Capacity above 128 tokens, 64 policies per token or 1 MiB, persistence and current server integration |
 | Domain JSON | Strict original Reject and LastWins semantics in separate entries within the declared profile, decoded UTF-8 strings/keys, complete typed hierarchy and unchanged numeric lexemes | Original capacities and other JSON APIs, numeric conversion, owned secret lifecycle and server integration |
 | KMS contracts | Actual catalog registration, capability/version/state decisions and lifecycle transitions; context, version, wrapped-length and retry-disposition rules | Provider calls, encryption, wrapped-payload ownership, persistence and server integration |
+| Durable/server integrity helpers | Original length-framed SHA256, recovery reference and snapshot checksum format; selected Transit HMAC-SHA256 tag/verify branch | Other algorithms, full Transit and backup APIs, key custody, providers, encrypted durability and service integration |
 | Primary-server auth admission | Six complete expiry/revision/TTL pure functions, full unsigned values and original error-side mutation | JSON fields, actual CAS transactions, lifecycle/authorization and persistent server integration |
 | Primary-server ACL | Actual rendered-path validation/matching, five-level priority, identical-pattern capability union, deny and separate sudo grant | Policy language parser, composition with the template/constraints/time kernels, authentication and route integration |
 | Primary-server identity templates | Actual selector parsing, template segmentation/path validation, ordered selectors and complete render options | Authoritative Identity projection, policy parser and authorization composition |
@@ -53,6 +54,7 @@ native kernel libraries, not a replacement HTTP server or deployment package.
 | Primary-server parameter and wrapping constraints | Actual selected-pattern constraint merging, typed deep/value matching, required/allowed/denied parameters and TTL bounds | JSON parsing and serialized-size admission, principal exemptions and authorization integration |
 | Primary-server time | Nanosecond timestamp/duration arithmetic, coarse/precise authority distinctions, policy/rule expiry and service/batch validity predicates | Clock sampling, policy parsing, lease-record admission and authentication integration |
 | Primary-server HTTP helpers | Actual query/logical-path decoding, URI escape checks, media matching and JSON ingress body budgets | Request framing, headers, JSON, authentication, sockets/TLS and production dispatch |
+| Primary-server scalar parsing | Complete signed i64 radix/underscore grammar and present wrapping-header TTL semantics | Full fractional duration parser, token fields, absent-header handling and HTTP integration |
 | Plugin SDK paths | All five actual SDK metadata/path functions with radix precedence, login wildcard matching and LIST/SCAN normalization | Metadata parsing, principal admission and current server SDK routing |
 | Plugin descriptor and registry | Descriptor constructors/getters and all six registry methods with real IDs, command, protocol, checksum, status and generation | Capacity above 512 records or 1 MiB, generic result payload ownership and persistent server integration |
 | Plugin manifest and environment | Actual limits/sandbox/manifest constructors, kind-operation admission and complete 64-entry secret-environment insert/iteration | Executable verification, plugin process custody, provider transport, caller-copy lifecycle and server integration |
@@ -784,3 +786,76 @@ deadline is unchanged. These two policy-stage booleans do not replace token
 authentication, live Identity acquisition, namespace admission, parameter
 constraints, control-group authorization, API policy writes, persistence or the
 production service dispatcher.
+
+## Native integrity bytes and selected Transit HMAC
+
+Five `server_integrity` entries implement actual helpers from the primary
+server and durable-service owners. `durable_digest32` retains the exact little
+endian 64-bit length prefixes around the domain and payload. The recovery
+reference keeps the original fixed domain, 32-byte binding and full unsigned
+generation/intent sequence, then encodes the first 16 digest bytes as 32 lower
+case hexadecimal bytes. Snapshot sums preserve all 152 output bytes, including
+both digests, two spaces, the fixed filenames and final newlines.
+
+The two Transit entries implement the original `sha2-256` HMAC branch over real
+key, message and tag bytes. Keys longer than 64 bytes are hashed before forming
+the original inner/outer pads. Verification returns the same boolean as the
+original `verify_slice`, including non-32-byte tags. No host hash routine
+computes application data. The five SHA256 functions are copied from the fixed
+Hepta source with only the recorded module/function/call-name mapping; tests
+reconstruct and compare the complete bytes and individual function hashes.
+
+The durable profile permits domain and payload lengths totaling 512 KiB.
+Metadata, HMAC keys, messages and supplied tags each permit 512 KiB. Fixed
+binding/state digests retain their 32-byte types. Success writes only the
+specified output and preserves its tail; normal errors preserve all output.
+Private working buffers are explicitly cleared before normal release. These
+observations do not establish machine constant-time behavior, Rust Drop
+equivalence, caller-copy erasure or cleanup after abnormal termination.
+
+The comparison oracle compiles the unchanged original helper spans. Its Transit
+functions retain their complete original algorithm matches, although this HIA
+profile selects only SHA256. Thirteen real Rust dependencies, including sha2
+0.10.9, hmac 0.12.1 and sha3 0.10.9, are built from release archives whose SHA256
+matches Cargo.lock. Every extracted source file is checked before and after
+compilation, and artifact hashes are retained. The CI recipe recreates those
+dependencies and exports `HEPTABAO_INTEGRITY_RUST_DEPS`.
+
+Twenty required tests include 8,210 actual original-Rust comparisons, published
+SHA/HMAC vectors, padding/key boundaries, full finite input profiles and eight
+Core/native observations. The author observed 31 private buffers as all-zero
+immediately before their actual Core drops. Independent review adds 60 original
+Rust comparisons, eight admission checks and six complete Core/native cases,
+and verifies all 13 dependency archives against their extracted sources. Full
+Transit handling, other algorithms, backup containers, randomness, AES/AEAD,
+providers, key custody and authenticated durable storage remain open.
+
+## Native signed integers and wrapping-header TTL
+
+`server_scalar_parsing_signed_int` preserves the complete original signed i64
+parser: decimal mode, base-zero hexadecimal/binary/octal prefixes, legacy octal,
+prefix underscores, signs and left-to-right syntax/overflow decisions. Values
+retain the full two's-complement i64 range. The finite profile allows 65,536
+input bytes. A valid UTF-8 non-ASCII character retains the original syntax error;
+invalid UTF-8 is a separately identified byte-ABI error.
+
+`server_scalar_parsing_wrap_ttl` ports the original parser for a present header
+value. It retains the original ASCII/64-byte boundary, bare seconds, arbitrary
+ordered and repeated h/m/s segments, checked unsigned arithmetic, terminal-digit
+rule and 32-day limit. Its successful zero is `Some(0)`, with distinct semantics
+from an absent header. It does not accept fractional values or silently round.
+
+Both entries write exactly eight little endian result bytes on success and keep
+the output tail unchanged. Errors preserve the entire output. The added output
+admission precedes parsing; mode, encoding and profile errors remain separate
+from the original syntax/range/HTTP errors. No dynamic HIA allocation is used.
+
+The oracle compiles the complete unchanged token-duration and Go-quoting
+modules, with the original alias, and the complete original HTTP ParseError
+type/implementations, bad helper and wrapping parser. It checks every original
+HTTP error field. Nineteen required tests include 4,096 seeded signed cases,
+2,048 wrapping cases, the complete ASCII lexical class, full numeric/profile
+boundaries and 14 Core/native/original observations. Independent review adds
+78 Rust-oracle byte-ABI cases and seven Core/native cases. Full fractional
+duration semantics, token field handling, header presence/framing and service
+dispatch remain open.

@@ -1,0 +1,6 @@
+hia-asm.v1 hepta.hia.program.v8 policy_cli_compile_probe
+fn command(input:readbuf,output:mutbuf,work:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,work:mutbuf)
+  result:u32 = call(input,input,input,output) {"function":"server_policy_evaluation_apply"}
+  ret(result)
+end

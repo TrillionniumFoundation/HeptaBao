@@ -1,0 +1,389 @@
+{
+  "borrowed": {
+    "core_sha256": "da758697c5c3331c420d4944c0d605f165bcef2235bdba7e2598b25aa9a7cc3d",
+    "elf": {
+      "bytes": 812,
+      "dynamic_loader": false,
+      "elf_type": "ET_EXEC",
+      "entry": 4194480,
+      "interpreter": null,
+      "libc": false,
+      "machine": "EM_X86_64",
+      "program_headers": [
+        "PT_LOAD_RX",
+        "PT_GNU_STACK_RW"
+      ],
+      "sha256": "9bccd9646493e6781a622d89b59973a3ec6967f4210d71f9263b40426000a0a0"
+    },
+    "independent_elf_executions": [
+      {
+        "input": 0,
+        "returncode": 0,
+        "stderr_hex": "",
+        "stdout_hex": "00"
+      },
+      {
+        "input": 73,
+        "returncode": 0,
+        "stderr_hex": "",
+        "stdout_hex": "49"
+      },
+      {
+        "input": 255,
+        "returncode": 0,
+        "stderr_hex": "",
+        "stdout_hex": "ff"
+      }
+    ],
+    "native_compile_receipt": {
+      "abi_status": 0,
+      "artifact_sha256": "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+      "case": "borrowed-elf",
+      "core_u32": 812,
+      "forbidden_compiler_modules_loaded": [],
+      "format": "flat-x86-64",
+      "image_sha256": "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+      "input_bytes": 361,
+      "input_sha256": "7b57ccbd60f5f24f9b64005f778a0285d86ac082b55516eb452d6ab65a668892",
+      "limits": {
+        "address_bytes": 268435456,
+        "core_dumpable": false,
+        "cpu_seconds": 10,
+        "output_capacity": 1048576,
+        "stack_bytes": 8388608,
+        "workspace_bytes": 1048576
+      },
+      "loader_operations": "copy; sealed shared loader or RW-to-RX mmap; fixed ABI call",
+      "native_elapsed_ns": 813480,
+      "output_sha256": "5974ecdc5dbc0590783afa997ba17b93f10a41870f0c0fcef69cd15fc2077a12",
+      "output_unchanged": false,
+      "produced_bytes": 812,
+      "produced_image": "/workspace/scratch/97f6fa5501d1/server-policy-cli-allocation-probe/borrowed-elf.elf",
+      "produced_sha256": "9bccd9646493e6781a622d89b59973a3ec6967f4210d71f9263b40426000a0a0",
+      "result_u64": 812,
+      "return_encoding": "zero-extended-u32",
+      "runner_sha256": "1d298396e97b6d362bcd51121eff1d2f411305133fadb1c974477b2dd9052c29",
+      "source_sha256": "7b57ccbd60f5f24f9b64005f778a0285d86ac082b55516eb452d6ab65a668892",
+      "source_unchanged": true,
+      "status": "returned",
+      "wall_elapsed_ns": 61254544,
+      "workspace_header": {
+        "0": 361,
+        "1024": 1,
+        "104": 0,
+        "112": 4,
+        "16": 0,
+        "224": 1,
+        "24": 361,
+        "248": 77,
+        "40": 0,
+        "48": 2,
+        "56": 812,
+        "64": 1,
+        "72": 0,
+        "8": 0,
+        "80": 1,
+        "88": 0,
+        "96": 1
+      }
+    },
+    "source_sha256": "7b57ccbd60f5f24f9b64005f778a0285d86ac082b55516eb452d6ab65a668892"
+  },
+  "cold_admission_passed": true,
+  "cold_report_sha256": "4791908f9be0ae90417423d99f914eb932aa3b2037dc4d6d27c376b4841794d5",
+  "compiler_sha256": "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+  "new_foreign_allocator": false,
+  "owned": {
+    "allocator_object_compile_receipt": {
+      "abi_status": 0,
+      "artifact_sha256": "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+      "case": "owned-object-control",
+      "core_u32": 1384,
+      "forbidden_compiler_modules_loaded": [],
+      "format": "flat-x86-64",
+      "image_sha256": "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+      "input_bytes": 651,
+      "input_sha256": "dac04b88e624e571f6b052e90065c11178b2cc01a8bedaa4dae7abb07c36ad48",
+      "limits": {
+        "address_bytes": 268435456,
+        "core_dumpable": false,
+        "cpu_seconds": 10,
+        "output_capacity": 1048576,
+        "stack_bytes": 8388608,
+        "workspace_bytes": 1048576
+      },
+      "loader_operations": "copy; sealed shared loader or RW-to-RX mmap; fixed ABI call",
+      "native_elapsed_ns": 1495246,
+      "output_sha256": "31e14e43df091b405c68e2b8d8e2ca195ff5fcf396d6f903d7b3b021dc6c6541",
+      "output_unchanged": false,
+      "produced_bytes": 1384,
+      "produced_image": "/workspace/scratch/97f6fa5501d1/server-policy-cli-allocation-probe/owned-object-control.o",
+      "produced_sha256": "6609a197a9a97b9e85fe588e5d083059a3abe0da43ba1a57aa6f29adcfa36030",
+      "result_u64": 1384,
+      "return_encoding": "zero-extended-u32",
+      "runner_sha256": "1d298396e97b6d362bcd51121eff1d2f411305133fadb1c974477b2dd9052c29",
+      "source_sha256": "dac04b88e624e571f6b052e90065c11178b2cc01a8bedaa4dae7abb07c36ad48",
+      "source_unchanged": true,
+      "status": "returned",
+      "wall_elapsed_ns": 67853038,
+      "workspace_header": {
+        "0": 651,
+        "1024": 1,
+        "104": 0,
+        "112": 13,
+        "16": 0,
+        "224": 3,
+        "24": 651,
+        "248": 151,
+        "40": 0,
+        "48": 2,
+        "56": 1384,
+        "64": 1,
+        "72": 0,
+        "8": 0,
+        "80": 1,
+        "88": 0,
+        "96": 1
+      }
+    },
+    "compile_stage_publication_refused": true,
+    "compiler_output_unchanged": true,
+    "core_and_existing_shared_native": [
+      {
+        "drop_bytes_hex": [
+          "0000000000000000"
+        ],
+        "input": 0,
+        "output": 0,
+        "resources": {
+          "allocation_attempts": 1,
+          "allocations": 1,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "chains_consumed": 0,
+          "chains_created": 0,
+          "frees": 1,
+          "live_bytes": 0,
+          "live_chain_nodes": 0,
+          "live_chains": 0,
+          "live_local_loans": 0,
+          "live_owners": 0,
+          "loans_ended": 1,
+          "loans_started": 1,
+          "owners_created": 1,
+          "owners_dropped": 1,
+          "peak_bytes": 8
+        },
+        "returned": 1
+      },
+      {
+        "drop_bytes_hex": [
+          "0000000000000000"
+        ],
+        "input": 73,
+        "output": 73,
+        "resources": {
+          "allocation_attempts": 1,
+          "allocations": 1,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "chains_consumed": 0,
+          "chains_created": 0,
+          "frees": 1,
+          "live_bytes": 0,
+          "live_chain_nodes": 0,
+          "live_chains": 0,
+          "live_local_loans": 0,
+          "live_owners": 0,
+          "loans_ended": 1,
+          "loans_started": 1,
+          "owners_created": 1,
+          "owners_dropped": 1,
+          "peak_bytes": 8
+        },
+        "returned": 1
+      },
+      {
+        "drop_bytes_hex": [
+          "0000000000000000"
+        ],
+        "input": 255,
+        "output": 255,
+        "resources": {
+          "allocation_attempts": 1,
+          "allocations": 1,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "chains_consumed": 0,
+          "chains_created": 0,
+          "frees": 1,
+          "live_bytes": 0,
+          "live_chain_nodes": 0,
+          "live_chains": 0,
+          "live_local_loans": 0,
+          "live_owners": 0,
+          "loans_ended": 1,
+          "loans_started": 1,
+          "owners_created": 1,
+          "owners_dropped": 1,
+          "peak_bytes": 8
+        },
+        "returned": 1
+      }
+    ],
+    "core_sha256": "7f03c637e939949e5fadd6e0c88e1f6188a1ad9d5b35cab92dfb4602d5251f8a",
+    "independent_exec_compile_receipt": {
+      "abi_status": 0,
+      "artifact_sha256": "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+      "case": "owned-exec-attempt",
+      "core_u32": 4294967295,
+      "forbidden_compiler_modules_loaded": [],
+      "format": "flat-x86-64",
+      "image_sha256": "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+      "input_bytes": 652,
+      "input_sha256": "821b8d20c23eacd8ab3f26b0a13653e8d72644e3caa542deea1c599b5adaecc7",
+      "limits": {
+        "address_bytes": 268435456,
+        "core_dumpable": false,
+        "cpu_seconds": 10,
+        "output_capacity": 1048576,
+        "stack_bytes": 8388608,
+        "workspace_bytes": 1048576
+      },
+      "loader_operations": "copy; sealed shared loader or RW-to-RX mmap; fixed ABI call",
+      "native_elapsed_ns": 202768,
+      "output_sha256": "16c7f1d8a38b4b84560e558ab03b13c82e2ff374d87eaacb4df22f03604e7a4f",
+      "output_unchanged": true,
+      "result_u64": 4294967295,
+      "return_encoding": "zero-extended-u32",
+      "runner_sha256": "1d298396e97b6d362bcd51121eff1d2f411305133fadb1c974477b2dd9052c29",
+      "source_sha256": "821b8d20c23eacd8ab3f26b0a13653e8d72644e3caa542deea1c599b5adaecc7",
+      "source_unchanged": true,
+      "status": "returned",
+      "wall_elapsed_ns": 103167059,
+      "workspace_header": {
+        "0": 301,
+        "1024": 0,
+        "104": 289,
+        "112": 3,
+        "16": 0,
+        "224": 1,
+        "24": 291,
+        "248": 65,
+        "40": 64,
+        "48": 0,
+        "56": 0,
+        "64": 1,
+        "72": 0,
+        "8": 378,
+        "80": 1,
+        "88": 0,
+        "96": 1
+      }
+    },
+    "independent_exec_supported": false,
+    "object_elf_type": 1,
+    "source_sha256": "821b8d20c23eacd8ab3f26b0a13653e8d72644e3caa542deea1c599b5adaecc7"
+  },
+  "policy": {
+    "application_sources": [
+      {
+        "bytes": 325,
+        "path": "/workspace/scratch/97f6fa5501d1/server-policy-cli-allocation-probe/policy-link-probe.hepta",
+        "sha256": "6c8ad1f1f5261c37f49c2dd4fc9e51129002afedc91e357360130c24e1347d3c"
+      },
+      {
+        "bytes": 54767,
+        "path": "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/src/server_acl.hepta",
+        "sha256": "ad0e0f475b958312e7e5688de6a46eb79046a27d5ef8152006dbde9f48231482"
+      },
+      {
+        "bytes": 82834,
+        "path": "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/src/server_policy_constraints.hepta",
+        "sha256": "865de74032d1e8c262fd0d7e8dace3e45cf454815a8bb3940f4dfcd4f12f8ca4"
+      },
+      {
+        "bytes": 49680,
+        "path": "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/src/server_policy_time.hepta",
+        "sha256": "5c7bc820c0429f53cee16cdeee86597a449cac0520f92669440045601d14deae"
+      },
+      {
+        "bytes": 113602,
+        "path": "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/src/server_policy_template.hepta",
+        "sha256": "dbc4334668627019b229065fafde6f8662e4b6bc47cac4c9ecb8b8b20dc0596c"
+      },
+      {
+        "bytes": 117061,
+        "path": "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/src/server_policy_evaluation.hepta",
+        "sha256": "184b3449c941a723aaebcfa1873c516d1ec5074dff656f387e724419c8e48f56"
+      }
+    ],
+    "compiler_output_unchanged": true,
+    "framing_or_business_execution_claimed": false,
+    "linked_assembly_bytes": 417893,
+    "linked_assembly_sha256": "3d8f75a9648e56b0554678128db42dfe643c8be8b1491dd8c99e873fc27917c4",
+    "linked_core_sha256": "f3b7b69fdd491280ee2f929a4449a0fbebad95d9f882dae0c0f36be4bbcaeb0f",
+    "native_compile_receipt": {
+      "abi_status": 0,
+      "artifact_sha256": "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+      "case": "policy-exec-attempt",
+      "core_u32": 4294967295,
+      "forbidden_compiler_modules_loaded": [],
+      "format": "flat-x86-64",
+      "image_sha256": "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+      "input_bytes": 417893,
+      "input_sha256": "3d8f75a9648e56b0554678128db42dfe643c8be8b1491dd8c99e873fc27917c4",
+      "limits": {
+        "address_bytes": 268435456,
+        "core_dumpable": false,
+        "cpu_seconds": 10,
+        "output_capacity": 1048576,
+        "stack_bytes": 8388608,
+        "workspace_bytes": 1048576
+      },
+      "loader_operations": "copy; sealed shared loader or RW-to-RX mmap; fixed ABI call",
+      "native_elapsed_ns": 61469063,
+      "output_sha256": "16c7f1d8a38b4b84560e558ab03b13c82e2ff374d87eaacb4df22f03604e7a4f",
+      "output_unchanged": true,
+      "result_u64": 4294967295,
+      "return_encoding": "zero-extended-u32",
+      "runner_sha256": "1d298396e97b6d362bcd51121eff1d2f411305133fadb1c974477b2dd9052c29",
+      "source_sha256": "3d8f75a9648e56b0554678128db42dfe643c8be8b1491dd8c99e873fc27917c4",
+      "source_unchanged": true,
+      "status": "returned",
+      "wall_elapsed_ns": 139710801,
+      "workspace_header": {
+        "0": 190560,
+        "1024": 0,
+        "104": 190559,
+        "112": 2678,
+        "16": 0,
+        "224": 1,
+        "24": 190559,
+        "248": 39583,
+        "40": 64,
+        "48": 0,
+        "56": 0,
+        "64": 62,
+        "72": 61,
+        "8": 44,
+        "80": 460,
+        "88": 459,
+        "96": 1
+      }
+    }
+  },
+  "probe_is_policy_application": false,
+  "runtime_deadline_seconds": 5,
+  "schema": "heptabao.policy-cli-allocation-capability.v1",
+  "source_hashes_unchanged": {
+    "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/src/server_acl.hepta": "ad0e0f475b958312e7e5688de6a46eb79046a27d5ef8152006dbde9f48231482",
+    "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/src/server_policy_constraints.hepta": "865de74032d1e8c262fd0d7e8dace3e45cf454815a8bb3940f4dfcd4f12f8ca4",
+    "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/src/server_policy_evaluation.hepta": "184b3449c941a723aaebcfa1873c516d1ec5074dff656f387e724419c8e48f56",
+    "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/src/server_policy_template.hepta": "dbc4334668627019b229065fafde6f8662e4b6bc47cac4c9ecb8b8b20dc0596c",
+    "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/src/server_policy_time.hepta": "5c7bc820c0429f53cee16cdeee86597a449cac0520f92669440045601d14deae",
+    "/workspace/scratch/97f6fa5501d1/toolchain/Hepta/tools/generate_hia_selfhost.py": "3c31aebb1114987142c14742cd10ee3efb6967fb25b74c7d1fdb5620947466a0",
+    "/workspace/scratch/97f6fa5501d1/toolchain/Hepta/tools/hia_selfhost_owned_elf.py": "7faa48f93664b3804d250d29dd6bd7a7c0b58b13e6c9849445b3ab19ac09f0ff"
+  },
+  "toolchain_commit": "dafd797f12c3175241d5977166a243db51b2cea7"
+}

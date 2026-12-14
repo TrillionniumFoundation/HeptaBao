@@ -498,6 +498,47 @@
         "parameter constraints, control groups, namespace and principal exemptions beyond the two selected policy-stage methods",
         "clock sampling, persistence, transport and production entrypoint integration"
       ]
+    },
+    "server_integrity": {
+      "sources": [
+        "hia/src/server_integrity_sha256.hepta",
+        "hia/src/server_integrity.hepta"
+      ],
+      "exports": [
+        "server_integrity_durable_digest32",
+        "server_integrity_recovery_reference",
+        "server_integrity_snapshot_sums",
+        "server_integrity_hmac_sha256_tag",
+        "server_integrity_hmac_sha256_verify"
+      ],
+      "status": "native_kernel",
+      "legacy_crate": "heptabao-server",
+      "additional_source_owners": [
+        "crates/heptabao-durable-service/src/lib.rs"
+      ],
+      "remaining": [
+        "original unbounded input domains above the explicit 512 KiB profiles",
+        "other digest/HMAC algorithms, Transit JSON/base64/version APIs and current server integration",
+        "randomness, AES/AEAD, cryptographic providers, key custody and actual durable storage",
+        "compiler/machine constant-time validation, complete Rust Drop equivalence and erasure on traps or termination"
+      ]
+    },
+    "server_scalar_parsing": {
+      "sources": [
+        "hia/src/server_acl.hepta",
+        "hia/src/server_scalar_parsing.hepta"
+      ],
+      "exports": [
+        "server_scalar_parsing_signed_int",
+        "server_scalar_parsing_wrap_ttl"
+      ],
+      "status": "native_kernel",
+      "legacy_crate": "heptabao-server",
+      "remaining": [
+        "signed-input capacity above 65536 bytes and full token-field/API parsing",
+        "parse_duration binary64 fractions and its complete error formatting",
+        "header absence, request framing, authentication and production HTTP integration"
+      ]
     }
   },
   "executables": {

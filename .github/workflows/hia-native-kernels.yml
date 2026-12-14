@@ -98,6 +98,12 @@ jobs:
             --output "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/policy-evaluation" \
             --fetch
           printf 'HEPTABAO_POLICY_EVALUATION_DEPS=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/policy-evaluation" >> "$GITHUB_ENV"
+          python3 -B -m hia.tests.server_integrity_dependencies \
+            --rustc "$heptabao_oracle_rustc" \
+            --sources "$RUNNER_TEMP/heptabao-hia-oracle-sources/integrity" \
+            --output "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/integrity" \
+            --fetch
+          printf 'HEPTABAO_INTEGRITY_RUST_DEPS=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/integrity" >> "$GITHUB_ENV"
           HEPTABAO_HIA_TOOLCHAIN="$RUNNER_TEMP/heptabao-hia-toolchain" python3 -B -m hia.tools.bootstrap_cli --output "$RUNNER_TEMP/heptabao-hia-reports/bootstrap"
           printf 'HEPTABAO_HIA_COMPILER=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/bootstrap/compiler.bin" >> "$GITHUB_ENV"
           printf 'HEPTABAO_HIA_COLD_REPORT=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/bootstrap/cold.json" >> "$GITHUB_ENV"

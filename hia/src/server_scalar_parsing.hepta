@@ -1,0 +1,366 @@
+hia-asm.v1 hepta.hia.program.v8 heptabao_server_scalar_parsing
+fn server_scalar_parsing_commit(output:mutbuf,word:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(output:mutbuf,word:u64)
+  v1:u64 = const() {"value":0}
+  v2:u64 = int.shr.checked(word,v1)
+  v3:usize = const() {"value":0}
+  v4:u8 = int.cast(v2) {"mode":"wrap"}
+  _ = buffer.store(output,v3,v4)
+  v6:u64 = const() {"value":8}
+  v7:u64 = int.shr.checked(word,v6)
+  v8:usize = const() {"value":1}
+  v9:u8 = int.cast(v7) {"mode":"wrap"}
+  _ = buffer.store(output,v8,v9)
+  v11:u64 = const() {"value":16}
+  v12:u64 = int.shr.checked(word,v11)
+  v13:usize = const() {"value":2}
+  v14:u8 = int.cast(v12) {"mode":"wrap"}
+  _ = buffer.store(output,v13,v14)
+  v16:u64 = const() {"value":24}
+  v17:u64 = int.shr.checked(word,v16)
+  v18:usize = const() {"value":3}
+  v19:u8 = int.cast(v17) {"mode":"wrap"}
+  _ = buffer.store(output,v18,v19)
+  v21:u64 = const() {"value":32}
+  v22:u64 = int.shr.checked(word,v21)
+  v23:usize = const() {"value":4}
+  v24:u8 = int.cast(v22) {"mode":"wrap"}
+  _ = buffer.store(output,v23,v24)
+  v26:u64 = const() {"value":40}
+  v27:u64 = int.shr.checked(word,v26)
+  v28:usize = const() {"value":5}
+  v29:u8 = int.cast(v27) {"mode":"wrap"}
+  _ = buffer.store(output,v28,v29)
+  v31:u64 = const() {"value":48}
+  v32:u64 = int.shr.checked(word,v31)
+  v33:usize = const() {"value":6}
+  v34:u8 = int.cast(v32) {"mode":"wrap"}
+  _ = buffer.store(output,v33,v34)
+  v36:u64 = const() {"value":56}
+  v37:u64 = int.shr.checked(word,v36)
+  v38:usize = const() {"value":7}
+  v39:u8 = int.cast(v37) {"mode":"wrap"}
+  _ = buffer.store(output,v38,v39)
+  v41:u32 = const() {"value":0}
+  ret(v41)
+end
+fn server_scalar_parsing_digit(byte:u8) -> (u32) effects() entry(entry)
+block entry(byte:u8)
+  v1:u8 = const() {"value":48}
+  v2:bool = compare.ge(byte,v1)
+  v3:u8 = const() {"value":57}
+  v4:bool = compare.le(byte,v3)
+  v5:bool = bool.and(v2,v4)
+  branch v5 decimal(byte) letter(byte)
+block decimal(decimal_byte:u8)
+  v6:u8 = const() {"value":48}
+  v7:u8 = int.sub.wrap(decimal_byte,v6)
+  v8:u32 = int.cast(v7) {"mode":"wrap"}
+  ret(v8)
+block letter(letter_byte:u8)
+  v9:u8 = const() {"value":32}
+  v10:u8 = bit.or(letter_byte,v9)
+  v11:u8 = const() {"value":97}
+  v12:bool = compare.ge(v10,v11)
+  v13:u8 = const() {"value":102}
+  v14:bool = compare.le(v10,v13)
+  v15:bool = bool.and(v12,v14)
+  branch v15 hex(v10) invalid()
+block hex(hex_byte:u8)
+  v16:u8 = const() {"value":87}
+  v17:u8 = int.sub.wrap(hex_byte,v16)
+  v18:u32 = int.cast(v17) {"mode":"wrap"}
+  ret(v18)
+block invalid()
+  v19:u32 = const() {"value":16}
+  ret(v19)
+end
+fn server_scalar_parsing_ascii(raw:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(raw:readbuf)
+  v1:usize = const() {"value":0}
+  v2:usize = buffer.len(raw)
+  jump loop(raw,v1,v2)
+block loop(loop_raw:readbuf,loop_index:usize,loop_end:usize)
+  v3:bool = compare.lt(loop_index,loop_end)
+  branch v3 byte(loop_raw,loop_index,loop_end) yes()
+block byte(byte_raw:readbuf,byte_index:usize,byte_end:usize)
+  v4:u8 = buffer.load(byte_raw,byte_index)
+  v5:u8 = const() {"value":128}
+  v6:bool = compare.lt(v4,v5)
+  v7:usize = const() {"value":1}
+  v8:usize = int.add.wrap(byte_index,v7)
+  branch v6 loop(byte_raw,v8,byte_end) no()
+block yes()
+  v9:bool = const() {"value":true}
+  ret(v9)
+block no()
+  v10:bool = const() {"value":false}
+  ret(v10)
+end
+fn server_scalar_parsing_signed_int(raw:readbuf,base_zero:u8,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(raw:readbuf,base_zero:u8,output:mutbuf)
+  v1:usize = buffer.len(output)
+  v2:usize = const() {"value":8}
+  v3:bool = compare.ge(v1,v2)
+  branch v3 mode(raw,base_zero,output) capacity()
+block mode(mode_raw:readbuf,mode_base_zero:u8,mode_output:mutbuf)
+  v4:u8 = const() {"value":1}
+  v5:bool = compare.le(mode_base_zero,v4)
+  branch v5 profile(mode_raw,mode_base_zero,mode_output) wire()
+block profile(profile_raw:readbuf,profile_base_zero:u8,profile_output:mutbuf)
+  v6:usize = buffer.len(profile_raw)
+  v7:usize = const() {"value":65536}
+  v8:bool = compare.le(v6,v7)
+  branch v8 utf8(profile_raw,profile_base_zero,profile_output,v6) profile_error()
+block utf8(utf8_raw:readbuf,utf8_base_zero:u8,utf8_output:mutbuf,utf8_end:usize)
+  v9:usize = const() {"value":0}
+  v10:bool = call(utf8_raw,v9,utf8_end) {"function":"server_acl_utf8"}
+  branch v10 nonempty(utf8_raw,utf8_base_zero,utf8_output,utf8_end) encoding()
+block nonempty(nonempty_raw:readbuf,nonempty_base_zero:u8,nonempty_output:mutbuf,nonempty_end:usize)
+  v11:usize = const() {"value":0}
+  v12:bool = compare.ne(nonempty_end,v11)
+  branch v12 sign(nonempty_raw,nonempty_base_zero,nonempty_output,nonempty_end) syntax()
+block sign(sign_raw:readbuf,sign_base_zero:u8,sign_output:mutbuf,sign_end:usize)
+  v13:usize = const() {"value":0}
+  v14:u8 = buffer.load(sign_raw,v13)
+  v15:u8 = const() {"value":45}
+  v16:bool = compare.eq(v14,v15)
+  v17:u8 = const() {"value":43}
+  v18:bool = compare.eq(v14,v17)
+  v19:bool = bool.or(v16,v18)
+  v20:usize = const() {"value":1}
+  v21:usize = const() {"value":0}
+  v22:usize = select(v19,v20,v21)
+  jump value(sign_raw,sign_base_zero,sign_output,sign_end,v22,v16)
+block value(value_raw:readbuf,value_base_zero:u8,value_output:mutbuf,value_end:usize,value_index:usize,value_negative:bool)
+  v23:bool = compare.lt(value_index,value_end)
+  branch v23 base(value_raw,value_base_zero,value_output,value_end,value_index,value_negative) syntax()
+block base(base_raw:readbuf,base_base_zero:u8,base_output:mutbuf,base_end:usize,base_index:usize,base_negative:bool)
+  v24:u8 = const() {"value":1}
+  v25:bool = compare.eq(base_base_zero,v24)
+  branch v25 prefix_test(base_raw,base_base_zero,base_output,base_end,base_index,base_negative) decimal_base(base_raw,base_base_zero,base_output,base_end,base_index,base_negative)
+block prefix_test(prefix_test_raw:readbuf,prefix_test_base_zero:u8,prefix_test_output:mutbuf,prefix_test_end:usize,prefix_test_index:usize,prefix_test_negative:bool)
+  v26:u8 = buffer.load(prefix_test_raw,prefix_test_index)
+  v27:usize = int.sub.wrap(prefix_test_end,prefix_test_index)
+  v28:usize = const() {"value":1}
+  v29:bool = compare.gt(v27,v28)
+  v30:u8 = const() {"value":48}
+  v31:bool = compare.eq(v26,v30)
+  v32:bool = bool.and(v31,v29)
+  branch v32 prefix(prefix_test_raw,prefix_test_base_zero,prefix_test_output,prefix_test_end,prefix_test_index,prefix_test_negative) decimal_base(prefix_test_raw,prefix_test_base_zero,prefix_test_output,prefix_test_end,prefix_test_index,prefix_test_negative)
+block decimal_base(decimal_base_raw:readbuf,decimal_base_base_zero:u8,decimal_base_output:mutbuf,decimal_base_end:usize,decimal_base_index:usize,decimal_base_negative:bool)
+  v33:u64 = const() {"value":10}
+  v34:bool = const() {"value":false}
+  jump digits(decimal_base_raw,decimal_base_base_zero,decimal_base_output,decimal_base_end,decimal_base_index,decimal_base_negative,v33,v34)
+block prefix(prefix_raw:readbuf,prefix_base_zero:u8,prefix_output:mutbuf,prefix_end:usize,prefix_index:usize,prefix_negative:bool)
+  v35:usize = const() {"value":1}
+  v36:usize = int.add.wrap(prefix_index,v35)
+  v37:u8 = buffer.load(prefix_raw,v36)
+  v38:u8 = const() {"value":32}
+  v39:u8 = bit.or(v37,v38)
+  v40:u8 = const() {"value":120}
+  v41:bool = compare.eq(v39,v40)
+  v42:u8 = const() {"value":98}
+  v43:bool = compare.eq(v39,v42)
+  v44:u8 = const() {"value":111}
+  v45:bool = compare.eq(v39,v44)
+  v46:u64 = const() {"value":2}
+  v47:u64 = const() {"value":8}
+  v48:u64 = select(v43,v46,v47)
+  v49:u64 = const() {"value":16}
+  v50:u64 = select(v41,v49,v48)
+  v51:bool = bool.or(v43,v45)
+  v52:bool = bool.or(v41,v51)
+  v53:usize = const() {"value":2}
+  v54:usize = const() {"value":1}
+  v55:usize = select(v52,v53,v54)
+  v56:usize = int.add.wrap(prefix_index,v55)
+  v57:bool = const() {"value":true}
+  jump digits(prefix_raw,prefix_base_zero,prefix_output,prefix_end,v56,prefix_negative,v50,v57)
+block digits(digits_raw:readbuf,digits_base_zero:u8,digits_output:mutbuf,digits_end:usize,digits_index:usize,digits_negative:bool,digits_base:u64,digits_prefix:bool)
+  v58:u64 = const() {"value":9223372036854775808}
+  v59:u64 = const() {"value":9223372036854775807}
+  v60:u64 = select(digits_negative,v58,v59)
+  v61:u64 = int.div.checked(v60,digits_base)
+  v62:u64 = int.rem.checked(v60,digits_base)
+  v63:bool = compare.lt(digits_index,digits_end)
+  v64:u64 = const() {"value":0}
+  v65:bool = const() {"value":false}
+  branch v63 loop(digits_raw,digits_base_zero,digits_output,digits_end,digits_index,digits_negative,digits_base,v61,v62,v64,digits_prefix,v65) syntax()
+block loop(loop_raw:readbuf,loop_base_zero:u8,loop_output:mutbuf,loop_end:usize,loop_index:usize,loop_negative:bool,loop_base:u64,loop_cutoff:u64,loop_remainder:u64,loop_total:u64,loop_previous:bool,loop_saw:bool)
+  v66:bool = compare.lt(loop_index,loop_end)
+  branch v66 character(loop_raw,loop_base_zero,loop_output,loop_end,loop_index,loop_negative,loop_base,loop_cutoff,loop_remainder,loop_total,loop_previous,loop_saw) finish(loop_raw,loop_base_zero,loop_output,loop_end,loop_index,loop_negative,loop_base,loop_cutoff,loop_remainder,loop_total,loop_previous,loop_saw)
+block character(character_raw:readbuf,character_base_zero:u8,character_output:mutbuf,character_end:usize,character_index:usize,character_negative:bool,character_base:u64,character_cutoff:u64,character_remainder:u64,character_total:u64,character_previous:bool,character_saw:bool)
+  v67:u8 = buffer.load(character_raw,character_index)
+  v68:u8 = const() {"value":95}
+  v69:bool = compare.eq(v67,v68)
+  v70:u8 = const() {"value":1}
+  v71:bool = compare.eq(character_base_zero,v70)
+  v72:bool = bool.and(v71,character_previous)
+  v73:bool = bool.and(v69,v72)
+  v74:usize = const() {"value":1}
+  v75:usize = int.add.wrap(character_index,v74)
+  v76:bool = const() {"value":false}
+  branch v73 loop(character_raw,character_base_zero,character_output,character_end,v75,character_negative,character_base,character_cutoff,character_remainder,character_total,v76,character_saw) digit(character_raw,character_base_zero,character_output,character_end,character_index,character_negative,character_base,character_cutoff,character_remainder,character_total,character_previous,character_saw,v67)
+block digit(digit_raw:readbuf,digit_base_zero:u8,digit_output:mutbuf,digit_end:usize,digit_index:usize,digit_negative:bool,digit_base:u64,digit_cutoff:u64,digit_remainder:u64,digit_total:u64,digit_previous:bool,digit_saw:bool,digit_byte:u8)
+  v77:u32 = call(digit_byte) {"function":"server_scalar_parsing_digit"}
+  v78:u64 = int.cast(v77) {"mode":"wrap"}
+  v79:bool = compare.lt(v78,digit_base)
+  branch v79 range(digit_raw,digit_base_zero,digit_output,digit_end,digit_index,digit_negative,digit_base,digit_cutoff,digit_remainder,digit_total,digit_previous,digit_saw,v78) syntax()
+block range(range_raw:readbuf,range_base_zero:u8,range_output:mutbuf,range_end:usize,range_index:usize,range_negative:bool,range_base:u64,range_cutoff:u64,range_remainder:u64,range_total:u64,range_previous:bool,range_saw:bool,range_digit:u64)
+  v80:bool = compare.gt(range_total,range_cutoff)
+  v81:bool = compare.eq(range_total,range_cutoff)
+  v82:bool = compare.gt(range_digit,range_remainder)
+  v83:bool = bool.and(v81,v82)
+  v84:bool = bool.or(v80,v83)
+  branch v84 overflow() accumulate(range_raw,range_base_zero,range_output,range_end,range_index,range_negative,range_base,range_cutoff,range_remainder,range_total,range_previous,range_saw,range_digit)
+block accumulate(accumulate_raw:readbuf,accumulate_base_zero:u8,accumulate_output:mutbuf,accumulate_end:usize,accumulate_index:usize,accumulate_negative:bool,accumulate_base:u64,accumulate_cutoff:u64,accumulate_remainder:u64,accumulate_total:u64,accumulate_previous:bool,accumulate_saw:bool,accumulate_digit:u64)
+  v85:u64 = int.mul.wrap(accumulate_total,accumulate_base)
+  v86:u64 = int.add.wrap(v85,accumulate_digit)
+  v87:usize = const() {"value":1}
+  v88:usize = int.add.wrap(accumulate_index,v87)
+  v89:bool = const() {"value":true}
+  v90:bool = const() {"value":true}
+  jump loop(accumulate_raw,accumulate_base_zero,accumulate_output,accumulate_end,v88,accumulate_negative,accumulate_base,accumulate_cutoff,accumulate_remainder,v86,v89,v90)
+block finish(finish_raw:readbuf,finish_base_zero:u8,finish_output:mutbuf,finish_end:usize,finish_index:usize,finish_negative:bool,finish_base:u64,finish_cutoff:u64,finish_remainder:u64,finish_total:u64,finish_previous:bool,finish_saw:bool)
+  v91:bool = bool.and(finish_previous,finish_saw)
+  branch v91 publish(finish_output,finish_total,finish_negative) syntax()
+block publish(publish_output:mutbuf,publish_total:u64,publish_negative:bool)
+  v92:u64 = const() {"value":0}
+  v93:u64 = int.sub.wrap(v92,publish_total)
+  v94:u64 = select(publish_negative,v93,publish_total)
+  v95:u32 = call(publish_output,v94) {"function":"server_scalar_parsing_commit"}
+  ret(v95)
+block syntax()
+  v96:u32 = const() {"value":1}
+  ret(v96)
+block overflow()
+  v97:u32 = const() {"value":2}
+  ret(v97)
+block wire()
+  v98:u32 = const() {"value":256}
+  ret(v98)
+block encoding()
+  v99:u32 = const() {"value":257}
+  ret(v99)
+block profile_error()
+  v100:u32 = const() {"value":258}
+  ret(v100)
+block capacity()
+  v101:u32 = const() {"value":260}
+  ret(v101)
+end
+fn server_scalar_parsing_wrap_ttl(raw:readbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(raw:readbuf,output:mutbuf)
+  v1:usize = buffer.len(output)
+  v2:usize = const() {"value":8}
+  v3:bool = compare.ge(v1,v2)
+  branch v3 extent(raw,output) capacity()
+block extent(extent_raw:readbuf,extent_output:mutbuf)
+  v4:usize = buffer.len(extent_raw)
+  v5:usize = const() {"value":0}
+  v6:bool = compare.gt(v4,v5)
+  v7:usize = const() {"value":64}
+  v8:bool = compare.le(v4,v7)
+  v9:bool = bool.and(v6,v8)
+  branch v9 utf8(extent_raw,extent_output,v4) invalid()
+block utf8(utf8_raw:readbuf,utf8_output:mutbuf,utf8_end:usize)
+  v10:usize = const() {"value":0}
+  v11:bool = call(utf8_raw,v10,utf8_end) {"function":"server_acl_utf8"}
+  branch v11 ascii(utf8_raw,utf8_output,utf8_end) encoding()
+block ascii(ascii_raw:readbuf,ascii_output:mutbuf,ascii_end:usize)
+  v12:bool = call(ascii_raw) {"function":"server_scalar_parsing_ascii"}
+  v13:usize = const() {"value":0}
+  v14:u64 = const() {"value":0}
+  v15:u64 = const() {"value":0}
+  v16:bool = const() {"value":false}
+  v17:bool = const() {"value":false}
+  branch v12 loop(ascii_raw,ascii_output,ascii_end,v13,v14,v15,v16,v17) invalid()
+block loop(loop_raw:readbuf,loop_output:mutbuf,loop_end:usize,loop_index:usize,loop_total:u64,loop_number:u64,loop_digits:bool,loop_units:bool)
+  v18:bool = compare.lt(loop_index,loop_end)
+  branch v18 byte(loop_raw,loop_output,loop_end,loop_index,loop_total,loop_number,loop_digits,loop_units) tail(loop_raw,loop_output,loop_end,loop_index,loop_total,loop_number,loop_digits,loop_units)
+block byte(byte_raw:readbuf,byte_output:mutbuf,byte_end:usize,byte_index:usize,byte_total:u64,byte_number:u64,byte_digits:bool,byte_units:bool)
+  v19:u8 = buffer.load(byte_raw,byte_index)
+  v20:u8 = const() {"value":48}
+  v21:bool = compare.ge(v19,v20)
+  v22:u8 = const() {"value":57}
+  v23:bool = compare.le(v19,v22)
+  v24:bool = bool.and(v21,v23)
+  branch v24 number(byte_raw,byte_output,byte_end,byte_index,byte_total,byte_number,byte_digits,byte_units,v19) unit(byte_raw,byte_output,byte_end,byte_index,byte_total,byte_number,byte_digits,byte_units,v19)
+block number(number_raw:readbuf,number_output:mutbuf,number_end:usize,number_index:usize,number_total:u64,number_number:u64,number_digits:bool,number_units:bool,number_byte:u8)
+  v25:u8 = const() {"value":48}
+  v26:u8 = int.sub.wrap(number_byte,v25)
+  v27:u64 = int.cast(v26) {"mode":"wrap"}
+  v28:u64 = const() {"value":1844674407370955161}
+  v29:u64 = const() {"value":5}
+  v30:bool = compare.gt(number_number,v28)
+  v31:bool = compare.eq(number_number,v28)
+  v32:bool = compare.gt(v27,v29)
+  v33:bool = bool.and(v31,v32)
+  v34:bool = bool.or(v30,v33)
+  branch v34 invalid() number_add(number_raw,number_output,number_end,number_index,number_total,number_number,number_digits,number_units,v27)
+block number_add(number_add_raw:readbuf,number_add_output:mutbuf,number_add_end:usize,number_add_index:usize,number_add_total:u64,number_add_number:u64,number_add_digits:bool,number_add_units:bool,number_add_digit:u64)
+  v35:u64 = const() {"value":10}
+  v36:u64 = int.mul.wrap(number_add_number,v35)
+  v37:u64 = int.add.wrap(v36,number_add_digit)
+  v38:usize = const() {"value":1}
+  v39:usize = int.add.wrap(number_add_index,v38)
+  v40:bool = const() {"value":true}
+  jump loop(number_add_raw,number_add_output,number_add_end,v39,number_add_total,v37,v40,number_add_units)
+block unit(unit_raw:readbuf,unit_output:mutbuf,unit_end:usize,unit_index:usize,unit_total:u64,unit_number:u64,unit_digits:bool,unit_units:bool,unit_byte:u8)
+  branch unit_digits unit_kind(unit_raw,unit_output,unit_end,unit_index,unit_total,unit_number,unit_digits,unit_units,unit_byte) invalid()
+block unit_kind(unit_kind_raw:readbuf,unit_kind_output:mutbuf,unit_kind_end:usize,unit_kind_index:usize,unit_kind_total:u64,unit_kind_number:u64,unit_kind_digits:bool,unit_kind_units:bool,unit_kind_byte:u8)
+  v41:u8 = const() {"value":104}
+  v42:bool = compare.eq(unit_kind_byte,v41)
+  v43:u8 = const() {"value":109}
+  v44:bool = compare.eq(unit_kind_byte,v43)
+  v45:u8 = const() {"value":115}
+  v46:bool = compare.eq(unit_kind_byte,v45)
+  v47:u64 = const() {"value":60}
+  v48:u64 = const() {"value":1}
+  v49:u64 = select(v44,v47,v48)
+  v50:u64 = const() {"value":3600}
+  v51:u64 = select(v42,v50,v49)
+  v52:bool = bool.or(v44,v46)
+  v53:bool = bool.or(v42,v52)
+  branch v53 multiply(unit_kind_raw,unit_kind_output,unit_kind_end,unit_kind_index,unit_kind_total,unit_kind_number,unit_kind_digits,unit_kind_units,v51) invalid()
+block multiply(multiply_raw:readbuf,multiply_output:mutbuf,multiply_end:usize,multiply_index:usize,multiply_total:u64,multiply_number:u64,multiply_digits:bool,multiply_units:bool,multiply_unit:u64)
+  v54:u64 = const() {"value":18446744073709551615}
+  v55:u64 = int.div.checked(v54,multiply_unit)
+  v56:bool = compare.le(multiply_number,v55)
+  branch v56 segment(multiply_raw,multiply_output,multiply_end,multiply_index,multiply_total,multiply_number,multiply_digits,multiply_units,multiply_unit) invalid()
+block segment(segment_raw:readbuf,segment_output:mutbuf,segment_end:usize,segment_index:usize,segment_total:u64,segment_number:u64,segment_digits:bool,segment_units:bool,segment_unit:u64)
+  v57:u64 = int.mul.wrap(segment_number,segment_unit)
+  v58:u64 = const() {"value":18446744073709551615}
+  v59:u64 = int.sub.wrap(v58,v57)
+  v60:bool = compare.le(segment_total,v59)
+  branch v60 total_add(segment_raw,segment_output,segment_end,segment_index,segment_total,segment_number,segment_digits,segment_units,v57) invalid()
+block total_add(total_add_raw:readbuf,total_add_output:mutbuf,total_add_end:usize,total_add_index:usize,total_add_total:u64,total_add_number:u64,total_add_digits:bool,total_add_units:bool,total_add_segment:u64)
+  v61:u64 = int.add.wrap(total_add_total,total_add_segment)
+  v62:usize = const() {"value":1}
+  v63:usize = int.add.wrap(total_add_index,v62)
+  v64:u64 = const() {"value":0}
+  v65:bool = const() {"value":false}
+  v66:bool = const() {"value":true}
+  jump loop(total_add_raw,total_add_output,total_add_end,v63,v61,v64,v65,v66)
+block tail(tail_raw:readbuf,tail_output:mutbuf,tail_end:usize,tail_index:usize,tail_total:u64,tail_number:u64,tail_digits:bool,tail_units:bool)
+  branch tail_digits bare(tail_raw,tail_output,tail_end,tail_index,tail_total,tail_number,tail_digits,tail_units) limit(tail_output,tail_total)
+block bare(bare_raw:readbuf,bare_output:mutbuf,bare_end:usize,bare_index:usize,bare_total:u64,bare_number:u64,bare_digits:bool,bare_units:bool)
+  branch bare_units invalid() limit(bare_output,bare_number)
+block limit(limit_output:mutbuf,limit_total:u64)
+  v67:u64 = const() {"value":2764800}
+  v68:bool = compare.le(limit_total,v67)
+  branch v68 publish(limit_output,limit_total) invalid()
+block publish(publish_output:mutbuf,publish_total:u64)
+  v69:u32 = call(publish_output,publish_total) {"function":"server_scalar_parsing_commit"}
+  ret(v69)
+block invalid()
+  v70:u32 = const() {"value":3}
+  ret(v70)
+block encoding()
+  v71:u32 = const() {"value":257}
+  ret(v71)
+block capacity()
+  v72:u32 = const() {"value":260}
+  ret(v72)
+end

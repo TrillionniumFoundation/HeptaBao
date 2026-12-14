@@ -1,0 +1,107 @@
+{
+  "actual_original_rust_hia_comparisons": 8210,
+  "core_checks": 8,
+  "core_sha256_observed": "ceed983cda70cb98f9d9d801a9194f996eb80512ee9bd4887c837e85b57ce90f",
+  "dependencies_receipt_sha256": "6f058251f16e6820293afb2ae226312ca3713965d2beefc79a725a66ffacba14",
+  "earlier_maximum_input_observations_seconds": {
+    "durable_digest32": 0.441434,
+    "hmac_max_key_and_input": 0.844209,
+    "snapshot_sums": 0.422474
+  },
+  "files": {
+    "hia/src/server_integrity.hepta": {
+      "bytes": 32016,
+      "sha256": "2ff5a6b579a8049499b3f196d75cbb027964b8d999d22af42ac6778377921ac4"
+    },
+    "hia/src/server_integrity_sha256.hepta": {
+      "bytes": 27251,
+      "sha256": "162cf83595b05eb6b24f2e65e39d1916c546670f40e181c8a23a1a8fbad8df92"
+    },
+    "hia/tests/server_integrity_dependencies.py": {
+      "bytes": 12068,
+      "sha256": "ac6d82d5aa3c02b5b354715f6e6c8352cf6795e299c3c6b18c35d0953f3fdb73"
+    },
+    "hia/tests/server_integrity_provenance.json": {
+      "bytes": 4940,
+      "sha256": "8da25f85edc61c66c5149c72065a9341833d95d288ab2421842b3e94798e0a4d"
+    },
+    "hia/tests/server_integrity_rust_oracle.py": {
+      "bytes": 9995,
+      "sha256": "898305779ca38272371a7fb47aaae2ba44501486902a20d8a16c1b22c4b6fa51"
+    },
+    "hia/tests/server_integrity_support.py": {
+      "bytes": 2770,
+      "sha256": "d0d8c9a68d76807e07c00128f2522c865d75a44cfdb349187b8cd3d62f0dd373"
+    },
+    "hia/tests/test_server_integrity.py": {
+      "bytes": 11725,
+      "sha256": "6ed5afa060a3afa0ef7950b3c212a103148fa403cef09f6b4e8ef75e8744fa64"
+    },
+    "hia/tests/test_server_integrity_rust_differential.py": {
+      "bytes": 8551,
+      "sha256": "49489662ad2abda9b341f2f4b3d7f28d5826fe7b2f7274f80f5603a7c68ee45b"
+    }
+  },
+  "input_profile_bytes": 524288,
+  "limits": [
+    "Only selected pure helpers and Transit sha2-256 branch; no server dispatch or whole transit API migration.",
+    "No provider/key custody/AEAD/randomness/backup parser migration.",
+    "No constant-time machine-code or complete secret lifecycle/Drop equivalence claim.",
+    "Only normal exits privately zero buffers; caller input and failure/termination erasure excluded."
+  ],
+  "native_deadline_seconds_unchanged": 5,
+  "observed_test_run": {
+    "command": "HEPTABAO_RUSTC=/workspace/scratch/97f6fa5501d1/rust-oracle-toolchain/bin/rustc HEPTABAO_INTEGRITY_RUST_DEPS=/workspace/scratch/97f6fa5501d1/integrity-rust-deps python -B -m unittest -v hia.tests.test_server_integrity hia.tests.test_server_integrity_rust_differential",
+    "errors": 0,
+    "exit_code": 0,
+    "failures": 0,
+    "seconds_from_unittest": 11.199,
+    "skips": 0,
+    "tests": 20
+  },
+  "original_spans": [
+    {
+      "business_bytes_modified": false,
+      "end_byte": 110369,
+      "label": "durable",
+      "source": "crates/heptabao-durable-service/src/lib.rs",
+      "source_sha256": "b1f09fa710eafc0042a977e71e91c2df0a2b59142b568fd15003737cfd606c90",
+      "span_bytes": 1070,
+      "span_sha256": "943ee150fcf4c7b5f863af913d5e448f9f74ecebee16ae7013a8907e36d3d237",
+      "start_byte": 109299
+    },
+    {
+      "business_bytes_modified": false,
+      "end_byte": 7563,
+      "label": "snapshot",
+      "source": "crates/heptabao-server/src/snapshot_archive.rs",
+      "source_sha256": "77c9565ac4efcfe8d387ae7955c4c977bdd4913bcf770981a9b28facdeb2313d",
+      "span_bytes": 311,
+      "span_sha256": "24a1667e93e5dbbf061c42fddba9070d08ed60a2cd0d1817922ef8d91f2263e0",
+      "start_byte": 7252
+    },
+    {
+      "business_bytes_modified": false,
+      "end_byte": 22573,
+      "label": "engine_error",
+      "source": "crates/heptabao-server/src/engines.rs",
+      "source_sha256": "c207ecd95e3fcd1e8f54b7cc638626b863683273b6b89f017d01a2abbb3bdda8",
+      "span_bytes": 481,
+      "span_sha256": "dc85acd970481d885b213e1bf8f75b5caf7e1e31e4f053f4d7972cfbab3d79c1",
+      "start_byte": 22092
+    },
+    {
+      "business_bytes_modified": false,
+      "end_byte": 82956,
+      "label": "transit",
+      "source": "crates/heptabao-server/src/engines/transit.rs",
+      "source_sha256": "9852ceddf1b6d6fcb876c6ac73aea5a9bbc6805cd5e03dc4ce98ce83ad58570d",
+      "span_bytes": 1615,
+      "span_sha256": "7ca61cba548337b632a3b07d6e878ba7f1d2baeae8dff430f7cc4504483c8656",
+      "start_byte": 81341
+    }
+  ],
+  "private_buffers_observed_zero_before_actual_core_drop": 31,
+  "qualification_scope": "These new files only; not whole-repository qualification or server integration.",
+  "schema": "heptabao.server-integrity-validation-observation.v1"
+}
