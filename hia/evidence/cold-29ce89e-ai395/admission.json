@@ -1,0 +1,212 @@
+{
+  "all_pass": true,
+  "bundle_sha256": "b5c8bef6a83722542802ce77fc4401704e04972c23f9a0c519e1d525986440ce",
+  "checks": {
+    "admitted_inputs_exact_bundle_members": true,
+    "all_1138_current_source_hashes": true,
+    "all_11_cold_checks_true": true,
+    "all_38_phase_completion_records": true,
+    "all_5149_nested_checks_true": true,
+    "bundle_B0.receipt.json_full_hash_and_size": true,
+    "bundle_B0.receipt.json_local_copy_exact": true,
+    "bundle_B1.receipt.json_full_hash_and_size": true,
+    "bundle_B1.receipt.json_local_copy_exact": true,
+    "bundle_B2.receipt.json_full_hash_and_size": true,
+    "bundle_B2.receipt.json_local_copy_exact": true,
+    "bundle_B3.receipt.json_full_hash_and_size": true,
+    "bundle_B3.receipt.json_local_copy_exact": true,
+    "bundle_M1.receipt.json_full_hash_and_size": true,
+    "bundle_M1.receipt.json_local_copy_exact": true,
+    "bundle_M2.receipt.json_full_hash_and_size": true,
+    "bundle_M2.receipt.json_local_copy_exact": true,
+    "bundle_M3.receipt.json_full_hash_and_size": true,
+    "bundle_M3.receipt.json_local_copy_exact": true,
+    "bundle_cold.json_full_hash_and_size": true,
+    "bundle_cold.json_local_copy_exact": true,
+    "bundle_compiler.bin_full_hash_and_size": true,
+    "bundle_compiler.bin_local_copy_exact": true,
+    "bundle_compiler.hepta_full_hash_and_size": true,
+    "bundle_compiler.hepta_local_copy_exact": true,
+    "bundle_independent-cli-reference.json_full_hash_and_size": true,
+    "bundle_independent-cli-reference.json_local_copy_exact": true,
+    "bundle_phase-cli-modified.json_full_hash_and_size": true,
+    "bundle_phase-cli-modified.json_local_copy_exact": true,
+    "bundle_phase-cli-modified.process.json_full_hash_and_size": true,
+    "bundle_phase-cli-modified.process.json_local_copy_exact": true,
+    "bundle_phase-cli-original.json_full_hash_and_size": true,
+    "bundle_phase-cli-original.json_local_copy_exact": true,
+    "bundle_phase-cli-original.process.json_full_hash_and_size": true,
+    "bundle_phase-cli-original.process.json_local_copy_exact": true,
+    "bundle_phase-index.json_full_hash_and_size": true,
+    "bundle_phase-index.json_local_copy_exact": true,
+    "bundle_process-owner.json_full_hash_and_size": true,
+    "bundle_process-owner.json_local_copy_exact": true,
+    "bundle_qualification.json_full_hash_and_size": true,
+    "bundle_result-summary.json_full_hash_and_size": true,
+    "bundle_result-summary.json_local_copy_exact": true,
+    "checkout_no_modifications_or_untracked_files": true,
+    "clean_checkout_exact_commit": true,
+    "cli_modified_all_checks_true": true,
+    "cli_modified_full_report_and_process_identity": true,
+    "cli_original_all_checks_true": true,
+    "cli_original_full_report_and_process_identity": true,
+    "cold_owned_process_full_receipt": true,
+    "cold_pins_full_nested_qualification_bytes": true,
+    "cold_source_manifest_exact": true,
+    "compiler_matches_all_three_cold_generations": true,
+    "compiler_source_is_current_contract_member": true,
+    "complete_archive_sha256": true,
+    "complete_bundle_inventory_matches_recorded_readback": true,
+    "exact_19_regular_unique_bundle_members": true,
+    "exact_phase_inventory_and_exit_statuses": true,
+    "full_independent_cli_reference_exact": true,
+    "generation_B1_full_receipt": true,
+    "generation_B2_full_receipt": true,
+    "generation_B3_full_receipt": true,
+    "generation_M1_full_receipt": true,
+    "generation_M2_full_receipt": true,
+    "generation_M3_full_receipt": true,
+    "independent_references_completed_before_seed": true,
+    "native_compiler_source_complete_identity": true,
+    "nested_schema_status_profile": true,
+    "nested_source_manifest_exact": true,
+    "nested_support_contract_identity": true,
+    "original_180_second_cold_budget": true,
+    "owned_process_cleanup_observed": true,
+    "owned_process_original_deadline_and_exit": true,
+    "phase_index_matches_full_nested_process_receipts": true,
+    "phase_index_paths_bulk_modified": true,
+    "phase_index_paths_bulk_original": true,
+    "phase_index_paths_capacity_modified": true,
+    "phase_index_paths_capacity_original": true,
+    "phase_index_paths_cfg_modified": true,
+    "phase_index_paths_cfg_original": true,
+    "phase_index_paths_chain_modified": true,
+    "phase_index_paths_chain_original": true,
+    "phase_index_paths_cli_modified": true,
+    "phase_index_paths_cli_original": true,
+    "phase_index_paths_effects_modified": true,
+    "phase_index_paths_effects_original": true,
+    "phase_index_paths_elf_modified": true,
+    "phase_index_paths_elf_original": true,
+    "phase_index_paths_explicit-traps_modified": true,
+    "phase_index_paths_explicit-traps_original": true,
+    "phase_index_paths_exports_modified": true,
+    "phase_index_paths_exports_original": true,
+    "phase_index_paths_keyword_modified": true,
+    "phase_index_paths_keyword_original": true,
+    "phase_index_paths_loan_modified": true,
+    "phase_index_paths_loan_original": true,
+    "phase_index_paths_multi_modified": true,
+    "phase_index_paths_multi_original": true,
+    "phase_index_paths_names_modified": true,
+    "phase_index_paths_names_original": true,
+    "phase_index_paths_owned_modified": true,
+    "phase_index_paths_owned_original": true,
+    "phase_index_paths_resource_modified": true,
+    "phase_index_paths_resource_original": true,
+    "phase_index_paths_scalar-casts_modified": true,
+    "phase_index_paths_scalar-casts_original": true,
+    "phase_index_paths_select_modified": true,
+    "phase_index_paths_select_original": true,
+    "phase_index_paths_signed_modified": true,
+    "phase_index_paths_signed_original": true,
+    "phase_index_paths_tail_modified": true,
+    "phase_index_paths_tail_original": true,
+    "seed_full_receipt_pinned": true
+  },
+  "checks_passed": 112,
+  "cold_checks": 11,
+  "cold_replayed_now": false,
+  "cold_seconds": 75.17517522,
+  "cold_sha256": "cd0521004b829114f84072d08e958de48c1ee05680ec2f4194a3582a1e205b66",
+  "compiler_sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+  "members": {
+    "B0.receipt.json": {
+      "bytes": 87709,
+      "sha256": "bd5d985814fe792cf4b778293fca18471d8e368b49e97370229070061fb3d807"
+    },
+    "B1.receipt.json": {
+      "bytes": 1706,
+      "sha256": "b6df213f56e2504a22add5510ff3d520b17bc0cbb06859ab63545f1eb72dc46d"
+    },
+    "B2.receipt.json": {
+      "bytes": 1698,
+      "sha256": "e0055d917f38a4ab5d350af9b497423434e3769597d29a8f94d6307ea32537e4"
+    },
+    "B3.receipt.json": {
+      "bytes": 1698,
+      "sha256": "b8b8acd4f46cf793c524ab00fefc8d9840c2d45679a08ec9a01dceda0bc8af22"
+    },
+    "M1.receipt.json": {
+      "bytes": 1698,
+      "sha256": "ef6bfab1f2656c5628ca2773cce8c6307c54b9d9929341be21a406a029bd2d61"
+    },
+    "M2.receipt.json": {
+      "bytes": 1698,
+      "sha256": "48b5736fe6d57311826fc3ecbfb0dc525b4ab777a43930b90b577490af3a4e0f"
+    },
+    "M3.receipt.json": {
+      "bytes": 1698,
+      "sha256": "5495faef92034efdb4824198926b32211415628fff7671b5609f5b507377e950"
+    },
+    "cold.json": {
+      "bytes": 134580,
+      "sha256": "cd0521004b829114f84072d08e958de48c1ee05680ec2f4194a3582a1e205b66"
+    },
+    "compiler.bin": {
+      "bytes": 677160,
+      "sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9"
+    },
+    "compiler.hepta": {
+      "bytes": 469104,
+      "sha256": "febb0febdf63ce77b03af05b3f7c2ad37548dcb15c7417f522cab22b5b2a00f5"
+    },
+    "independent-cli-reference.json": {
+      "bytes": 728108,
+      "sha256": "cc2c5288c571f6b4ba6aa90c21cfe6af18c9669654b287a77a46c02a3ea13627"
+    },
+    "phase-cli-modified.json": {
+      "bytes": 280453,
+      "sha256": "25324142409c32ae649bf821b43ddfed5e985acade69f814cf673279e6c04804"
+    },
+    "phase-cli-modified.process.json": {
+      "bytes": 1582,
+      "sha256": "f56eb5dc919a433eb018f898c0a212c7e737202ab396615d7c7fba24eb5f456e"
+    },
+    "phase-cli-original.json": {
+      "bytes": 287676,
+      "sha256": "31105607cd947e898ce039194161b9fd634347b860b5ca4a06dc3c3b81dda161"
+    },
+    "phase-cli-original.process.json": {
+      "bytes": 1583,
+      "sha256": "67b7ed3e5044d2c89e38cf9ecb82c6d478c0933fb2b2dec22c3654b5cd182c58"
+    },
+    "phase-index.json": {
+      "bytes": 20986,
+      "sha256": "4fbd526f8394b5d6d0309bf0036be6895a215d40e2318422c6081c1c0520c3a3"
+    },
+    "process-owner.json": {
+      "bytes": 1491,
+      "sha256": "483586669cbe62f70d441b24c639b42e1f01d8aea2eea98d9da8bc64b765b471"
+    },
+    "qualification.json": {
+      "bytes": 34171254,
+      "sha256": "ce22ae26833f540eb36733b72ec140b289c7ec7ba29c20b9b06960edbd9e0013"
+    },
+    "result-summary.json": {
+      "bytes": 5218,
+      "sha256": "e8f179df1b48f38bfb101aa8d7b424f5c934da8333c0cc6b09fa3130d649aaf2"
+    }
+  },
+  "nested_checks": 5149,
+  "original_cold_limit_seconds": 180,
+  "phase_raw_zip_payloads_replayed_now": false,
+  "phases": 38,
+  "retained_cold_qualification_reused": true,
+  "schema": "heptabao.owned-exec-cold-independent-readback.v1",
+  "source_files": 1138,
+  "source_manifest_sha256": "9217d5b6ac93ea0923eccf0c6705494e5adbe1921d2e0934786aa72d5086e72e",
+  "toolchain_commit": "29ce89eda8ecfaf914f458db23f361bee2314cf7",
+  "toolchain_tree": "d5d11a132665220ca307b6e1f616ca59d4aaf4ec"
+}

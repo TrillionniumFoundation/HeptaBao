@@ -1,0 +1,179 @@
+hia-asm.v1 hepta.hia.program.v8 selfhost_exec
+
+fn command(e_input:readbuf,e_output:mutbuf,e_work:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(e_input:readbuf,e_output:mutbuf,e_work:mutbuf)
+  v1:usize = buffer.len(e_output)
+  v2:usize = const() {"value":8}
+  v3:bool = compare.ge(v1,v2)
+  branch v3 input(e_input,e_output) no_output()
+block input(input_input:readbuf,input_output:mutbuf)
+  v4:usize = buffer.len(input_input)
+  v5:usize = const() {"value":20}
+  v6:bool = compare.ge(v4,v5)
+  branch v6 header(input_input,input_output) bad(input_output)
+block header(header_input:readbuf,header_output:mutbuf)
+  v7:usize = const() {"value":0}
+  v8:usize = call(header_input,v7) {"function":"comparison_read32"}
+  v9:usize = const() {"value":4}
+  v10:usize = call(header_input,v9) {"function":"comparison_read32"}
+  v11:usize = const() {"value":8}
+  v12:usize = call(header_input,v11) {"function":"comparison_read32"}
+  v13:usize = const() {"value":12}
+  v14:usize = call(header_input,v13) {"function":"comparison_read32"}
+  v15:usize = const() {"value":16}
+  v16:usize = call(header_input,v15) {"function":"comparison_read32"}
+  v17:usize = const() {"value":20}
+  v18:usize = int.add.wrap(v17,v10)
+  v19:usize = int.add.wrap(v18,v12)
+  v20:usize = int.add.wrap(v19,v14)
+  v21:usize = int.add.wrap(v20,v16)
+  v22:usize = const() {"value":826495048}
+  v23:bool = compare.eq(v8,v22)
+  v24:usize = buffer.len(header_input)
+  v25:bool = compare.eq(v21,v24)
+  v26:usize = const() {"value":8}
+  v27:usize = int.add.wrap(v16,v26)
+  v28:usize = buffer.len(header_output)
+  v29:bool = compare.le(v27,v28)
+  v30:bool = bool.and(v23,v25)
+  v31:bool = bool.and(v30,v29)
+  branch v31 execute(header_input,header_output,v10,v12,v14,v16) bad(header_output)
+block execute(execute_input:readbuf,execute_output:mutbuf,execute_sn:usize,execute_qn:usize,execute_cn:usize,execute_on:usize)
+  v32:usize = const() {"value":20}
+  v33:buffer = buffer.new(execute_sn)
+  v34:mutbuf = borrow.mut(v33)
+  v35:usize = const() {"value":0}
+  _ = buffer.copy_range(v34,execute_input,v35,v32,execute_sn)
+  v36:usize = int.add.wrap(v32,execute_sn)
+  _ = loan.end(v34)
+  v37:readbuf = borrow.read(v33)
+  v38:buffer = buffer.new(execute_qn)
+  v39:mutbuf = borrow.mut(v38)
+  v40:usize = const() {"value":0}
+  _ = buffer.copy_range(v39,execute_input,v40,v36,execute_qn)
+  v41:usize = int.add.wrap(v36,execute_qn)
+  _ = loan.end(v39)
+  v42:readbuf = borrow.read(v38)
+  v43:buffer = buffer.new(execute_cn)
+  v44:mutbuf = borrow.mut(v43)
+  v45:usize = const() {"value":0}
+  _ = buffer.copy_range(v44,execute_input,v45,v41,execute_cn)
+  v46:usize = int.add.wrap(v41,execute_cn)
+  _ = loan.end(v44)
+  v47:readbuf = borrow.read(v43)
+  v48:buffer = buffer.new(execute_on)
+  v49:mutbuf = borrow.mut(v48)
+  v50:usize = const() {"value":0}
+  _ = buffer.copy_range(v49,execute_input,v50,v46,execute_on)
+  v51:usize = int.add.wrap(v46,execute_on)
+  v52:u32 = call(v37,v42,v47,v49) {"function":"server_policy_evaluation_apply"}
+  v53:usize = const() {"value":0}
+  _ = call(execute_output,v53,v52) {"function":"comparison_write32"}
+  v54:usize = const() {"value":4}
+  v55:u32 = int.cast(execute_on) {"mode":"wrap"}
+  _ = call(execute_output,v54,v55) {"function":"comparison_write32"}
+  v56:readbuf = borrow.read(v49)
+  v57:usize = const() {"value":8}
+  v58:usize = const() {"value":0}
+  _ = buffer.copy_range(execute_output,v56,v57,v58,execute_on)
+  _ = loan.end(v56)
+  _ = loan.end(v49)
+  v59:mutbuf = borrow.mut(v48)
+  v60:u8 = const() {"value":0}
+  _ = buffer.fill(v59,v60)
+  _ = loan.end(v59)
+  _ = owner.drop(v48)
+  _ = loan.end(v47)
+  v61:mutbuf = borrow.mut(v43)
+  v62:u8 = const() {"value":0}
+  _ = buffer.fill(v61,v62)
+  _ = loan.end(v61)
+  _ = owner.drop(v43)
+  _ = loan.end(v42)
+  v63:mutbuf = borrow.mut(v38)
+  v64:u8 = const() {"value":0}
+  _ = buffer.fill(v63,v64)
+  _ = loan.end(v63)
+  _ = owner.drop(v38)
+  _ = loan.end(v37)
+  v65:mutbuf = borrow.mut(v33)
+  v66:u8 = const() {"value":0}
+  _ = buffer.fill(v65,v66)
+  _ = loan.end(v65)
+  _ = owner.drop(v33)
+  v67:usize = const() {"value":8}
+  v68:usize = int.add.wrap(execute_on,v67)
+  v69:u32 = int.cast(v68) {"mode":"wrap"}
+  ret(v69)
+block bad(bad_output:mutbuf)
+  v70:usize = const() {"value":0}
+  v71:u32 = const() {"value":2147549183}
+  _ = call(bad_output,v70,v71) {"function":"comparison_write32"}
+  v72:usize = const() {"value":4}
+  v73:u32 = const() {"value":0}
+  _ = call(bad_output,v72,v73) {"function":"comparison_write32"}
+  v74:u32 = const() {"value":8}
+  ret(v74)
+block no_output()
+  v75:u32 = const() {"value":0}
+  ret(v75)
+end
+
+fn comparison_read32(e_data:readbuf,e_p:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(e_data:readbuf,e_p:usize)
+  v1:usize = const() {"value":0}
+  v2:usize = const() {"value":0}
+  v3:usize = int.add.wrap(e_p,v2)
+  v4:u8 = buffer.load(e_data,v3)
+  v5:usize = int.cast(v4) {"mode":"wrap"}
+  v6:usize = bit.or(v1,v5)
+  v7:usize = const() {"value":1}
+  v8:usize = int.add.wrap(e_p,v7)
+  v9:u8 = buffer.load(e_data,v8)
+  v10:usize = int.cast(v9) {"mode":"wrap"}
+  v11:usize = const() {"value":8}
+  v12:usize = int.shl.checked(v10,v11)
+  v13:usize = bit.or(v6,v12)
+  v14:usize = const() {"value":2}
+  v15:usize = int.add.wrap(e_p,v14)
+  v16:u8 = buffer.load(e_data,v15)
+  v17:usize = int.cast(v16) {"mode":"wrap"}
+  v18:usize = const() {"value":16}
+  v19:usize = int.shl.checked(v17,v18)
+  v20:usize = bit.or(v13,v19)
+  v21:usize = const() {"value":3}
+  v22:usize = int.add.wrap(e_p,v21)
+  v23:u8 = buffer.load(e_data,v22)
+  v24:usize = int.cast(v23) {"mode":"wrap"}
+  v25:usize = const() {"value":24}
+  v26:usize = int.shl.checked(v24,v25)
+  v27:usize = bit.or(v20,v26)
+  ret(v27)
+end
+
+fn comparison_write32(e_data:mutbuf,e_p:usize,e_value:u32) -> () effects(write,trap) entry(entry)
+block entry(e_data:mutbuf,e_p:usize,e_value:u32)
+  v1:usize = const() {"value":0}
+  v2:usize = int.add.wrap(e_p,v1)
+  v3:u8 = int.cast(e_value) {"mode":"wrap"}
+  _ = buffer.store(e_data,v2,v3)
+  v4:u32 = const() {"value":8}
+  v5:u32 = int.shr.checked(e_value,v4)
+  v6:usize = const() {"value":1}
+  v7:usize = int.add.wrap(e_p,v6)
+  v8:u8 = int.cast(v5) {"mode":"wrap"}
+  _ = buffer.store(e_data,v7,v8)
+  v9:u32 = const() {"value":16}
+  v10:u32 = int.shr.checked(e_value,v9)
+  v11:usize = const() {"value":2}
+  v12:usize = int.add.wrap(e_p,v11)
+  v13:u8 = int.cast(v10) {"mode":"wrap"}
+  _ = buffer.store(e_data,v12,v13)
+  v14:u32 = const() {"value":24}
+  v15:u32 = int.shr.checked(e_value,v14)
+  v16:usize = const() {"value":3}
+  v17:usize = int.add.wrap(e_p,v16)
+  v18:u8 = int.cast(v15) {"mode":"wrap"}
+  _ = buffer.store(e_data,v17,v18)
+  ret()
+end

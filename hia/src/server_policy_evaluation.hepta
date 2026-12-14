@@ -1530,14 +1530,18 @@ block entry(entry_q:readbuf,entry_s:readbuf,entry_ep:usize,entry_present:u32,ent
   v28:usize = const() {"value":24}
   v29:usize = const() {"value":16}
   _ = call(entry_s,entry_tq,entry_ep,v28,v29) {"function":"server_policy_evaluation_copy"}
-  v31:u32 = call(entry_tq,entry_to) {"function":"server_policy_time_apply"}
+  explicit_call_read_1:readbuf = borrow.read(entry_tq)
+  v31:u32 = call(explicit_call_read_1,entry_to) {"function":"server_policy_time_apply"}
+  _ = loan.end(explicit_call_read_1)
   v32:u32 = const() {"value":0}
   v33:bool = compare.eq(v31,v32)
   branch v33 ok(entry_to) error(v31)
 block ok(ok_o:mutbuf)
   v34:usize = const() {"value":8}
   v35:usize = const() {"value":8}
-  v36:u64 = call(ok_o,v34,v35) {"function":"server_acl_load"}
+  explicit_call_read_2:readbuf = borrow.read(ok_o)
+  v36:u64 = call(explicit_call_read_2,v34,v35) {"function":"server_acl_load"}
+  _ = loan.end(explicit_call_read_2)
   v37:u32 = int.cast(v36) {"mode":"wrap"}
   ret(v37)
 block error(error_code:u32)
@@ -1639,10 +1643,14 @@ block entry(entry_s:readbuf,entry_at:usize,entry_n:usize,entry_values:readbuf,en
   _ = call(entry_s,v2,entry_at,v3,entry_n) {"function":"server_policy_evaluation_copy"}
   v5:usize = const() {"value":0}
   v6:u8 = const() {"value":123}
-  v7:usize = call(v2,v5,entry_n,v6) {"function":"server_policy_template_find_pair"}
+  explicit_call_read_1:readbuf = borrow.read(v2)
+  v7:usize = call(explicit_call_read_1,v5,entry_n,v6) {"function":"server_policy_template_find_pair"}
+  _ = loan.end(explicit_call_read_1)
   v8:usize = const() {"value":0}
   v9:u8 = const() {"value":125}
-  v10:usize = call(v2,v8,entry_n,v9) {"function":"server_policy_template_find_pair"}
+  explicit_call_read_2:readbuf = borrow.read(v2)
+  v10:usize = call(explicit_call_read_2,v8,entry_n,v9) {"function":"server_policy_template_find_pair"}
+  _ = loan.end(explicit_call_read_2)
   v11:bool = compare.lt(v7,entry_n)
   v12:bool = compare.lt(v10,entry_n)
   v13:bool = bool.or(v11,v12)
@@ -1650,11 +1658,15 @@ block entry(entry_s:readbuf,entry_at:usize,entry_n:usize,entry_values:readbuf,en
 block plain(plain_owner:buffer,plain_path:mutbuf,plain_n:usize,plain_out:mutbuf)
   v14:usize = const() {"value":0}
   v15:usize = const() {"value":0}
-  _ = call(plain_path,plain_out,v14,v15,plain_n) {"function":"server_policy_evaluation_copy"}
+  explicit_call_read_3:readbuf = borrow.read(plain_path)
+  _ = call(explicit_call_read_3,plain_out,v14,v15,plain_n) {"function":"server_policy_evaluation_copy"}
+  _ = loan.end(explicit_call_read_3)
   v17:u32 = int.cast(plain_n) {"mode":"wrap"}
   jump done(plain_owner,plain_path,v17)
 block template(template_owner:buffer,template_path:mutbuf,template_n:usize,template_values:readbuf,template_flags:u32,template_out:mutbuf,template_parts:mutbuf,template_scratch:mutbuf,template_values_index:readbuf)
-  v18:u32 = call(template_path,template_values,template_flags,template_parts,template_scratch,template_out,template_values_index) {"function":"server_policy_evaluation_render_apply_indexed"}
+  explicit_call_read_4:readbuf = borrow.read(template_path)
+  v18:u32 = call(explicit_call_read_4,template_values,template_flags,template_parts,template_scratch,template_out,template_values_index) {"function":"server_policy_evaluation_render_apply_indexed"}
+  _ = loan.end(explicit_call_read_4)
   jump done(template_owner,template_path,v18)
 block done(done_owner:buffer,done_path:mutbuf,done_code:u32)
   _ = loan.end(done_path)
@@ -1760,13 +1772,17 @@ fn server_policy_evaluation_consider(entry_state:mutbuf,entry_rendered:readbuf,e
 block entry(entry_state:mutbuf,entry_rendered:readbuf,entry_rn:usize,entry_mask:usize,entry_min:u64,entry_max:u64,entry_path:readbuf,entry_op:u8)
   v1:usize = const() {"value":0}
   v2:usize = const() {"value":4}
-  v3:u64 = call(entry_state,v1,v2) {"function":"server_acl_load"}
+  explicit_call_read_1:readbuf = borrow.read(entry_state)
+  v3:u64 = call(explicit_call_read_1,v1,v2) {"function":"server_acl_load"}
+  _ = loan.end(explicit_call_read_1)
   v4:usize = int.cast(v3) {"mode":"wrap"}
   v5:usize = const() {"value":0}
   v6:bool = compare.ne(v4,v5)
   v7:usize = const() {"value":4}
   v8:usize = const() {"value":4}
-  v9:u64 = call(entry_state,v7,v8) {"function":"server_acl_load"}
+  explicit_call_read_2:readbuf = borrow.read(entry_state)
+  v9:u64 = call(explicit_call_read_2,v7,v8) {"function":"server_acl_load"}
+  _ = loan.end(explicit_call_read_2)
   v10:usize = int.cast(v9) {"mode":"wrap"}
   v11:u8 = const() {"value":1}
   v12:bool = compare.eq(entry_op,v11)
@@ -1806,21 +1822,31 @@ block previous(previous_state:mutbuf,previous_rendered:readbuf,previous_rn:usize
   v44:usize = const() {"value":32}
   v45:usize = const() {"value":4}
   v46:usize = const() {"value":4}
-  v47:u64 = call(previous_state,v45,v46) {"function":"server_acl_load"}
+  explicit_call_read_3:readbuf = borrow.read(previous_state)
+  v47:u64 = call(explicit_call_read_3,v45,v46) {"function":"server_acl_load"}
+  _ = loan.end(explicit_call_read_3)
   v48:usize = int.cast(v47) {"mode":"wrap"}
   v49:usize = const() {"value":8}
   v50:usize = const() {"value":4}
-  v51:u64 = call(previous_state,v49,v50) {"function":"server_acl_load"}
+  explicit_call_read_4:readbuf = borrow.read(previous_state)
+  v51:u64 = call(explicit_call_read_4,v49,v50) {"function":"server_acl_load"}
+  _ = loan.end(explicit_call_read_4)
   v52:usize = int.cast(v51) {"mode":"wrap"}
   v53:usize = const() {"value":16}
   v54:usize = const() {"value":8}
-  v55:u64 = call(previous_state,v53,v54) {"function":"server_acl_load"}
+  explicit_call_read_5:readbuf = borrow.read(previous_state)
+  v55:u64 = call(explicit_call_read_5,v53,v54) {"function":"server_acl_load"}
+  _ = loan.end(explicit_call_read_5)
   v56:u64 = int.cast(v55) {"mode":"wrap"}
   v57:usize = const() {"value":24}
   v58:usize = const() {"value":8}
-  v59:u64 = call(previous_state,v57,v58) {"function":"server_acl_load"}
+  explicit_call_read_6:readbuf = borrow.read(previous_state)
+  v59:u64 = call(explicit_call_read_6,v57,v58) {"function":"server_acl_load"}
+  _ = loan.end(explicit_call_read_6)
   v60:u64 = int.cast(v59) {"mode":"wrap"}
-  _ = call(previous_table,v43,previous_state,v44,v48,v52,v56,v60,previous_op) {"function":"server_policy_evaluation_row"}
+  explicit_call_read_7:readbuf = borrow.read(previous_state)
+  _ = call(previous_table,v43,explicit_call_read_7,v44,v48,v52,v56,v60,previous_op) {"function":"server_policy_evaluation_row"}
+  _ = loan.end(explicit_call_read_7)
   jump new(previous_state,previous_rendered,previous_rn,previous_mask,previous_min,previous_max,previous_path,previous_op,previous_owner,previous_table,previous_second)
 block new(new_state:mutbuf,new_rendered:readbuf,new_rn:usize,new_mask:usize,new_min:u64,new_max:u64,new_path:readbuf,new_op:u8,new_owner:buffer,new_table:mutbuf,new_second:usize)
   v62:usize = const() {"value":0}
@@ -1829,19 +1855,27 @@ block new(new_state:mutbuf,new_rendered:readbuf,new_rn:usize,new_mask:usize,new_
   v65:bool = compare.eq(new_op,v64)
   branch v65 acl(new_state,new_path,new_owner,new_table) wrapping(new_state,new_path,new_owner,new_table)
 block acl(acl_state:mutbuf,acl_path:readbuf,acl_owner:buffer,acl_table:mutbuf)
-  v66:usize = call(acl_table,acl_path) {"function":"server_acl_select"}
+  explicit_call_read_8:readbuf = borrow.read(acl_table)
+  v66:usize = call(explicit_call_read_8,acl_path) {"function":"server_acl_select"}
+  _ = loan.end(explicit_call_read_8)
   v67:usize = const() {"value":0}
   v68:bool = compare.eq(v66,v67)
   branch v68 empty(acl_state,acl_owner,acl_table) acl_selected(acl_state,acl_owner,acl_table,v66)
 block wrapping(wrapping_state:mutbuf,wrapping_path:readbuf,wrapping_owner:buffer,wrapping_table:mutbuf)
-  v69:usize = call(wrapping_table,wrapping_path) {"function":"server_constraints_select"}
+  explicit_call_read_9:readbuf = borrow.read(wrapping_table)
+  v69:usize = call(explicit_call_read_9,wrapping_path) {"function":"server_constraints_select"}
+  _ = loan.end(explicit_call_read_9)
   v70:usize = const() {"value":0}
   v71:bool = compare.eq(v69,v70)
   branch v71 empty(wrapping_state,wrapping_owner,wrapping_table) wrapping_selected(wrapping_state,wrapping_owner,wrapping_table,v69)
 block acl_selected(acl_selected_state:mutbuf,acl_selected_owner:buffer,acl_selected_table:mutbuf,acl_selected_best:usize)
-  v72:u64 = call(acl_selected_table,acl_selected_best) {"function":"server_acl_union"}
+  explicit_call_read_10:readbuf = borrow.read(acl_selected_table)
+  v72:u64 = call(explicit_call_read_10,acl_selected_best) {"function":"server_acl_union"}
+  _ = loan.end(explicit_call_read_10)
   v73:usize = const() {"value":2}
-  v74:u64 = call(acl_selected_table,acl_selected_best,v73) {"function":"server_acl_load"}
+  explicit_call_read_11:readbuf = borrow.read(acl_selected_table)
+  v74:u64 = call(explicit_call_read_11,acl_selected_best,v73) {"function":"server_acl_load"}
+  _ = loan.end(explicit_call_read_11)
   v75:usize = int.cast(v74) {"mode":"wrap"}
   v76:usize = const() {"value":0}
   v77:usize = const() {"value":1}
@@ -1860,18 +1894,26 @@ block acl_selected(acl_selected_state:mutbuf,acl_selected_owner:buffer,acl_selec
   v90:usize = const() {"value":8}
   v91:usize = int.add.wrap(acl_selected_best,v90)
   v92:usize = const() {"value":32}
-  _ = call(acl_selected_table,acl_selected_state,v91,v92,v75) {"function":"server_policy_evaluation_copy"}
+  explicit_call_read_12:readbuf = borrow.read(acl_selected_table)
+  _ = call(explicit_call_read_12,acl_selected_state,v91,v92,v75) {"function":"server_policy_evaluation_copy"}
+  _ = loan.end(explicit_call_read_12)
   jump done(acl_selected_owner,acl_selected_table)
 block wrapping_selected(wrapping_selected_state:mutbuf,wrapping_selected_owner:buffer,wrapping_selected_table:mutbuf,wrapping_selected_best:usize)
   v94:usize = const() {"value":4}
   v95:usize = int.add.wrap(wrapping_selected_best,v94)
   v96:usize = const() {"value":2}
-  v97:u64 = call(wrapping_selected_table,v95,v96) {"function":"server_acl_load"}
+  explicit_call_read_13:readbuf = borrow.read(wrapping_selected_table)
+  v97:u64 = call(explicit_call_read_13,v95,v96) {"function":"server_acl_load"}
+  _ = loan.end(explicit_call_read_13)
   v98:usize = int.cast(v97) {"mode":"wrap"}
   v99:usize = const() {"value":24}
-  v100:u64 = call(wrapping_selected_table,wrapping_selected_best,v99) {"function":"server_constraints_bound"}
+  explicit_call_read_14:readbuf = borrow.read(wrapping_selected_table)
+  v100:u64 = call(explicit_call_read_14,wrapping_selected_best,v99) {"function":"server_constraints_bound"}
+  _ = loan.end(explicit_call_read_14)
   v101:usize = const() {"value":32}
-  v102:u64 = call(wrapping_selected_table,wrapping_selected_best,v101) {"function":"server_constraints_bound"}
+  explicit_call_read_15:readbuf = borrow.read(wrapping_selected_table)
+  v102:u64 = call(explicit_call_read_15,wrapping_selected_best,v101) {"function":"server_constraints_bound"}
+  _ = loan.end(explicit_call_read_15)
   v103:usize = const() {"value":0}
   v104:usize = const() {"value":1}
   v105:usize = const() {"value":4}
@@ -1892,7 +1934,9 @@ block wrapping_selected(wrapping_selected_state:mutbuf,wrapping_selected_owner:b
   v120:usize = const() {"value":40}
   v121:usize = int.add.wrap(wrapping_selected_best,v120)
   v122:usize = const() {"value":32}
-  _ = call(wrapping_selected_table,wrapping_selected_state,v121,v122,v98) {"function":"server_policy_evaluation_copy"}
+  explicit_call_read_16:readbuf = borrow.read(wrapping_selected_table)
+  _ = call(explicit_call_read_16,wrapping_selected_state,v121,v122,v98) {"function":"server_policy_evaluation_copy"}
+  _ = loan.end(explicit_call_read_16)
   jump done(wrapping_selected_owner,wrapping_selected_table)
 block empty(empty_state:mutbuf,empty_owner:buffer,empty_table:mutbuf)
   v124:usize = const() {"value":0}
@@ -1998,7 +2042,9 @@ block bounds(bounds_state:readbuf,bounds_q:readbuf,bounds_capability:readbuf)
   v66:usize = const() {"value":8}
   v67:u64 = call(bounds_q,v65,v66) {"function":"server_acl_load"}
   v68:u64 = int.cast(v67) {"mode":"wrap"}
-  v69:bool = call(v35,v61,v64,v68) {"function":"server_constraints_wrapping_selected"}
+  explicit_call_read_1:readbuf = borrow.read(v35)
+  v69:bool = call(explicit_call_read_1,v61,v64,v68) {"function":"server_constraints_wrapping_selected"}
+  _ = loan.end(explicit_call_read_1)
   v70:u32 = const() {"value":1}
   v71:u32 = const() {"value":0}
   v72:u32 = select(v69,v70,v71)
@@ -2136,7 +2182,9 @@ block consider(consider_s:readbuf,consider_p:usize,consider_q:readbuf,consider_v
   v105:u64 = int.cast(v104) {"mode":"wrap"}
   v106:usize = const() {"value":8}
   v107:u8 = buffer.load(consider_q,v106)
-  _ = call(consider_state,consider_rendered,v90,v95,v100,v105,consider_path,v107) {"function":"server_policy_evaluation_consider"}
+  explicit_call_read_1:readbuf = borrow.read(consider_rendered)
+  _ = call(consider_state,explicit_call_read_1,v90,v95,v100,v105,consider_path,v107) {"function":"server_policy_evaluation_consider"}
+  _ = loan.end(explicit_call_read_1)
   jump next(consider_s,consider_p,consider_q,consider_values,consider_state,consider_tq,consider_to,consider_rendered,consider_parts,consider_scratch,consider_path,consider_fallback,consider_values_index,consider_i,consider_row)
 block next(next_s:readbuf,next_p:usize,next_q:readbuf,next_values:readbuf,next_state:mutbuf,next_tq:mutbuf,next_to:mutbuf,next_rendered:mutbuf,next_parts:mutbuf,next_scratch:mutbuf,next_path:readbuf,next_fallback:u32,next_values_index:readbuf,next_i:usize,next_row:usize)
   v109:usize = const() {"value":1}
@@ -2238,7 +2286,9 @@ block next(next_s:readbuf,next_q:readbuf,next_values:readbuf,next_state:mutbuf,n
   v64:usize = int.add.wrap(v60,v63)
   jump loop(next_s,next_q,next_values,next_state,next_tq,next_to,next_rendered,next_parts,next_scratch,next_default,next_path,next_cap,next_values_index,v58,v64)
 block done(done_state:mutbuf,done_q:readbuf,done_cap:readbuf)
-  v65:u32 = call(done_state,done_q,done_cap) {"function":"server_policy_evaluation_allowed"}
+  explicit_call_read_1:readbuf = borrow.read(done_state)
+  v65:u32 = call(explicit_call_read_1,done_q,done_cap) {"function":"server_policy_evaluation_allowed"}
+  _ = loan.end(explicit_call_read_1)
   ret(v65)
 block result(result_code:u32)
   ret(result_code)
@@ -2343,7 +2393,15 @@ block prepare(prepare_s:readbuf,prepare_q:readbuf,prepare_values:readbuf,prepare
   v88:mutbuf = borrow.mut(v87)
   v89:usize = const() {"value":0}
   _ = call(prepare_q,v88,v78,v89,v82) {"function":"server_policy_evaluation_copy"}
-  v91:u32 = call(prepare_s,prepare_q,prepare_values,v18,v23,v28,v33,v38,v43,v48,v84,v88,v53) {"function":"server_policy_evaluation_run"}
+  explicit_call_read_1:readbuf = borrow.read(v48)
+  explicit_call_read_2:readbuf = borrow.read(v84)
+  explicit_call_read_3:readbuf = borrow.read(v88)
+  explicit_call_read_4:readbuf = borrow.read(v53)
+  v91:u32 = call(prepare_s,prepare_q,prepare_values,v18,v23,v28,v33,v38,v43,explicit_call_read_1,explicit_call_read_2,explicit_call_read_3,explicit_call_read_4) {"function":"server_policy_evaluation_run"}
+  _ = loan.end(explicit_call_read_4)
+  _ = loan.end(explicit_call_read_3)
+  _ = loan.end(explicit_call_read_2)
+  _ = loan.end(explicit_call_read_1)
   _ = loan.end(v88)
   _ = loan.end(v84)
   _ = loan.end(v53)
@@ -2485,13 +2543,17 @@ block write_path(write_path_path:readbuf,write_path_values:readbuf,write_path_pa
 block braces(braces_scratch:mutbuf,braces_used:usize,braces_values_index:readbuf)
   v_68:usize = const() {"value":0}
   v_69:u8 = const() {"value":125}
-  v_70:usize = call(braces_scratch,v_68,braces_used,v_69) {"function":"server_policy_template_find_pair"}
+  explicit_call_read_1:readbuf = borrow.read(braces_scratch)
+  v_70:usize = call(explicit_call_read_1,v_68,braces_used,v_69) {"function":"server_policy_template_find_pair"}
+  _ = loan.end(explicit_call_read_1)
   v_71:bool = compare.lt(v_70,braces_used)
   branch v_71 denied(braces_values_index) path(braces_scratch,braces_used,braces_values_index)
 block path(path_scratch:mutbuf,path_used:usize,path_values_index:readbuf)
   v_72:usize = const() {"value":0}
   v_73:bool = const() {"value":true}
-  v_74:u32 = call(path_scratch,v_72,path_used,v_73) {"function":"server_acl_validate_range"}
+  explicit_call_read_2:readbuf = borrow.read(path_scratch)
+  v_74:u32 = call(explicit_call_read_2,v_72,path_used,v_73) {"function":"server_acl_validate_range"}
+  _ = loan.end(explicit_call_read_2)
   v_75:u32 = const() {"value":0}
   v_76:bool = compare.eq(v_74,v_75)
   branch v_76 done(path_used,path_values_index) denied(path_values_index)
@@ -2518,7 +2580,9 @@ block entry(path:readbuf,values:readbuf,flags:u32,parts:mutbuf,scratch:mutbuf,ou
   v_3:bool = compare.eq(v_1,v_2)
   branch v_3 render(path,values,flags,parts,scratch,output,entry_values_index) denied(entry_values_index)
 block render(render_path:readbuf,render_values:readbuf,render_flags:u32,render_parts:mutbuf,render_scratch:mutbuf,render_output:mutbuf,render_values_index:readbuf)
-  v_4:u32 = call(render_path,render_values,render_parts,render_flags,render_scratch,render_values_index) {"function":"server_policy_evaluation_render_parts_indexed"}
+  explicit_call_read_1:readbuf = borrow.read(render_parts)
+  v_4:u32 = call(render_path,render_values,explicit_call_read_1,render_flags,render_scratch,render_values_index) {"function":"server_policy_evaluation_render_parts_indexed"}
+  _ = loan.end(explicit_call_read_1)
   v_5:u32 = const() {"value":3221225472}
   v_6:u32 = bit.and(v_4,v_5)
   v_7:u32 = const() {"value":0}
@@ -2533,7 +2597,9 @@ block copy(copy_scratch:mutbuf,copy_output:mutbuf,copy_result:u32,copy_values_in
   v_12:usize = const() {"value":0}
   v_13:usize = int.cast(copy_result) {"mode":"wrap"}
   v_14:usize = const() {"value":0}
-  _ = call(copy_scratch,v_12,v_13,copy_output,v_14) {"function":"server_policy_template_copy"}
+  explicit_call_read_2:readbuf = borrow.read(copy_scratch)
+  _ = call(explicit_call_read_2,v_12,v_13,copy_output,v_14) {"function":"server_policy_template_copy"}
+  _ = loan.end(explicit_call_read_2)
   ret(copy_result)
 block result(result_result:u32,result_values_index:readbuf)
   ret(result_result)

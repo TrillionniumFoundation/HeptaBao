@@ -1,0 +1,52 @@
+{
+  "cold_report_sha256": "cd0521004b829114f84072d08e958de48c1ee05680ec2f4194a3582a1e205b66",
+  "compiler_bytes": 677160,
+  "compiler_sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+  "current_integration_admission": {
+    "claims_fresh_replay": false,
+    "fallback_used": false,
+    "nested_checks_passed": 5149,
+    "nested_checks_total": 5149,
+    "qualification_mode": "reused-complete-cold",
+    "source_files": 1138,
+    "status": "PINNED_COLD_COMPILER_QUALIFIED"
+  },
+  "generation_sha256": [
+    "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+    "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+    "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9"
+  ],
+  "hepta_commit": "29ce89eda8ecfaf914f458db23f361bee2314cf7",
+  "independent_readback": "admission.json",
+  "independent_readback_sha256": "013762c56de4e5f5b1f869219c0468f5206421240e71a1dfd874ce367d0014a4",
+  "modified_generation_sha256": [
+    "3eefe26bcc78bcbf653aa78771aa35a5820207ae13d433d885f1b67ee48374ae",
+    "1c41d50b27904eb38abc53ec7b7ebd1c67f38958dc8088a2a7dedc544e2dc689",
+    "1c41d50b27904eb38abc53ec7b7ebd1c67f38958dc8088a2a7dedc544e2dc689"
+  ],
+  "nested_report_sha256": "ce22ae26833f540eb36733b72ec140b289c7ec7ba29c20b9b06960edbd9e0013",
+  "production_entrypoint_migrated": false,
+  "recorded_archive": {
+    "bytes": 3094770,
+    "name": "qualification-bundle.tar.gz",
+    "session_retained_path": "/workspace/scratch/97f6fa5501d1/owned-exec-qualified/qualification-bundle.tar.gz",
+    "sha256": "b5c8bef6a83722542802ce77fc4401704e04972c23f9a0c519e1d525986440ce"
+  },
+  "recorded_run": {
+    "cold_checks": 11,
+    "elapsed_seconds": 75.17517522,
+    "fallback_used": false,
+    "host": "ai395",
+    "nested_checks_passed": 5149,
+    "nested_checks_total": 5149,
+    "new_owned_exec_checks": 100,
+    "preexisting_image_used": false,
+    "qualification_mode": "fresh-source-cold",
+    "source_files": 1138,
+    "status": "COLD_SELFHOST_REPLAY_PASS",
+    "upstream_budget_seconds": 180
+  },
+  "remote_ci_pass_observed": false,
+  "schema": "heptabao.hia.compiler-upgrade-observation.v1",
+  "whole_rewrite_complete": false
+}

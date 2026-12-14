@@ -11,7 +11,9 @@ from hia.tests.server_integrity_support import (
     sentinel, native_case,
 )
 from hia.tools.native import NativeModule
-from hia.tools.toolchain import HEPTA_COMMIT
+# Preserve the original source attribution when the active compiler pin advances.
+# The exact source bytes and transformation remain verified below.
+UPSTREAM_SOURCE_COMMIT = "dafd797f12c3175241d5977166a243db51b2cea7"
 
 SHA_VECTORS = (
     (b"", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"),
@@ -54,7 +56,7 @@ class ServerIntegrityNativeTests(unittest.TestCase):
 
     def test_exact_pinned_sha_source_name_mapping_and_actual_owner_helper_spans(self):
         metadata = json.loads((ROOT/"hia/tests/server_integrity_provenance.json").read_bytes())
-        self.assertEqual(metadata["upstream_commit"], HEPTA_COMMIT)
+        self.assertEqual(metadata["upstream_commit"], UPSTREAM_SOURCE_COMMIT)
         upstream = (self.native.toolchain/metadata["upstream_source"]).read_text()
         self.assertEqual(sha256(upstream.encode()).hexdigest(), metadata["upstream_sha256"])
         mapping = metadata["name_mapping"]

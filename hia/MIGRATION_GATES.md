@@ -54,6 +54,14 @@ original Rust Drop verification. Capacity, typed-wire admission and excluded
 upstream owners are listed per profile in the registry and test ABI documents.
 None of these entries makes a whole crate or production service complete.
 
+The standalone model crate `heptabao-service-core` now has a bounded HIA
+composition of its actual token, identity, namespace, policy, mount, KV,
+telemetry, request registry and operator stores. It executes all four operations,
+unknown-outcome recovery and three concrete post-commit hook behaviors. Its
+[ABI](SERVICE_CORE_ABI.md) distinguishes original business-error mutations from
+additional atomic profile refusals. This shared-native model does not replace
+the separate primary server or arbitrary external commit callbacks.
+
 The standalone `heptabao-kms-contracts` surface also has a bounded native
 catalog and pure value/retry decisions. It preserves original state mutation
 before generation-overflow errors and uses the unchanged complete KMS/domain
@@ -82,39 +90,33 @@ missing product observations.
 ## Compiler and runtime boundaries
 
 The compiler is pinned to Hepta
-[`dafd797f12c3175241d5977166a243db51b2cea7`](https://github.com/TrillionniumFoundation/Hepta/tree/dafd797f12c3175241d5977166a243db51b2cea7).
+[`29ce89eda8ecfaf914f458db23f361bee2314cf7`](https://github.com/TrillionniumFoundation/Hepta/tree/29ce89eda8ecfaf914f458db23f361bee2314cf7).
 Shared kernel libraries use its checked native backend and declared libc memory
-imports. The standalone lifecycle/time and raw-JSON filters use the admitted selfhost compiler
-and its fixed `selfhost_exec` syscall transport. These are distinct artifact
-profiles; a shared-library allocation test does not certify the standalone
-filter or a future network transport.
+imports. The standalone filters use the admitted selfhost compiler and its fixed
+`selfhost_exec` syscall transport. Their artifact profiles remain distinct.
 
-The bounded standalone LastWins entry uses three fixed syscall-transport
-buffers directly and shares parser/compaction helpers with the library. It
-closes the LastWins process-entrypoint gap without changing the compiler pin.
-The atomic library wrapper still allocates owners; its separate standalone
-owned-allocation prerequisite is not closed by the fixed-buffer process.
+The [historical allocation probe](evidence/policy-cli-owned-allocation-blocker/README.md)
+records diagnostic 64 under the earlier `dafd797` pin. The current qualified
+compiler supports owned mmap/munmap execution. Actual independent ELF witnesses
+now allocate and release buffers and execute the complete composed policy graph.
+That graph additionally needs 51 explicit read reborrows at 48 calls in 14
+functions. Public signatures and original business operations remain unchanged;
+the new source-provenance tests reverse every edit to the exact original bytes.
+The policy witness admits at most 1 MiB of combined framed input. It does not
+establish a production policy CLI, the simultaneous maximum of separate ABI
+buffers, or a standalone ServiceCore/network service. LastWins already executed
+under the earlier pin and uses fixed transport buffers instead of owned buffers.
 
-An [actual allocation probe](evidence/policy-cli-owned-allocation-blocker/README.md)
-also establishes an open backend prerequisite: this pin rejects owned-buffer
-operations in `selfhost_exec` with diagnostic 64. A borrowed control executes,
-and an allocated control works in Core/shared-library mode, but its object-mode
-ET_REL output is not a standalone policy executable. The complete composed
-policy source receives the same standalone rejection. This evidence must remain
-distinct from the passing shared-kernel qualification until a real qualified
-allocator/backend upgrade closes the boundary.
-
-`bootstrap_cli` retains the upstream complete cold replay, fixed 180-second
-budget, full qualification families and cleanup checks. A local fresh replay
-timed out after 16 of 38 phases and published no compiler. An existing complete
-same-pin qualification was separately admitted, including its retained nested
-report, for actual CLI builds. Explicit reuse is labelled as reuse. Subsequently, a separate fresh replay on
-the configured Linux x86-64 ai395 host completed in 71.609 seconds, passed all
-5,049 nested checks and published the matching compiler. The immutable pin,
-original 180-second budget and all qualification families were retained. The
-[execution observation](evidence/cold-dafd797-ai395/observation.json) records the
-exact report, compiler and retained archive hashes. This host observation does
-not establish a GitHub runner conclusion or the complete product migration.
+`bootstrap_cli` retains the complete cold replay, fixed 180-second budget, full
+qualification families and cleanup checks. The earlier pin's local timeout and
+later 71.609-second success remain in the
+[historical observation](evidence/cold-dafd797-ai395/observation.json).
+The current pin's retained complete ai395 cold replay finished in 75.175 seconds
+with all 5,149 nested checks passing, including 100 owned-executable checks.
+This integration explicitly reuses that completed qualification and revalidates
+its full nested report and all 1,138 source files. The
+[current observation](evidence/cold-29ce89e-ai395/observation.json) distinguishes
+the recorded fresh run from this reuse. Neither is a GitHub runner conclusion.
 
 GitHub Actions has a separate required observation: inspect the actual workflow
 run conclusion for the candidate. A workflow definition or queued run is not a

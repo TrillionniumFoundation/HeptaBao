@@ -3,7 +3,7 @@
   "rewrite_complete": false,
   "production_entrypoint_migrated": false,
   "target": "linux-x86_64",
-  "hepta_commit": "dafd797f12c3175241d5977166a243db51b2cea7",
+  "hepta_commit": "29ce89eda8ecfaf914f458db23f361bee2314cf7",
   "modules": {
     "domain": {
       "sources": [
@@ -624,7 +624,7 @@
       "legacy_crate": "heptabao-operator-api",
       "remaining": [
         "capacity above the explicit 512-record native profile",
-        "persistent reconciliation ownership and service integration"
+        "persistent reconciliation ownership and primary service integration; bounded ServiceCore composition is implemented separately"
       ]
     },
     "service_request_registry": {
@@ -645,7 +645,7 @@
       "legacy_crate": "heptabao-service-core",
       "remaining": [
         "capacity above 512 rows or 1 MiB including metadata; independent of the original configured retained-request capacity",
-        "ServiceCore composition, persistent custody and primary server request-ledger migration"
+        "persistent custody and primary server request-ledger migration; bounded ServiceCore composition is implemented separately"
       ]
     },
     "server_consistency_headers": {
@@ -665,6 +665,38 @@
         "Headers::decide, listener settings and authoritative replication observations",
         "response index production, HTTP framing/body I/O, waiting and production transport",
         "foreign caller-buffer ownership and original consuming Rust Drop equivalence"
+      ]
+    },
+    "service_core": {
+      "sources": [
+        "hia/src/domain.hepta",
+        "hia/src/token.hepta",
+        "hia/src/token_store.hepta",
+        "hia/src/identity.hepta",
+        "hia/src/namespace.hepta",
+        "hia/src/policy.hepta",
+        "hia/src/policy_store.hepta",
+        "hia/src/mount.hepta",
+        "hia/src/mount_store.hepta",
+        "hia/src/kv.hepta",
+        "hia/src/telemetry.hepta",
+        "hia/src/operator.hepta",
+        "hia/src/service_request_registry.hepta",
+        "hia/src/service_core.hepta"
+      ],
+      "exports": [
+        "service_core_handle",
+        "service_core_resolve_unknown",
+        "service_core_control_init",
+        "service_core_control_validate"
+      ],
+      "status": "bounded_native_service",
+      "legacy_crate": "heptabao-service-core",
+      "remaining": [
+        "joint configuration above 1 MiB, control above 512 references and inherited component capacity bounds",
+        "persistent/network/crypto/concurrency integration and primary server dispatch",
+        "arbitrary external commit callbacks, concurrent intermediate-state visibility and Rust destructor timing",
+        "standalone executable and complete original server migration"
       ]
     }
   },

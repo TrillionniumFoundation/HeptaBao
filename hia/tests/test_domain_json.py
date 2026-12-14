@@ -12,7 +12,9 @@ from hia.tests.domain_json_support import (
     capacity_for, initial_output, observe_arena,
 )
 from hia.tools.native import NativeModule
-from hia.tools.toolchain import HEPTA_COMMIT
+# Preserve the original source attribution when the active compiler pin advances.
+# The exact source bytes and transformation remain verified below.
+UPSTREAM_SOURCE_COMMIT = "dafd797f12c3175241d5977166a243db51b2cea7"
 
 
 class DomainJsonNativeTests(unittest.TestCase):
@@ -41,7 +43,7 @@ class DomainJsonNativeTests(unittest.TestCase):
     def test_exact_pinned_upstream_bytes_name_remapping_and_owner_provenance(self):
         metadata = json.loads((ROOT/'hia/tests/domain_json_provenance.json').read_bytes())
         upstream = (self.native.toolchain/metadata['upstream']['path']).read_bytes()
-        self.assertEqual(metadata['upstream']['commit'],HEPTA_COMMIT)
+        self.assertEqual(metadata['upstream']['commit'],UPSTREAM_SOURCE_COMMIT)
         self.assertEqual(metadata['upstream']['sha256'],sha256(upstream).hexdigest())
         self.assertEqual(metadata['upstream']['bytes'],len(upstream))
         text = upstream.decode()

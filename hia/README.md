@@ -14,7 +14,7 @@ Git, and the GNU `ld` linker. The runtime artifacts contain native code for the
 HIA operations; Python is a declared compiler/test transport dependency.
 
 The compiler is pinned to Hepta commit
-[`dafd797f12c3175241d5977166a243db51b2cea7`](https://github.com/TrillionniumFoundation/Hepta/commit/dafd797f12c3175241d5977166a243db51b2cea7).
+[`29ce89eda8ecfaf914f458db23f361bee2314cf7`](https://github.com/TrillionniumFoundation/Hepta/commit/29ce89eda8ecfaf914f458db23f361bee2314cf7).
 Loading checks the exact commit, tracked source and importable untracked files.
 No alternative compiler is selected after a refusal. Use `-B` to avoid adding
 Python bytecode to the compiler checkout.
@@ -63,7 +63,8 @@ native kernel libraries, not a replacement HTTP server or deployment package.
 | Plugin manifest and environment | Actual limits/sandbox/manifest constructors, kind-operation admission and complete 64-entry secret-environment insert/iteration | Executable verification, plugin process custody, provider transport, caller-copy lifecycle and server integration |
 | Mount | Namespace-scoped longest-prefix routing, complete snapshot validation and route metadata | Current server integration; bounded store implemented separately |
 | Retention | Full policy checks, saturating prune count and begin/seal/verify/fail backup coordinator with actual digest/receipt bytes | Physical backups, persistence, scheduler and service integration |
-| Service request registry | All seven original methods, full request-key/binding bytes, four operation variants and original invariant-error mutations | Storage above 512 rows or 1 MiB; ServiceCore composition, persistence and primary-server request ledger |
+| Service request registry | All seven original methods, full request-key/binding bytes, four operation variants and original invariant-error mutations | Storage above 512 rows or 1 MiB; persistence and primary-server request ledger |
+| ServiceCore model | Real HIA authentication/authorization/routing, four KV operations, request binding, unknown-outcome recovery, telemetry and three concrete hooks | Joint configuration above 1 MiB; arbitrary external callbacks, persistence/concurrency and the separate primary server |
 | Operator outcomes and reconciliation | All three outcome constructors, every public action state, and record/get/resolve using complete request and recovery IDs | Capacity above 512 records, persistence and service integration |
 | Telemetry | Exact event labels, canonical last-value-wins inputs, all event getters, ordered append/count/get/events | Capacity above 128 events, current server metrics and durable audit integration |
 | KV | Full bounded version history: CAS write/read/current/delete/undelete/destroy/list, actual values, compaction and tail erasure | Capacity above 1 MiB including metadata, durable encryption, concurrency and current server integration |
@@ -201,6 +202,7 @@ python3 -B -m hia.tools.build_cli --output ../heptabao-kernel
 HEPTABAO_RUSTC=/path/to/rustc python3 -B -m hia.tools.qualify --output ../heptabao-qualification.json
 ```
 
+The following earlier `dafd797` observations precede the current pin upgrade.
 The upstream complete cold replay includes B1/B2/B3, modified-source generations
 and all qualification families under its fixed 180-second owner budget. A local
 fresh replay exceeded that budget after 16 of 38 phases and did not publish a
@@ -364,9 +366,9 @@ wire errors and maximum combined fields are compared in 5,120 actual original-Ru
 cases. `tests/test_lease_store.py` specifies the complete format and error order.
 These bounded standalone models do not establish current server lease integration.
 
-## Fresh compiler replay and retained evidence
+## Historical compiler replay and retained evidence
 
-After the initial local timeout, the complete fixed-pin cold replay was executed
+After the initial local timeout, the earlier `dafd797` cold replay was executed
 on the configured Linux x86-64 ai395 host. It completed in 71.609 seconds with
 all 5,049 nested checks passing, retaining the upstream 180-second budget,
 source isolation, B1/B2/B3 and modified-source generations. No existing compiler
@@ -680,7 +682,9 @@ arena without Python, Rust or libc at runtime. It uses fixed transport buffers:
 toward admission. Numeric and literal ranges refer to the original input,
 which the consumer must retain. Success clears workspace and output tail;
 parse failure clears both working buffers and publishes no stdout. The atomic
-library API and standalone owned-allocation prerequisite remain separate.
+library API and standalone owned-allocation evidence remain separate. The
+subsequent `29ce89e` upgrade closes the backend allocation prerequisite through
+actual independent ELF witnesses without broadening this JSON process ABI.
 
 Twelve compaction helpers are shared between library and executable. Exact
 selfhost call types require 38 internal `readbuf` declarations in five helpers
@@ -1125,3 +1129,43 @@ Snapshots are 32 bytes to 1 MiB. This covers the current HTTP reader's 16 KiB
 header domain, while the original standalone policy-string API is unbounded.
 The profile does not replace HTTP framing, Headers::decide, waiting, response
 metadata production, caller-buffer Drop ownership or the production service.
+
+## Owned executable compiler upgrade
+
+The current `29ce89e` pin adds owned allocation to independent executables. Its
+retained full cold replay on ai395 completed in 75.175 seconds, passed all 5,149
+nested checks and retained the 180-second budget. The
+[current admission observation](evidence/cold-29ce89e-ai395/observation.json)
+binds the 677,160-byte compiler, full nested report and 1,138 compiler source
+files. This integration explicitly reuses that completed run. CI still performs
+a fresh complete replay. Copied JSON/SHA primitives keep their original `dafd797`
+source attribution and exact byte/hash checks.
+
+The policy graph requires explicit read borrows around 48 calls with 51 mutable
+arguments. The patch preserves all public signatures and business operations;
+two regression tests reverse the edits to the complete original source and Core.
+The HIA-only test framer is a bounded witness, not a production policy CLI.
+
+## Bounded native ServiceCore composition
+
+`service_core_handle` executes the original model's Read/Write/Delete/List flow
+through fourteen HIA source modules. Authentication, effective policy union,
+namespace qualification, mount routing, actual KV bytes, request binding,
+post-commit outcomes and telemetry run in HIA. Its external ABI has eight
+borrowed ranges; five read-only configuration stores share an explicitly bounded
+1 MiB envelope. The [complete ABI](SERVICE_CORE_ABI.md) specifies formats,
+statuses and every added capacity limit.
+
+`service_core_resolve_unknown` preserves original reconciliation order. Business
+errors publish preceding mutations, including consumed recovery sequences and
+already committed KV operations. Additional profile errors instead roll back all
+five operational snapshots and the FailOnce flag. Both paths preserve output on
+failure. Every ServiceCore-owned temporary copy is cleared before drop; this
+does not erase caller snapshots or durable storage.
+
+The oracle compiles the complete original ServiceCore and dependency source,
+reruns fourteen original regressions and compares full returned state. Native
+and Core checks additionally cover profile refusal, the exact combined limit,
+malformed inputs, mutation order and drop-time resource observations. The
+primary server, external callbacks, concurrency, encrypted persistence and
+network entrypoint still require migration.

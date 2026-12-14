@@ -1,0 +1,828 @@
+{
+  "all_signatures_unchanged": true,
+  "all_unselected_bytes_preserved": true,
+  "arguments": 51,
+  "callsites": 48,
+  "changed_file_count": 2,
+  "combined_assembly_sha256": "5ed64c2fb30805011b84e59d1fc15fe94c69060e9ad074ea3ae94a9d94d94068",
+  "combined_core_sha256": "46c02066a2d83d91cb31382a2e9a97afce0a7d1d1d64cbd54198d6274c85567e",
+  "files": [
+    {
+      "after_bytes": 115474,
+      "after_sha256": "e591f5f559b0f1f93e0a8a9ba3fe7ad75af381ef476b02985565f5d0daba537d",
+      "before_bytes": 113602,
+      "before_sha256": "dbc4334668627019b229065fafde6f8662e4b6bc47cac4c9ecb8b8b20dc0596c",
+      "changes": [
+        {
+          "after": "  explicit_call_read_1:readbuf = borrow.read(room_record)\n  v_6:usize = call(explicit_call_read_1,v_5) {\"function\":\"server_policy_template_read32\"}\n  _ = loan.end(explicit_call_read_1)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "room_record",
+              "view": "explicit_call_read_1"
+            }
+          ],
+          "before": "  v_6:usize = call(room_record,v_5) {\"function\":\"server_policy_template_read32\"}\n",
+          "block": "room",
+          "candidate_offset": 86276,
+          "function": "server_policy_template_parse_apply",
+          "operation_index": 1,
+          "original_offset": 86276
+        },
+        {
+          "after": "  explicit_call_read_2:readbuf = borrow.read(room_record)\n  v_8:usize = call(explicit_call_read_2,v_7) {\"function\":\"server_policy_template_read32\"}\n  _ = loan.end(explicit_call_read_2)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "room_record",
+              "view": "explicit_call_read_2"
+            }
+          ],
+          "before": "  v_8:usize = call(room_record,v_7) {\"function\":\"server_policy_template_read32\"}\n",
+          "block": "room",
+          "candidate_offset": 86496,
+          "function": "server_policy_template_parse_apply",
+          "operation_index": 3,
+          "original_offset": 86392
+        },
+        {
+          "after": "  explicit_call_read_3:readbuf = borrow.read(emit_record)\n  v_32:usize = call(explicit_call_read_3,v_31) {\"function\":\"server_policy_template_read32\"}\n  _ = loan.end(explicit_call_read_3)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "emit_record",
+              "view": "explicit_call_read_3"
+            }
+          ],
+          "before": "  v_32:usize = call(emit_record,v_31) {\"function\":\"server_policy_template_read32\"}\n",
+          "block": "emit",
+          "candidate_offset": 87718,
+          "function": "server_policy_template_parse_apply",
+          "operation_index": 18,
+          "original_offset": 87510
+        },
+        {
+          "after": "  explicit_call_read_4:readbuf = borrow.read(emit_record)\n  v_37:usize = call(explicit_call_read_4,v_36) {\"function\":\"server_policy_template_read32\"}\n  _ = loan.end(explicit_call_read_4)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "emit_record",
+              "view": "explicit_call_read_4"
+            }
+          ],
+          "before": "  v_37:usize = call(emit_record,v_36) {\"function\":\"server_policy_template_read32\"}\n",
+          "block": "emit",
+          "candidate_offset": 88060,
+          "function": "server_policy_template_parse_apply",
+          "operation_index": 23,
+          "original_offset": 87748
+        },
+        {
+          "after": "  explicit_call_read_5:readbuf = borrow.read(emit_record)\n  v_47:usize = call(explicit_call_read_5,v_46) {\"function\":\"server_policy_template_read32\"}\n  _ = loan.end(explicit_call_read_5)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "emit_record",
+              "view": "explicit_call_read_5"
+            }
+          ],
+          "before": "  v_47:usize = call(emit_record,v_46) {\"function\":\"server_policy_template_read32\"}\n",
+          "block": "emit",
+          "candidate_offset": 88725,
+          "function": "server_policy_template_parse_apply",
+          "operation_index": 33,
+          "original_offset": 88309
+        },
+        {
+          "after": "  explicit_call_read_6:readbuf = borrow.read(emit_record)\n  v_51:usize = call(explicit_call_read_6,v_50) {\"function\":\"server_policy_template_read32\"}\n  _ = loan.end(explicit_call_read_6)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "emit_record",
+              "view": "explicit_call_read_6"
+            }
+          ],
+          "before": "  v_51:usize = call(emit_record,v_50) {\"function\":\"server_policy_template_read32\"}\n",
+          "block": "emit",
+          "candidate_offset": 89079,
+          "function": "server_policy_template_parse_apply",
+          "operation_index": 37,
+          "original_offset": 88559
+        },
+        {
+          "after": "  explicit_call_read_1:readbuf = borrow.read(room_parts)\n  v_5:usize = call(explicit_call_read_1,v_4) {\"function\":\"server_policy_template_read32\"}\n  _ = loan.end(explicit_call_read_1)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "room_parts",
+              "view": "explicit_call_read_1"
+            }
+          ],
+          "before": "  v_5:usize = call(room_parts,v_4) {\"function\":\"server_policy_template_read32\"}\n",
+          "block": "room",
+          "candidate_offset": 90109,
+          "function": "server_policy_template_selectors_apply",
+          "operation_index": 1,
+          "original_offset": 89485
+        },
+        {
+          "after": "  explicit_call_read_2:readbuf = borrow.read(header_parts)\n  v_22:usize = call(explicit_call_read_2,v_21) {\"function\":\"server_policy_template_read32\"}\n  _ = loan.end(explicit_call_read_2)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "header_parts",
+              "view": "explicit_call_read_2"
+            }
+          ],
+          "before": "  v_22:usize = call(header_parts,v_21) {\"function\":\"server_policy_template_read32\"}\n",
+          "block": "header",
+          "candidate_offset": 91037,
+          "function": "server_policy_template_selectors_apply",
+          "operation_index": 14,
+          "original_offset": 90309
+        },
+        {
+          "after": "  explicit_call_read_3:readbuf = borrow.read(scan_parts)\n  v_27:usize = call(explicit_call_read_3,v_26) {\"function\":\"server_policy_template_read32\"}\n  _ = loan.end(explicit_call_read_3)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "scan_parts",
+              "view": "explicit_call_read_3"
+            }
+          ],
+          "before": "  v_27:usize = call(scan_parts,v_26) {\"function\":\"server_policy_template_read32\"}\n",
+          "block": "scan",
+          "candidate_offset": 91596,
+          "function": "server_policy_template_selectors_apply",
+          "operation_index": 1,
+          "original_offset": 90764
+        },
+        {
+          "after": "  explicit_call_read_4:readbuf = borrow.read(row_parts)\n  v_33:usize = call(explicit_call_read_4,v_32) {\"function\":\"server_policy_template_read32\"}\n  _ = loan.end(explicit_call_read_4)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "row_parts",
+              "view": "explicit_call_read_4"
+            }
+          ],
+          "before": "  v_33:usize = call(row_parts,v_32) {\"function\":\"server_policy_template_read32\"}\n",
+          "block": "row",
+          "candidate_offset": 92167,
+          "function": "server_policy_template_selectors_apply",
+          "operation_index": 4,
+          "original_offset": 91231
+        },
+        {
+          "after": "  explicit_call_read_5:readbuf = borrow.read(selector_parts)\n  v_40:usize = call(explicit_call_read_5,v_39) {\"function\":\"server_policy_template_read32\"}\n  _ = loan.end(explicit_call_read_5)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "selector_parts",
+              "view": "explicit_call_read_5"
+            }
+          ],
+          "before": "  v_40:usize = call(selector_parts,v_39) {\"function\":\"server_policy_template_read32\"}\n",
+          "block": "selector",
+          "candidate_offset": 92875,
+          "function": "server_policy_template_selectors_apply",
+          "operation_index": 2,
+          "original_offset": 91835
+        },
+        {
+          "after": "  explicit_call_read_6:readbuf = borrow.read(selector_parts)\n  v_43:usize = call(explicit_call_read_6,v_42) {\"function\":\"server_policy_template_read32\"}\n  _ = loan.end(explicit_call_read_6)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "selector_parts",
+              "view": "explicit_call_read_6"
+            }
+          ],
+          "before": "  v_43:usize = call(selector_parts,v_42) {\"function\":\"server_policy_template_read32\"}\n",
+          "block": "selector",
+          "candidate_offset": 93147,
+          "function": "server_policy_template_selectors_apply",
+          "operation_index": 5,
+          "original_offset": 92003
+        },
+        {
+          "after": "  explicit_call_read_1:readbuf = borrow.read(skeleton_parts)\n  v_4:usize = call(skeleton_path,explicit_call_read_1,skeleton_scratch) {\"function\":\"server_policy_template_skeleton\"}\n  _ = loan.end(explicit_call_read_1)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 1,
+              "parent": "skeleton_parts",
+              "view": "explicit_call_read_1"
+            }
+          ],
+          "before": "  v_4:usize = call(skeleton_path,skeleton_parts,skeleton_scratch) {\"function\":\"server_policy_template_skeleton\"}\n",
+          "block": "skeleton",
+          "candidate_offset": 96950,
+          "function": "server_policy_template_validate_apply",
+          "operation_index": 0,
+          "original_offset": 95702
+        },
+        {
+          "after": "  explicit_call_read_2:readbuf = borrow.read(skeleton_scratch)\n  v_7:u32 = call(explicit_call_read_2,v_5,v_4,v_6) {\"function\":\"server_acl_validate_range\"}\n  _ = loan.end(explicit_call_read_2)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "skeleton_scratch",
+              "view": "explicit_call_read_2"
+            }
+          ],
+          "before": "  v_7:u32 = call(skeleton_scratch,v_5,v_4,v_6) {\"function\":\"server_acl_validate_range\"}\n",
+          "block": "skeleton",
+          "candidate_offset": 97237,
+          "function": "server_policy_template_validate_apply",
+          "operation_index": 3,
+          "original_offset": 95885
+        },
+        {
+          "after": "  explicit_call_read_1:readbuf = borrow.read(braces_scratch)\n  v_70:usize = call(explicit_call_read_1,v_68,braces_used,v_69) {\"function\":\"server_policy_template_find_pair\"}\n  _ = loan.end(explicit_call_read_1)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "braces_scratch",
+              "view": "explicit_call_read_1"
+            }
+          ],
+          "before": "  v_70:usize = call(braces_scratch,v_68,braces_used,v_69) {\"function\":\"server_policy_template_find_pair\"}\n",
+          "block": "braces",
+          "candidate_offset": 105048,
+          "function": "server_policy_template_render_parts",
+          "operation_index": 2,
+          "original_offset": 103592
+        },
+        {
+          "after": "  explicit_call_read_2:readbuf = borrow.read(path_scratch)\n  v_74:u32 = call(explicit_call_read_2,v_72,path_used,v_73) {\"function\":\"server_acl_validate_range\"}\n  _ = loan.end(explicit_call_read_2)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "path_scratch",
+              "view": "explicit_call_read_2"
+            }
+          ],
+          "before": "  v_74:u32 = call(path_scratch,v_72,path_used,v_73) {\"function\":\"server_acl_validate_range\"}\n",
+          "block": "path",
+          "candidate_offset": 105477,
+          "function": "server_policy_template_render_parts",
+          "operation_index": 2,
+          "original_offset": 103917
+        },
+        {
+          "after": "  explicit_call_read_1:readbuf = borrow.read(render_parts)\n  v_4:u32 = call(render_path,render_values,explicit_call_read_1,render_flags,render_scratch) {\"function\":\"server_policy_template_render_parts\"}\n  _ = loan.end(explicit_call_read_1)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 2,
+              "parent": "render_parts",
+              "view": "explicit_call_read_1"
+            }
+          ],
+          "before": "  v_4:u32 = call(render_path,render_values,render_parts,render_flags,render_scratch) {\"function\":\"server_policy_template_render_parts\"}\n",
+          "block": "render",
+          "candidate_offset": 106757,
+          "function": "server_policy_template_render_apply",
+          "operation_index": 0,
+          "original_offset": 105093
+        },
+        {
+          "after": "  explicit_call_read_2:readbuf = borrow.read(copy_scratch)\n  _ = call(explicit_call_read_2,v_12,v_13,copy_output,v_14) {\"function\":\"server_policy_template_copy\"}\n  _ = loan.end(explicit_call_read_2)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "copy_scratch",
+              "view": "explicit_call_read_2"
+            }
+          ],
+          "before": "  _ = call(copy_scratch,v_12,v_13,copy_output,v_14) {\"function\":\"server_policy_template_copy\"}\n",
+          "block": "copy",
+          "candidate_offset": 107644,
+          "function": "server_policy_template_render_apply",
+          "operation_index": 3,
+          "original_offset": 105876
+        }
+      ],
+      "full_byte_reverse_verified": true,
+      "path": "hia/src/server_policy_template.hepta"
+    },
+    {
+      "after_bytes": 137635,
+      "after_sha256": "21f25e76c8fe19d517d73a1f67605f01c648fb383be3e91ed034ae8a6d93edfd",
+      "before_bytes": 134182,
+      "before_sha256": "934e0e3cb95ba30b90a4dfe61802eb9fff848c903ccff220f0d82b088b78e5e3",
+      "changes": [
+        {
+          "after": "  explicit_call_read_1:readbuf = borrow.read(entry_tq)\n  v31:u32 = call(explicit_call_read_1,entry_to) {\"function\":\"server_policy_time_apply\"}\n  _ = loan.end(explicit_call_read_1)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "entry_tq",
+              "view": "explicit_call_read_1"
+            }
+          ],
+          "before": "  v31:u32 = call(entry_tq,entry_to) {\"function\":\"server_policy_time_apply\"}\n",
+          "block": "entry",
+          "candidate_offset": 70476,
+          "function": "server_policy_evaluation_live",
+          "operation_index": 30,
+          "original_offset": 70476
+        },
+        {
+          "after": "  explicit_call_read_2:readbuf = borrow.read(ok_o)\n  v36:u64 = call(explicit_call_read_2,v34,v35) {\"function\":\"server_acl_load\"}\n  _ = loan.end(explicit_call_read_2)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "ok_o",
+              "view": "explicit_call_read_2"
+            }
+          ],
+          "before": "  v36:u64 = call(ok_o,v34,v35) {\"function\":\"server_acl_load\"}\n",
+          "block": "ok",
+          "candidate_offset": 70848,
+          "function": "server_policy_evaluation_live",
+          "operation_index": 2,
+          "original_offset": 70744
+        },
+        {
+          "after": "  explicit_call_read_1:readbuf = borrow.read(v2)\n  v7:usize = call(explicit_call_read_1,v5,entry_n,v6) {\"function\":\"server_policy_template_find_pair\"}\n  _ = loan.end(explicit_call_read_1)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "v2",
+              "view": "explicit_call_read_1"
+            }
+          ],
+          "before": "  v7:usize = call(v2,v5,entry_n,v6) {\"function\":\"server_policy_template_find_pair\"}\n",
+          "block": "entry",
+          "candidate_offset": 76463,
+          "function": "server_policy_evaluation_render",
+          "operation_index": 6,
+          "original_offset": 76255
+        },
+        {
+          "after": "  explicit_call_read_2:readbuf = borrow.read(v2)\n  v10:usize = call(explicit_call_read_2,v8,entry_n,v9) {\"function\":\"server_policy_template_find_pair\"}\n  _ = loan.end(explicit_call_read_2)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "v2",
+              "view": "explicit_call_read_2"
+            }
+          ],
+          "before": "  v10:usize = call(v2,v8,entry_n,v9) {\"function\":\"server_policy_template_find_pair\"}\n",
+          "block": "entry",
+          "candidate_offset": 76716,
+          "function": "server_policy_evaluation_render",
+          "operation_index": 9,
+          "original_offset": 76404
+        },
+        {
+          "after": "  explicit_call_read_3:readbuf = borrow.read(plain_path)\n  _ = call(explicit_call_read_3,plain_out,v14,v15,plain_n) {\"function\":\"server_policy_evaluation_copy\"}\n  _ = loan.end(explicit_call_read_3)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "plain_path",
+              "view": "explicit_call_read_3"
+            }
+          ],
+          "before": "  _ = call(plain_path,plain_out,v14,v15,plain_n) {\"function\":\"server_policy_evaluation_copy\"}\n",
+          "block": "plain",
+          "candidate_offset": 77305,
+          "function": "server_policy_evaluation_render",
+          "operation_index": 2,
+          "original_offset": 76889
+        },
+        {
+          "after": "  explicit_call_read_4:readbuf = borrow.read(template_path)\n  v18:u32 = call(explicit_call_read_4,template_values,template_flags,template_parts,template_scratch,template_out,template_values_index) {\"function\":\"server_policy_evaluation_render_apply_indexed\"}\n  _ = loan.end(explicit_call_read_4)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "template_path",
+              "view": "explicit_call_read_4"
+            }
+          ],
+          "before": "  v18:u32 = call(template_path,template_values,template_flags,template_parts,template_scratch,template_out,template_values_index) {\"function\":\"server_policy_evaluation_render_apply_indexed\"}\n",
+          "block": "template",
+          "candidate_offset": 77804,
+          "function": "server_policy_evaluation_render",
+          "operation_index": 0,
+          "original_offset": 77284
+        },
+        {
+          "after": "  explicit_call_read_1:readbuf = borrow.read(entry_state)\n  v3:u64 = call(explicit_call_read_1,v1,v2) {\"function\":\"server_acl_load\"}\n  _ = loan.end(explicit_call_read_1)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "entry_state",
+              "view": "explicit_call_read_1"
+            }
+          ],
+          "before": "  v3:u64 = call(entry_state,v1,v2) {\"function\":\"server_acl_load\"}\n",
+          "block": "entry",
+          "candidate_offset": 83493,
+          "function": "server_policy_evaluation_consider",
+          "operation_index": 2,
+          "original_offset": 82869
+        },
+        {
+          "after": "  explicit_call_read_2:readbuf = borrow.read(entry_state)\n  v9:u64 = call(explicit_call_read_2,v7,v8) {\"function\":\"server_acl_load\"}\n  _ = loan.end(explicit_call_read_2)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "entry_state",
+              "view": "explicit_call_read_2"
+            }
+          ],
+          "before": "  v9:u64 = call(entry_state,v7,v8) {\"function\":\"server_acl_load\"}\n",
+          "block": "entry",
+          "candidate_offset": 83834,
+          "function": "server_policy_evaluation_consider",
+          "operation_index": 8,
+          "original_offset": 83106
+        },
+        {
+          "after": "  explicit_call_read_3:readbuf = borrow.read(previous_state)\n  v47:u64 = call(explicit_call_read_3,v45,v46) {\"function\":\"server_acl_load\"}\n  _ = loan.end(explicit_call_read_3)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "previous_state",
+              "view": "explicit_call_read_3"
+            }
+          ],
+          "before": "  v47:u64 = call(previous_state,v45,v46) {\"function\":\"server_acl_load\"}\n",
+          "block": "previous",
+          "candidate_offset": 85835,
+          "function": "server_policy_evaluation_consider",
+          "operation_index": 4,
+          "original_offset": 85003
+        },
+        {
+          "after": "  explicit_call_read_4:readbuf = borrow.read(previous_state)\n  v51:u64 = call(explicit_call_read_4,v49,v50) {\"function\":\"server_acl_load\"}\n  _ = loan.end(explicit_call_read_4)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "previous_state",
+              "view": "explicit_call_read_4"
+            }
+          ],
+          "before": "  v51:u64 = call(previous_state,v49,v50) {\"function\":\"server_acl_load\"}\n",
+          "block": "previous",
+          "candidate_offset": 86123,
+          "function": "server_policy_evaluation_consider",
+          "operation_index": 8,
+          "original_offset": 85187
+        },
+        {
+          "after": "  explicit_call_read_5:readbuf = borrow.read(previous_state)\n  v55:u64 = call(explicit_call_read_5,v53,v54) {\"function\":\"server_acl_load\"}\n  _ = loan.end(explicit_call_read_5)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "previous_state",
+              "view": "explicit_call_read_5"
+            }
+          ],
+          "before": "  v55:u64 = call(previous_state,v53,v54) {\"function\":\"server_acl_load\"}\n",
+          "block": "previous",
+          "candidate_offset": 86412,
+          "function": "server_policy_evaluation_consider",
+          "operation_index": 12,
+          "original_offset": 85372
+        },
+        {
+          "after": "  explicit_call_read_6:readbuf = borrow.read(previous_state)\n  v59:u64 = call(explicit_call_read_6,v57,v58) {\"function\":\"server_acl_load\"}\n  _ = loan.end(explicit_call_read_6)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "previous_state",
+              "view": "explicit_call_read_6"
+            }
+          ],
+          "before": "  v59:u64 = call(previous_state,v57,v58) {\"function\":\"server_acl_load\"}\n",
+          "block": "previous",
+          "candidate_offset": 86699,
+          "function": "server_policy_evaluation_consider",
+          "operation_index": 16,
+          "original_offset": 85555
+        },
+        {
+          "after": "  explicit_call_read_7:readbuf = borrow.read(previous_state)\n  _ = call(previous_table,v43,explicit_call_read_7,v44,v48,v52,v56,v60,previous_op) {\"function\":\"server_policy_evaluation_row\"}\n  _ = loan.end(explicit_call_read_7)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 2,
+              "parent": "previous_state",
+              "view": "explicit_call_read_7"
+            }
+          ],
+          "before": "  _ = call(previous_table,v43,previous_state,v44,v48,v52,v56,v60,previous_op) {\"function\":\"server_policy_evaluation_row\"}\n",
+          "block": "previous",
+          "candidate_offset": 86917,
+          "function": "server_policy_evaluation_consider",
+          "operation_index": 18,
+          "original_offset": 85669
+        },
+        {
+          "after": "  explicit_call_read_8:readbuf = borrow.read(acl_table)\n  v66:usize = call(explicit_call_read_8,acl_path) {\"function\":\"server_acl_select\"}\n  _ = loan.end(explicit_call_read_8)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "acl_table",
+              "view": "explicit_call_read_8"
+            }
+          ],
+          "before": "  v66:usize = call(acl_table,acl_path) {\"function\":\"server_acl_select\"}\n",
+          "block": "acl",
+          "candidate_offset": 87910,
+          "function": "server_policy_evaluation_consider",
+          "operation_index": 0,
+          "original_offset": 86558
+        },
+        {
+          "after": "  explicit_call_read_9:readbuf = borrow.read(wrapping_table)\n  v69:usize = call(explicit_call_read_9,wrapping_path) {\"function\":\"server_constraints_select\"}\n  _ = loan.end(explicit_call_read_9)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "wrapping_table",
+              "view": "explicit_call_read_9"
+            }
+          ],
+          "before": "  v69:usize = call(wrapping_table,wrapping_path) {\"function\":\"server_constraints_select\"}\n",
+          "block": "wrapping",
+          "candidate_offset": 88355,
+          "function": "server_policy_evaluation_consider",
+          "operation_index": 0,
+          "original_offset": 86899
+        },
+        {
+          "after": "  explicit_call_read_10:readbuf = borrow.read(acl_selected_table)\n  v72:u64 = call(explicit_call_read_10,acl_selected_best) {\"function\":\"server_acl_union\"}\n  _ = loan.end(explicit_call_read_10)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "acl_selected_table",
+              "view": "explicit_call_read_10"
+            }
+          ],
+          "before": "  v72:u64 = call(acl_selected_table,acl_selected_best) {\"function\":\"server_acl_union\"}\n",
+          "block": "acl_selected",
+          "candidate_offset": 88871,
+          "function": "server_policy_evaluation_consider",
+          "operation_index": 0,
+          "original_offset": 87311
+        },
+        {
+          "after": "  explicit_call_read_11:readbuf = borrow.read(acl_selected_table)\n  v74:u64 = call(explicit_call_read_11,acl_selected_best,v73) {\"function\":\"server_acl_load\"}\n  _ = loan.end(explicit_call_read_11)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "acl_selected_table",
+              "view": "explicit_call_read_11"
+            }
+          ],
+          "before": "  v74:u64 = call(acl_selected_table,acl_selected_best,v73) {\"function\":\"server_acl_load\"}\n",
+          "block": "acl_selected",
+          "candidate_offset": 89099,
+          "function": "server_policy_evaluation_consider",
+          "operation_index": 2,
+          "original_offset": 87432
+        },
+        {
+          "after": "  explicit_call_read_12:readbuf = borrow.read(acl_selected_table)\n  _ = call(explicit_call_read_12,acl_selected_state,v91,v92,v75) {\"function\":\"server_policy_evaluation_copy\"}\n  _ = loan.end(explicit_call_read_12)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "acl_selected_table",
+              "view": "explicit_call_read_12"
+            }
+          ],
+          "before": "  _ = call(acl_selected_table,acl_selected_state,v91,v92,v75) {\"function\":\"server_policy_evaluation_copy\"}\n",
+          "block": "acl_selected",
+          "candidate_offset": 90090,
+          "function": "server_policy_evaluation_consider",
+          "operation_index": 21,
+          "original_offset": 88316
+        },
+        {
+          "after": "  explicit_call_read_13:readbuf = borrow.read(wrapping_selected_table)\n  v97:u64 = call(explicit_call_read_13,v95,v96) {\"function\":\"server_acl_load\"}\n  _ = loan.end(explicit_call_read_13)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "wrapping_selected_table",
+              "view": "explicit_call_read_13"
+            }
+          ],
+          "before": "  v97:u64 = call(wrapping_selected_table,v95,v96) {\"function\":\"server_acl_load\"}\n",
+          "block": "wrapping_selected",
+          "candidate_offset": 90625,
+          "function": "server_policy_evaluation_consider",
+          "operation_index": 3,
+          "original_offset": 88744
+        },
+        {
+          "after": "  explicit_call_read_14:readbuf = borrow.read(wrapping_selected_table)\n  v100:u64 = call(explicit_call_read_14,wrapping_selected_best,v99) {\"function\":\"server_constraints_bound\"}\n  _ = loan.end(explicit_call_read_14)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "wrapping_selected_table",
+              "view": "explicit_call_read_14"
+            }
+          ],
+          "before": "  v100:u64 = call(wrapping_selected_table,wrapping_selected_best,v99) {\"function\":\"server_constraints_bound\"}\n",
+          "block": "wrapping_selected",
+          "candidate_offset": 90892,
+          "function": "server_policy_evaluation_consider",
+          "operation_index": 6,
+          "original_offset": 88904
+        },
+        {
+          "after": "  explicit_call_read_15:readbuf = borrow.read(wrapping_selected_table)\n  v102:u64 = call(explicit_call_read_15,wrapping_selected_best,v101) {\"function\":\"server_constraints_bound\"}\n  _ = loan.end(explicit_call_read_15)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "wrapping_selected_table",
+              "view": "explicit_call_read_15"
+            }
+          ],
+          "before": "  v102:u64 = call(wrapping_selected_table,wrapping_selected_best,v101) {\"function\":\"server_constraints_bound\"}\n",
+          "block": "wrapping_selected",
+          "candidate_offset": 91145,
+          "function": "server_policy_evaluation_consider",
+          "operation_index": 8,
+          "original_offset": 89050
+        },
+        {
+          "after": "  explicit_call_read_16:readbuf = borrow.read(wrapping_selected_table)\n  _ = call(explicit_call_read_16,wrapping_selected_state,v121,v122,v98) {\"function\":\"server_policy_evaluation_copy\"}\n  _ = loan.end(explicit_call_read_16)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "wrapping_selected_table",
+              "view": "explicit_call_read_16"
+            }
+          ],
+          "before": "  _ = call(wrapping_selected_table,wrapping_selected_state,v121,v122,v98) {\"function\":\"server_policy_evaluation_copy\"}\n",
+          "block": "wrapping_selected",
+          "candidate_offset": 92316,
+          "function": "server_policy_evaluation_consider",
+          "operation_index": 29,
+          "original_offset": 90114
+        },
+        {
+          "after": "  explicit_call_read_1:readbuf = borrow.read(v35)\n  v69:bool = call(explicit_call_read_1,v61,v64,v68) {\"function\":\"server_constraints_wrapping_selected\"}\n  _ = loan.end(explicit_call_read_1)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "v35",
+              "view": "explicit_call_read_1"
+            }
+          ],
+          "before": "  v69:bool = call(v35,v61,v64,v68) {\"function\":\"server_constraints_wrapping_selected\"}\n",
+          "block": "bounds",
+          "candidate_offset": 97149,
+          "function": "server_policy_evaluation_allowed",
+          "operation_index": 41,
+          "original_offset": 94840
+        },
+        {
+          "after": "  explicit_call_read_1:readbuf = borrow.read(consider_rendered)\n  _ = call(consider_state,explicit_call_read_1,v90,v95,v100,v105,consider_path,v107) {\"function\":\"server_policy_evaluation_consider\"}\n  _ = loan.end(explicit_call_read_1)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 1,
+              "parent": "consider_rendered",
+              "view": "explicit_call_read_1"
+            }
+          ],
+          "before": "  _ = call(consider_state,consider_rendered,v90,v95,v100,v105,consider_path,v107) {\"function\":\"server_policy_evaluation_consider\"}\n",
+          "block": "consider",
+          "candidate_offset": 108956,
+          "function": "server_policy_evaluation_policy",
+          "operation_index": 18,
+          "original_offset": 106543
+        },
+        {
+          "after": "  explicit_call_read_1:readbuf = borrow.read(done_state)\n  v65:u32 = call(explicit_call_read_1,done_q,done_cap) {\"function\":\"server_policy_evaluation_allowed\"}\n  _ = loan.end(explicit_call_read_1)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "done_state",
+              "view": "explicit_call_read_1"
+            }
+          ],
+          "before": "  v65:u32 = call(done_state,done_q,done_cap) {\"function\":\"server_policy_evaluation_allowed\"}\n",
+          "block": "done",
+          "candidate_offset": 118877,
+          "function": "server_policy_evaluation_run",
+          "operation_index": 0,
+          "original_offset": 116360
+        },
+        {
+          "after": "  explicit_call_read_1:readbuf = borrow.read(v48)\n  explicit_call_read_2:readbuf = borrow.read(v84)\n  explicit_call_read_3:readbuf = borrow.read(v88)\n  explicit_call_read_4:readbuf = borrow.read(v53)\n  v91:u32 = call(prepare_s,prepare_q,prepare_values,v18,v23,v28,v33,v38,v43,explicit_call_read_1,explicit_call_read_2,explicit_call_read_3,explicit_call_read_4) {\"function\":\"server_policy_evaluation_run\"}\n  _ = loan.end(explicit_call_read_4)\n  _ = loan.end(explicit_call_read_3)\n  _ = loan.end(explicit_call_read_2)\n  _ = loan.end(explicit_call_read_1)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 9,
+              "parent": "v48",
+              "view": "explicit_call_read_1"
+            },
+            {
+              "argument_index": 10,
+              "parent": "v84",
+              "view": "explicit_call_read_2"
+            },
+            {
+              "argument_index": 11,
+              "parent": "v88",
+              "view": "explicit_call_read_3"
+            },
+            {
+              "argument_index": 12,
+              "parent": "v53",
+              "view": "explicit_call_read_4"
+            }
+          ],
+          "before": "  v91:u32 = call(prepare_s,prepare_q,prepare_values,v18,v23,v28,v33,v38,v43,v48,v84,v88,v53) {\"function\":\"server_policy_evaluation_run\"}\n",
+          "block": "prepare",
+          "candidate_offset": 123511,
+          "function": "server_policy_evaluation_apply",
+          "operation_index": 75,
+          "original_offset": 120890
+        },
+        {
+          "after": "  explicit_call_read_1:readbuf = borrow.read(braces_scratch)\n  v_70:usize = call(explicit_call_read_1,v_68,braces_used,v_69) {\"function\":\"server_policy_template_find_pair\"}\n  _ = loan.end(explicit_call_read_1)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "braces_scratch",
+              "view": "explicit_call_read_1"
+            }
+          ],
+          "before": "  v_70:usize = call(braces_scratch,v_68,braces_used,v_69) {\"function\":\"server_policy_template_find_pair\"}\n",
+          "block": "braces",
+          "candidate_offset": 134027,
+          "function": "server_policy_evaluation_render_parts_indexed",
+          "operation_index": 2,
+          "original_offset": 130990
+        },
+        {
+          "after": "  explicit_call_read_2:readbuf = borrow.read(path_scratch)\n  v_74:u32 = call(explicit_call_read_2,v_72,path_used,v_73) {\"function\":\"server_acl_validate_range\"}\n  _ = loan.end(explicit_call_read_2)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "path_scratch",
+              "view": "explicit_call_read_2"
+            }
+          ],
+          "before": "  v_74:u32 = call(path_scratch,v_72,path_used,v_73) {\"function\":\"server_acl_validate_range\"}\n",
+          "block": "path",
+          "candidate_offset": 134521,
+          "function": "server_policy_evaluation_render_parts_indexed",
+          "operation_index": 2,
+          "original_offset": 131380
+        },
+        {
+          "after": "  explicit_call_read_1:readbuf = borrow.read(render_parts)\n  v_4:u32 = call(render_path,render_values,explicit_call_read_1,render_flags,render_scratch,render_values_index) {\"function\":\"server_policy_evaluation_render_parts_indexed\"}\n  _ = loan.end(explicit_call_read_1)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 2,
+              "parent": "render_parts",
+              "view": "explicit_call_read_1"
+            }
+          ],
+          "before": "  v_4:u32 = call(render_path,render_values,render_parts,render_flags,render_scratch,render_values_index) {\"function\":\"server_policy_evaluation_render_parts_indexed\"}\n",
+          "block": "render",
+          "candidate_offset": 136098,
+          "function": "server_policy_evaluation_render_apply_indexed",
+          "operation_index": 0,
+          "original_offset": 132853
+        },
+        {
+          "after": "  explicit_call_read_2:readbuf = borrow.read(copy_scratch)\n  _ = call(explicit_call_read_2,v_12,v_13,copy_output,v_14) {\"function\":\"server_policy_template_copy\"}\n  _ = loan.end(explicit_call_read_2)\n",
+          "argument_reborrows": [
+            {
+              "argument_index": 0,
+              "parent": "copy_scratch",
+              "view": "explicit_call_read_2"
+            }
+          ],
+          "before": "  _ = call(copy_scratch,v_12,v_13,copy_output,v_14) {\"function\":\"server_policy_template_copy\"}\n",
+          "block": "copy",
+          "candidate_offset": 137142,
+          "function": "server_policy_evaluation_render_apply_indexed",
+          "operation_index": 3,
+          "original_offset": 133793
+        }
+      ],
+      "full_byte_reverse_verified": true,
+      "path": "hia/src/server_policy_evaluation.hepta"
+    }
+  ],
+  "full_byte_reversal_verified": true,
+  "matches_previous_compiled_and_executed_business_candidate": true,
+  "only_scalar_or_void_returns": true,
+  "schema": "heptabao.policy-explicit-read-source-patch.v1",
+  "source_pin_modified": false,
+  "witness": {
+    "assembly_sha256": "e05ff9ec43b1196bb9630715b87cbf68566a7ed72c8e758dde2959fce838a24a",
+    "compiler_sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+    "core_sha256": "57433be595b39ea939f065353bc07d2e2d7850c5b05f9c2b8469b450b9ea4d57",
+    "driver_sha256": "7a964182908cd0cff182bd3494e4fdf4e5c5dd92ddcca1fd3aedecbdcfeba89c",
+    "elf_bytes": 391224,
+    "elf_sha256": "f74fc7793320c0bbbd664547070cffe2d3571d70a19bd8e06edfc1889c2e2e05",
+    "toolchain_commit": "29ce89eda8ecfaf914f458db23f361bee2314cf7"
+  }
+}

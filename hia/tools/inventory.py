@@ -99,12 +99,13 @@ def inventory(root=REPOSITORY_ROOT):
             'legacy_rust_lines_including_tests':sum(c['rust_lines'] for c in crates),
             'whole_crates_replaced':0,'registered_native_kernels':len(project['modules']),
             'bounded_native_stores':sum(p['status']=='bounded_native_store' for p in profiles),
+            'bounded_native_services':sum(p['status']=='bounded_native_service' for p in profiles),
             'native_profiles':profiles,
             'native_hia_source_files':len(hia_sources),
             'native_hia_source_lines':sum(len((root/p).read_bytes().splitlines()) for p in hia_sources),
             'native_hia_function_definitions':sum(len(re.findall(r'^fn ',(root/p).read_text(),re.M)) for p in hia_sources),
             'standalone_entrypoints':project.get('executables',{}),
-            'recorded_fresh_compiler_observation':'hia/evidence/cold-dafd797-ai395/observation.json',
+            'recorded_fresh_compiler_observation':'hia/evidence/cold-29ce89e-ai395/observation.json',
             'client_bootstrap_tool_source_files_by_suffix':dict(sorted(extensions.items())),
             'open_completion_gates':gates,'crates':crates}
 
