@@ -63,6 +63,7 @@ native kernel libraries, not a replacement HTTP server or deployment package.
 | Plugin manifest and environment | Actual limits/sandbox/manifest constructors, kind-operation admission and complete 64-entry secret-environment insert/iteration | Executable verification, plugin process custody, provider transport, caller-copy lifecycle and server integration |
 | Mount | Namespace-scoped longest-prefix routing, complete snapshot validation and route metadata | Current server integration; bounded store implemented separately |
 | Retention | Full policy checks, saturating prune count and begin/seal/verify/fail backup coordinator with actual digest/receipt bytes | Physical backups, persistence, scheduler and service integration |
+| Service request registry | All seven original methods, full request-key/binding bytes, four operation variants and original invariant-error mutations | Storage above 512 rows or 1 MiB; ServiceCore composition, persistence and primary-server request ledger |
 | Operator outcomes and reconciliation | All three outcome constructors, every public action state, and record/get/resolve using complete request and recovery IDs | Capacity above 512 records, persistence and service integration |
 | Telemetry | Exact event labels, canonical last-value-wins inputs, all event getters, ordered append/count/get/events | Capacity above 128 events, current server metrics and durable audit integration |
 | KV | Full bounded version history: CAS write/read/current/delete/undelete/destroy/list, actual values, compaction and tail erasure | Capacity above 1 MiB including metadata, durable encryption, concurrency and current server integration |
@@ -721,6 +722,38 @@ Core/native cleanup observations. No mismatch was found within this profile.
 The source transformation, exact functions, public ABI and limitations are
 recorded in `tests/domain_json_lastwins_provenance.json` and the companion
 support module. The separate raw-JSON LastWins process above shares the same parser and compaction helpers.
+
+## Native ServiceCore request registry
+
+`service_request_registry` implements all seven original `RequestRegistry`
+methods in `heptabao-service-core`: construction, counts, begin, abort,
+mark-resolved, mark-unresolved and resolve-unresolved. The full key contains
+principal, namespace and request IDs. The binding retains the original path,
+operation, complete binary write value and full 64-bit optional version/CAS;
+`None` and `Some(0)` remain distinct. Read, Write, Delete and List bindings all
+remain representable.
+
+The original business capacity counts unresolved plus resolved requests and
+excludes pending requests. This capacity is retained as a full 64-bit value.
+The separate HRG1 storage profile admits up to 512 rows and 1 MiB including
+metadata. Keys are ordered by the three complete ID byte strings, independent
+of encoded lengths. Duplicate detection and binding mismatch retain the
+original lookup precedence. Additional wire/storage errors are atomic.
+
+The original invariant errors can mutate state: mark-resolved removes pending
+before detecting an already-resolved key; mark-unresolved removes pending and
+replaces an existing unresolved binding before returning the invariant error;
+resolve-unresolved removes the unresolved entry before detecting the resolved
+collision. The HIA implementation and full-state differential tests preserve
+these effects. Released state bytes and temporary owned binding copies are
+cleared, without claiming to erase caller copies or prior snapshots.
+
+The independent oracle compiles all eleven unchanged original source crates
+needed by ServiceCore, including real `SecretValue` and its zeroization
+implementation, and runs the original ServiceCore regressions. The ABI and
+explicit capacity/error semantics are in `tests/test_service_request_registry.py`.
+This registry still needs its ServiceCore caller. The primary Rust server owns
+a separate durable request ledger; this module does not replace that ledger.
 
 ## Native operator outcomes and reconciliation
 

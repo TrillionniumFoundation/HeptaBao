@@ -626,6 +626,27 @@
         "capacity above the explicit 512-record native profile",
         "persistent reconciliation ownership and service integration"
       ]
+    },
+    "service_request_registry": {
+      "sources": [
+        "hia/src/domain.hepta",
+        "hia/src/service_request_registry.hepta"
+      ],
+      "exports": [
+        "service_request_registry_new",
+        "service_request_registry_counts",
+        "service_request_registry_begin",
+        "service_request_registry_abort",
+        "service_request_registry_mark_resolved",
+        "service_request_registry_mark_unresolved",
+        "service_request_registry_resolve_unresolved"
+      ],
+      "status": "bounded_native_store",
+      "legacy_crate": "heptabao-service-core",
+      "remaining": [
+        "capacity above 512 rows or 1 MiB including metadata; independent of the original configured retained-request capacity",
+        "ServiceCore composition, persistent custody and primary server request-ledger migration"
+      ]
     }
   },
   "executables": {
