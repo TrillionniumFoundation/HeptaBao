@@ -29,6 +29,7 @@ JOURNAL_EXECUTION_OBSERVATIONS = {
 }
 _ORIGINAL_SESSION = fixtures.Session
 _STATE = {}
+_FINAL_OBSERVATION = None
 
 
 def _sha(raw): return sha256(raw).hexdigest()
@@ -161,6 +162,14 @@ class _ObservedSession(_ORIGINAL_SESSION):
 
 
 def setUpModule():
+    global _FINAL_OBSERVATION
+    _FINAL_OBSERVATION = None
+    for name in ('selected_methods', 'real_file_comparisons', 'injected_phase_cases'):
+        JOURNAL_EXECUTION_OBSERVATIONS[name].clear()
+    fixtures.OBSERVATIONS.clear(); fixtures.TRACES.clear()
+    for name in ('build_receipt', 'rust_oracle_identity', 'rust_oracle_manifest_sha256',
+                 'actual_rustc_verbose_version', 'phase_source_identity'):
+        JOURNAL_EXECUTION_OBSERVATIONS.pop(name, None)
     executable, manifest_raw, oracle, verbose = _prepared_oracle()
     for name in ('HEPTABAO_HIA_TOOLCHAIN', 'HEPTABAO_HIA_COMPILER', 'HEPTABAO_HIA_COLD_REPORT'):
         if not os.environ.get(name): raise RuntimeError('Journal native build requires ' + name)
@@ -185,6 +194,7 @@ def setUpModule():
 
 
 def tearDownModule():
+    global _FINAL_OBSERVATION
     try:
         if _STATE['native'].read_bytes() != _STATE['native_bytes']:
             raise RuntimeError('Journal executable changed during its matrix')
@@ -192,8 +202,11 @@ def tearDownModule():
         if manifest_raw != _STATE['oracle_manifest']:
             raise RuntimeError('Prepared oracle receipt changed during its matrix')
     finally:
-        fixtures.Session = _ORIGINAL_SESSION
-        _STATE['temporary'].cleanup()
+        try:
+            fixtures.Session = _ORIGINAL_SESSION
+            _STATE['temporary'].cleanup()
+        finally:
+            _FINAL_OBSERVATION = _snapshot_observation()
 
 
 def _leaf_snapshot(path, root):
@@ -245,7 +258,7 @@ class DurableJournalCLITests(fixtures.JournalTests):
             k: value for k, value in actual.items() if k != 'cases'}
 
 
-def qualification_observation():
+def _snapshot_observation():
     result = json.loads(json.dumps(JOURNAL_EXECUTION_OBSERVATIONS))
     result['counts'] = {
         'selected_methods': len(result['selected_methods']),
@@ -263,3 +276,9 @@ def qualification_observation():
         'ledger/replay', 'authorized incomplete-tail recovery', 'generation/CURRENT publication',
         'generic linear FD type', 'production server integration']
     return result
+
+
+def qualification_observation():
+    if _FINAL_OBSERVATION is not None:
+        return json.loads(json.dumps(_FINAL_OBSERVATION))
+    return _snapshot_observation()

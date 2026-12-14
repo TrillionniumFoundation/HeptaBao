@@ -81,10 +81,17 @@ The constructor component ran 41 actual, untraced original-Rust/native session
 pairs covering all 36 directory-error positions, regular leaves, symlinks,
 hardlinks, FIFOs and immediate lock reacquisition. The traced nine-method attempt
 failed because the local container refused ptrace; it is retained as a failure,
-with no skips. The strict permanent tests retain actual syscall observations,
+with no skips. A separate, completed run on the observation host then passed all
+nine methods: 73 paired sessions, 320 raw events and 146 syscall trace files, with
+zero failures, errors or skips. Its strict original-Rust producer manifest is
+`5ed2a6796e5ac2781b1601d0acb69c3d39ceeb2f65b665932bbc5f3d50647983`;
+it is distinct from the official GitHub producer used for the local supplement.
+The strict permanent tests retain actual syscall observations,
 injected unlink/metadata/fsync failures, close-before-error acknowledgement and
 concurrent root replacement. Their complete result must come from the current
-candidate's qualification. Component records are under
+candidate's qualification. Both journal modules freeze their final observation
+snapshots before the next module can reuse the session fixtures, including in the
+diagnostic in-process suite. Component records are under
 `hia/evidence/durable-journal-constructor/`.
 
 The sources contain 47 policy and 20 encoder functions. Four natural encoder

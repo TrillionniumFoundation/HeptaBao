@@ -1,0 +1,189 @@
+{
+  "additional_real_direct_observation": {
+    "groups": 4,
+    "oracle_scope": "GitHub official bc8d manifest and exact-e947 checkout",
+    "paired_comparisons": 41,
+    "raw_events": 174,
+    "report": {
+      "bytes": 786412,
+      "path": "/tmp/heptabao-journal-constructor-next/direct-sessions-first/verification.json",
+      "sha256": "da4a446f08c3a05eecee7caab56d0ea7e995cfd3252e9cf91efa29ebd3dfd8ae"
+    },
+    "scope": "no ptrace or injected syscalls; actual directory refusals, file side effects, live writer exclusion and acknowledgement after lock release",
+    "status": "PASS"
+  },
+  "application_original_oracle": {
+    "commit": "e947b0ba6cd8d7fc6b44efb4fb45a492f2c2b4ff",
+    "tree": "5334c68ef36af6c6fc840fb5d2a17e582eb155b8"
+  },
+  "captured_filesystem_fields": [
+    "entry names",
+    "file type",
+    "link count",
+    "all regular-file bytes",
+    "symlink target",
+    "direct directory child names"
+  ],
+  "core_native_phase_comparison": {
+    "cases": 380,
+    "core_step_budget_per_call": 8000000,
+    "fault_scope": "injected phase outcomes, not kernel faults",
+    "full_buffer_comparison": true,
+    "loans_balanced_in_every_case": true,
+    "native_comparisons": 380,
+    "no_live_owner_chain_or_loan": true,
+    "report": {
+      "bytes": 454685,
+      "path": "/tmp/heptabao-journal-constructor-next/phase-native-first.json",
+      "sha256": "89154a2d35f06dc6a1db1b20c4f3a8556e0d828a5894871a8a9c08a522bda17e"
+    },
+    "status": "PASS"
+  },
+  "native": {
+    "build_receipt": {
+      "bytes": 145721,
+      "path": "/tmp/bao-journal-constructor-transport-next/native-build-v1/build.json",
+      "sha256": "100c01c761f5032bb15ebe2c1d240fb0fd65d014d34e581f3cad83310907c03b"
+    },
+    "elf": {
+      "bytes": 102509,
+      "path": "/tmp/bao-journal-constructor-transport-next/native-build-v1/heptabao-journal",
+      "sha256": "1ee12a223a6c1ad2749023a929899b1653ca9cf92a95163c5bbc01d5440bc9fe"
+    }
+  },
+  "policy": {
+    "complete_core_sha256": "b27dc188ce43e4237a40e55b6eeee681ac813f9165faa1cd4111ae760d642ae1",
+    "functions": 47,
+    "generator": {
+      "bytes": 35990,
+      "path": "/tmp/bao-journal-constructor-transport-next/generate_durable_journal.py",
+      "sha256": "55d9346a4aa9721173a62cd24bb12e0b89e1affce0902879c332f19cba94654a"
+    },
+    "leaf_field_offset_and_bytes_unchanged": [
+      262192,
+      16
+    ],
+    "new_actions": {
+      "19": "unlinkat(root_fd,out+131072,0), one raw syscall",
+      "20": "fsync(root_fd), one raw syscall"
+    },
+    "private_cleanup_index_offset": 152,
+    "public_function_signature_unchanged": true,
+    "reserved_names": [
+      "state.tmp",
+      "ledger.tmp",
+      "journal.tmp",
+      "native-v6-object.tmp",
+      "native-v6-batch-0.tmp",
+      "native-v6-batch-1.tmp",
+      "native-v6-batch-2.tmp",
+      "native-v6-batch-3.tmp",
+      "native-v6-batch-4.tmp",
+      "native-v6-batch-5.tmp",
+      "native-v6-batch-6.tmp",
+      "native-v6-batch-7.tmp",
+      "native-v6-batch-8.tmp",
+      "native-v6-batch-9.tmp",
+      "native-v6-batch-10.tmp",
+      "native-v6-batch-11.tmp",
+      "native-v6-batch-12.tmp",
+      "native-v6-batch-13.tmp",
+      "native-v6-batch-14.tmp",
+      "native-v6-batch-15.tmp",
+      "native-v6-batch-16.tmp",
+      "native-v6-batch-17.tmp",
+      "native-v6-batch-18.tmp",
+      "native-v6-batch-19.tmp",
+      "native-v6-batch-20.tmp",
+      "native-v6-batch-21.tmp",
+      "native-v6-batch-22.tmp",
+      "native-v6-batch-23.tmp",
+      "native-v6-batch-24.tmp",
+      "native-v6-batch-25.tmp",
+      "native-v6-batch-26.tmp",
+      "native-v6-batch-27.tmp",
+      "native-v6-batch-28.tmp",
+      "native-v6-batch-29.tmp",
+      "native-v6-batch-30.tmp",
+      "native-v6-batch-31.tmp"
+    ],
+    "source": {
+      "bytes": 112295,
+      "path": "/tmp/bao-journal-constructor-transport-next/durable_journal_policy.hepta",
+      "sha256": "56b72136d6d9dc8b4c9123b04d1d5980000966bdfddda8c88a1768a881359b72"
+    }
+  },
+  "preserved_failure": {
+    "reason": "local container denied PTRACE_TRACEME with EPERM; executable not entered under strace; zero paired comparisons",
+    "report": {
+      "bytes": 687286,
+      "path": "/tmp/heptabao-journal-constructor-next/real-sessions-first/verification.json",
+      "sha256": "8c23f984ca117b3c50f7e714ad3005613f2502830de4c652fd742b59244cd6b6"
+    },
+    "status": "FAIL"
+  },
+  "real_sessions": {
+    "PATH": "",
+    "archive": {
+      "bytes": 315823,
+      "path": "/tmp/heptabao-journal-constructor-next/constructor-real-sessions-handoff-v1.tar.gz",
+      "sha256": "be80e23578283f10185b3097f8fd33b5b2e7e3088cf09c65a0f27f6afc7388e0"
+    },
+    "durable_job_id": "1a2763f73e8-10ced-1ae46",
+    "elapsed_seconds": 1.8750771954655647,
+    "exit_code": 0,
+    "metadata_injection_cases": 10,
+    "paired_comparisons": 73,
+    "per_method": {
+      "test_01_all_reserved_regular_leaves_and_unrelated_names": 1,
+      "test_02_absent_leaves_do_not_fsync": 1,
+      "test_03_symlink_hardlink_and_fifo_leaves": 3,
+      "test_04_real_directory_error_at_each_name_preserves_exact_prefix": 36,
+      "test_05_unlink_eintr_and_eio_have_original_no_retry_semantics": 10,
+      "test_06_directory_fsync_failure_retains_actual_deletion": 3,
+      "test_07_directory_fsync_eintr_retries_original_action": 3,
+      "test_08_actual_metadata_faults_keep_publication_error_layers": 15,
+      "test_09_constructor_cleanup_keeps_opened_root_after_rename": 1
+    },
+    "raw_events": 320,
+    "report": {
+      "bytes": 1048088,
+      "path": "/tmp/heptabao-journal-constructor-next/remote-full-nine-evidence/real-sessions-first/verification.json",
+      "sha256": "7a20f5cb0eedcf156489370ec42a9876d2896e8635f4ab0fef268827abdf0bf4"
+    },
+    "runtime_timeout_seconds_per_exchange": 5,
+    "rust_producer": {
+      "actual_rustc_verbose_version": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8\n",
+      "externally_supplied_manifest_sha256": "5ed2a6796e5ac2781b1601d0acb69c3d39ceeb2f65b665932bbc5f3d50647983",
+      "identity_rewritten": false,
+      "job_id": "1a276117232-10ced-1ac71",
+      "original_backend_tests": 3,
+      "original_sources": 1254,
+      "scope": "independent exact-e947 ai395 producer, distinct from GitHub official producer"
+    },
+    "source_and_executables_unchanged": true,
+    "status": "PASS",
+    "status_counts": {
+      "0": 14,
+      "11": 46,
+      "4": 4,
+      "5": 9
+    },
+    "tests": 9,
+    "trace_categories": {
+      "actual-concurrent-fenced-root-rename": 2,
+      "actual-syscalls": 92,
+      "syscall-injection": 52
+    },
+    "traces": 146
+  },
+  "schema": "heptabao.journal.constructor-cleanup-observation.v1",
+  "scope_limits": [
+    "not FileBackend::create_new root creation or empty-directory inventory",
+    "not general linear file-descriptor ownership",
+    "not barrier authentication, replay, ledger or snapshot/CURRENT publication",
+    "not production server integration",
+    "strace EIO/EINTR injection is not a physical disk failure",
+    "new constructor matrix is separate from the prior 23-method journal session receipt"
+  ]
+}

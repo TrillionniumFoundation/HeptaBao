@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SELECTED, PHASE_CASES = [], []
 STATE = {'source_and_executables_unchanged': None}
 PINS = {}
+_FINAL_OBSERVATION = None
 
 
 def _check_pins():
@@ -30,6 +31,10 @@ def _check_pins():
 
 
 def setUpModule():
+    global _FINAL_OBSERVATION
+    _FINAL_OBSERVATION = None
+    STATE.clear(); STATE['source_and_executables_unchanged'] = None
+    PINS.clear()
     SELECTED.clear(); PHASE_CASES.clear(); sessions.ROWS.clear(); sessions.TRACES.clear()
     session_gate.fixtures.OBSERVATIONS.clear(); session_gate.fixtures.TRACES.clear()
     session_gate.setUpModule()
@@ -55,6 +60,7 @@ def setUpModule():
 
 
 def tearDownModule():
+    global _FINAL_OBSERVATION
     try:
         _check_pins()
     finally:
@@ -66,6 +72,8 @@ def tearDownModule():
             raise
         else:
             STATE['final_native_and_original_oracle_binding_verified'] = True
+        finally:
+            _FINAL_OBSERVATION = _snapshot_observation()
 
 
 class JournalConstructorTests(sessions.ConstructorTests):
@@ -97,7 +105,7 @@ class JournalConstructorTests(sessions.ConstructorTests):
         self.assertTrue(all(row['native_compared'] for row in actual['cases']))
 
 
-def qualification_observation():
+def _snapshot_observation():
     """Preserve completed and partial observations; the qualifier decides PASS."""
     base = session_gate.JOURNAL_EXECUTION_OBSERVATIONS
     events = session_gate.fixtures.OBSERVATIONS
@@ -132,3 +140,9 @@ def qualification_observation():
             'generic_linear_fd_ownership_claimed': False,
             'whole_durable_backend_replaced': False}}
     return json.loads(json.dumps(result, sort_keys=True))
+
+
+def qualification_observation():
+    if _FINAL_OBSERVATION is not None:
+        return json.loads(json.dumps(_FINAL_OBSERVATION))
+    return _snapshot_observation()

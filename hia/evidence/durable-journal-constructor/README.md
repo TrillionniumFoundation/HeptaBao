@@ -23,6 +23,21 @@ The permanent ten-method module retains all nine syscall-observed methods and
 adds the 380-case phase comparison. The complete current-candidate suite must
 pass with zero failures, errors and skips before promotion.
 
+The later remote run completed successfully on the observation host, using the
+same native executable and frozen nine-method fixture. `remote-observation.json`
+records its separate original-Rust producer, the authoritative successful job,
+73 paired responses and complete filesystem snapshots, 320 raw events and 146
+original trace files. Every trace hash and the executable identity were read
+back. The earlier local ptrace-denied attempt remains a failed attempt. Neither
+this component result nor the 41-pair untraced supplement replaces the current
+candidate's complete 991-test application qualification.
+
+`frozen-observation-review.json` records eight bookkeeping controls, with zero
+native calls, for the later observation-isolation fix. Journal and constructor
+modules freeze their own final snapshot before another module can clear shared
+fixture events. Setup refusal and teardown failure retain partial observations;
+the returned snapshots remain independent copies.
+
 The compiler remains a4b61a87fb59eaa432f2aa37f43209624c90f853. Cold and module
 limits remain 180 seconds, native exchanges remain five seconds, and original
 oracle worker concurrency and source-bound artifact admission are unchanged.
