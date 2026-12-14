@@ -917,7 +917,7 @@
       "native_transport": "HIA instruction encoder and label resolver; fixed Linux x86-64 syscall owner",
       "general_linear_fd_ownership": false,
       "remaining": [
-        "constructor stale temporary-file cleanup",
+        "create_new root creation and empty-directory inventory",
         "encrypted snapshot/journal/ledger codecs and complete recovery",
         "generation bundles, CURRENT/CAS and HA",
         "primary service integration, network/TLS and external providers"

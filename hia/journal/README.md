@@ -2,7 +2,8 @@
 
 This candidate implements a bounded Linux x86-64 journal session. HIA owns request
 admission, directory identity checks, method ordering, partial I/O progress and
-backend error classification. The fixed platform transport holds actual directory
+backend error classification. After acquiring the writer fence, HIA cleans the
+36 reserved temporary names in the original order. The fixed platform transport holds actual directory
 and file descriptors for the session lifetime.
 
 The transport is a symbolic instruction program. A cold-compiled HIA encoder
@@ -44,23 +45,29 @@ compare-and-swap policy.
 
 ## Qualification and remaining scope
 
-The component qualification produced a 78,886-byte static executable with SHA256
-`5ff65fda9ef8b0ca03ec2bdd712241055da7fa75410321718ec92a462345c76a`.
-An independent decoder checked all 342 transport instructions, operands, labels,
+The constructor component qualification produced a 102,509-byte static executable with SHA256
+`1ee12a223a6c1ad2749023a929899b1653ca9cf92a95163c5bbc01d5440bc9fe`.
+An independent decoder checked all 356 transport instructions, operands, labels,
 the actual policy call, embedded policy bytes and ELF permissions. Twenty refusal
 packets preserved complete output and workspace bytes, and three successful
 packets reproduced the exact ELF. The capacity precheck uses a HIA dry layout.
 
-The real session harness passed 23 methods against the complete original Rust
+The preceding journal component harness passed 23 methods against the complete original Rust
 crate with its append-only private-read observation bridge. A separate injected
 phase matrix compared 116 cases through Core and native code; its injected
 observations are not claims of physical disk failures. Real kernel resource-limit,
 closed-pipe and directory-input cases are recorded separately from strace-injected
 syscall faults. Source-bound component receipts are under
-`hia/evidence/durable-journal-native-session/`.
+`hia/evidence/durable-journal-native-session/`. The exact preceding candidate
+`e947b0b` also passed its complete 981-test GitHub run `49374564860`; that result
+belongs to the preceding sources and does not qualify the constructor changes.
 
-The permanent application suite adds 24 journal methods, three transport
-methods and three oracle artifact admission methods. CI first builds the original journal oracle with pinned Rust 1.98.0,
+The permanent application suite retains 24 journal methods, three transport
+methods and three oracle artifact admission methods, and adds ten constructor
+methods. The basic stale-temporary regression now requires both implementations
+to remove the same file. The original 116-phase matrix remains, and 380 additional
+constructor cases compare every input/output/work buffer through Core and native
+execution. CI first builds the original journal oracle with pinned Rust 1.98.0,
 checks the three original backend regressions, and publishes a portable receipt
 without rewriting the original producer identity. The consuming job checks the
 manifest digest supplied by the prerequisite job, the exact checkout commit/tree,
@@ -70,9 +77,29 @@ and five-second executable exchanges remain unchanged. The full candidate suite
 and its exact GitHub artifacts still require their own passing results; the
 component receipts do not substitute for that qualification.
 
-The sources contain 38 policy and 16 encoder functions. This is a fixed platform
+The constructor component ran 41 actual, untraced original-Rust/native session
+pairs covering all 36 directory-error positions, regular leaves, symlinks,
+hardlinks, FIFOs and immediate lock reacquisition. The traced nine-method attempt
+failed because the local container refused ptrace; it is retained as a failure,
+with no skips. The strict permanent tests retain actual syscall observations,
+injected unlink/metadata/fsync failures, close-before-error acknowledgement and
+concurrent root replacement. Their complete result must come from the current
+candidate's qualification. Component records are under
+`hia/evidence/durable-journal-constructor/`.
+
+The sources contain 47 policy and 20 encoder functions. Four natural encoder
+sections preserve the original dry-layout passes and compiler limits; before
+adding cleanup actions, this refactor reproduced the preceding ELF byte for byte.
+The two new transport actions perform one `unlinkat` or one directory `fsync`.
+HIA selects the name, controls ordering and classifies the raw result, including
+the original distinction between ordinary and immutable temporary files. Only
+directory-fsync EINTR is retried. Every immutable successful deletion is followed
+by the original directory verification, sync and post-verification sequence.
+
+This is a fixed platform
 descriptor owner, not a compiler-proven general linear descriptor capability.
-Full temporary-file cleanup, encrypted codecs, generation bundles and CURRENT/CAS,
+The `create_new` root-creation and empty-directory inventory path, encrypted
+codecs, generation bundles and CURRENT/CAS,
 complete recovery, durable service integration, production HTTP/TLS and HA remain
 open. No whole Rust crate is retired; production entrypoint migration and full
 rewrite completion remain false.

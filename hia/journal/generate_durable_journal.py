@@ -21,6 +21,7 @@ PHASE, OP, EXPECTED, TARGET, LENGTH, OFFSET, NEXT = range(0, 56, 8)
 ROOTLEN, SCAN, ROOTDEV, ROOTINO, ATTEMPTS = range(56, 96, 8)
 RESULT, FLAGS, REPLYLEN, END, IO_LENGTH, EXIT = range(96, 144, 8)
 OPENED_MATCH = 144
+CLEAN_INDEX = 152
 STAT = 256
 LSTAT_ROOT, OPEN_SLASH, OPEN_COMPONENT, FSTAT_ROOT = 1, 2, 3, 4
 FLOCK, SLEEP, OPEN_FILE, FSTAT_FILE = 5, 6, 7, 8
@@ -28,6 +29,7 @@ READ_REQUEST, READ_PAYLOAD, WRITE_FILE, FSYNC_FILE = 9, 10, 11, 12
 READ_FILE, TRUNCATE_FILE, EMIT, FINISH = 13, 14, 15, 16
 RELEASE_ROOT = 17
 STAT_ROOT = 18
+UNLINK_TEMP, FSYNC_ROOT = 19, 20
 INVALID_ROOT, MISSING, CORRUPT, IO, LOCKED, STALE, CAPACITY, UNKNOWN = 1, 3, 4, 5, 8, 9, 10, 11
 MALFORMED = 0x80030001
 code = ['hia-asm.v1 hepta.hia.program.v8 heptabao_durable_journal', '']
@@ -267,6 +269,108 @@ def stat_check(f, phase_number, action, end=0, identity_error=INVALID_ROOT):
     f.reply(out, work, status, end=end)
 
 
+
+# Names are fixed reserved leaves. COMPONENT is free after the root walk.
+f = F('cleanup_name', [('out', 'mutbuf'), ('index', 'u64')], '', 'write,trap')
+fixed = (b'state.tmp\0', b'ledger.tmp\0', b'journal.tmp\0', b'native-v6-object.tmp\0')
+for index, name in enumerate(fixed):
+    out, value = ('entry_out', 'entry_index') if index == 0 else f.b('pick_' + str(index), [('out', 'mutbuf'), ('index', 'u64')])
+    f.branch(f.cmp('eq', value, f.c(index, 'u64')), 'fixed_' + str(index), (out,),
+             'pick_' + str(index + 1) if index < 3 else 'batch', (out, value))
+    (out,) = f.b('fixed_' + str(index), [('out', 'mutbuf')])
+    for offset, byte in enumerate(name):
+        f.unit('buffer.store', out, f.c(COMPONENT + offset), f.c(byte, 'u8'))
+    f.ret()
+out, value = f.b('batch', [('out', 'mutbuf'), ('index', 'u64')])
+prefix = b'native-v6-batch-'
+for offset, byte in enumerate(prefix):
+    f.unit('buffer.store', out, f.c(COMPONENT + offset), f.c(byte, 'u8'))
+number = f.sub(value, f.c(4, 'u64'))
+f.branch(f.cmp('lt', number, f.c(10, 'u64')), 'one', (out, number), 'two', (out, number))
+out, number = f.b('one', [('out', 'mutbuf'), ('number', 'u64')])
+f.unit('buffer.store', out, f.c(COMPONENT + len(prefix)), f.cast(f.add(number, f.c(48, 'u64')), 'u8'))
+f.jump('suffix', out, f.c(COMPONENT + len(prefix) + 1))
+out, number = f.b('two', [('out', 'mutbuf'), ('number', 'u64')])
+tens = f.v('u64', 'int.div.checked', number, f.c(10, 'u64'))
+ones = f.v('u64', 'int.rem.checked', number, f.c(10, 'u64'))
+f.unit('buffer.store', out, f.c(COMPONENT + len(prefix)), f.cast(f.add(tens, f.c(48, 'u64')), 'u8'))
+f.unit('buffer.store', out, f.c(COMPONENT + len(prefix) + 1), f.cast(f.add(ones, f.c(48, 'u64')), 'u8'))
+f.jump('suffix', out, f.c(COMPONENT + len(prefix) + 2))
+out, pos = f.b('suffix', [('out', 'mutbuf'), ('pos', 'usize')])
+for offset, byte in enumerate(b'.tmp\0'):
+    f.unit('buffer.store', out, f.add(pos, f.c(offset)), f.c(byte, 'u8'))
+f.ret(); f.end()
+
+f = F('cleanup_prepare', [('out', 'mutbuf'), ('work', 'mutbuf')])
+index = f.r('entry_work', CLEAN_INDEX)
+f.branch(f.cmp('lt', index, f.c(36, 'u64')), 'name', ('entry_out', 'entry_work', index), 'end', ('entry_out', 'entry_work', index))
+out, work, index = f.b('name', [('out', 'mutbuf'), ('work', 'mutbuf'), ('index', 'u64')])
+f.call('cleanup_name', '', out, index); f.go(work, 27, FSTAT_ROOT)
+out, work, index = f.b('end', [('out', 'mutbuf'), ('work', 'mutbuf'), ('index', 'u64')])
+f.branch(f.cmp('eq', index, f.c(36, 'u64')), 'complete', (out, work), 'bad')
+out, work = f.b('complete', [('out', 'mutbuf'), ('work', 'mutbuf')]); f.reply(out, work, 0)
+f.b('bad'); f.retc(0xFFFFFFFF); f.end()
+
+f = F('cleanup_advance', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.w('entry_work', CLEAN_INDEX, f.add(f.r('entry_work', CLEAN_INDEX), f.c(1, 'u64')))
+f.ret(f.call('cleanup_prepare', 'u32', 'entry_out', 'entry_work')); f.end()
+
+def cleanup_phase(number, *, immutable_only=False):
+    f = phase(number)
+    index = f.r(W, CLEAN_INDEX)
+    valid = f.cmp('lt', index, f.c(36, 'u64'))
+    if immutable_only:
+        valid = f.both(valid, f.cmp('ge', index, f.c(3, 'u64')))
+    f.branch(valid, 'active', (O, W), 'bad')
+    f.b('bad'); f.retc(0xFFFFFFFF)
+    out, work = f.b('active', [('out', 'mutbuf'), ('work', 'mutbuf')])
+    return f, out, work
+
+def cleanup_verify(number, following=None, action=None, *, immutable_only=True, status=UNKNOWN):
+    f, out, work = cleanup_phase(number, immutable_only=immutable_only)
+    ok = f.both(f.cmp('eq', f.r(work, RESULT), f.c(0, 'u64')), f.call('root_matches', 'bool', work))
+    f.branch(ok, 'ok', (out, work), 'error', (out, work))
+    out, work = f.b('ok', [('out', 'mutbuf'), ('work', 'mutbuf')])
+    if following is None:
+        f.ret(f.call('cleanup_advance', 'u32', out, work))
+    else:
+        f.go(work, following, action)
+    out, work = f.b('error', [('out', 'mutbuf'), ('work', 'mutbuf')])
+    if status is None:
+        status_code = f.v('u32', 'select', f.cmp('lt', f.r(work, CLEAN_INDEX), f.c(3, 'u64')), f.c(IO, 'u32'), f.c(CORRUPT, 'u32'))
+    else:
+        status_code = status
+    f.reply(out, work, status_code, end=1); f.end()
+
+cleanup_verify(27, 28, UNLINK_TEMP, immutable_only=False, status=None)
+f, out, work = cleanup_phase(28)
+index, result = f.r(work, CLEAN_INDEX), f.r(work, RESULT)
+f.branch(f.cmp('lt', index, f.c(3, 'u64')), 'ordinary', (out, work, result), 'immutable', (out, work, result))
+out, work, result = f.b('ordinary', [('out', 'mutbuf'), ('work', 'mutbuf'), ('result', 'u64')])
+ok = f.v('bool', 'bool.or', f.cmp('eq', result, f.c(0, 'u64')), f.cmp('eq', result, f.c((1 << 64) - 2, 'u64')))
+f.branch(ok, 'advance', (out, work), 'io', (out, work))
+out, work, result = f.b('immutable', [('out', 'mutbuf'), ('work', 'mutbuf'), ('result', 'u64')])
+f.branch(f.cmp('eq', result, f.c(0, 'u64')), 'sync_verify', (work,), 'absent', (out, work, result))
+(work,) = f.b('sync_verify', [('work', 'mutbuf')]); f.go(work, 29, FSTAT_ROOT)
+out, work, result = f.b('absent', [('out', 'mutbuf'), ('work', 'mutbuf'), ('result', 'u64')])
+f.branch(f.cmp('eq', result, f.c((1 << 64) - 2, 'u64')), 'absence_verify', (work,), 'unknown', (out, work))
+(work,) = f.b('absence_verify', [('work', 'mutbuf')]); f.go(work, 32, FSTAT_ROOT)
+out, work = f.b('advance', [('out', 'mutbuf'), ('work', 'mutbuf')]); f.ret(f.call('cleanup_advance', 'u32', out, work))
+for label, status in (('io', IO), ('unknown', UNKNOWN)):
+    out, work = f.b(label, [('out', 'mutbuf'), ('work', 'mutbuf')]); f.reply(out, work, status, end=1)
+f.end()
+cleanup_verify(29, 30, FSYNC_ROOT)
+f, out, work = cleanup_phase(30, immutable_only=True)
+result = f.r(work, RESULT)
+f.branch(f.cmp('eq', result, f.c((1 << 64) - 4, 'u64')), 'retry', (work,), 'result', (out, work, result))
+(work,) = f.b('retry', [('work', 'mutbuf')]); f.go(work, 30, FSYNC_ROOT)
+out, work, result = f.b('result', [('out', 'mutbuf'), ('work', 'mutbuf'), ('result', 'u64')])
+f.branch(f.cmp('eq', result, f.c(0, 'u64')), 'post_verify', (work,), 'error', (out, work))
+(work,) = f.b('post_verify', [('work', 'mutbuf')]); f.go(work, 31, FSTAT_ROOT)
+phase_error(f, UNKNOWN, 1); f.end()
+cleanup_verify(31)
+cleanup_verify(32, status=CORRUPT)
+
 f = phase(0)
 size = f.size(I)
 f.branch(f.both(f.cmp('gt', size, f.c(0)), f.cmp('lt', size, f.c(PATH_BYTES))), 'root', (I, O, W, size), 'error', (O, W))
@@ -353,7 +457,8 @@ phase_error(f, IO, 1); f.end()
 f = phase(8)
 ok = f.both(f.cmp('eq', f.r(W, RESULT), f.c(0, 'u64')), f.call('root_matches', 'bool', W))
 f.branch(ok, 'ready', (O, W), 'failure', (O, W, f.r(W, RESULT)))
-out, work = f.b('ready', [('out', 'mutbuf'), ('work', 'mutbuf')]); f.reply(out, work, 0)
+out, work = f.b('ready', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.wc(work, CLEAN_INDEX, 0); f.ret(f.call('cleanup_prepare', 'u32', out, work))
 out, work, result = f.b('failure', [('out', 'mutbuf'), ('work', 'mutbuf'), ('result', 'u64')])
 status = f.v('u32', 'select', f.cmp('eq', result, f.c(0, 'u64')), f.c(INVALID_ROOT, 'u32'), f.c(IO, 'u32'))
 f.reply(out, work, status, end=1); f.end()

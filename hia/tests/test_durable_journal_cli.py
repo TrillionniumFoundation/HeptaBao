@@ -259,7 +259,7 @@ def qualification_observation():
                                                for row in result['session_events']),
     }
     result['scope'] = 'real HIA ELF journal sessions versus original Rust; phase observations are separately injected'
-    result['source_scope_boundaries'] = ['stale-temp constructor cleanup', 'barrier sealing/authentication',
+    result['source_scope_boundaries'] = ['create_new root creation and empty-directory inventory', 'barrier sealing/authentication',
         'ledger/replay', 'authorized incomplete-tail recovery', 'generation/CURRENT publication',
         'generic linear FD type', 'production server integration']
     return result
