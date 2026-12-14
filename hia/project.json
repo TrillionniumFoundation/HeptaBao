@@ -609,6 +609,23 @@
         "capacity above 512 policies, 4096 total rules, 256 assigned IDs or 1 MiB including metadata",
         "persistent custody and primary server policy language/authorization integration"
       ]
+    },
+    "operator": {
+      "sources": [
+        "hia/src/domain.hepta",
+        "hia/src/operator.hepta"
+      ],
+      "exports": [
+        "operator_outcome_create",
+        "operator_outcome_action",
+        "operator_store_transition"
+      ],
+      "status": "bounded_native_store",
+      "legacy_crate": "heptabao-operator-api",
+      "remaining": [
+        "capacity above the explicit 512-record native profile",
+        "persistent reconciliation ownership and service integration"
+      ]
     }
   },
   "executables": {

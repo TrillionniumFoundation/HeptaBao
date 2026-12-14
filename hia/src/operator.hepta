@@ -1,0 +1,658 @@
+hia-asm.v1 hepta.hia.program.v8 heptabao_operator
+
+fn operator_copy(entry_s:readbuf,entry_out:mutbuf,entry_sp:usize,entry_op:usize,entry_n:usize) -> () effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_out:mutbuf,entry_sp:usize,entry_op:usize,entry_n:usize)
+  _ = buffer.copy_range(entry_out,entry_s,entry_op,entry_sp,entry_n)
+  ret()
+end
+
+fn operator_read_u32(entry_s:readbuf,entry_p:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize)
+  v1:usize = const() {"value":0}
+  v2:usize = const() {"value":0}
+  v3:usize = int.add.wrap(entry_p,v2)
+  v4:u8 = buffer.load(entry_s,v3)
+  v5:usize = int.cast(v4) {"mode":"wrap"}
+  v6:usize = const() {"value":0}
+  v7:usize = int.shl.checked(v5,v6)
+  v8:usize = bit.or(v1,v7)
+  v9:usize = const() {"value":1}
+  v10:usize = int.add.wrap(entry_p,v9)
+  v11:u8 = buffer.load(entry_s,v10)
+  v12:usize = int.cast(v11) {"mode":"wrap"}
+  v13:usize = const() {"value":8}
+  v14:usize = int.shl.checked(v12,v13)
+  v15:usize = bit.or(v8,v14)
+  v16:usize = const() {"value":2}
+  v17:usize = int.add.wrap(entry_p,v16)
+  v18:u8 = buffer.load(entry_s,v17)
+  v19:usize = int.cast(v18) {"mode":"wrap"}
+  v20:usize = const() {"value":16}
+  v21:usize = int.shl.checked(v19,v20)
+  v22:usize = bit.or(v15,v21)
+  v23:usize = const() {"value":3}
+  v24:usize = int.add.wrap(entry_p,v23)
+  v25:u8 = buffer.load(entry_s,v24)
+  v26:usize = int.cast(v25) {"mode":"wrap"}
+  v27:usize = const() {"value":24}
+  v28:usize = int.shl.checked(v26,v27)
+  v29:usize = bit.or(v22,v28)
+  ret(v29)
+end
+
+fn operator_write_u32(entry_s:mutbuf,entry_p:usize,entry_value:usize) -> () effects(write,trap) entry(entry)
+block entry(entry_s:mutbuf,entry_p:usize,entry_value:usize)
+  v1:usize = const() {"value":0}
+  v2:usize = int.add.wrap(entry_p,v1)
+  v3:usize = const() {"value":0}
+  v4:usize = int.shr.checked(entry_value,v3)
+  v5:u8 = int.cast(v4) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v2,v5)
+  v6:usize = const() {"value":1}
+  v7:usize = int.add.wrap(entry_p,v6)
+  v8:usize = const() {"value":8}
+  v9:usize = int.shr.checked(entry_value,v8)
+  v10:u8 = int.cast(v9) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v7,v10)
+  v11:usize = const() {"value":2}
+  v12:usize = int.add.wrap(entry_p,v11)
+  v13:usize = const() {"value":16}
+  v14:usize = int.shr.checked(entry_value,v13)
+  v15:u8 = int.cast(v14) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v12,v15)
+  v16:usize = const() {"value":3}
+  v17:usize = int.add.wrap(entry_p,v16)
+  v18:usize = const() {"value":24}
+  v19:usize = int.shr.checked(entry_value,v18)
+  v20:u8 = int.cast(v19) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v17,v20)
+  ret()
+end
+
+fn operator_zero(entry_s:readbuf,entry_p:usize,entry_n:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize,entry_n:usize)
+  v1:usize = const() {"value":0}
+  jump loop(entry_s,entry_p,entry_n,v1)
+block loop(loop_s:readbuf,loop_p:usize,loop_n:usize,loop_i:usize)
+  v2:bool = compare.lt(loop_i,loop_n)
+  branch v2 byte(loop_s,loop_p,loop_n,loop_i) yes()
+block byte(byte_s:readbuf,byte_p:usize,byte_n:usize,byte_i:usize)
+  v3:usize = int.add.wrap(byte_p,byte_i)
+  v4:u8 = buffer.load(byte_s,v3)
+  v5:u8 = const() {"value":0}
+  v6:bool = compare.eq(v4,v5)
+  v7:usize = const() {"value":1}
+  v8:usize = int.add.wrap(byte_i,v7)
+  branch v6 loop(byte_s,byte_p,byte_n,v8) no()
+block yes()
+  v9:bool = const() {"value":true}
+  ret(v9)
+block no()
+  v10:bool = const() {"value":false}
+  ret(v10)
+end
+
+fn operator_compare(entry_a:readbuf,entry_ap:usize,entry_an:usize,entry_b:readbuf,entry_bp:usize,entry_bn:usize) -> (u32) effects(read,trap) entry(entry)
+block entry(entry_a:readbuf,entry_ap:usize,entry_an:usize,entry_b:readbuf,entry_bp:usize,entry_bn:usize)
+  v1:usize = const() {"value":0}
+  jump loop(entry_a,entry_ap,entry_an,entry_b,entry_bp,entry_bn,v1)
+block loop(loop_a:readbuf,loop_ap:usize,loop_an:usize,loop_b:readbuf,loop_bp:usize,loop_bn:usize,loop_i:usize)
+  v2:bool = compare.lt(loop_i,loop_an)
+  v3:bool = compare.lt(loop_i,loop_bn)
+  v4:bool = bool.and(v2,v3)
+  branch v4 byte(loop_a,loop_ap,loop_an,loop_b,loop_bp,loop_bn,loop_i) lengths(loop_an,loop_bn)
+block byte(byte_a:readbuf,byte_ap:usize,byte_an:usize,byte_b:readbuf,byte_bp:usize,byte_bn:usize,byte_i:usize)
+  v5:usize = int.add.wrap(byte_ap,byte_i)
+  v6:u8 = buffer.load(byte_a,v5)
+  v7:usize = int.add.wrap(byte_bp,byte_i)
+  v8:u8 = buffer.load(byte_b,v7)
+  v9:bool = compare.eq(v6,v8)
+  v10:bool = compare.lt(v6,v8)
+  v11:usize = const() {"value":1}
+  v12:usize = int.add.wrap(byte_i,v11)
+  branch v9 loop(byte_a,byte_ap,byte_an,byte_b,byte_bp,byte_bn,v12) order(v10)
+block lengths(lengths_an:usize,lengths_bn:usize)
+  v13:bool = compare.eq(lengths_an,lengths_bn)
+  v14:bool = compare.lt(lengths_an,lengths_bn)
+  branch v13 equal() order(v14)
+block equal()
+  v15:u32 = const() {"value":0}
+  ret(v15)
+block order(order_less:bool)
+  v16:u32 = const() {"value":1}
+  v17:u32 = const() {"value":2}
+  v18:u32 = select(order_less,v16,v17)
+  ret(v18)
+end
+
+fn operator_record_valid(entry_s:readbuf,entry_p:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize)
+  v1:usize = const() {"value":136}
+  v2:bool = call(entry_s,entry_p,v1) {"function":"domain_range_fits"}
+  branch v2 header(entry_s,entry_p) no()
+block header(header_s:readbuf,header_p:usize)
+  v3:usize = const() {"value":0}
+  v4:usize = int.add.wrap(header_p,v3)
+  v5:u8 = buffer.load(header_s,v4)
+  v6:usize = const() {"value":1}
+  v7:usize = int.add.wrap(header_p,v6)
+  v8:u8 = buffer.load(header_s,v7)
+  v9:usize = const() {"value":2}
+  v10:usize = int.add.wrap(header_p,v9)
+  v11:u8 = buffer.load(header_s,v10)
+  v12:usize = const() {"value":3}
+  v13:usize = int.add.wrap(header_p,v12)
+  v14:u8 = buffer.load(header_s,v13)
+  v15:usize = const() {"value":4}
+  v16:usize = int.add.wrap(header_p,v15)
+  v17:u8 = buffer.load(header_s,v16)
+  v18:u8 = const() {"value":0}
+  v19:bool = compare.gt(v5,v18)
+  v20:u8 = const() {"value":64}
+  v21:bool = compare.le(v5,v20)
+  v22:u8 = const() {"value":64}
+  v23:bool = compare.le(v8,v22)
+  v24:u8 = const() {"value":1}
+  v25:bool = compare.le(v11,v24)
+  v26:u8 = const() {"value":2}
+  v27:bool = compare.le(v14,v26)
+  v28:u8 = const() {"value":3}
+  v29:bool = compare.le(v17,v28)
+  v30:bool = bool.and(v19,v21)
+  v31:bool = bool.and(v30,v23)
+  v32:bool = bool.and(v31,v25)
+  v33:bool = bool.and(v32,v27)
+  v34:bool = bool.and(v33,v29)
+  v35:usize = int.cast(v5) {"mode":"wrap"}
+  v36:usize = int.cast(v8) {"mode":"wrap"}
+  branch v34 padding(header_s,header_p,v35,v36) no()
+block padding(padding_s:readbuf,padding_p:usize,padding_req:usize,padding_ref:usize)
+  v37:usize = const() {"value":8}
+  v38:usize = int.add.wrap(padding_p,v37)
+  v39:usize = const() {"value":72}
+  v40:usize = int.add.wrap(padding_p,v39)
+  v41:usize = const() {"value":5}
+  v42:usize = int.add.wrap(padding_p,v41)
+  v43:usize = const() {"value":3}
+  v44:bool = call(padding_s,v42,v43) {"function":"operator_zero"}
+  v45:usize = int.add.wrap(v38,padding_req)
+  v46:usize = const() {"value":64}
+  v47:usize = int.sub.wrap(v46,padding_req)
+  v48:bool = call(padding_s,v45,v47) {"function":"operator_zero"}
+  v49:usize = int.add.wrap(v40,padding_ref)
+  v50:usize = const() {"value":64}
+  v51:usize = int.sub.wrap(v50,padding_ref)
+  v52:bool = call(padding_s,v49,v51) {"function":"operator_zero"}
+  v53:u32 = call(padding_s,v38,padding_req) {"function":"id_range_validate"}
+  v54:u32 = const() {"value":0}
+  v55:bool = compare.eq(v53,v54)
+  v56:bool = bool.and(v44,v48)
+  v57:bool = bool.and(v56,v52)
+  v58:bool = bool.and(v57,v55)
+  branch v58 reference(padding_s,v40,padding_ref) no()
+block reference(reference_s:readbuf,reference_p:usize,reference_n:usize)
+  v59:usize = const() {"value":0}
+  v60:bool = compare.eq(reference_n,v59)
+  branch v60 yes() identifier(reference_s,reference_p,reference_n)
+block identifier(identifier_s:readbuf,identifier_p:usize,identifier_n:usize)
+  v61:u32 = call(identifier_s,identifier_p,identifier_n) {"function":"id_range_validate"}
+  v62:u32 = const() {"value":0}
+  v63:bool = compare.eq(v61,v62)
+  ret(v63)
+block yes()
+  v64:bool = const() {"value":true}
+  ret(v64)
+block no()
+  v65:bool = const() {"value":false}
+  ret(v65)
+end
+
+fn operator_key_start(entry_s:readbuf,entry_p:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize)
+  v1:usize = const() {"value":1}
+  v2:usize = int.add.wrap(entry_p,v1)
+  v3:u8 = buffer.load(entry_s,v2)
+  v4:u8 = const() {"value":0}
+  v5:bool = compare.gt(v3,v4)
+  v6:usize = const() {"value":72}
+  v7:usize = const() {"value":8}
+  v8:usize = select(v5,v6,v7)
+  v9:usize = int.add.wrap(entry_p,v8)
+  ret(v9)
+end
+
+fn operator_key_length(entry_s:readbuf,entry_p:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize)
+  v1:u8 = buffer.load(entry_s,entry_p)
+  v2:usize = const() {"value":1}
+  v3:usize = int.add.wrap(entry_p,v2)
+  v4:u8 = buffer.load(entry_s,v3)
+  v5:u8 = const() {"value":0}
+  v6:bool = compare.gt(v4,v5)
+  v7:u8 = select(v6,v4,v1)
+  v8:usize = int.cast(v7) {"mode":"wrap"}
+  ret(v8)
+end
+
+fn operator_outcome_create(entry_kind:u32,entry_request:readbuf,entry_reference:readbuf,entry_out:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_kind:u32,entry_request:readbuf,entry_reference:readbuf,entry_out:mutbuf)
+  v1:usize = buffer.len(entry_out)
+  v2:usize = const() {"value":136}
+  v3:bool = compare.eq(v1,v2)
+  v4:u32 = const() {"value":2}
+  v5:bool = compare.le(entry_kind,v4)
+  v6:bool = bool.and(v3,v5)
+  branch v6 request_id(entry_kind,entry_request,entry_reference,entry_out) bad()
+block request_id(request_id_kind:u32,request_id_request:readbuf,request_id_reference:readbuf,request_id_out:mutbuf)
+  v7:u32 = call(request_id_request) {"function":"id_validate"}
+  v8:u32 = const() {"value":0}
+  v9:bool = compare.eq(v7,v8)
+  branch v9 reference_mode(request_id_kind,request_id_request,request_id_reference,request_id_out) bad()
+block reference_mode(reference_mode_kind:u32,reference_mode_request:readbuf,reference_mode_reference:readbuf,reference_mode_out:mutbuf)
+  v10:u32 = const() {"value":2}
+  v11:bool = compare.eq(reference_mode_kind,v10)
+  branch v11 reference_id(reference_mode_kind,reference_mode_request,reference_mode_reference,reference_mode_out) no_reference(reference_mode_kind,reference_mode_request,reference_mode_reference,reference_mode_out)
+block reference_id(reference_id_kind:u32,reference_id_request:readbuf,reference_id_reference:readbuf,reference_id_out:mutbuf)
+  v12:u32 = call(reference_id_reference) {"function":"id_validate"}
+  v13:u32 = const() {"value":0}
+  v14:bool = compare.eq(v12,v13)
+  branch v14 commit(reference_id_kind,reference_id_request,reference_id_reference,reference_id_out) bad()
+block no_reference(no_reference_kind:u32,no_reference_request:readbuf,no_reference_reference:readbuf,no_reference_out:mutbuf)
+  v15:usize = buffer.len(no_reference_reference)
+  v16:usize = const() {"value":0}
+  v17:bool = compare.eq(v15,v16)
+  branch v17 commit(no_reference_kind,no_reference_request,no_reference_reference,no_reference_out) bad()
+block commit(commit_kind:u32,commit_request:readbuf,commit_reference:readbuf,commit_out:mutbuf)
+  v18:usize = buffer.len(commit_request)
+  v19:usize = buffer.len(commit_reference)
+  v20:u8 = const() {"value":0}
+  _ = buffer.fill(commit_out,v20)
+  v21:usize = const() {"value":0}
+  v22:u8 = int.cast(v18) {"mode":"wrap"}
+  _ = buffer.store(commit_out,v21,v22)
+  v23:usize = const() {"value":1}
+  v24:u8 = int.cast(v19) {"mode":"wrap"}
+  _ = buffer.store(commit_out,v23,v24)
+  v25:u32 = const() {"value":0}
+  v26:bool = compare.ne(commit_kind,v25)
+  v27:usize = const() {"value":2}
+  v28:u8 = const() {"value":1}
+  v29:u8 = select(v26,v28,v20)
+  _ = buffer.store(commit_out,v27,v29)
+  v30:usize = const() {"value":3}
+  v31:u8 = int.cast(commit_kind) {"mode":"wrap"}
+  _ = buffer.store(commit_out,v30,v31)
+  v32:usize = const() {"value":8}
+  v33:usize = const() {"value":0}
+  _ = buffer.copy_range(commit_out,commit_request,v32,v33,v18)
+  v34:usize = const() {"value":72}
+  v35:usize = const() {"value":0}
+  _ = buffer.copy_range(commit_out,commit_reference,v34,v35,v19)
+  v36:u32 = const() {"value":0}
+  ret(v36)
+block bad()
+  v37:u32 = const() {"value":4}
+  ret(v37)
+end
+
+fn operator_outcome_action(entry_record:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(entry_record:readbuf)
+  v1:usize = buffer.len(entry_record)
+  v2:usize = const() {"value":136}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 validate(entry_record) bad()
+block validate(validate_record:readbuf)
+  v4:usize = const() {"value":0}
+  v5:bool = call(validate_record,v4) {"function":"operator_record_valid"}
+  branch v5 action(validate_record) bad()
+block action(action_record:readbuf)
+  v6:usize = const() {"value":2}
+  v7:u8 = buffer.load(action_record,v6)
+  v8:usize = const() {"value":3}
+  v9:u8 = buffer.load(action_record,v8)
+  v10:usize = const() {"value":4}
+  v11:u8 = buffer.load(action_record,v10)
+  v12:u8 = const() {"value":0}
+  v13:u8 = const() {"value":1}
+  v14:u8 = const() {"value":2}
+  v15:bool = compare.ne(v11,v12)
+  v16:bool = compare.eq(v7,v12)
+  v17:bool = compare.eq(v7,v13)
+  v18:bool = compare.eq(v9,v12)
+  v19:bool = bool.and(v16,v18)
+  v20:bool = compare.eq(v9,v14)
+  v21:bool = bool.and(v17,v20)
+  v22:bool = compare.eq(v9,v13)
+  v23:bool = bool.and(v17,v22)
+  v24:bool = bool.or(v15,v23)
+  v25:u32 = const() {"value":2}
+  v26:u32 = const() {"value":3}
+  v27:u32 = select(v21,v25,v26)
+  v28:u32 = const() {"value":0}
+  v29:u32 = select(v19,v28,v27)
+  v30:u32 = const() {"value":1}
+  v31:u32 = select(v24,v30,v29)
+  ret(v31)
+block bad()
+  v32:u32 = const() {"value":2147483652}
+  ret(v32)
+end
+
+fn operator_store_valid(entry_state:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_state:readbuf)
+  v1:usize = buffer.len(entry_state)
+  v2:usize = const() {"value":16}
+  v3:bool = compare.ge(v1,v2)
+  branch v3 header(entry_state,v1) no()
+block header(header_s:readbuf,header_length:usize)
+  v4:usize = const() {"value":0}
+  v5:usize = call(header_s,v4) {"function":"operator_read_u32"}
+  v6:usize = const() {"value":4}
+  v7:usize = call(header_s,v6) {"function":"operator_read_u32"}
+  v8:usize = const() {"value":8}
+  v9:usize = call(header_s,v8) {"function":"operator_read_u32"}
+  v10:usize = const() {"value":12}
+  v11:usize = call(header_s,v10) {"function":"operator_read_u32"}
+  v12:usize = const() {"value":827543368}
+  v13:bool = compare.eq(v5,v12)
+  v14:usize = const() {"value":512}
+  v15:bool = compare.le(v7,v14)
+  v16:bool = compare.le(v9,v7)
+  v17:usize = const() {"value":0}
+  v18:bool = compare.eq(v11,v17)
+  v19:bool = bool.and(v13,v15)
+  v20:bool = bool.and(v19,v16)
+  v21:bool = bool.and(v20,v18)
+  branch v21 extent(header_s,header_length,v7,v9) no()
+block extent(extent_s:readbuf,extent_length:usize,extent_cap:usize,extent_count:usize)
+  v22:usize = const() {"value":16}
+  v23:usize = const() {"value":136}
+  v24:usize = int.mul.wrap(extent_cap,v23)
+  v25:usize = int.add.wrap(v22,v24)
+  v26:bool = compare.eq(extent_length,v25)
+  branch v26 tail(extent_s,extent_cap,extent_count) no()
+block tail(tail_s:readbuf,tail_cap:usize,tail_count:usize)
+  v27:usize = const() {"value":16}
+  v28:usize = const() {"value":136}
+  v29:usize = int.mul.wrap(tail_count,v28)
+  v30:usize = int.add.wrap(v27,v29)
+  v31:usize = int.sub.wrap(tail_cap,tail_count)
+  v32:usize = const() {"value":136}
+  v33:usize = int.mul.wrap(v31,v32)
+  v34:bool = call(tail_s,v30,v33) {"function":"operator_zero"}
+  v35:usize = const() {"value":0}
+  branch v34 loop(tail_s,tail_count,v35) no()
+block loop(loop_s:readbuf,loop_count:usize,loop_i:usize)
+  v36:bool = compare.lt(loop_i,loop_count)
+  branch v36 row(loop_s,loop_count,loop_i) yes()
+block row(row_s:readbuf,row_count:usize,row_i:usize)
+  v37:usize = const() {"value":16}
+  v38:usize = const() {"value":136}
+  v39:usize = int.mul.wrap(row_i,v38)
+  v40:usize = int.add.wrap(v37,v39)
+  v41:bool = call(row_s,v40) {"function":"operator_record_valid"}
+  branch v41 ordering(row_s,row_count,row_i,v40) no()
+block ordering(ordering_s:readbuf,ordering_count:usize,ordering_i:usize,ordering_pos:usize)
+  v42:usize = const() {"value":1}
+  v43:usize = int.add.wrap(ordering_i,v42)
+  v44:usize = const() {"value":0}
+  v45:bool = compare.eq(ordering_i,v44)
+  branch v45 loop(ordering_s,ordering_count,v43) compare(ordering_s,ordering_count,v43,ordering_pos)
+block compare(compare_s:readbuf,compare_count:usize,compare_next:usize,compare_pos:usize)
+  v46:usize = const() {"value":136}
+  v47:usize = int.sub.wrap(compare_pos,v46)
+  v48:usize = call(compare_s,v47) {"function":"operator_key_start"}
+  v49:usize = call(compare_s,v47) {"function":"operator_key_length"}
+  v50:usize = call(compare_s,compare_pos) {"function":"operator_key_start"}
+  v51:usize = call(compare_s,compare_pos) {"function":"operator_key_length"}
+  v52:u32 = call(compare_s,v48,v49,compare_s,v50,v51) {"function":"operator_compare"}
+  v53:u32 = const() {"value":1}
+  v54:bool = compare.eq(v52,v53)
+  branch v54 loop(compare_s,compare_count,compare_next) no()
+block yes()
+  v55:bool = const() {"value":true}
+  ret(v55)
+block no()
+  v56:bool = const() {"value":false}
+  ret(v56)
+end
+
+fn operator_request_valid(entry_q:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_q:readbuf)
+  v1:usize = buffer.len(entry_q)
+  v2:usize = const() {"value":144}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 header(entry_q) no()
+block header(header_q:readbuf)
+  v4:usize = const() {"value":0}
+  v5:u8 = buffer.load(header_q,v4)
+  v6:u8 = const() {"value":1}
+  v7:bool = compare.eq(v5,v6)
+  v8:u8 = const() {"value":2}
+  v9:bool = compare.eq(v5,v8)
+  v10:u8 = const() {"value":3}
+  v11:bool = compare.eq(v5,v10)
+  v12:bool = bool.or(v9,v11)
+  branch v7 record(header_q) lookup_mode(header_q,v11,v12)
+block record(record_q:readbuf)
+  v13:usize = const() {"value":1}
+  v14:usize = const() {"value":7}
+  v15:bool = call(record_q,v13,v14) {"function":"operator_zero"}
+  v16:usize = const() {"value":8}
+  v17:bool = call(record_q,v16) {"function":"operator_record_valid"}
+  v18:bool = bool.and(v15,v17)
+  ret(v18)
+block lookup_mode(lookup_mode_q:readbuf,lookup_mode_resolve:bool,lookup_mode_lookup:bool)
+  branch lookup_mode_lookup lookup_header(lookup_mode_q,lookup_mode_resolve) no()
+block lookup_header(lookup_header_q:readbuf,lookup_header_resolve:bool)
+  v19:usize = const() {"value":1}
+  v20:u8 = buffer.load(lookup_header_q,v19)
+  v21:usize = const() {"value":2}
+  v22:u8 = buffer.load(lookup_header_q,v21)
+  v23:u8 = const() {"value":0}
+  v24:bool = compare.gt(v20,v23)
+  v25:u8 = const() {"value":3}
+  v26:bool = compare.le(v20,v25)
+  v27:bool = bool.and(v24,v26)
+  v28:bool = compare.eq(v20,v23)
+  v29:bool = select(lookup_header_resolve,v27,v28)
+  v30:bool = compare.gt(v22,v23)
+  v31:u8 = const() {"value":64}
+  v32:bool = compare.le(v22,v31)
+  v33:usize = const() {"value":3}
+  v34:usize = const() {"value":5}
+  v35:bool = call(lookup_header_q,v33,v34) {"function":"operator_zero"}
+  v36:bool = bool.and(v29,v30)
+  v37:bool = bool.and(v36,v32)
+  v38:bool = bool.and(v37,v35)
+  v39:usize = int.cast(v22) {"mode":"wrap"}
+  branch v38 lookup_id(lookup_header_q,v39) no()
+block lookup_id(lookup_id_q:readbuf,lookup_id_length:usize)
+  v40:usize = const() {"value":8}
+  v41:usize = int.add.wrap(v40,lookup_id_length)
+  v42:usize = const() {"value":144}
+  v43:usize = int.sub.wrap(v42,v41)
+  v44:bool = call(lookup_id_q,v41,v43) {"function":"operator_zero"}
+  v45:usize = const() {"value":8}
+  v46:u32 = call(lookup_id_q,v45,lookup_id_length) {"function":"id_range_validate"}
+  v47:u32 = const() {"value":0}
+  v48:bool = compare.eq(v46,v47)
+  v49:bool = bool.and(v44,v48)
+  ret(v49)
+block no()
+  v50:bool = const() {"value":false}
+  ret(v50)
+end
+
+fn operator_store_search(entry_state:readbuf,entry_q:readbuf,entry_start:usize,entry_length:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_state:readbuf,entry_q:readbuf,entry_start:usize,entry_length:usize)
+  v1:usize = const() {"value":8}
+  v2:usize = call(entry_state,v1) {"function":"operator_read_u32"}
+  v3:usize = const() {"value":0}
+  jump loop(entry_state,entry_q,entry_start,entry_length,v2,v3)
+block loop(loop_s:readbuf,loop_q:readbuf,loop_start:usize,loop_length:usize,loop_count:usize,loop_i:usize)
+  v4:bool = compare.lt(loop_i,loop_count)
+  branch v4 row(loop_s,loop_q,loop_start,loop_length,loop_count,loop_i) found(loop_i)
+block row(row_s:readbuf,row_q:readbuf,row_start:usize,row_length:usize,row_count:usize,row_i:usize)
+  v5:usize = const() {"value":16}
+  v6:usize = const() {"value":136}
+  v7:usize = int.mul.wrap(row_i,v6)
+  v8:usize = int.add.wrap(v5,v7)
+  v9:usize = call(row_s,v8) {"function":"operator_key_start"}
+  v10:usize = call(row_s,v8) {"function":"operator_key_length"}
+  v11:u32 = call(row_s,v9,v10,row_q,row_start,row_length) {"function":"operator_compare"}
+  v12:u32 = const() {"value":1}
+  v13:bool = compare.eq(v11,v12)
+  v14:usize = const() {"value":1}
+  v15:usize = int.add.wrap(row_i,v14)
+  branch v13 loop(row_s,row_q,row_start,row_length,row_count,v15) found(row_i)
+block found(found_i:usize)
+  ret(found_i)
+end
+
+fn operator_store_insert(entry_q:readbuf,entry_state:mutbuf,entry_out:mutbuf,entry_index:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_q:readbuf,entry_state:mutbuf,entry_out:mutbuf,entry_index:usize)
+  v1:usize = const() {"value":4}
+  v2:usize = call(entry_state,v1) {"function":"operator_read_u32"}
+  v3:usize = const() {"value":8}
+  v4:usize = call(entry_state,v3) {"function":"operator_read_u32"}
+  v5:bool = compare.lt(v4,v2)
+  branch v5 commit(entry_q,entry_state,entry_out,entry_index,v4) full()
+block commit(commit_q:readbuf,commit_state:mutbuf,commit_out:mutbuf,commit_index:usize,commit_count:usize)
+  v6:usize = const() {"value":16}
+  v7:usize = const() {"value":136}
+  v8:usize = int.mul.wrap(commit_index,v7)
+  v9:usize = int.add.wrap(v6,v8)
+  v10:usize = const() {"value":136}
+  v11:usize = int.add.wrap(v9,v10)
+  v12:usize = int.sub.wrap(commit_count,commit_index)
+  v13:usize = const() {"value":136}
+  v14:usize = int.mul.wrap(v12,v13)
+  _ = buffer.move_within(commit_state,v11,v9,v14)
+  v15:usize = const() {"value":8}
+  v16:usize = const() {"value":136}
+  _ = buffer.copy_range(commit_state,commit_q,v9,v15,v16)
+  v17:usize = const() {"value":8}
+  v18:usize = const() {"value":1}
+  v19:usize = int.add.wrap(commit_count,v18)
+  _ = call(commit_state,v17,v19) {"function":"operator_write_u32"}
+  v20:u8 = const() {"value":0}
+  _ = buffer.fill(commit_out,v20)
+  v21:u32 = const() {"value":0}
+  ret(v21)
+block full()
+  v22:u32 = const() {"value":5}
+  ret(v22)
+end
+
+fn operator_store_existing(entry_q:readbuf,entry_state:mutbuf,entry_out:mutbuf,entry_pos:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_q:readbuf,entry_state:mutbuf,entry_out:mutbuf,entry_pos:usize)
+  v1:usize = const() {"value":0}
+  v2:u8 = buffer.load(entry_q,v1)
+  v3:u8 = const() {"value":1}
+  v4:bool = compare.eq(v2,v3)
+  v5:u8 = const() {"value":2}
+  v6:bool = compare.eq(v2,v5)
+  branch v4 duplicate() mode(entry_q,entry_state,entry_out,entry_pos,v6)
+block mode(mode_q:readbuf,mode_state:mutbuf,mode_out:mutbuf,mode_pos:usize,mode_get:bool)
+  branch mode_get get(mode_state,mode_out,mode_pos) resolve(mode_q,mode_state,mode_out,mode_pos)
+block get(get_state:mutbuf,get_out:mutbuf,get_pos:usize)
+  v7:usize = const() {"value":0}
+  v8:usize = const() {"value":136}
+  _ = call(get_state,get_out,get_pos,v7,v8) {"function":"operator_copy"}
+  v9:u32 = const() {"value":0}
+  ret(v9)
+block resolve(resolve_q:readbuf,resolve_state:mutbuf,resolve_out:mutbuf,resolve_pos:usize)
+  v10:usize = const() {"value":4}
+  v11:usize = int.add.wrap(resolve_pos,v10)
+  v12:u8 = buffer.load(resolve_state,v11)
+  v13:u8 = const() {"value":0}
+  v14:bool = compare.eq(v12,v13)
+  branch v14 update(resolve_q,resolve_state,resolve_out,v11) resolved()
+block update(update_q:readbuf,update_state:mutbuf,update_out:mutbuf,update_pos:usize)
+  v15:usize = const() {"value":1}
+  v16:u8 = buffer.load(update_q,v15)
+  _ = buffer.store(update_state,update_pos,v16)
+  v17:u8 = const() {"value":0}
+  _ = buffer.fill(update_out,v17)
+  v18:u32 = const() {"value":0}
+  ret(v18)
+block duplicate()
+  v19:u32 = const() {"value":1}
+  ret(v19)
+block resolved()
+  v20:u32 = const() {"value":3}
+  ret(v20)
+end
+
+fn operator_store_lookup(entry_q:readbuf,entry_state:mutbuf,entry_out:mutbuf,entry_start:usize,entry_length:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_q:readbuf,entry_state:mutbuf,entry_out:mutbuf,entry_start:usize,entry_length:usize)
+  v1:usize = call(entry_state,entry_q,entry_start,entry_length) {"function":"operator_store_search"}
+  v2:usize = const() {"value":8}
+  v3:usize = call(entry_state,v2) {"function":"operator_read_u32"}
+  v4:bool = compare.lt(v1,v3)
+  branch v4 compare(entry_q,entry_state,entry_out,entry_start,entry_length,v1) missing(entry_q,entry_state,entry_out,v1)
+block compare(compare_q:readbuf,compare_state:mutbuf,compare_out:mutbuf,compare_start:usize,compare_length:usize,compare_index:usize)
+  v5:usize = const() {"value":16}
+  v6:usize = const() {"value":136}
+  v7:usize = int.mul.wrap(compare_index,v6)
+  v8:usize = int.add.wrap(v5,v7)
+  v9:usize = call(compare_state,v8) {"function":"operator_key_start"}
+  v10:usize = call(compare_state,v8) {"function":"operator_key_length"}
+  v11:u32 = call(compare_q,compare_start,compare_length,compare_state,v9,v10) {"function":"operator_compare"}
+  v12:u32 = const() {"value":0}
+  v13:bool = compare.eq(v11,v12)
+  branch v13 existing(compare_q,compare_state,compare_out,v8) missing(compare_q,compare_state,compare_out,compare_index)
+block existing(existing_q:readbuf,existing_state:mutbuf,existing_out:mutbuf,existing_pos:usize)
+  v14:u32 = call(existing_q,existing_state,existing_out,existing_pos) {"function":"operator_store_existing"}
+  ret(v14)
+block missing(missing_q:readbuf,missing_state:mutbuf,missing_out:mutbuf,missing_index:usize)
+  v15:usize = const() {"value":0}
+  v16:u8 = buffer.load(missing_q,v15)
+  v17:u8 = const() {"value":1}
+  v18:bool = compare.eq(v16,v17)
+  branch v18 new(missing_q,missing_state,missing_out,missing_index) missing_error()
+block new(new_q:readbuf,new_state:mutbuf,new_out:mutbuf,new_index:usize)
+  v19:u32 = call(new_q,new_state,new_out,new_index) {"function":"operator_store_insert"}
+  ret(v19)
+block missing_error()
+  v20:u32 = const() {"value":2}
+  ret(v20)
+end
+
+fn operator_store_transition(entry_q:readbuf,entry_state:mutbuf,entry_out:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_q:readbuf,entry_state:mutbuf,entry_out:mutbuf)
+  v1:usize = buffer.len(entry_out)
+  v2:usize = const() {"value":136}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 request(entry_q,entry_state,entry_out) bad()
+block request(request_q:readbuf,request_state:mutbuf,request_out:mutbuf)
+  v4:bool = call(request_q) {"function":"operator_request_valid"}
+  branch v4 state(request_q,request_state,request_out) bad()
+block state(state_q:readbuf,state_state:mutbuf,state_out:mutbuf)
+  v5:bool = call(state_state) {"function":"operator_store_valid"}
+  branch v5 key(state_q,state_state,state_out) bad()
+block key(key_q:readbuf,key_state:mutbuf,key_out:mutbuf)
+  v6:usize = const() {"value":0}
+  v7:u8 = buffer.load(key_q,v6)
+  v8:u8 = const() {"value":1}
+  v9:bool = compare.eq(v7,v8)
+  branch v9 record_key(key_q,key_state,key_out) query_key(key_q,key_state,key_out)
+block record_key(record_key_q:readbuf,record_key_state:mutbuf,record_key_out:mutbuf)
+  v10:usize = const() {"value":8}
+  v11:usize = call(record_key_q,v10) {"function":"operator_key_start"}
+  v12:usize = const() {"value":8}
+  v13:usize = call(record_key_q,v12) {"function":"operator_key_length"}
+  v14:u32 = call(record_key_q,record_key_state,record_key_out,v11,v13) {"function":"operator_store_lookup"}
+  ret(v14)
+block query_key(query_key_q:readbuf,query_key_state:mutbuf,query_key_out:mutbuf)
+  v15:usize = const() {"value":2}
+  v16:u8 = buffer.load(query_key_q,v15)
+  v17:usize = int.cast(v16) {"mode":"wrap"}
+  v18:usize = const() {"value":8}
+  v19:u32 = call(query_key_q,query_key_state,query_key_out,v18,v17) {"function":"operator_store_lookup"}
+  ret(v19)
+block bad()
+  v20:u32 = const() {"value":4}
+  ret(v20)
+end

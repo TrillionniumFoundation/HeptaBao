@@ -63,6 +63,7 @@ native kernel libraries, not a replacement HTTP server or deployment package.
 | Plugin manifest and environment | Actual limits/sandbox/manifest constructors, kind-operation admission and complete 64-entry secret-environment insert/iteration | Executable verification, plugin process custody, provider transport, caller-copy lifecycle and server integration |
 | Mount | Namespace-scoped longest-prefix routing, complete snapshot validation and route metadata | Current server integration; bounded store implemented separately |
 | Retention | Full policy checks, saturating prune count and begin/seal/verify/fail backup coordinator with actual digest/receipt bytes | Physical backups, persistence, scheduler and service integration |
+| Operator outcomes and reconciliation | All three outcome constructors, every public action state, and record/get/resolve using complete request and recovery IDs | Capacity above 512 records, persistence and service integration |
 | Telemetry | Exact event labels, canonical last-value-wins inputs, all event getters, ordered append/count/get/events | Capacity above 128 events, current server metrics and durable audit integration |
 | KV | Full bounded version history: CAS write/read/current/delete/undelete/destroy/list, actual values, compaction and tail erasure | Capacity above 1 MiB including metadata, durable encryption, concurrency and current server integration |
 | Mount store | All four store methods, complete metadata, sorted insertion/removal, capacity reuse and original HIA route calls | Capacity above 512 mounts or 1 MiB, persistence and current server integration |
@@ -720,6 +721,32 @@ Core/native cleanup observations. No mismatch was found within this profile.
 The source transformation, exact functions, public ABI and limitations are
 recorded in `tests/domain_json_lastwins_provenance.json` and the companion
 support module. The separate raw-JSON LastWins process above shares the same parser and compaction helpers.
+
+## Native operator outcomes and reconciliation
+
+`operator_outcome_create` and `operator_outcome_action` implement the three
+original outcome constructors and the complete public phase/commit/resolution
+state space. Any resolved outcome returns `DoNotRetry`. Unresolved entered
+outcomes with unknown commit state require authoritative readback. States
+admitted by the original public fields remain representable, including
+combinations not produced by the three constructors.
+
+`operator_store_transition` implements record, get and resolve from
+`heptabao-operator-api`. The HOS1 snapshot stores complete 136-byte records in
+bytewise key order. Each key is the recovery reference when present, otherwise
+the request ID, so distinct recovery references may share an external request
+ID. The profile admits zero through 512 records. Duplicate, missing and
+already-resolved errors retain original precedence; the separate capacity and
+wire errors are explicit profile restrictions. Failed calls preserve state and
+output. Successful lookup returns the complete record; other successful calls
+clear the output buffer.
+
+The independent oracle compiles the complete unchanged operator crate,
+appends only a wire adapter, executes its original unit tests and calls its
+actual constructors, action and collection methods. Native tests also cover
+full-length IDs, sorted insertion, capacity boundaries and malformed snapshots.
+The ABI is documented in `tests/test_operator.py`. This is an in-memory bounded
+store; persistent operator recovery and the real service caller remain open.
 
 ## Native policy collection
 
