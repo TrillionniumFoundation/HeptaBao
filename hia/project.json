@@ -1,0 +1,23 @@
+{
+  "schema": "heptabao.hia-project.v1",
+  "rewrite_complete": false,
+  "production_entrypoint_migrated": false,
+  "target": "linux-x86_64",
+  "hepta_commit": "dafd797f12c3175241d5977166a243db51b2cea7",
+  "modules": {
+    "domain": {
+      "sources": ["hia/src/domain.hepta"],
+      "exports": ["id_validate", "id_range_validate", "path_validate", "path_range_validate", "path_matches_prefix", "path_range_matches_prefix", "path_relative_offset", "path_range_relative_offset", "path_child", "secret_validate", "secret_length_validate"],
+      "status": "native_kernel",
+      "legacy_crate": "heptabao-domain",
+      "remaining": ["Tick object API", "SecretValue ownership and zeroization", "domain JSON parsing", "service integration"]
+    },
+    "lease": {
+      "sources": ["hia/src/lease.hepta"],
+      "exports": ["transition"],
+      "status": "native_kernel",
+      "legacy_crate": "heptabao-lease",
+      "remaining": ["ID lookup and store ownership", "owner and scope metadata", "prefix revocation", "service integration"]
+    }
+  }
+}

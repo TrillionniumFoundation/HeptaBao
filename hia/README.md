@@ -1,0 +1,82 @@
+# HeptaBao native HIA rewrite
+
+This directory contains actual HIA Core v8 programs compiled directly to Linux
+x86-64 machine code. The canonical language suffix is `.hepta`. These programs
+are an incremental replacement of selected business kernels. **The full
+HeptaBao rewrite and the production entrypoint migration are incomplete.**
+The Rust service remains the product entrypoint. No legacy implementation or
+historical acceptance evidence has been removed by this migration.
+
+## Build and execute
+
+Prerequisites: Linux x86-64, Python 3.11 or newer for compilation and tests,
+Git, and the GNU `ld` linker. The runtime artifacts contain native code for the
+HIA operations; Python is a declared compiler/test transport dependency.
+
+The compiler is pinned to Hepta commit
+[`dafd797f12c3175241d5977166a243db51b2cea7`](https://github.com/TrillionniumFoundation/Hepta/commit/dafd797f12c3175241d5977166a243db51b2cea7).
+Loading checks the exact commit, tracked source and importable untracked files.
+No alternative compiler is selected after a refusal. Use `-B` to avoid adding
+Python bytecode to the compiler checkout.
+
+```sh
+python3 -B -m hia.tools.toolchain fetch
+python3 -B -m hia.tools.build --out ../heptabao-hia-build
+python3 -B -m unittest hia.tests.test_domain hia.tests.test_lease hia.tests.test_native_bridge -v
+```
+
+`HEPTABAO_HIA_TOOLCHAIN` or `--toolchain` selects an existing checkout of the
+same immutable compiler commit. `build` requires a new output directory and
+produces a shared ELF library for each module and `build.json`, which binds
+source hashes, Core hashes, artifact hashes and the compiler pin. These are
+native kernel libraries, not a replacement HTTP server or deployment package.
+
+## Current implemented scope
+
+| Module | HIA behavior | Remaining crate/product work |
+| --- | --- | --- |
+| Domain | Exact Id and CanonicalPath validation, bounded range validation, segment prefix checks, relative offsets, child-path byte construction, secret-length validation | JSON parser, Tick object API, secret ownership/zeroization, service integration |
+| Lease | Issue, validate, legacy renew, bounded renew, revoke; full unsigned arithmetic, expiration and generation semantics | ID-indexed store, owner/scope metadata, prefix revocation, service integration |
+
+`hia/project.json` names the supported build entrypoints. Helper symbols are
+not additional supported product APIs. The domain prefix functions return
+explicit `0` or `1`; invalid input is a high-bit error, which must never be
+interpreted as truthy authorization. The HIA caller must compare to `1`.
+
+The lease request and record are each exactly 32 bytes, with little-endian
+unsigned fields. Their layouts and error mapping are documented in
+`hia/tests/test_lease.py`. The implementation intentionally preserves the
+original distinction: legacy renew marks expiration without incrementing the
+generation, while bounded renew and validate increment on the first transition.
+No malformed wire input may mutate its record.
+
+## Validation and runtime boundaries
+
+`NativeModule` builds the checked source itself, then invokes the actual ELF
+in a separate process. It copies each supplied byte range into distinct owned
+allocations, checks read-only inputs and surrounding canaries, and returns
+mutable output bytes explicitly. Compilation is reused across bounded batches;
+a native trap, child failure or deadline poisons the session and is never
+silently retried. Buffer extents, scalar widths, ABI status and application
+status are separate checks. The Core VM is an independent reference path and
+is not the native execution path.
+
+The first integrated local run covers 11 domain tests and 19 lease tests,
+including all byte values in identifier positions, randomized path corpora,
+full unsigned overflow boundaries, sticky expiration and atomic rejection.
+Bridge controls additionally exercise actual native bounds traps and
+nontermination deadlines. Passing these checks does not establish whole-crate
+replacement, cross-platform execution, secret lifecycle security, external
+provider compatibility or production qualification.
+
+## Whole-project completion
+
+The starting source at `80f3725694008349f2e756ae5177ee1825521fa8` contains
+53 Rust workspace crates, 1,199 Rust files and 711,903 physical lines under
+`crates/`, including tests. The main `heptabao-server` implementation is a
+separate large surface from the smaller `heptabao-service-core` composition.
+Migrating a domain or lease kernel does not switch that server to HIA.
+Android, Chromium, Go bridges, Python clients, SQL integration and all required
+compatibility lanes also need explicit migration or retained-interface decisions.
+`rewrite_complete` and `production_entrypoint_migrated` stay false until those
+requirements have executable evidence.

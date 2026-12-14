@@ -1,0 +1,390 @@
+hia-asm.v1 hepta.hia.program.v8 heptabao_domain
+
+fn domain_range_fits(input:readbuf,start:usize,length:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(input:readbuf,start:usize,length:usize)
+  extent:usize = buffer.len(input)
+  start_fits:bool = compare.le(start,extent)
+  remaining:usize = int.sub.wrap(extent,start)
+  length_fits:bool = compare.le(length,remaining)
+  fits:bool = bool.and(start_fits,length_fits)
+  ret(fits)
+end
+
+fn domain_ascii_id(byte:u8) -> (bool) effects() entry(entry)
+block entry(byte:u8)
+  lower_a:u8 = const() {"value":97}
+  lower_z:u8 = const() {"value":122}
+  digit_zero:u8 = const() {"value":48}
+  digit_nine:u8 = const() {"value":57}
+  hyphen:u8 = const() {"value":45}
+  underscore:u8 = const() {"value":95}
+  letter_lower:bool = compare.ge(byte,lower_a)
+  letter_upper:bool = compare.le(byte,lower_z)
+  letter:bool = bool.and(letter_lower,letter_upper)
+  digit_lower:bool = compare.ge(byte,digit_zero)
+  digit_upper:bool = compare.le(byte,digit_nine)
+  digit:bool = bool.and(digit_lower,digit_upper)
+  hyphen_match:bool = compare.eq(byte,hyphen)
+  underscore_match:bool = compare.eq(byte,underscore)
+  punctuation:bool = bool.or(hyphen_match,underscore_match)
+  alphanumeric:bool = bool.or(letter,digit)
+  accepted:bool = bool.or(alphanumeric,punctuation)
+  ret(accepted)
+end
+
+fn domain_ascii_path(byte:u8) -> (bool) effects() entry(entry)
+block entry(byte:u8)
+  id_character:bool = call(byte) {"function":"domain_ascii_id"}
+  upper_a:u8 = const() {"value":65}
+  upper_z:u8 = const() {"value":90}
+  dot:u8 = const() {"value":46}
+  colon:u8 = const() {"value":58}
+  upper_lower:bool = compare.ge(byte,upper_a)
+  upper_upper:bool = compare.le(byte,upper_z)
+  upper_letter:bool = bool.and(upper_lower,upper_upper)
+  dot_match:bool = compare.eq(byte,dot)
+  colon_match:bool = compare.eq(byte,colon)
+  extra_punctuation:bool = bool.or(dot_match,colon_match)
+  extra:bool = bool.or(upper_letter,extra_punctuation)
+  accepted:bool = bool.or(id_character,extra)
+  ret(accepted)
+end
+
+fn id_validate(input:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(input:readbuf)
+  zero:usize = const() {"value":0}
+  length:usize = buffer.len(input)
+  result:u32 = call(input,zero,length) {"function":"id_range_validate"}
+  ret(result)
+end
+
+fn id_range_validate(input:readbuf,start:usize,length:usize) -> (u32) effects(read,trap) entry(entry)
+block entry(input:readbuf,start:usize,length:usize)
+  fits:bool = call(input,start,length) {"function":"domain_range_fits"}
+  branch fits nonempty(input,start,length) range_error()
+block range_error()
+  range_code:u32 = const() {"value":257}
+  ret(range_code)
+block nonempty(n_input:readbuf,n_start:usize,n_length:usize)
+  n_zero:usize = const() {"value":0}
+  n_empty:bool = compare.eq(n_length,n_zero)
+  branch n_empty empty_error() bounded(n_input,n_start,n_length)
+block empty_error()
+  empty_code:u32 = const() {"value":1}
+  ret(empty_code)
+block bounded(b_input:readbuf,b_start:usize,b_length:usize)
+  id_limit:usize = const() {"value":64}
+  in_limit:bool = compare.le(b_length,id_limit)
+  branch in_limit boundary(b_input,b_start,b_length) long_error()
+block long_error()
+  long_code:u32 = const() {"value":2}
+  ret(long_code)
+block boundary(e_input:readbuf,e_start:usize,e_length:usize)
+  e_one:usize = const() {"value":1}
+  e_end:usize = int.add.wrap(e_start,e_length)
+  e_last:usize = int.sub.wrap(e_end,e_one)
+  first_byte:u8 = buffer.load(e_input,e_start)
+  last_byte:u8 = buffer.load(e_input,e_last)
+  e_hyphen:u8 = const() {"value":45}
+  e_underscore:u8 = const() {"value":95}
+  first_hyphen:bool = compare.eq(first_byte,e_hyphen)
+  first_underscore:bool = compare.eq(first_byte,e_underscore)
+  last_hyphen:bool = compare.eq(last_byte,e_hyphen)
+  last_underscore:bool = compare.eq(last_byte,e_underscore)
+  bad_first:bool = bool.or(first_hyphen,first_underscore)
+  bad_last:bool = bool.or(last_hyphen,last_underscore)
+  bad_boundary:bool = bool.or(bad_first,bad_last)
+  branch bad_boundary boundary_error() scan(e_input,e_start,e_end)
+block boundary_error()
+  boundary_code:u32 = const() {"value":4}
+  ret(boundary_code)
+block scan(s_input:readbuf,s_index:usize,s_end:usize)
+  more:bool = compare.lt(s_index,s_end)
+  branch more character(s_input,s_index,s_end) success()
+block character(c_input:readbuf,c_index:usize,c_end:usize)
+  byte:u8 = buffer.load(c_input,c_index)
+  accepted:bool = call(byte) {"function":"domain_ascii_id"}
+  c_one:usize = const() {"value":1}
+  c_next:usize = int.add.wrap(c_index,c_one)
+  branch accepted scan(c_input,c_next,c_end) character_error()
+block character_error()
+  character_code:u32 = const() {"value":3}
+  ret(character_code)
+block success()
+  success_code:u32 = const() {"value":0}
+  ret(success_code)
+end
+
+fn path_validate(input:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(input:readbuf)
+  zero:usize = const() {"value":0}
+  length:usize = buffer.len(input)
+  result:u32 = call(input,zero,length) {"function":"path_range_validate"}
+  ret(result)
+end
+
+fn path_range_validate(input:readbuf,start:usize,length:usize) -> (u32) effects(read,trap) entry(entry)
+block entry(input:readbuf,start:usize,length:usize)
+  fits:bool = call(input,start,length) {"function":"domain_range_fits"}
+  branch fits nonempty(input,start,length) range_error()
+block range_error()
+  range_code:u32 = const() {"value":257}
+  ret(range_code)
+block nonempty(n_input:readbuf,n_start:usize,n_length:usize)
+  n_zero:usize = const() {"value":0}
+  n_empty:bool = compare.eq(n_length,n_zero)
+  branch n_empty empty_error() bounded(n_input,n_start,n_length)
+block empty_error()
+  empty_code:u32 = const() {"value":5}
+  ret(empty_code)
+block bounded(b_input:readbuf,b_start:usize,b_length:usize)
+  path_limit:usize = const() {"value":1024}
+  in_limit:bool = compare.le(b_length,path_limit)
+  branch in_limit absolute(b_input,b_start,b_length) long_error()
+block long_error()
+  long_code:u32 = const() {"value":6}
+  ret(long_code)
+block absolute(a_input:readbuf,a_start:usize,a_length:usize)
+  a_first:u8 = buffer.load(a_input,a_start)
+  slash:u8 = const() {"value":47}
+  absolute_path:bool = compare.eq(a_first,slash)
+  branch absolute_path root(a_input,a_start,a_length) absolute_error()
+block absolute_error()
+  absolute_code:u32 = const() {"value":7}
+  ret(absolute_code)
+block root(r_input:readbuf,r_start:usize,r_length:usize)
+  r_one:usize = const() {"value":1}
+  is_root:bool = compare.eq(r_length,r_one)
+  branch is_root success() trailing(r_input,r_start,r_length)
+block trailing(t_input:readbuf,t_start:usize,t_length:usize)
+  t_one:usize = const() {"value":1}
+  t_end:usize = int.add.wrap(t_start,t_length)
+  t_last:usize = int.sub.wrap(t_end,t_one)
+  last_byte:u8 = buffer.load(t_input,t_last)
+  t_slash:u8 = const() {"value":47}
+  trailing_slash:bool = compare.eq(last_byte,t_slash)
+  initial:usize = int.add.wrap(t_start,t_one)
+  initial_bad:bool = const() {"value":false}
+  initial_dots:bool = const() {"value":true}
+  branch trailing_slash segment_error() scan(t_input,initial,initial,t_end,initial_bad,initial_dots)
+block scan(s_input:readbuf,s_start:usize,s_index:usize,s_end:usize,s_bad:bool,s_dots:bool)
+  more:bool = compare.lt(s_index,s_end)
+  terminal:bool = const() {"value":true}
+  branch more character(s_input,s_start,s_index,s_end,s_bad,s_dots) segment(s_input,s_start,s_index,s_end,s_bad,s_dots,terminal)
+block character(c_input:readbuf,c_start:usize,c_index:usize,c_end:usize,c_bad:bool,c_dots:bool)
+  byte:u8 = buffer.load(c_input,c_index)
+  c_slash:u8 = const() {"value":47}
+  separator:bool = compare.eq(byte,c_slash)
+  c_terminal:bool = const() {"value":false}
+  branch separator segment(c_input,c_start,c_index,c_end,c_bad,c_dots,c_terminal) accumulate(c_input,c_start,c_index,c_end,c_bad,c_dots,byte)
+block accumulate(u_input:readbuf,u_start:usize,u_index:usize,u_end:usize,u_bad:bool,u_dots:bool,u_byte:u8)
+  allowed:bool = call(u_byte) {"function":"domain_ascii_path"}
+  invalid:bool = bool.not(allowed)
+  next_bad:bool = bool.or(u_bad,invalid)
+  dot:u8 = const() {"value":46}
+  is_dot:bool = compare.eq(u_byte,dot)
+  next_dots:bool = bool.and(u_dots,is_dot)
+  u_one:usize = const() {"value":1}
+  next_index:usize = int.add.wrap(u_index,u_one)
+  jump scan(u_input,u_start,next_index,u_end,next_bad,next_dots)
+block segment(g_input:readbuf,g_start:usize,g_index:usize,g_end:usize,g_bad:bool,g_dots:bool,g_terminal:bool)
+  segment_length:usize = int.sub.wrap(g_index,g_start)
+  g_zero:usize = const() {"value":0}
+  g_one:usize = const() {"value":1}
+  g_two:usize = const() {"value":2}
+  empty_segment:bool = compare.eq(segment_length,g_zero)
+  one_byte:bool = compare.eq(segment_length,g_one)
+  two_bytes:bool = compare.eq(segment_length,g_two)
+  dot_length:bool = bool.or(one_byte,two_bytes)
+  dot_segment:bool = bool.and(dot_length,g_dots)
+  invalid_segment:bool = bool.or(empty_segment,dot_segment)
+  branch invalid_segment segment_error() character_check(g_input,g_index,g_end,g_bad,g_terminal)
+block character_check(k_input:readbuf,k_index:usize,k_end:usize,k_bad:bool,k_terminal:bool)
+  branch k_bad character_error() next_segment(k_input,k_index,k_end,k_terminal)
+block next_segment(x_input:readbuf,x_index:usize,x_end:usize,x_terminal:bool)
+  x_one:usize = const() {"value":1}
+  next_start:usize = int.add.wrap(x_index,x_one)
+  reset_bad:bool = const() {"value":false}
+  reset_dots:bool = const() {"value":true}
+  branch x_terminal success() scan(x_input,next_start,next_start,x_end,reset_bad,reset_dots)
+block segment_error()
+  segment_code:u32 = const() {"value":8}
+  ret(segment_code)
+block character_error()
+  character_code:u32 = const() {"value":9}
+  ret(character_code)
+block success()
+  success_code:u32 = const() {"value":0}
+  ret(success_code)
+end
+
+fn path_relative_offset(path:readbuf,prefix:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(path:readbuf,prefix:readbuf)
+  zero:usize = const() {"value":0}
+  path_length:usize = buffer.len(path)
+  prefix_length:usize = buffer.len(prefix)
+  result:u32 = call(path,zero,path_length,prefix,zero,prefix_length) {"function":"path_range_relative_offset"}
+  ret(result)
+end
+
+fn path_range_relative_offset(path:readbuf,path_start:usize,path_length:usize,prefix:readbuf,prefix_start:usize,prefix_length:usize) -> (u32) effects(read,trap) entry(entry)
+block entry(path:readbuf,path_start:usize,path_length:usize,prefix:readbuf,prefix_start:usize,prefix_length:usize)
+  path_status:u32 = call(path,path_start,path_length) {"function":"path_range_validate"}
+  zero_status:u32 = const() {"value":0}
+  path_valid:bool = compare.eq(path_status,zero_status)
+  branch path_valid validate_prefix(path,path_start,path_length,prefix,prefix_start,prefix_length) invalid_input(path_status)
+block validate_prefix(v_path:readbuf,v_path_start:usize,v_path_length:usize,v_prefix:readbuf,v_prefix_start:usize,v_prefix_length:usize)
+  prefix_status:u32 = call(v_prefix,v_prefix_start,v_prefix_length) {"function":"path_range_validate"}
+  v_zero_status:u32 = const() {"value":0}
+  prefix_valid:bool = compare.eq(prefix_status,v_zero_status)
+  branch prefix_valid root_prefix(v_path,v_path_start,v_path_length,v_prefix,v_prefix_start,v_prefix_length) invalid_input(prefix_status)
+block invalid_input(error_code:u32)
+  error_flag:u32 = const() {"value":2147483648}
+  encoded_error:u32 = bit.or(error_flag,error_code)
+  ret(encoded_error)
+block root_prefix(r_path:readbuf,r_path_start:usize,r_path_length:usize,r_prefix:readbuf,r_prefix_start:usize,r_prefix_length:usize)
+  root_length:usize = const() {"value":1}
+  is_root:bool = compare.eq(r_prefix_length,root_length)
+  branch is_root root_result() length_check(r_path,r_path_start,r_path_length,r_prefix,r_prefix_start,r_prefix_length)
+block root_result()
+  root_offset:u32 = const() {"value":1}
+  ret(root_offset)
+block length_check(l_path:readbuf,l_path_start:usize,l_path_length:usize,l_prefix:readbuf,l_prefix_start:usize,l_prefix_length:usize)
+  long_enough:bool = compare.ge(l_path_length,l_prefix_length)
+  zero_index:usize = const() {"value":0}
+  branch long_enough scan(l_path,l_path_start,l_path_length,l_prefix,l_prefix_start,l_prefix_length,zero_index) no_match()
+block scan(s_path:readbuf,s_path_start:usize,s_path_length:usize,s_prefix:readbuf,s_prefix_start:usize,s_prefix_length:usize,s_index:usize)
+  more:bool = compare.lt(s_index,s_prefix_length)
+  branch more compare_byte(s_path,s_path_start,s_path_length,s_prefix,s_prefix_start,s_prefix_length,s_index) boundary(s_path,s_path_start,s_path_length,s_prefix_length)
+block compare_byte(c_path:readbuf,c_path_start:usize,c_path_length:usize,c_prefix:readbuf,c_prefix_start:usize,c_prefix_length:usize,c_index:usize)
+  path_at:usize = int.add.wrap(c_path_start,c_index)
+  prefix_at:usize = int.add.wrap(c_prefix_start,c_index)
+  path_byte:u8 = buffer.load(c_path,path_at)
+  prefix_byte:u8 = buffer.load(c_prefix,prefix_at)
+  equal_byte:bool = compare.eq(path_byte,prefix_byte)
+  c_one:usize = const() {"value":1}
+  next_index:usize = int.add.wrap(c_index,c_one)
+  branch equal_byte scan(c_path,c_path_start,c_path_length,c_prefix,c_prefix_start,c_prefix_length,next_index) no_match()
+block boundary(b_path:readbuf,b_path_start:usize,b_path_length:usize,b_prefix_length:usize)
+  equal_length:bool = compare.eq(b_path_length,b_prefix_length)
+  branch equal_length equal_result(b_path_length) separator(b_path,b_path_start,b_prefix_length)
+block equal_result(e_length:usize)
+  empty_suffix_offset:u32 = int.cast(e_length) {"mode":"wrap"}
+  ret(empty_suffix_offset)
+block separator(t_path:readbuf,t_path_start:usize,t_prefix_length:usize)
+  next_at:usize = int.add.wrap(t_path_start,t_prefix_length)
+  next_byte:u8 = buffer.load(t_path,next_at)
+  slash:u8 = const() {"value":47}
+  is_separator:bool = compare.eq(next_byte,slash)
+  t_one:usize = const() {"value":1}
+  suffix_at:usize = int.add.wrap(t_prefix_length,t_one)
+  branch is_separator equal_result(suffix_at) no_match()
+block no_match()
+  missing:u32 = const() {"value":4294967295}
+  ret(missing)
+end
+
+fn domain_match_result(offset:u32) -> (u32) effects() entry(entry)
+block entry(offset:u32)
+  missing:u32 = const() {"value":4294967295}
+  is_missing:bool = compare.eq(offset,missing)
+  branch is_missing no_match() check_error(offset)
+block no_match()
+  no:u32 = const() {"value":0}
+  ret(no)
+block check_error(c_offset:u32)
+  error_flag:u32 = const() {"value":2147483648}
+  valid_offset:bool = compare.lt(c_offset,error_flag)
+  yes:u32 = const() {"value":1}
+  answer:u32 = select(valid_offset,yes,c_offset)
+  ret(answer)
+end
+
+fn path_matches_prefix(path:readbuf,prefix:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(path:readbuf,prefix:readbuf)
+  offset:u32 = call(path,prefix) {"function":"path_relative_offset"}
+  result:u32 = call(offset) {"function":"domain_match_result"}
+  ret(result)
+end
+
+fn path_range_matches_prefix(path:readbuf,path_start:usize,path_length:usize,prefix:readbuf,prefix_start:usize,prefix_length:usize) -> (u32) effects(read,trap) entry(entry)
+block entry(path:readbuf,path_start:usize,path_length:usize,prefix:readbuf,prefix_start:usize,prefix_length:usize)
+  offset:u32 = call(path,path_start,path_length,prefix,prefix_start,prefix_length) {"function":"path_range_relative_offset"}
+  result:u32 = call(offset) {"function":"domain_match_result"}
+  ret(result)
+end
+
+fn path_child(path:readbuf,child:readbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(path:readbuf,child:readbuf,output:mutbuf)
+  path_status:u32 = call(path) {"function":"path_validate"}
+  zero_status:u32 = const() {"value":0}
+  path_valid:bool = compare.eq(path_status,zero_status)
+  branch path_valid validate_child(path,child,output) invalid_input(path_status)
+block validate_child(v_path:readbuf,v_child:readbuf,v_output:mutbuf)
+  child_status:u32 = call(v_child) {"function":"id_validate"}
+  v_zero_status:u32 = const() {"value":0}
+  child_valid:bool = compare.eq(child_status,v_zero_status)
+  branch child_valid length_check(v_path,v_child,v_output) invalid_input(child_status)
+block invalid_input(error_code:u32)
+  error_flag:u32 = const() {"value":2147483648}
+  encoded_error:u32 = bit.or(error_flag,error_code)
+  ret(encoded_error)
+block length_check(l_path:readbuf,l_child:readbuf,l_output:mutbuf)
+  path_length:usize = buffer.len(l_path)
+  child_length:usize = buffer.len(l_child)
+  one:usize = const() {"value":1}
+  is_root:bool = compare.eq(path_length,one)
+  with_slash:usize = int.add.wrap(path_length,one)
+  child_offset:usize = select(is_root,path_length,with_slash)
+  result_length:usize = int.add.wrap(child_offset,child_length)
+  maximum:usize = const() {"value":1024}
+  in_limit:bool = compare.le(result_length,maximum)
+  branch in_limit output_check(l_path,l_child,l_output,path_length,child_length,child_offset,result_length,is_root) too_long()
+block too_long()
+  too_long_code:u32 = const() {"value":2147483654}
+  ret(too_long_code)
+block output_check(o_path:readbuf,o_child:readbuf,o_output:mutbuf,o_path_length:usize,o_child_length:usize,o_child_offset:usize,o_result_length:usize,o_root:bool)
+  output_length:usize = buffer.len(o_output)
+  output_fits:bool = compare.ge(output_length,o_result_length)
+  branch output_fits copy_path(o_path,o_child,o_output,o_path_length,o_child_length,o_child_offset,o_result_length,o_root) output_short()
+block output_short()
+  short_code:u32 = const() {"value":2147483904}
+  ret(short_code)
+block copy_path(p_path:readbuf,p_child:readbuf,p_output:mutbuf,p_path_length:usize,p_child_length:usize,p_child_offset:usize,p_result_length:usize,p_root:bool)
+  p_zero:usize = const() {"value":0}
+  _ = buffer.copy_range(p_output,p_path,p_zero,p_zero,p_path_length)
+  branch p_root copy_child(p_child,p_output,p_child_length,p_child_offset,p_result_length) write_slash(p_child,p_output,p_path_length,p_child_length,p_child_offset,p_result_length)
+block write_slash(s_child:readbuf,s_output:mutbuf,s_path_length:usize,s_child_length:usize,s_child_offset:usize,s_result_length:usize)
+  slash:u8 = const() {"value":47}
+  _ = buffer.store(s_output,s_path_length,slash)
+  jump copy_child(s_child,s_output,s_child_length,s_child_offset,s_result_length)
+block copy_child(c_child:readbuf,c_output:mutbuf,c_child_length:usize,c_child_offset:usize,c_result_length:usize)
+  c_zero:usize = const() {"value":0}
+  _ = buffer.copy_range(c_output,c_child,c_child_offset,c_zero,c_child_length)
+  written:u32 = int.cast(c_result_length) {"mode":"wrap"}
+  ret(written)
+end
+
+fn secret_length_validate(length:usize) -> (u32) effects() entry(entry)
+block entry(length:usize)
+  zero:usize = const() {"value":0}
+  empty:bool = compare.eq(length,zero)
+  branch empty empty_error() bounded(length)
+block empty_error()
+  empty_code:u32 = const() {"value":10}
+  ret(empty_code)
+block bounded(b_length:usize)
+  maximum:usize = const() {"value":1048576}
+  in_limit:bool = compare.le(b_length,maximum)
+  success_code:u32 = const() {"value":0}
+  too_large_code:u32 = const() {"value":11}
+  result:u32 = select(in_limit,success_code,too_large_code)
+  ret(result)
+end
+
+fn secret_validate(input:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(input:readbuf)
+  length:usize = buffer.len(input)
+  result:u32 = call(length) {"function":"secret_length_validate"}
+  ret(result)
+end
