@@ -16,6 +16,8 @@ on:
       - 'crates/heptabao-identity/**'
       - 'crates/heptabao-kv-engine/**'
       - 'crates/heptabao-telemetry/**'
+      - 'crates/heptabao-server/src/auth.rs'
+      - 'crates/heptabao-server/src/auth_acl.rs'
       - '.github/workflows/hia-native-kernels.yml'
   pull_request:
     paths:
@@ -31,6 +33,8 @@ on:
       - 'crates/heptabao-identity/**'
       - 'crates/heptabao-kv-engine/**'
       - 'crates/heptabao-telemetry/**'
+      - 'crates/heptabao-server/src/auth.rs'
+      - 'crates/heptabao-server/src/auth_acl.rs'
       - '.github/workflows/hia-native-kernels.yml'
   workflow_dispatch:
 
@@ -71,7 +75,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -B -m hia.tools.qualify --output "$RUNNER_TEMP/heptabao-hia-reports/qualification.json"
+          heptabao_qualification_cache="$RUNNER_TEMP/heptabao-hia-qualification-cache"
+          mkdir -m 700 "$heptabao_qualification_cache"
+          python3 -B -X "pycache_prefix=$heptabao_qualification_cache" -m hia.tools.qualify --output "$RUNNER_TEMP/heptabao-hia-reports/qualification.json"
       - name: Build and bind native artifacts
         shell: bash
         run: |

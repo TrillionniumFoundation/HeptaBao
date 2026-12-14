@@ -1,0 +1,1009 @@
+hia-asm.v1 hepta.hia.program.v8 heptabao_lease_store
+
+fn lease_store_read_u16(entry_s:readbuf,entry_p:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize)
+  v1:usize = const() {"value":0}
+  v2:usize = const() {"value":0}
+  v3:usize = int.add.wrap(entry_p,v2)
+  v4:u8 = buffer.load(entry_s,v3)
+  v5:usize = int.cast(v4) {"mode":"wrap"}
+  v6:usize = bit.or(v1,v5)
+  v7:usize = const() {"value":1}
+  v8:usize = int.add.wrap(entry_p,v7)
+  v9:u8 = buffer.load(entry_s,v8)
+  v10:usize = int.cast(v9) {"mode":"wrap"}
+  v11:usize = const() {"value":8}
+  v12:usize = int.shl.checked(v10,v11)
+  v13:usize = bit.or(v6,v12)
+  ret(v13)
+end
+
+fn lease_store_write_u16(entry_s:mutbuf,entry_p:usize,entry_v:usize) -> () effects(write,trap) entry(entry)
+block entry(entry_s:mutbuf,entry_p:usize,entry_v:usize)
+  v1:usize = const() {"value":0}
+  v2:usize = int.add.wrap(entry_p,v1)
+  v3:u8 = int.cast(entry_v) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v2,v3)
+  v5:usize = const() {"value":8}
+  v6:usize = int.shr.checked(entry_v,v5)
+  v7:usize = const() {"value":1}
+  v8:usize = int.add.wrap(entry_p,v7)
+  v9:u8 = int.cast(v6) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v8,v9)
+  ret()
+end
+
+fn lease_store_read_u32(entry_s:readbuf,entry_p:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize)
+  v1:usize = const() {"value":0}
+  v2:usize = const() {"value":0}
+  v3:usize = int.add.wrap(entry_p,v2)
+  v4:u8 = buffer.load(entry_s,v3)
+  v5:usize = int.cast(v4) {"mode":"wrap"}
+  v6:usize = bit.or(v1,v5)
+  v7:usize = const() {"value":1}
+  v8:usize = int.add.wrap(entry_p,v7)
+  v9:u8 = buffer.load(entry_s,v8)
+  v10:usize = int.cast(v9) {"mode":"wrap"}
+  v11:usize = const() {"value":8}
+  v12:usize = int.shl.checked(v10,v11)
+  v13:usize = bit.or(v6,v12)
+  v14:usize = const() {"value":2}
+  v15:usize = int.add.wrap(entry_p,v14)
+  v16:u8 = buffer.load(entry_s,v15)
+  v17:usize = int.cast(v16) {"mode":"wrap"}
+  v18:usize = const() {"value":16}
+  v19:usize = int.shl.checked(v17,v18)
+  v20:usize = bit.or(v13,v19)
+  v21:usize = const() {"value":3}
+  v22:usize = int.add.wrap(entry_p,v21)
+  v23:u8 = buffer.load(entry_s,v22)
+  v24:usize = int.cast(v23) {"mode":"wrap"}
+  v25:usize = const() {"value":24}
+  v26:usize = int.shl.checked(v24,v25)
+  v27:usize = bit.or(v20,v26)
+  ret(v27)
+end
+
+fn lease_store_write_u32(entry_s:mutbuf,entry_p:usize,entry_v:usize) -> () effects(write,trap) entry(entry)
+block entry(entry_s:mutbuf,entry_p:usize,entry_v:usize)
+  v1:usize = const() {"value":0}
+  v2:usize = int.add.wrap(entry_p,v1)
+  v3:u8 = int.cast(entry_v) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v2,v3)
+  v5:usize = const() {"value":8}
+  v6:usize = int.shr.checked(entry_v,v5)
+  v7:usize = const() {"value":1}
+  v8:usize = int.add.wrap(entry_p,v7)
+  v9:u8 = int.cast(v6) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v8,v9)
+  v11:usize = const() {"value":16}
+  v12:usize = int.shr.checked(entry_v,v11)
+  v13:usize = const() {"value":2}
+  v14:usize = int.add.wrap(entry_p,v13)
+  v15:u8 = int.cast(v12) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v14,v15)
+  v17:usize = const() {"value":24}
+  v18:usize = int.shr.checked(entry_v,v17)
+  v19:usize = const() {"value":3}
+  v20:usize = int.add.wrap(entry_p,v19)
+  v21:u8 = int.cast(v18) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v20,v21)
+  ret()
+end
+
+fn lease_store_read_u64(entry_s:readbuf,entry_p:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize)
+  v1:u64 = call(entry_s,entry_p) {"function":"read_request_u64"}
+  ret(v1)
+end
+
+fn lease_store_write_u64(entry_s:mutbuf,entry_p:usize,entry_v:u64) -> () effects(write,trap) entry(entry)
+block entry(entry_s:mutbuf,entry_p:usize,entry_v:u64)
+  _ = call(entry_s,entry_p,entry_v) {"function":"write_record_u64"}
+  ret()
+end
+
+fn lease_store_copy(entry_s:readbuf,entry_o:mutbuf,entry_p:usize,entry_q:usize,entry_n:usize) -> () effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_o:mutbuf,entry_p:usize,entry_q:usize,entry_n:usize)
+  _ = buffer.copy_range(entry_o,entry_s,entry_q,entry_p,entry_n)
+  ret()
+end
+
+fn lease_store_zero(entry_s:readbuf,entry_p:usize,entry_n:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize,entry_n:usize)
+  v1:usize = const() {"value":0}
+  jump loop(entry_s,entry_p,entry_n,v1)
+block loop(loop_s:readbuf,loop_p:usize,loop_n:usize,loop_i:usize)
+  v2:bool = compare.eq(loop_i,loop_n)
+  branch v2 yes() byte(loop_s,loop_p,loop_n,loop_i)
+block byte(byte_s:readbuf,byte_p:usize,byte_n:usize,byte_i:usize)
+  v3:usize = int.add.wrap(byte_p,byte_i)
+  v4:u8 = buffer.load(byte_s,v3)
+  v5:u8 = const() {"value":0}
+  v6:bool = compare.eq(v4,v5)
+  v7:usize = const() {"value":1}
+  v8:usize = int.add.wrap(byte_i,v7)
+  branch v6 loop(byte_s,byte_p,byte_n,v8) no()
+block yes()
+  v9:bool = const() {"value":true}
+  ret(v9)
+block no()
+  v10:bool = const() {"value":false}
+  ret(v10)
+end
+
+fn lease_store_equal(entry_a:readbuf,entry_ap:usize,entry_an:usize,entry_b:readbuf,entry_bp:usize,entry_bn:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_a:readbuf,entry_ap:usize,entry_an:usize,entry_b:readbuf,entry_bp:usize,entry_bn:usize)
+  v1:bool = compare.eq(entry_an,entry_bn)
+  branch v1 start(entry_a,entry_ap,entry_an,entry_b,entry_bp,entry_bn) no()
+block start(start_a:readbuf,start_ap:usize,start_an:usize,start_b:readbuf,start_bp:usize,start_bn:usize)
+  v2:usize = const() {"value":0}
+  jump loop(start_a,start_ap,start_an,start_b,start_bp,start_bn,v2)
+block loop(loop_a:readbuf,loop_ap:usize,loop_an:usize,loop_b:readbuf,loop_bp:usize,loop_bn:usize,loop_i:usize)
+  v3:bool = compare.lt(loop_i,loop_an)
+  v4:bool = compare.lt(loop_i,loop_bn)
+  v5:bool = bool.and(v3,v4)
+  branch v5 byte(loop_a,loop_ap,loop_an,loop_b,loop_bp,loop_bn,loop_i) end(loop_a,loop_ap,loop_an,loop_b,loop_bp,loop_bn)
+block byte(byte_a:readbuf,byte_ap:usize,byte_an:usize,byte_b:readbuf,byte_bp:usize,byte_bn:usize,byte_i:usize)
+  v6:usize = int.add.wrap(byte_ap,byte_i)
+  v7:u8 = buffer.load(byte_a,v6)
+  v8:usize = int.add.wrap(byte_bp,byte_i)
+  v9:u8 = buffer.load(byte_b,v8)
+  v10:bool = compare.eq(v7,v9)
+  v11:usize = const() {"value":1}
+  v12:usize = int.add.wrap(byte_i,v11)
+  branch v10 loop(byte_a,byte_ap,byte_an,byte_b,byte_bp,byte_bn,v12) no()
+block end(end_a:readbuf,end_ap:usize,end_an:usize,end_b:readbuf,end_bp:usize,end_bn:usize)
+  v13:bool = compare.eq(end_an,end_bn)
+  ret(v13)
+block no()
+  v14:bool = const() {"value":false}
+  ret(v14)
+end
+
+fn lease_store_less(entry_a:readbuf,entry_ap:usize,entry_an:usize,entry_b:readbuf,entry_bp:usize,entry_bn:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_a:readbuf,entry_ap:usize,entry_an:usize,entry_b:readbuf,entry_bp:usize,entry_bn:usize)
+  v1:usize = const() {"value":0}
+  jump loop(entry_a,entry_ap,entry_an,entry_b,entry_bp,entry_bn,v1)
+block loop(loop_a:readbuf,loop_ap:usize,loop_an:usize,loop_b:readbuf,loop_bp:usize,loop_bn:usize,loop_i:usize)
+  v2:bool = compare.lt(loop_i,loop_an)
+  v3:bool = compare.lt(loop_i,loop_bn)
+  v4:bool = bool.and(v2,v3)
+  branch v4 byte(loop_a,loop_ap,loop_an,loop_b,loop_bp,loop_bn,loop_i) end(loop_a,loop_ap,loop_an,loop_b,loop_bp,loop_bn)
+block byte(byte_a:readbuf,byte_ap:usize,byte_an:usize,byte_b:readbuf,byte_bp:usize,byte_bn:usize,byte_i:usize)
+  v5:usize = int.add.wrap(byte_ap,byte_i)
+  v6:u8 = buffer.load(byte_a,v5)
+  v7:usize = int.add.wrap(byte_bp,byte_i)
+  v8:u8 = buffer.load(byte_b,v7)
+  v9:bool = compare.eq(v6,v8)
+  v10:usize = const() {"value":1}
+  v11:usize = int.add.wrap(byte_i,v10)
+  v12:bool = compare.lt(v6,v8)
+  branch v9 loop(byte_a,byte_ap,byte_an,byte_b,byte_bp,byte_bn,v11) answer(v12)
+block answer(answer_v:bool)
+  ret(answer_v)
+block end(end_a:readbuf,end_ap:usize,end_an:usize,end_b:readbuf,end_bp:usize,end_bn:usize)
+  v13:bool = compare.lt(end_an,end_bn)
+  ret(v13)
+end
+
+fn lease_store_record_copy(entry_s:readbuf,entry_p:usize) -> (buffer) effects(alloc,read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize)
+  v1:usize = const() {"value":32}
+  v2:buffer = buffer.new(v1)
+  v3:usize = const() {"value":0}
+  v4:bool = compare.ne(entry_p,v3)
+  branch v4 copy(entry_s,entry_p,v2) empty(v2)
+block copy(copy_s:readbuf,copy_p:usize,copy_owner:buffer)
+  v5:mutbuf = borrow.mut(copy_owner)
+  v6:usize = const() {"value":8}
+  v7:usize = int.add.wrap(copy_p,v6)
+  v8:usize = const() {"value":0}
+  v9:usize = const() {"value":32}
+  _ = call(copy_s,v5,v7,v8,v9) {"function":"lease_store_copy"}
+  _ = loan.end(v5)
+  ret(copy_owner)
+block empty(empty_owner:buffer)
+  ret(empty_owner)
+end
+
+fn lease_store_make_request(entry_q:readbuf) -> (buffer) effects(alloc,read,write,trap) entry(entry)
+block entry(entry_q:readbuf)
+  v1:usize = const() {"value":32}
+  v2:buffer = buffer.new(v1)
+  v3:mutbuf = borrow.mut(v2)
+  v4:usize = const() {"value":0}
+  v5:u8 = buffer.load(entry_q,v4)
+  v6:u8 = const() {"value":6}
+  v7:bool = compare.eq(v5,v6)
+  v8:u8 = const() {"value":5}
+  v9:u8 = select(v7,v8,v5)
+  v10:usize = const() {"value":0}
+  _ = buffer.store(v3,v10,v9)
+  v12:usize = const() {"value":1}
+  v13:usize = const() {"value":1}
+  v14:u8 = buffer.load(entry_q,v13)
+  _ = buffer.store(v3,v12,v14)
+  v16:usize = const() {"value":8}
+  v17:usize = const() {"value":8}
+  v18:usize = const() {"value":24}
+  _ = call(entry_q,v3,v16,v17,v18) {"function":"lease_store_copy"}
+  _ = loan.end(v3)
+  ret(v2)
+end
+
+fn lease_store_execute_record(entry_q:readbuf,entry_s:readbuf,entry_p:usize) -> (buffer) effects(alloc,read,write,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:readbuf,entry_p:usize)
+  v1:buffer = call(entry_q) {"function":"lease_store_make_request"}
+  v2:buffer = call(entry_s,entry_p) {"function":"lease_store_record_copy"}
+  v3:readbuf = borrow.read(v1)
+  v4:mutbuf = borrow.mut(v2)
+  v5:u32 = call(v3,v4) {"function":"transition"}
+  _ = loan.end(v3)
+  _ = loan.end(v4)
+  _ = owner.drop(v1)
+  v9:usize = const() {"value":40}
+  v10:buffer = buffer.new(v9)
+  v11:mutbuf = borrow.mut(v10)
+  v12:usize = const() {"value":0}
+  v13:usize = int.cast(v5) {"mode":"wrap"}
+  _ = call(v11,v12,v13) {"function":"lease_store_write_u32"}
+  v15:readbuf = borrow.read(v2)
+  v16:usize = const() {"value":0}
+  v17:usize = const() {"value":8}
+  v18:usize = const() {"value":32}
+  _ = call(v15,v11,v16,v17,v18) {"function":"lease_store_copy"}
+  _ = loan.end(v15)
+  _ = loan.end(v11)
+  _ = owner.drop(v2)
+  ret(v10)
+end
+
+fn lease_store_lifecycle_valid(entry_s:readbuf,entry_p:usize) -> (bool) effects(alloc,read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize)
+  v1:buffer = call(entry_s,entry_p) {"function":"lease_store_record_copy"}
+  v2:usize = const() {"value":32}
+  v3:buffer = buffer.new(v2)
+  v4:mutbuf = borrow.mut(v3)
+  v5:usize = const() {"value":0}
+  v6:u8 = const() {"value":2}
+  _ = buffer.store(v4,v5,v6)
+  _ = loan.end(v4)
+  v9:readbuf = borrow.read(v3)
+  v10:mutbuf = borrow.mut(v1)
+  v11:u32 = call(v9,v10) {"function":"transition"}
+  _ = loan.end(v9)
+  _ = loan.end(v10)
+  _ = owner.drop(v3)
+  _ = owner.drop(v1)
+  v16:u32 = const() {"value":0}
+  v17:bool = compare.eq(v11,v16)
+  v18:u32 = const() {"value":4}
+  v19:bool = compare.eq(v11,v18)
+  v20:u32 = const() {"value":5}
+  v21:bool = compare.eq(v11,v20)
+  v22:bool = bool.or(v19,v21)
+  v23:bool = bool.or(v17,v22)
+  ret(v23)
+end
+
+fn lease_store_id_field(entry_q:readbuf,entry_p:usize,entry_n:usize,entry_required:bool) -> (u32) effects(read,trap) entry(entry)
+block entry(entry_q:readbuf,entry_p:usize,entry_n:usize,entry_required:bool)
+  v1:usize = const() {"value":64}
+  v2:bool = compare.le(entry_n,v1)
+  branch v2 padding(entry_q,entry_p,entry_n,entry_required) bad()
+block padding(padding_q:readbuf,padding_p:usize,padding_n:usize,padding_required:bool)
+  v3:usize = int.add.wrap(padding_p,padding_n)
+  v4:usize = const() {"value":64}
+  v5:usize = int.sub.wrap(v4,padding_n)
+  v6:bool = call(padding_q,v3,v5) {"function":"lease_store_zero"}
+  branch v6 which(padding_q,padding_p,padding_n,padding_required) bad()
+block which(which_q:readbuf,which_p:usize,which_n:usize,which_required:bool)
+  branch which_required parse(which_q,which_p,which_n,which_required) unused(which_q,which_p,which_n,which_required)
+block unused(unused_q:readbuf,unused_p:usize,unused_n:usize,unused_required:bool)
+  v7:usize = const() {"value":0}
+  v8:bool = compare.eq(unused_n,v7)
+  branch v8 ok() bad()
+block parse(parse_q:readbuf,parse_p:usize,parse_n:usize,parse_required:bool)
+  v9:u32 = call(parse_q,parse_p,parse_n) {"function":"id_range_validate"}
+  v10:u32 = const() {"value":0}
+  v11:bool = compare.eq(v9,v10)
+  v12:u32 = const() {"value":4096}
+  v13:u32 = bit.or(v9,v12)
+  v14:u32 = select(v11,v9,v13)
+  ret(v14)
+block ok()
+  v15:u32 = const() {"value":0}
+  ret(v15)
+block bad()
+  v16:u32 = const() {"value":7}
+  ret(v16)
+end
+
+fn lease_store_path_field(entry_q:readbuf,entry_p:usize,entry_n:usize,entry_required:bool) -> (u32) effects(read,trap) entry(entry)
+block entry(entry_q:readbuf,entry_p:usize,entry_n:usize,entry_required:bool)
+  v1:usize = const() {"value":1024}
+  v2:bool = compare.le(entry_n,v1)
+  branch v2 padding(entry_q,entry_p,entry_n,entry_required) bad()
+block padding(padding_q:readbuf,padding_p:usize,padding_n:usize,padding_required:bool)
+  v3:usize = int.add.wrap(padding_p,padding_n)
+  v4:usize = const() {"value":1024}
+  v5:usize = int.sub.wrap(v4,padding_n)
+  v6:bool = call(padding_q,v3,v5) {"function":"lease_store_zero"}
+  branch v6 which(padding_q,padding_p,padding_n,padding_required) bad()
+block which(which_q:readbuf,which_p:usize,which_n:usize,which_required:bool)
+  branch which_required parse(which_q,which_p,which_n,which_required) unused(which_q,which_p,which_n,which_required)
+block unused(unused_q:readbuf,unused_p:usize,unused_n:usize,unused_required:bool)
+  v7:usize = const() {"value":0}
+  v8:bool = compare.eq(unused_n,v7)
+  branch v8 ok() bad()
+block parse(parse_q:readbuf,parse_p:usize,parse_n:usize,parse_required:bool)
+  v9:u32 = call(parse_q,parse_p,parse_n) {"function":"path_range_validate"}
+  v10:u32 = const() {"value":0}
+  v11:bool = compare.eq(v9,v10)
+  v12:u32 = const() {"value":4096}
+  v13:u32 = bit.or(v9,v12)
+  v14:u32 = select(v11,v9,v13)
+  ret(v14)
+block ok()
+  v15:u32 = const() {"value":0}
+  ret(v15)
+block bad()
+  v16:u32 = const() {"value":7}
+  ret(v16)
+end
+
+fn lease_store_request_valid(entry_q:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(entry_q:readbuf)
+  v1:usize = buffer.len(entry_q)
+  v2:usize = const() {"value":1184}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 header(entry_q) bad()
+block header(header_q:readbuf)
+  v4:usize = const() {"value":0}
+  v5:u8 = buffer.load(header_q,v4)
+  v6:usize = const() {"value":4}
+  v7:u8 = buffer.load(header_q,v6)
+  v8:u8 = const() {"value":1}
+  v9:bool = compare.ge(v5,v8)
+  v10:u8 = const() {"value":6}
+  v11:bool = compare.le(v5,v10)
+  v12:usize = const() {"value":1}
+  v13:u8 = buffer.load(header_q,v12)
+  v14:u8 = const() {"value":1}
+  v15:bool = compare.le(v13,v14)
+  v16:u8 = const() {"value":1}
+  v17:bool = compare.le(v7,v16)
+  v18:usize = const() {"value":5}
+  v19:u8 = buffer.load(header_q,v18)
+  v20:u8 = const() {"value":0}
+  v21:bool = compare.eq(v19,v20)
+  v22:u8 = const() {"value":1}
+  v23:bool = compare.eq(v5,v22)
+  v24:u8 = const() {"value":0}
+  v25:bool = compare.eq(v7,v24)
+  v26:bool = bool.or(v23,v25)
+  v27:bool = bool.and(v9,v11)
+  v28:bool = bool.and(v27,v15)
+  v29:bool = bool.and(v28,v17)
+  v30:bool = bool.and(v29,v21)
+  v31:bool = bool.and(v30,v26)
+  branch v31 identifier(header_q) bad()
+block identifier(identifier_q:readbuf)
+  v32:usize = const() {"value":0}
+  v33:u8 = buffer.load(identifier_q,v32)
+  v34:u8 = const() {"value":6}
+  v35:bool = compare.lt(v33,v34)
+  v36:usize = const() {"value":32}
+  v37:usize = const() {"value":2}
+  v38:u8 = buffer.load(identifier_q,v37)
+  v39:usize = int.cast(v38) {"mode":"wrap"}
+  v40:u32 = call(identifier_q,v36,v39,v35) {"function":"lease_store_id_field"}
+  v41:u32 = const() {"value":0}
+  v42:bool = compare.eq(v40,v41)
+  branch v42 owner(identifier_q) result(v40)
+block owner(owner_q:readbuf)
+  v43:usize = const() {"value":0}
+  v44:u8 = buffer.load(owner_q,v43)
+  v45:u8 = const() {"value":1}
+  v46:bool = compare.eq(v44,v45)
+  v47:usize = const() {"value":96}
+  v48:usize = const() {"value":3}
+  v49:u8 = buffer.load(owner_q,v48)
+  v50:usize = int.cast(v49) {"mode":"wrap"}
+  v51:u32 = call(owner_q,v47,v50,v46) {"function":"lease_store_id_field"}
+  v52:u32 = const() {"value":0}
+  v53:bool = compare.eq(v51,v52)
+  branch v53 scope(owner_q) result(v51)
+block scope(scope_q:readbuf)
+  v54:usize = const() {"value":0}
+  v55:u8 = buffer.load(scope_q,v54)
+  v56:u8 = const() {"value":1}
+  v57:bool = compare.eq(v55,v56)
+  v58:u8 = const() {"value":6}
+  v59:bool = compare.eq(v55,v58)
+  v60:bool = bool.or(v57,v59)
+  v61:usize = const() {"value":160}
+  v62:usize = const() {"value":6}
+  v63:usize = call(scope_q,v62) {"function":"lease_store_read_u16"}
+  v64:u32 = call(scope_q,v61,v63,v60) {"function":"lease_store_path_field"}
+  ret(v64)
+block result(result_code:u32)
+  ret(result_code)
+block bad()
+  v65:u32 = const() {"value":7}
+  ret(v65)
+end
+
+fn lease_store_row_end(entry_s:readbuf,entry_p:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize)
+  v1:usize = const() {"value":40}
+  v2:usize = int.add.wrap(entry_p,v1)
+  v3:u8 = buffer.load(entry_s,entry_p)
+  v4:usize = int.cast(v3) {"mode":"wrap"}
+  v5:usize = int.add.wrap(v2,v4)
+  v6:usize = const() {"value":1}
+  v7:usize = int.add.wrap(entry_p,v6)
+  v8:u8 = buffer.load(entry_s,v7)
+  v9:usize = int.cast(v8) {"mode":"wrap"}
+  v10:usize = int.add.wrap(v5,v9)
+  v11:usize = const() {"value":4}
+  v12:usize = int.add.wrap(entry_p,v11)
+  v13:usize = call(entry_s,v12) {"function":"lease_store_read_u16"}
+  v14:usize = int.add.wrap(v10,v13)
+  ret(v14)
+end
+
+fn lease_store_validate(entry_s:readbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry_s:readbuf)
+  v1:usize = buffer.len(entry_s)
+  v2:usize = const() {"value":16}
+  v3:bool = compare.ge(v1,v2)
+  branch v3 header(entry_s) bad()
+block header(header_s:readbuf)
+  v4:usize = const() {"value":4}
+  v5:usize = call(header_s,v4) {"function":"lease_store_read_u32"}
+  v6:usize = const() {"value":8}
+  v7:usize = call(header_s,v6) {"function":"lease_store_read_u32"}
+  v8:usize = const() {"value":12}
+  v9:usize = call(header_s,v8) {"function":"lease_store_read_u32"}
+  v10:usize = const() {"value":0}
+  v11:u8 = buffer.load(header_s,v10)
+  v12:u8 = const() {"value":72}
+  v13:bool = compare.eq(v11,v12)
+  v14:usize = const() {"value":1}
+  v15:u8 = buffer.load(header_s,v14)
+  v16:u8 = const() {"value":76}
+  v17:bool = compare.eq(v15,v16)
+  v18:usize = const() {"value":2}
+  v19:u8 = buffer.load(header_s,v18)
+  v20:u8 = const() {"value":83}
+  v21:bool = compare.eq(v19,v20)
+  v22:usize = const() {"value":3}
+  v23:u8 = buffer.load(header_s,v22)
+  v24:u8 = const() {"value":49}
+  v25:bool = compare.eq(v23,v24)
+  v26:usize = const() {"value":1048560}
+  v27:bool = compare.le(v5,v26)
+  v28:usize = buffer.len(header_s)
+  v29:usize = const() {"value":16}
+  v30:usize = int.add.wrap(v5,v29)
+  v31:bool = compare.eq(v28,v30)
+  v32:bool = compare.le(v7,v5)
+  v33:usize = const() {"value":512}
+  v34:bool = compare.le(v9,v33)
+  v35:bool = bool.and(v13,v17)
+  v36:bool = bool.and(v35,v21)
+  v37:bool = bool.and(v36,v25)
+  v38:bool = bool.and(v37,v27)
+  v39:bool = bool.and(v38,v31)
+  v40:bool = bool.and(v39,v32)
+  v41:bool = bool.and(v40,v34)
+  branch v41 tail(header_s) bad()
+block tail(tail_s:readbuf)
+  v42:usize = const() {"value":4}
+  v43:usize = call(tail_s,v42) {"function":"lease_store_read_u32"}
+  v44:usize = const() {"value":8}
+  v45:usize = call(tail_s,v44) {"function":"lease_store_read_u32"}
+  v46:usize = const() {"value":16}
+  v47:usize = int.add.wrap(v45,v46)
+  v48:usize = int.sub.wrap(v43,v45)
+  v49:bool = call(tail_s,v47,v48) {"function":"lease_store_zero"}
+  v50:usize = const() {"value":0}
+  v51:usize = const() {"value":16}
+  v52:usize = const() {"value":0}
+  v53:usize = const() {"value":0}
+  branch v49 loop(tail_s,v50,v51,v52,v53) bad()
+block loop(loop_s:readbuf,loop_i:usize,loop_p:usize,loop_previous:usize,loop_previous_len:usize)
+  v54:usize = const() {"value":12}
+  v55:usize = call(loop_s,v54) {"function":"lease_store_read_u32"}
+  v56:bool = compare.lt(loop_i,v55)
+  branch v56 room(loop_s,loop_i,loop_p,loop_previous,loop_previous_len) finish(loop_s,loop_i,loop_p,loop_previous,loop_previous_len)
+block room(room_s:readbuf,room_i:usize,room_p:usize,room_previous:usize,room_previous_len:usize)
+  v57:usize = const() {"value":8}
+  v58:usize = call(room_s,v57) {"function":"lease_store_read_u32"}
+  v59:usize = const() {"value":16}
+  v60:usize = int.add.wrap(v58,v59)
+  v61:usize = int.sub.wrap(v60,room_p)
+  v62:usize = const() {"value":40}
+  v63:bool = compare.ge(v61,v62)
+  branch v63 row(room_s,room_i,room_p,room_previous,room_previous_len) bad()
+block row(row_s:readbuf,row_i:usize,row_p:usize,row_previous:usize,row_previous_len:usize)
+  v64:u8 = buffer.load(row_s,row_p)
+  v65:usize = int.cast(v64) {"mode":"wrap"}
+  v66:usize = const() {"value":1}
+  v67:usize = int.add.wrap(row_p,v66)
+  v68:u8 = buffer.load(row_s,v67)
+  v69:usize = int.cast(v68) {"mode":"wrap"}
+  v70:usize = const() {"value":4}
+  v71:usize = int.add.wrap(row_p,v70)
+  v72:usize = call(row_s,v71) {"function":"lease_store_read_u16"}
+  v73:usize = const() {"value":2}
+  v74:usize = int.add.wrap(row_p,v73)
+  v75:u8 = buffer.load(row_s,v74)
+  v76:usize = const() {"value":8}
+  v77:usize = call(row_s,v76) {"function":"lease_store_read_u32"}
+  v78:usize = const() {"value":16}
+  v79:usize = int.add.wrap(v77,v78)
+  v80:usize = const() {"value":64}
+  v81:bool = compare.le(v65,v80)
+  v82:usize = const() {"value":64}
+  v83:bool = compare.le(v69,v82)
+  v84:usize = const() {"value":1024}
+  v85:bool = compare.le(v72,v84)
+  v86:u8 = const() {"value":1}
+  v87:bool = compare.le(v75,v86)
+  v88:usize = const() {"value":3}
+  v89:usize = int.add.wrap(row_p,v88)
+  v90:u8 = buffer.load(row_s,v89)
+  v91:u8 = const() {"value":0}
+  v92:bool = compare.eq(v90,v91)
+  v93:usize = const() {"value":6}
+  v94:usize = int.add.wrap(row_p,v93)
+  v95:usize = const() {"value":2}
+  v96:bool = call(row_s,v94,v95) {"function":"lease_store_zero"}
+  v97:usize = call(row_s,row_p) {"function":"lease_store_row_end"}
+  v98:bool = compare.le(v97,v79)
+  v99:bool = bool.and(v81,v83)
+  v100:bool = bool.and(v99,v85)
+  v101:bool = bool.and(v100,v87)
+  v102:bool = bool.and(v101,v92)
+  v103:bool = bool.and(v102,v96)
+  v104:bool = bool.and(v103,v98)
+  branch v104 metadata(row_s,row_i,row_p,row_previous,row_previous_len) bad()
+block metadata(metadata_s:readbuf,metadata_i:usize,metadata_p:usize,metadata_previous:usize,metadata_previous_len:usize)
+  v105:u8 = buffer.load(metadata_s,metadata_p)
+  v106:usize = int.cast(v105) {"mode":"wrap"}
+  v107:usize = const() {"value":1}
+  v108:usize = int.add.wrap(metadata_p,v107)
+  v109:u8 = buffer.load(metadata_s,v108)
+  v110:usize = int.cast(v109) {"mode":"wrap"}
+  v111:usize = const() {"value":40}
+  v112:usize = int.add.wrap(metadata_p,v111)
+  v113:usize = int.add.wrap(v112,v106)
+  v114:usize = int.add.wrap(v113,v110)
+  v115:u32 = call(metadata_s,v112,v106) {"function":"id_range_validate"}
+  v116:u32 = call(metadata_s,v113,v110) {"function":"id_range_validate"}
+  v117:usize = const() {"value":4}
+  v118:usize = int.add.wrap(metadata_p,v117)
+  v119:usize = call(metadata_s,v118) {"function":"lease_store_read_u16"}
+  v120:u32 = call(metadata_s,v114,v119) {"function":"path_range_validate"}
+  v121:u32 = const() {"value":0}
+  v122:bool = compare.eq(v115,v121)
+  v123:u32 = const() {"value":0}
+  v124:bool = compare.eq(v116,v123)
+  v125:u32 = const() {"value":0}
+  v126:bool = compare.eq(v120,v125)
+  v127:bool = bool.and(v122,v124)
+  v128:bool = bool.and(v127,v126)
+  branch v128 order(metadata_s,metadata_i,metadata_p,metadata_previous,metadata_previous_len) bad()
+block order(order_s:readbuf,order_i:usize,order_p:usize,order_previous:usize,order_previous_len:usize)
+  v129:usize = const() {"value":40}
+  v130:usize = int.add.wrap(order_p,v129)
+  v131:u8 = buffer.load(order_s,order_p)
+  v132:usize = int.cast(v131) {"mode":"wrap"}
+  v133:bool = call(order_s,order_previous,order_previous_len,order_s,v130,v132) {"function":"lease_store_less"}
+  v134:usize = const() {"value":0}
+  v135:bool = compare.eq(order_i,v134)
+  v136:bool = bool.or(v135,v133)
+  branch v136 lifecycle(order_s,order_i,order_p,order_previous,order_previous_len) bad()
+block lifecycle(lifecycle_s:readbuf,lifecycle_i:usize,lifecycle_p:usize,lifecycle_previous:usize,lifecycle_previous_len:usize)
+  v137:bool = call(lifecycle_s,lifecycle_p) {"function":"lease_store_lifecycle_valid"}
+  v138:usize = const() {"value":1}
+  v139:usize = int.add.wrap(lifecycle_i,v138)
+  v140:usize = call(lifecycle_s,lifecycle_p) {"function":"lease_store_row_end"}
+  v141:usize = const() {"value":40}
+  v142:usize = int.add.wrap(lifecycle_p,v141)
+  v143:u8 = buffer.load(lifecycle_s,lifecycle_p)
+  v144:usize = int.cast(v143) {"mode":"wrap"}
+  branch v137 loop(lifecycle_s,v139,v140,v142,v144) bad()
+block finish(finish_s:readbuf,finish_i:usize,finish_p:usize,finish_previous:usize,finish_previous_len:usize)
+  v145:usize = const() {"value":8}
+  v146:usize = call(finish_s,v145) {"function":"lease_store_read_u32"}
+  v147:usize = const() {"value":16}
+  v148:usize = int.add.wrap(v146,v147)
+  v149:bool = compare.eq(finish_p,v148)
+  branch v149 ok() bad()
+block ok()
+  v150:u32 = const() {"value":0}
+  ret(v150)
+block bad()
+  v151:u32 = const() {"value":7}
+  ret(v151)
+end
+
+fn lease_store_find_id(entry_q:readbuf,entry_s:readbuf) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:readbuf)
+  v1:usize = const() {"value":16}
+  jump loop(entry_q,entry_s,v1)
+block loop(loop_q:readbuf,loop_s:readbuf,loop_p:usize)
+  v2:usize = const() {"value":8}
+  v3:usize = call(loop_s,v2) {"function":"lease_store_read_u32"}
+  v4:usize = const() {"value":16}
+  v5:usize = int.add.wrap(v3,v4)
+  v6:bool = compare.lt(loop_p,v5)
+  branch v6 row(loop_q,loop_s,loop_p) end(loop_p)
+block row(row_q:readbuf,row_s:readbuf,row_p:usize)
+  v7:usize = const() {"value":32}
+  v8:usize = const() {"value":2}
+  v9:u8 = buffer.load(row_q,v8)
+  v10:usize = int.cast(v9) {"mode":"wrap"}
+  v11:usize = const() {"value":40}
+  v12:usize = int.add.wrap(row_p,v11)
+  v13:u8 = buffer.load(row_s,row_p)
+  v14:usize = int.cast(v13) {"mode":"wrap"}
+  v15:bool = call(row_q,v7,v10,row_s,v12,v14) {"function":"lease_store_equal"}
+  v16:usize = call(row_s,row_p) {"function":"lease_store_row_end"}
+  branch v15 found(row_p) loop(row_q,row_s,v16)
+block found(found_p:usize)
+  ret(found_p)
+block end(end_p:usize)
+  v17:usize = const() {"value":0}
+  ret(v17)
+end
+
+fn lease_store_find_insert(entry_q:readbuf,entry_s:readbuf) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:readbuf)
+  v1:usize = const() {"value":16}
+  jump loop(entry_q,entry_s,v1)
+block loop(loop_q:readbuf,loop_s:readbuf,loop_p:usize)
+  v2:usize = const() {"value":8}
+  v3:usize = call(loop_s,v2) {"function":"lease_store_read_u32"}
+  v4:usize = const() {"value":16}
+  v5:usize = int.add.wrap(v3,v4)
+  v6:bool = compare.lt(loop_p,v5)
+  branch v6 row(loop_q,loop_s,loop_p) end(loop_p)
+block row(row_q:readbuf,row_s:readbuf,row_p:usize)
+  v7:usize = const() {"value":32}
+  v8:usize = const() {"value":2}
+  v9:u8 = buffer.load(row_q,v8)
+  v10:usize = int.cast(v9) {"mode":"wrap"}
+  v11:usize = const() {"value":40}
+  v12:usize = int.add.wrap(row_p,v11)
+  v13:u8 = buffer.load(row_s,row_p)
+  v14:usize = int.cast(v13) {"mode":"wrap"}
+  v15:bool = call(row_q,v7,v10,row_s,v12,v14) {"function":"lease_store_less"}
+  v16:usize = call(row_s,row_p) {"function":"lease_store_row_end"}
+  branch v15 found(row_p) loop(row_q,row_s,v16)
+block found(found_p:usize)
+  ret(found_p)
+block end(end_p:usize)
+  ret(end_p)
+end
+
+fn lease_store_emit_unit(entry_o:mutbuf) -> () effects(read,write,trap) entry(entry)
+block entry(entry_o:mutbuf)
+  v1:u8 = const() {"value":0}
+  _ = buffer.fill(entry_o,v1)
+  ret()
+end
+
+fn lease_store_emit_view(entry_s:readbuf,entry_p:usize,entry_o:mutbuf) -> () effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize,entry_o:mutbuf)
+  v1:usize = call(entry_s,entry_p) {"function":"lease_store_row_end"}
+  v2:usize = int.sub.wrap(v1,entry_p)
+  _ = call(entry_o) {"function":"lease_store_emit_unit"}
+  v4:usize = const() {"value":0}
+  v5:u8 = const() {"value":1}
+  _ = buffer.store(entry_o,v4,v5)
+  v7:usize = const() {"value":8}
+  _ = call(entry_o,v7,v2) {"function":"lease_store_write_u32"}
+  v9:usize = const() {"value":16}
+  _ = call(entry_s,entry_o,entry_p,v9,v2) {"function":"lease_store_copy"}
+  ret()
+end
+
+fn lease_store_emit_count(entry_o:mutbuf,entry_n:usize) -> () effects(read,write,trap) entry(entry)
+block entry(entry_o:mutbuf,entry_n:usize)
+  _ = call(entry_o) {"function":"lease_store_emit_unit"}
+  v2:usize = const() {"value":0}
+  v3:u8 = const() {"value":2}
+  _ = buffer.store(entry_o,v2,v3)
+  v5:usize = const() {"value":8}
+  v6:usize = const() {"value":8}
+  _ = call(entry_o,v5,v6) {"function":"lease_store_write_u32"}
+  v8:usize = const() {"value":16}
+  v9:u64 = int.cast(entry_n) {"mode":"wrap"}
+  _ = call(entry_o,v8,v9) {"function":"lease_store_write_u64"}
+  ret()
+end
+
+fn lease_store_issue_commit(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf,entry_r:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf,entry_r:readbuf)
+  v1:usize = const() {"value":2}
+  v2:u8 = buffer.load(entry_q,v1)
+  v3:usize = int.cast(v2) {"mode":"wrap"}
+  v4:usize = const() {"value":3}
+  v5:u8 = buffer.load(entry_q,v4)
+  v6:usize = int.cast(v5) {"mode":"wrap"}
+  v7:usize = const() {"value":6}
+  v8:usize = call(entry_q,v7) {"function":"lease_store_read_u16"}
+  v9:usize = int.add.wrap(v3,v6)
+  v10:usize = int.add.wrap(v9,v8)
+  v11:usize = const() {"value":40}
+  v12:usize = int.add.wrap(v10,v11)
+  v13:usize = const() {"value":8}
+  v14:usize = call(entry_s,v13) {"function":"lease_store_read_u32"}
+  v15:usize = const() {"value":12}
+  v16:usize = call(entry_s,v15) {"function":"lease_store_read_u32"}
+  v17:usize = int.add.wrap(v14,v12)
+  v18:usize = const() {"value":4}
+  v19:usize = call(entry_s,v18) {"function":"lease_store_read_u32"}
+  v20:bool = compare.le(v17,v19)
+  v21:usize = const() {"value":512}
+  v22:bool = compare.lt(v16,v21)
+  v23:bool = bool.and(v20,v22)
+  branch v23 commit(entry_q,entry_s,entry_o,entry_r) full()
+block commit(commit_q:readbuf,commit_s:mutbuf,commit_o:mutbuf,commit_r:readbuf)
+  v24:usize = const() {"value":2}
+  v25:u8 = buffer.load(commit_q,v24)
+  v26:usize = int.cast(v25) {"mode":"wrap"}
+  v27:usize = const() {"value":3}
+  v28:u8 = buffer.load(commit_q,v27)
+  v29:usize = int.cast(v28) {"mode":"wrap"}
+  v30:usize = const() {"value":6}
+  v31:usize = call(commit_q,v30) {"function":"lease_store_read_u16"}
+  v32:usize = int.add.wrap(v26,v29)
+  v33:usize = int.add.wrap(v32,v31)
+  v34:usize = const() {"value":40}
+  v35:usize = int.add.wrap(v33,v34)
+  v36:usize = const() {"value":8}
+  v37:usize = call(commit_s,v36) {"function":"lease_store_read_u32"}
+  v38:usize = call(commit_q,commit_s) {"function":"lease_store_find_insert"}
+  v39:usize = int.add.wrap(v38,v35)
+  v40:usize = const() {"value":16}
+  v41:usize = int.add.wrap(v37,v40)
+  v42:usize = int.sub.wrap(v41,v38)
+  _ = buffer.move_within(commit_s,v39,v38,v42)
+  v44:u8 = int.cast(v26) {"mode":"wrap"}
+  _ = buffer.store(commit_s,v38,v44)
+  v46:usize = const() {"value":1}
+  v47:usize = int.add.wrap(v38,v46)
+  v48:u8 = int.cast(v29) {"mode":"wrap"}
+  _ = buffer.store(commit_s,v47,v48)
+  v50:usize = const() {"value":2}
+  v51:usize = int.add.wrap(v38,v50)
+  v52:usize = const() {"value":4}
+  v53:u8 = buffer.load(commit_q,v52)
+  _ = buffer.store(commit_s,v51,v53)
+  v55:usize = const() {"value":3}
+  v56:usize = int.add.wrap(v38,v55)
+  v57:u8 = const() {"value":0}
+  _ = buffer.store(commit_s,v56,v57)
+  v59:usize = const() {"value":4}
+  v60:usize = int.add.wrap(v38,v59)
+  _ = call(commit_s,v60,v31) {"function":"lease_store_write_u16"}
+  v62:usize = const() {"value":6}
+  v63:usize = int.add.wrap(v38,v62)
+  v64:usize = const() {"value":0}
+  _ = call(commit_s,v63,v64) {"function":"lease_store_write_u16"}
+  v66:usize = const() {"value":8}
+  v67:usize = const() {"value":8}
+  v68:usize = int.add.wrap(v38,v67)
+  v69:usize = const() {"value":32}
+  _ = call(commit_r,commit_s,v66,v68,v69) {"function":"lease_store_copy"}
+  v71:usize = const() {"value":40}
+  v72:usize = int.add.wrap(v38,v71)
+  v73:usize = int.add.wrap(v72,v26)
+  v74:usize = int.add.wrap(v73,v29)
+  v75:usize = const() {"value":32}
+  _ = call(commit_q,commit_s,v75,v72,v26) {"function":"lease_store_copy"}
+  v77:usize = const() {"value":96}
+  _ = call(commit_q,commit_s,v77,v73,v29) {"function":"lease_store_copy"}
+  v79:usize = const() {"value":160}
+  _ = call(commit_q,commit_s,v79,v74,v31) {"function":"lease_store_copy"}
+  v81:usize = const() {"value":8}
+  v82:usize = int.add.wrap(v37,v35)
+  _ = call(commit_s,v81,v82) {"function":"lease_store_write_u32"}
+  v84:usize = const() {"value":12}
+  v85:usize = const() {"value":12}
+  v86:usize = call(commit_s,v85) {"function":"lease_store_read_u32"}
+  v87:usize = const() {"value":1}
+  v88:usize = int.add.wrap(v86,v87)
+  _ = call(commit_s,v84,v88) {"function":"lease_store_write_u32"}
+  _ = call(commit_s,v38,commit_o) {"function":"lease_store_emit_view"}
+  v91:u32 = const() {"value":0}
+  ret(v91)
+block full()
+  v92:u32 = const() {"value":8}
+  ret(v92)
+end
+
+fn lease_store_commit_result(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf,entry_r:readbuf,entry_p:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf,entry_r:readbuf,entry_p:usize)
+  v1:usize = const() {"value":0}
+  v2:u8 = buffer.load(entry_q,v1)
+  v3:u8 = const() {"value":1}
+  v4:bool = compare.eq(v2,v3)
+  branch v4 issue_status(entry_q,entry_s,entry_o,entry_r,entry_p) existing(entry_q,entry_s,entry_o,entry_r,entry_p)
+block issue_status(issue_status_q:readbuf,issue_status_s:mutbuf,issue_status_o:mutbuf,issue_status_r:readbuf,issue_status_p:usize)
+  v5:usize = const() {"value":0}
+  v6:usize = call(issue_status_r,v5) {"function":"lease_store_read_u32"}
+  v7:usize = const() {"value":0}
+  v8:bool = compare.eq(v6,v7)
+  branch v8 issue(issue_status_q,issue_status_s,issue_status_o,issue_status_r,issue_status_p) error(v6)
+block issue(issue_q:readbuf,issue_s:mutbuf,issue_o:mutbuf,issue_r:readbuf,issue_p:usize)
+  v9:u32 = call(issue_q,issue_s,issue_o,issue_r) {"function":"lease_store_issue_commit"}
+  ret(v9)
+block existing(existing_q:readbuf,existing_s:mutbuf,existing_o:mutbuf,existing_r:readbuf,existing_p:usize)
+  v10:usize = const() {"value":0}
+  v11:bool = compare.ne(existing_p,v10)
+  branch v11 commit(existing_q,existing_s,existing_o,existing_r,existing_p) missing(existing_q,existing_s,existing_o,existing_r,existing_p)
+block missing(missing_q:readbuf,missing_s:mutbuf,missing_o:mutbuf,missing_r:readbuf,missing_p:usize)
+  v12:usize = const() {"value":0}
+  v13:usize = call(missing_r,v12) {"function":"lease_store_read_u32"}
+  v14:u32 = int.cast(v13) {"mode":"wrap"}
+  ret(v14)
+block commit(commit_q:readbuf,commit_s:mutbuf,commit_o:mutbuf,commit_r:readbuf,commit_p:usize)
+  v15:usize = const() {"value":8}
+  v16:usize = const() {"value":8}
+  v17:usize = int.add.wrap(commit_p,v16)
+  v18:usize = const() {"value":32}
+  _ = call(commit_r,commit_s,v15,v17,v18) {"function":"lease_store_copy"}
+  v20:usize = const() {"value":0}
+  v21:usize = call(commit_r,v20) {"function":"lease_store_read_u32"}
+  v22:usize = const() {"value":0}
+  v23:bool = compare.eq(v21,v22)
+  branch v23 success(commit_q,commit_s,commit_o,commit_r,commit_p) error(v21)
+block success(success_q:readbuf,success_s:mutbuf,success_o:mutbuf,success_r:readbuf,success_p:usize)
+  v24:usize = const() {"value":0}
+  v25:u8 = buffer.load(success_q,v24)
+  v26:u8 = const() {"value":5}
+  v27:bool = compare.eq(v25,v26)
+  branch v27 unit(success_q,success_s,success_o,success_r,success_p) view(success_q,success_s,success_o,success_r,success_p)
+block unit(unit_q:readbuf,unit_s:mutbuf,unit_o:mutbuf,unit_r:readbuf,unit_p:usize)
+  _ = call(unit_o) {"function":"lease_store_emit_unit"}
+  v29:u32 = const() {"value":0}
+  ret(v29)
+block view(view_q:readbuf,view_s:mutbuf,view_o:mutbuf,view_r:readbuf,view_p:usize)
+  _ = call(view_s,view_p,view_o) {"function":"lease_store_emit_view"}
+  v31:u32 = const() {"value":0}
+  ret(v31)
+block error(error_code:usize)
+  v32:u32 = int.cast(error_code) {"mode":"wrap"}
+  ret(v32)
+end
+
+fn lease_store_single(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf)
+  v1:usize = call(entry_q,entry_s) {"function":"lease_store_find_id"}
+  v2:buffer = call(entry_q,entry_s,v1) {"function":"lease_store_execute_record"}
+  v3:readbuf = borrow.read(v2)
+  v4:u32 = call(entry_q,entry_s,entry_o,v3,v1) {"function":"lease_store_commit_result"}
+  _ = loan.end(v3)
+  _ = owner.drop(v2)
+  ret(v4)
+end
+
+fn lease_store_commit_revocation(entry_s:mutbuf,entry_p:usize,entry_r:readbuf) -> (usize) effects(read,write,trap) entry(entry)
+block entry(entry_s:mutbuf,entry_p:usize,entry_r:readbuf)
+  v1:usize = const() {"value":0}
+  v2:usize = call(entry_r,v1) {"function":"lease_store_read_u32"}
+  v3:usize = const() {"value":0}
+  v4:bool = compare.eq(v2,v3)
+  branch v4 commit(entry_s,entry_p,entry_r) skipped()
+block commit(commit_s:mutbuf,commit_p:usize,commit_r:readbuf)
+  v5:usize = const() {"value":8}
+  v6:usize = const() {"value":8}
+  v7:usize = int.add.wrap(commit_p,v6)
+  v8:usize = const() {"value":32}
+  _ = call(commit_r,commit_s,v5,v7,v8) {"function":"lease_store_copy"}
+  v10:usize = const() {"value":1}
+  ret(v10)
+block skipped()
+  v11:usize = const() {"value":0}
+  ret(v11)
+end
+
+fn lease_store_revoke_prefix_apply(entry_q:readbuf,entry_s:mutbuf,entry_p:usize) -> (usize) effects(alloc,read,write,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:mutbuf,entry_p:usize)
+  v1:buffer = call(entry_q,entry_s,entry_p) {"function":"lease_store_execute_record"}
+  v2:readbuf = borrow.read(v1)
+  v3:usize = call(entry_s,entry_p,v2) {"function":"lease_store_commit_revocation"}
+  _ = loan.end(v2)
+  _ = owner.drop(v1)
+  ret(v3)
+end
+
+fn lease_store_revoke_prefix(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf)
+  v1:usize = const() {"value":16}
+  v2:usize = const() {"value":0}
+  jump loop(entry_q,entry_s,entry_o,v1,v2)
+block loop(loop_q:readbuf,loop_s:mutbuf,loop_o:mutbuf,loop_p:usize,loop_count:usize)
+  v3:usize = const() {"value":8}
+  v4:usize = call(loop_s,v3) {"function":"lease_store_read_u32"}
+  v5:usize = const() {"value":16}
+  v6:usize = int.add.wrap(v4,v5)
+  v7:bool = compare.lt(loop_p,v6)
+  branch v7 row(loop_q,loop_s,loop_o,loop_p,loop_count) done(loop_q,loop_s,loop_o,loop_p,loop_count)
+block row(row_q:readbuf,row_s:mutbuf,row_o:mutbuf,row_p:usize,row_count:usize)
+  v8:usize = const() {"value":40}
+  v9:usize = int.add.wrap(row_p,v8)
+  v10:u8 = buffer.load(row_s,row_p)
+  v11:usize = int.cast(v10) {"mode":"wrap"}
+  v12:usize = int.add.wrap(v9,v11)
+  v13:usize = const() {"value":1}
+  v14:usize = int.add.wrap(row_p,v13)
+  v15:u8 = buffer.load(row_s,v14)
+  v16:usize = int.cast(v15) {"mode":"wrap"}
+  v17:usize = int.add.wrap(v12,v16)
+  v18:usize = const() {"value":4}
+  v19:usize = int.add.wrap(row_p,v18)
+  v20:usize = call(row_s,v19) {"function":"lease_store_read_u16"}
+  v21:usize = const() {"value":160}
+  v22:usize = const() {"value":6}
+  v23:usize = call(row_q,v22) {"function":"lease_store_read_u16"}
+  v24:u32 = call(row_s,v17,v20,row_q,v21,v23) {"function":"path_range_matches_prefix"}
+  v25:u32 = const() {"value":1}
+  v26:bool = compare.eq(v24,v25)
+  branch v26 apply(row_q,row_s,row_o,row_p,row_count) next(row_q,row_s,row_o,row_p,row_count)
+block apply(apply_q:readbuf,apply_s:mutbuf,apply_o:mutbuf,apply_p:usize,apply_count:usize)
+  v27:usize = call(apply_q,apply_s,apply_p) {"function":"lease_store_revoke_prefix_apply"}
+  v28:usize = call(apply_s,apply_p) {"function":"lease_store_row_end"}
+  v29:usize = int.add.wrap(apply_count,v27)
+  jump loop(apply_q,apply_s,apply_o,v28,v29)
+block next(next_q:readbuf,next_s:mutbuf,next_o:mutbuf,next_p:usize,next_count:usize)
+  v30:usize = call(next_s,next_p) {"function":"lease_store_row_end"}
+  jump loop(next_q,next_s,next_o,v30,next_count)
+block done(done_q:readbuf,done_s:mutbuf,done_o:mutbuf,done_p:usize,done_count:usize)
+  _ = call(done_o,done_count) {"function":"lease_store_emit_count"}
+  v32:u32 = const() {"value":0}
+  ret(v32)
+end
+
+fn lease_store_transition(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf)
+  v1:usize = buffer.len(entry_o)
+  v2:usize = const() {"value":1216}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 request(entry_q,entry_s,entry_o) bad()
+block request(request_q:readbuf,request_s:mutbuf,request_o:mutbuf)
+  v4:u32 = call(request_q) {"function":"lease_store_request_valid"}
+  v5:u32 = const() {"value":0}
+  v6:bool = compare.eq(v4,v5)
+  branch v6 store(request_q,request_s,request_o) result(v4)
+block store(store_q:readbuf,store_s:mutbuf,store_o:mutbuf)
+  v7:u32 = call(store_s) {"function":"lease_store_validate"}
+  v8:u32 = const() {"value":0}
+  v9:bool = compare.eq(v7,v8)
+  branch v9 dispatch(store_q,store_s,store_o) result(v7)
+block dispatch(dispatch_q:readbuf,dispatch_s:mutbuf,dispatch_o:mutbuf)
+  v10:usize = const() {"value":0}
+  v11:u8 = buffer.load(dispatch_q,v10)
+  v12:u8 = const() {"value":6}
+  v13:bool = compare.eq(v11,v12)
+  branch v13 prefix(dispatch_q,dispatch_s,dispatch_o) single(dispatch_q,dispatch_s,dispatch_o)
+block prefix(prefix_q:readbuf,prefix_s:mutbuf,prefix_o:mutbuf)
+  v14:u32 = call(prefix_q,prefix_s,prefix_o) {"function":"lease_store_revoke_prefix"}
+  ret(v14)
+block single(single_q:readbuf,single_s:mutbuf,single_o:mutbuf)
+  v15:u32 = call(single_q,single_s,single_o) {"function":"lease_store_single"}
+  ret(v15)
+block result(result_code:u32)
+  ret(result_code)
+block bad()
+  v16:u32 = const() {"value":7}
+  ret(v16)
+end

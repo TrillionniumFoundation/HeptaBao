@@ -1,0 +1,27 @@
+{
+  "schema": "heptabao.hia.fresh-cold-observation.v1",
+  "host": "ai395",
+  "status": "COLD_SELFHOST_REPLAY_PASS",
+  "qualification_mode": "fresh-source-cold",
+  "elapsed_seconds": 71.60932157747447,
+  "hepta_commit": "dafd797f12c3175241d5977166a243db51b2cea7",
+  "bootstrap_source_commit": "749469ee96c348eec780923d2a0cf5dae8de1eb9",
+  "nested_checks_passed": 5049,
+  "nested_checks_total": 5049,
+  "nested_report_sha256": "f1436e8e98b81aa837f0b4d79b51f2374f29aa17a0581e82cb77ff508308bf0e",
+  "compiler_sha256": "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+  "cold_report_sha256": "0f8241eed6b89885cdee9f38550f6a34ecacd485ab64d031326171b8045faf99",
+  "archive": {
+    "path": "/home/qq/heptabao-hia-cold-749469ee-20261214/fresh-evidence.tar.gz",
+    "bytes": 2858842,
+    "sha256": "5e153a4106801183b60b535b972bbe68360c3866195f93ae5b8e5f22722054b0"
+  },
+  "execution_job": "1a2731790cc-10ced-16a3e",
+  "archive_job": "1a2731ca6cf-10ced-16acf",
+  "upstream_budget_seconds": 180,
+  "preexisting_image_used": false,
+  "fallback_used": false,
+  "local_qualification_bootstrap_mode": "explicit reuse of a separately retained earlier complete same-pin qualification",
+  "remote_ci_pass_observed": false,
+  "scope": "Actual fresh compiler replay on the configured Linux x86-64 host; not complete HeptaBao service qualification"
+}

@@ -55,8 +55,13 @@ filter or a future network transport.
 budget, full qualification families and cleanup checks. A local fresh replay
 timed out after 16 of 38 phases and published no compiler. An existing complete
 same-pin qualification was separately admitted, including its retained nested
-report, for actual CLI builds. Explicit reuse is labelled as reuse. Fresh
-reproducibility requires its own successful current execution.
+report, for actual CLI builds. Explicit reuse is labelled as reuse. Subsequently, a separate fresh replay on
+the configured Linux x86-64 ai395 host completed in 71.609 seconds, passed all
+5,049 nested checks and published the matching compiler. The immutable pin,
+original 180-second budget and all qualification families were retained. The
+[execution observation](evidence/cold-dafd797-ai395/observation.json) records the
+exact report, compiler and retained archive hashes. This host observation does
+not establish a GitHub runner conclusion or the complete product migration.
 
 GitHub Actions has a separate required observation: inspect the actual workflow
 run conclusion for the candidate. A workflow definition or queued run is not a

@@ -43,10 +43,7 @@
       "status": "native_kernel",
       "legacy_crate": "heptabao-lease",
       "remaining": [
-        "ID lookup and store ownership",
-        "owner and scope metadata",
-        "prefix revocation",
-        "service integration"
+        "current server lease integration; bounded metadata and prefix revocation store implemented separately"
       ]
     },
     "policy": {
@@ -74,9 +71,7 @@
       "status": "native_kernel",
       "legacy_crate": "heptabao-token",
       "remaining": [
-        "TokenId store and entity/policy metadata",
-        "revoke_entity collection scan",
-        "Debug redaction and service integration"
+        "TokenId debug redaction and current server integration; bounded metadata store implemented separately"
       ]
     },
     "mount": {
@@ -217,6 +212,58 @@
       "remaining": [
         "capacity above 128 events",
         "persistent audit and current server metrics integration"
+      ]
+    },
+    "token_store": {
+      "sources": [
+        "hia/src/domain.hepta",
+        "hia/src/token.hepta",
+        "hia/src/token_store.hepta"
+      ],
+      "exports": [
+        "token_store_transition"
+      ],
+      "status": "bounded_native_store",
+      "legacy_crate": "heptabao-token",
+      "remaining": [
+        "capacity above 128 tokens, 64 policies per token or 1 MiB including metadata",
+        "TokenId debug redaction, persistent custody and current server token integration"
+      ]
+    },
+    "server_acl": {
+      "sources": [
+        "hia/src/server_acl.hepta"
+      ],
+      "exports": [
+        "server_acl_validate_path",
+        "server_acl_path_matches",
+        "server_acl_priority",
+        "server_acl_validate_table",
+        "server_acl_evaluate",
+        "server_acl_inspect_rules"
+      ],
+      "status": "native_kernel",
+      "legacy_crate": "heptabao-server",
+      "remaining": [
+        "JSON/HCL policy parser, identity templates and timed rule selection",
+        "parameter, wrapping, namespace, token and principal constraints",
+        "capacity above 4096 rendered rules or 1 MiB and current server route integration"
+      ]
+    },
+    "lease_store": {
+      "sources": [
+        "hia/src/domain.hepta",
+        "hia/src/lease.hepta",
+        "hia/src/lease_store.hepta"
+      ],
+      "exports": [
+        "lease_store_transition"
+      ],
+      "status": "bounded_native_store",
+      "legacy_crate": "heptabao-lease",
+      "remaining": [
+        "capacity above 512 records or 1 MiB including metadata",
+        "persistent custody and current server lease integration"
       ]
     }
   },

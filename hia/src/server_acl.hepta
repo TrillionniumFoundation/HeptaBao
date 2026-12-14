@@ -1,0 +1,1088 @@
+hia-asm.v1 hepta.hia.program.v8 heptabao_server_acl
+
+fn server_acl_load(data:readbuf,offset:usize,width:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(data:readbuf,offset:usize,width:usize)
+  v0:usize = const() {"value":0}
+  v1:u64 = const() {"value":0}
+  jump scan(data,offset,width,v0,v1)
+block scan(scan_data:readbuf,scan_offset:usize,scan_width:usize,scan_i:usize,scan_acc:u64)
+  v2:bool = compare.lt(scan_i,scan_width)
+  branch v2 byte(scan_data,scan_offset,scan_width,scan_i,scan_acc) done(scan_acc)
+block byte(byte_data:readbuf,byte_offset:usize,byte_width:usize,byte_i:usize,byte_acc:u64)
+  v3:usize = int.add.wrap(byte_offset,byte_i)
+  v4:u8 = buffer.load(byte_data,v3)
+  v5:u64 = int.cast(byte_i) {"mode":"wrap"}
+  v6:u64 = const() {"value":8}
+  v7:u64 = int.mul.wrap(v5,v6)
+  v8:u64 = int.cast(v4) {"mode":"wrap"}
+  v9:u64 = int.shl.checked(v8,v7)
+  v10:usize = const() {"value":1}
+  v11:usize = int.add.wrap(byte_i,v10)
+  v12:u64 = bit.or(byte_acc,v9)
+  jump scan(byte_data,byte_offset,byte_width,v11,v12)
+block done(done_acc:u64)
+  ret(done_acc)
+end
+
+fn server_acl_store(output:mutbuf,offset:usize,width:usize,value:u64) -> () effects(read,write,trap) entry(entry)
+block entry(output:mutbuf,offset:usize,width:usize,value:u64)
+  v0:usize = const() {"value":0}
+  jump scan(output,offset,width,value,v0)
+block scan(scan_output:mutbuf,scan_offset:usize,scan_width:usize,scan_value:u64,scan_i:usize)
+  v1:bool = compare.lt(scan_i,scan_width)
+  branch v1 byte(scan_output,scan_offset,scan_width,scan_value,scan_i) done()
+block byte(byte_output:mutbuf,byte_offset:usize,byte_width:usize,byte_value:u64,byte_i:usize)
+  v2:u64 = int.cast(byte_i) {"mode":"wrap"}
+  v3:u64 = const() {"value":8}
+  v4:u64 = int.mul.wrap(v2,v3)
+  v5:u64 = int.shr.checked(byte_value,v4)
+  v6:u8 = int.cast(v5) {"mode":"wrap"}
+  v7:usize = int.add.wrap(byte_offset,byte_i)
+  _ = buffer.store(byte_output,v7,v6)
+  v9:usize = const() {"value":1}
+  v10:usize = int.add.wrap(byte_i,v9)
+  jump scan(byte_output,byte_offset,byte_width,byte_value,v10)
+block done()
+  ret()
+end
+
+fn server_acl_utf8(data:readbuf,offset:usize,length:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(data:readbuf,offset:usize,length:usize)
+  v0:usize = int.add.wrap(offset,length)
+  jump scan(data,offset,v0)
+block scan(scan_data:readbuf,scan_i:usize,scan_end:usize)
+  v1:bool = compare.lt(scan_i,scan_end)
+  branch v1 byte(scan_data,scan_i,scan_end) yes()
+block byte(byte_data:readbuf,byte_i:usize,byte_end:usize)
+  v2:u8 = buffer.load(byte_data,byte_i)
+  v3:u8 = const() {"value":128}
+  v4:bool = compare.lt(v2,v3)
+  v5:usize = const() {"value":1}
+  v6:usize = int.add.wrap(byte_i,v5)
+  branch v4 scan(byte_data,v6,byte_end) classify(byte_data,byte_i,byte_end,v2)
+block classify(classify_data:readbuf,classify_i:usize,classify_end:usize,classify_value:u8)
+  v7:u8 = const() {"value":194}
+  v8:bool = compare.ge(classify_value,v7)
+  v9:u8 = const() {"value":223}
+  v10:bool = compare.le(classify_value,v9)
+  v11:bool = bool.and(v8,v10)
+  v12:usize = const() {"value":1}
+  v13:usize = int.add.wrap(classify_i,v12)
+  v14:usize = const() {"value":1}
+  v15:u8 = const() {"value":128}
+  v16:u8 = const() {"value":191}
+  branch v11 extent(classify_data,v13,classify_end,v14,v15,v16) three_low(classify_data,classify_i,classify_end,classify_value)
+block three_low(three_low_data:readbuf,three_low_i:usize,three_low_end:usize,three_low_value:u8)
+  v17:u8 = const() {"value":224}
+  v18:bool = compare.ge(three_low_value,v17)
+  v19:u8 = const() {"value":224}
+  v20:bool = compare.le(three_low_value,v19)
+  v21:bool = bool.and(v18,v20)
+  v22:usize = const() {"value":1}
+  v23:usize = int.add.wrap(three_low_i,v22)
+  v24:usize = const() {"value":2}
+  v25:u8 = const() {"value":160}
+  v26:u8 = const() {"value":191}
+  branch v21 extent(three_low_data,v23,three_low_end,v24,v25,v26) three(three_low_data,three_low_i,three_low_end,three_low_value)
+block three(three_data:readbuf,three_i:usize,three_end:usize,three_value:u8)
+  v27:u8 = const() {"value":225}
+  v28:bool = compare.ge(three_value,v27)
+  v29:u8 = const() {"value":236}
+  v30:bool = compare.le(three_value,v29)
+  v31:bool = bool.and(v28,v30)
+  v32:usize = const() {"value":1}
+  v33:usize = int.add.wrap(three_i,v32)
+  v34:usize = const() {"value":2}
+  v35:u8 = const() {"value":128}
+  v36:u8 = const() {"value":191}
+  branch v31 extent(three_data,v33,three_end,v34,v35,v36) surrogate(three_data,three_i,three_end,three_value)
+block surrogate(surrogate_data:readbuf,surrogate_i:usize,surrogate_end:usize,surrogate_value:u8)
+  v37:u8 = const() {"value":237}
+  v38:bool = compare.ge(surrogate_value,v37)
+  v39:u8 = const() {"value":237}
+  v40:bool = compare.le(surrogate_value,v39)
+  v41:bool = bool.and(v38,v40)
+  v42:usize = const() {"value":1}
+  v43:usize = int.add.wrap(surrogate_i,v42)
+  v44:usize = const() {"value":2}
+  v45:u8 = const() {"value":128}
+  v46:u8 = const() {"value":159}
+  branch v41 extent(surrogate_data,v43,surrogate_end,v44,v45,v46) three_high(surrogate_data,surrogate_i,surrogate_end,surrogate_value)
+block three_high(three_high_data:readbuf,three_high_i:usize,three_high_end:usize,three_high_value:u8)
+  v47:u8 = const() {"value":238}
+  v48:bool = compare.ge(three_high_value,v47)
+  v49:u8 = const() {"value":239}
+  v50:bool = compare.le(three_high_value,v49)
+  v51:bool = bool.and(v48,v50)
+  v52:usize = const() {"value":1}
+  v53:usize = int.add.wrap(three_high_i,v52)
+  v54:usize = const() {"value":2}
+  v55:u8 = const() {"value":128}
+  v56:u8 = const() {"value":191}
+  branch v51 extent(three_high_data,v53,three_high_end,v54,v55,v56) four_low(three_high_data,three_high_i,three_high_end,three_high_value)
+block four_low(four_low_data:readbuf,four_low_i:usize,four_low_end:usize,four_low_value:u8)
+  v57:u8 = const() {"value":240}
+  v58:bool = compare.ge(four_low_value,v57)
+  v59:u8 = const() {"value":240}
+  v60:bool = compare.le(four_low_value,v59)
+  v61:bool = bool.and(v58,v60)
+  v62:usize = const() {"value":1}
+  v63:usize = int.add.wrap(four_low_i,v62)
+  v64:usize = const() {"value":3}
+  v65:u8 = const() {"value":144}
+  v66:u8 = const() {"value":191}
+  branch v61 extent(four_low_data,v63,four_low_end,v64,v65,v66) four(four_low_data,four_low_i,four_low_end,four_low_value)
+block four(four_data:readbuf,four_i:usize,four_end:usize,four_value:u8)
+  v67:u8 = const() {"value":241}
+  v68:bool = compare.ge(four_value,v67)
+  v69:u8 = const() {"value":243}
+  v70:bool = compare.le(four_value,v69)
+  v71:bool = bool.and(v68,v70)
+  v72:usize = const() {"value":1}
+  v73:usize = int.add.wrap(four_i,v72)
+  v74:usize = const() {"value":3}
+  v75:u8 = const() {"value":128}
+  v76:u8 = const() {"value":191}
+  branch v71 extent(four_data,v73,four_end,v74,v75,v76) four_high(four_data,four_i,four_end,four_value)
+block four_high(four_high_data:readbuf,four_high_i:usize,four_high_end:usize,four_high_value:u8)
+  v77:u8 = const() {"value":244}
+  v78:bool = compare.ge(four_high_value,v77)
+  v79:u8 = const() {"value":244}
+  v80:bool = compare.le(four_high_value,v79)
+  v81:bool = bool.and(v78,v80)
+  v82:usize = const() {"value":1}
+  v83:usize = int.add.wrap(four_high_i,v82)
+  v84:usize = const() {"value":3}
+  v85:u8 = const() {"value":128}
+  v86:u8 = const() {"value":143}
+  branch v81 extent(four_high_data,v83,four_high_end,v84,v85,v86) no()
+block extent(extent_data:readbuf,extent_i:usize,extent_end:usize,extent_need:usize,extent_minimum:u8,extent_maximum:u8)
+  v87:usize = int.sub.wrap(extent_end,extent_i)
+  v88:bool = compare.le(extent_need,v87)
+  branch v88 continuation(extent_data,extent_i,extent_end,extent_need,extent_minimum,extent_maximum) no()
+block continuation(continuation_data:readbuf,continuation_i:usize,continuation_end:usize,continuation_need:usize,continuation_minimum:u8,continuation_maximum:u8)
+  v89:u8 = buffer.load(continuation_data,continuation_i)
+  v90:bool = compare.ge(v89,continuation_minimum)
+  v91:bool = compare.le(v89,continuation_maximum)
+  v92:bool = bool.and(v90,v91)
+  v93:usize = const() {"value":1}
+  v94:usize = int.add.wrap(continuation_i,v93)
+  v95:usize = const() {"value":1}
+  v96:usize = int.sub.wrap(continuation_need,v95)
+  branch v92 next(continuation_data,v94,continuation_end,v96) no()
+block next(next_data:readbuf,next_i:usize,next_end:usize,next_need:usize)
+  v97:usize = const() {"value":0}
+  v98:bool = compare.eq(next_need,v97)
+  v99:u8 = const() {"value":128}
+  v100:u8 = const() {"value":191}
+  branch v98 scan(next_data,next_i,next_end) continuation(next_data,next_i,next_end,next_need,v99,v100)
+block yes()
+  v101:bool = const() {"value":true}
+  ret(v101)
+block no()
+  v102:bool = const() {"value":false}
+  ret(v102)
+end
+
+fn server_acl_validate_range(data:readbuf,offset:usize,length:usize,pattern:bool) -> (u32) effects(read,trap) entry(entry)
+block entry(data:readbuf,offset:usize,length:usize,pattern:bool)
+  v0:usize = const() {"value":1}
+  v1:bool = compare.ge(length,v0)
+  v2:usize = const() {"value":2048}
+  v3:bool = compare.le(length,v2)
+  v4:bool = bool.and(v1,v3)
+  branch v4 utf8(data,offset,length,pattern) base()
+block utf8(utf8_data:readbuf,utf8_offset:usize,utf8_length:usize,utf8_pattern:bool)
+  v5:bool = call(utf8_data,utf8_offset,utf8_length) {"function":"server_acl_utf8"}
+  branch v5 first(utf8_data,utf8_offset,utf8_length,utf8_pattern) encoding()
+block first(first_data:readbuf,first_offset:usize,first_length:usize,first_pattern:bool)
+  v6:u8 = buffer.load(first_data,first_offset)
+  v7:u8 = const() {"value":47}
+  v8:bool = compare.ne(v6,v7)
+  v9:usize = const() {"value":0}
+  v10:usize = const() {"value":0}
+  v11:usize = const() {"value":0}
+  v12:usize = const() {"value":0}
+  v13:u8 = const() {"value":0}
+  v14:bool = const() {"value":false}
+  branch v8 scan(first_data,first_offset,first_length,first_pattern,v9,v10,v11,v12,v13,v14) base()
+block scan(scan_data:readbuf,scan_offset:usize,scan_length:usize,scan_pattern:bool,scan_i:usize,scan_segment:usize,scan_dots:usize,scan_pluses:usize,scan_previous:u8,scan_wildbad:bool)
+  v15:bool = compare.lt(scan_i,scan_length)
+  v16:bool = const() {"value":true}
+  branch v15 byte(scan_data,scan_offset,scan_length,scan_pattern,scan_i,scan_segment,scan_dots,scan_pluses,scan_previous,scan_wildbad) segment_end(scan_data,scan_offset,scan_length,scan_pattern,scan_i,scan_segment,scan_dots,scan_pluses,scan_previous,scan_wildbad,v16)
+block byte(byte_data:readbuf,byte_offset:usize,byte_length:usize,byte_pattern:bool,byte_i:usize,byte_segment:usize,byte_dots:usize,byte_pluses:usize,byte_previous:u8,byte_wildbad:bool)
+  v17:usize = int.add.wrap(byte_offset,byte_i)
+  v18:u8 = buffer.load(byte_data,v17)
+  v19:u8 = const() {"value":33}
+  v20:bool = compare.lt(v18,v19)
+  v21:u8 = const() {"value":127}
+  v22:bool = compare.eq(v18,v21)
+  v23:u8 = const() {"value":92}
+  v24:bool = compare.eq(v18,v23)
+  v25:u8 = const() {"value":37}
+  v26:bool = compare.eq(v18,v25)
+  v27:bool = bool.or(v20,v22)
+  v28:bool = bool.or(v27,v24)
+  v29:bool = bool.or(v28,v26)
+  branch v29 base() kind(byte_data,byte_offset,byte_length,byte_pattern,byte_i,byte_segment,byte_dots,byte_pluses,v18,byte_wildbad)
+block kind(kind_data:readbuf,kind_offset:usize,kind_length:usize,kind_pattern:bool,kind_i:usize,kind_segment:usize,kind_dots:usize,kind_pluses:usize,kind_previous:u8,kind_wildbad:bool)
+  v30:u8 = const() {"value":47}
+  v31:bool = compare.eq(kind_previous,v30)
+  v32:bool = const() {"value":false}
+  branch v31 segment_end(kind_data,kind_offset,kind_length,kind_pattern,kind_i,kind_segment,kind_dots,kind_pluses,kind_previous,kind_wildbad,v32) ordinary(kind_data,kind_offset,kind_length,kind_pattern,kind_i,kind_segment,kind_dots,kind_pluses,kind_previous,kind_wildbad)
+block ordinary(ordinary_data:readbuf,ordinary_offset:usize,ordinary_length:usize,ordinary_pattern:bool,ordinary_i:usize,ordinary_segment:usize,ordinary_dots:usize,ordinary_pluses:usize,ordinary_previous:u8,ordinary_wildbad:bool)
+  v33:u8 = const() {"value":123}
+  v34:bool = compare.eq(ordinary_previous,v33)
+  v35:usize = const() {"value":0}
+  v36:bool = compare.gt(ordinary_i,v35)
+  v37:bool = bool.and(v34,v36)
+  branch v37 brace(ordinary_data,ordinary_offset,ordinary_length,ordinary_pattern,ordinary_i,ordinary_segment,ordinary_dots,ordinary_pluses,ordinary_previous,ordinary_wildbad) advance(ordinary_data,ordinary_offset,ordinary_length,ordinary_pattern,ordinary_i,ordinary_segment,ordinary_dots,ordinary_pluses,ordinary_previous,ordinary_wildbad)
+block brace(brace_data:readbuf,brace_offset:usize,brace_length:usize,brace_pattern:bool,brace_i:usize,brace_segment:usize,brace_dots:usize,brace_pluses:usize,brace_previous:u8,brace_wildbad:bool)
+  v38:usize = const() {"value":1}
+  v39:usize = int.sub.wrap(brace_i,v38)
+  v40:usize = int.add.wrap(brace_offset,v39)
+  v41:u8 = buffer.load(brace_data,v40)
+  v42:u8 = const() {"value":123}
+  v43:bool = compare.eq(v41,v42)
+  v44:u8 = const() {"value":36}
+  v45:bool = compare.eq(v41,v44)
+  v46:bool = bool.or(v43,v45)
+  v47:bool = bool.or(brace_wildbad,v46)
+  jump advance(brace_data,brace_offset,brace_length,brace_pattern,brace_i,brace_segment,brace_dots,brace_pluses,brace_previous,v47)
+block advance(advance_data:readbuf,advance_offset:usize,advance_length:usize,advance_pattern:bool,advance_i:usize,advance_segment:usize,advance_dots:usize,advance_pluses:usize,advance_previous:u8,advance_wildbad:bool)
+  v48:u8 = const() {"value":46}
+  v49:bool = compare.eq(advance_previous,v48)
+  v50:usize = const() {"value":1}
+  v51:usize = const() {"value":0}
+  v52:usize = select(v49,v50,v51)
+  v53:usize = int.add.wrap(advance_dots,v52)
+  v54:u8 = const() {"value":43}
+  v55:bool = compare.eq(advance_previous,v54)
+  v56:usize = const() {"value":1}
+  v57:usize = const() {"value":0}
+  v58:usize = select(v55,v56,v57)
+  v59:usize = int.add.wrap(advance_pluses,v58)
+  v60:u8 = const() {"value":42}
+  v61:bool = compare.eq(advance_previous,v60)
+  v62:usize = const() {"value":1}
+  v63:usize = int.add.wrap(advance_i,v62)
+  v64:bool = compare.ne(v63,advance_length)
+  v65:bool = bool.and(v61,v64)
+  v66:bool = bool.or(advance_wildbad,v65)
+  v67:usize = const() {"value":1}
+  v68:usize = int.add.wrap(advance_i,v67)
+  jump scan(advance_data,advance_offset,advance_length,advance_pattern,v68,advance_segment,v53,v59,advance_previous,v66)
+block segment_end(segment_end_data:readbuf,segment_end_offset:usize,segment_end_length:usize,segment_end_pattern:bool,segment_end_i:usize,segment_end_segment:usize,segment_end_dots:usize,segment_end_pluses:usize,segment_end_previous:u8,segment_end_wildbad:bool,segment_end_last:bool)
+  v69:usize = int.sub.wrap(segment_end_i,segment_end_segment)
+  v70:usize = const() {"value":0}
+  v71:bool = compare.gt(v69,v70)
+  v72:usize = const() {"value":2}
+  v73:bool = compare.le(v69,v72)
+  v74:bool = compare.eq(segment_end_dots,v69)
+  v75:bool = bool.and(v71,v73)
+  v76:bool = bool.and(v75,v74)
+  v77:usize = const() {"value":0}
+  v78:bool = compare.eq(v69,v77)
+  v79:bool = bool.not(segment_end_last)
+  v80:bool = bool.and(v78,v79)
+  v81:bool = bool.or(v76,v80)
+  branch v81 base() segment_ok(segment_end_data,segment_end_offset,segment_end_length,segment_end_pattern,segment_end_i,segment_end_segment,segment_end_dots,segment_end_pluses,segment_end_previous,segment_end_wildbad,segment_end_last)
+block segment_ok(segment_ok_data:readbuf,segment_ok_offset:usize,segment_ok_length:usize,segment_ok_pattern:bool,segment_ok_i:usize,segment_ok_segment:usize,segment_ok_dots:usize,segment_ok_pluses:usize,segment_ok_previous:u8,segment_ok_wildbad:bool,segment_ok_last:bool)
+  v82:usize = const() {"value":0}
+  v83:bool = compare.gt(segment_ok_pluses,v82)
+  v84:usize = int.sub.wrap(segment_ok_i,segment_ok_segment)
+  v85:usize = const() {"value":1}
+  v86:bool = compare.ne(v84,v85)
+  v87:bool = bool.and(v83,v86)
+  v88:bool = bool.or(segment_ok_wildbad,v87)
+  v89:usize = const() {"value":1}
+  v90:usize = int.add.wrap(segment_ok_i,v89)
+  v91:usize = const() {"value":1}
+  v92:usize = int.add.wrap(segment_ok_i,v91)
+  v93:usize = const() {"value":0}
+  v94:usize = const() {"value":0}
+  v95:u8 = const() {"value":47}
+  branch segment_ok_last finish(segment_ok_pattern,v88) scan(segment_ok_data,segment_ok_offset,segment_ok_length,segment_ok_pattern,v90,v92,v93,v94,v95,v88)
+block finish(finish_pattern:bool,finish_wildbad:bool)
+  v96:bool = bool.and(finish_pattern,finish_wildbad)
+  branch v96 wildcard() ok()
+block ok()
+  v97:u32 = const() {"value":0}
+  ret(v97)
+block base()
+  v98:u32 = const() {"value":1}
+  ret(v98)
+block wildcard()
+  v99:u32 = const() {"value":2}
+  ret(v99)
+block encoding()
+  v100:u32 = const() {"value":257}
+  ret(v100)
+end
+
+fn server_acl_validate_path(path:readbuf,pattern:u32) -> (u32) effects(read,trap) entry(entry)
+block entry(path:readbuf,pattern:u32)
+  v0:u32 = const() {"value":1}
+  v1:bool = compare.le(pattern,v0)
+  branch v1 valid(path,pattern) bad()
+block valid(valid_path:readbuf,valid_pattern:u32)
+  v2:usize = const() {"value":0}
+  v3:usize = buffer.len(valid_path)
+  v4:u32 = const() {"value":1}
+  v5:bool = compare.eq(valid_pattern,v4)
+  v6:u32 = call(valid_path,v2,v3,v5) {"function":"server_acl_validate_range"}
+  ret(v6)
+block bad()
+  v7:u32 = const() {"value":256}
+  ret(v7)
+end
+
+fn server_acl_segment_end(data:readbuf,start:usize,end:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(data:readbuf,start:usize,end:usize)
+  jump scan(data,start,end)
+block scan(scan_data:readbuf,scan_start:usize,scan_end:usize)
+  v0:bool = compare.lt(scan_start,scan_end)
+  branch v0 byte(scan_data,scan_start,scan_end) done(scan_start)
+block byte(byte_data:readbuf,byte_start:usize,byte_end:usize)
+  v1:u8 = buffer.load(byte_data,byte_start)
+  v2:u8 = const() {"value":47}
+  v3:bool = compare.eq(v1,v2)
+  v4:usize = const() {"value":1}
+  v5:usize = int.add.wrap(byte_start,v4)
+  branch v3 done(byte_start) scan(byte_data,v5,byte_end)
+block done(done_end:usize)
+  ret(done_end)
+end
+
+fn server_acl_compare(left:readbuf,left_offset:usize,left_length:usize,right:readbuf,right_offset:usize,right_length:usize) -> (u32) effects(read,trap) entry(entry)
+block entry(left:readbuf,left_offset:usize,left_length:usize,right:readbuf,right_offset:usize,right_length:usize)
+  v0:usize = const() {"value":0}
+  jump scan(left,left_offset,left_length,right,right_offset,right_length,v0)
+block scan(scan_left:readbuf,scan_left_offset:usize,scan_left_length:usize,scan_right:readbuf,scan_right_offset:usize,scan_right_length:usize,scan_i:usize)
+  v1:bool = compare.lt(scan_i,scan_left_length)
+  v2:bool = compare.lt(scan_i,scan_right_length)
+  v3:bool = bool.and(v1,v2)
+  branch v3 byte(scan_left,scan_left_offset,scan_left_length,scan_right,scan_right_offset,scan_right_length,scan_i) lengths(scan_left_length,scan_right_length)
+block byte(byte_left:readbuf,byte_left_offset:usize,byte_left_length:usize,byte_right:readbuf,byte_right_offset:usize,byte_right_length:usize,byte_i:usize)
+  v4:usize = int.add.wrap(byte_left_offset,byte_i)
+  v5:u8 = buffer.load(byte_left,v4)
+  v6:usize = int.add.wrap(byte_right_offset,byte_i)
+  v7:u8 = buffer.load(byte_right,v6)
+  v8:bool = compare.eq(v5,v7)
+  v9:usize = const() {"value":1}
+  v10:usize = int.add.wrap(byte_i,v9)
+  branch v8 scan(byte_left,byte_left_offset,byte_left_length,byte_right,byte_right_offset,byte_right_length,v10) different(v5,v7)
+block different(different_a:u8,different_b:u8)
+  v11:bool = compare.lt(different_a,different_b)
+  v12:u32 = const() {"value":1}
+  v13:u32 = const() {"value":2}
+  v14:u32 = select(v11,v12,v13)
+  ret(v14)
+block lengths(lengths_a:usize,lengths_b:usize)
+  v15:bool = compare.lt(lengths_a,lengths_b)
+  v16:u32 = const() {"value":1}
+  v17:u32 = const() {"value":2}
+  v18:u32 = select(v15,v16,v17)
+  v19:bool = compare.eq(lengths_a,lengths_b)
+  v20:u32 = const() {"value":0}
+  v21:u32 = select(v19,v20,v18)
+  ret(v21)
+end
+
+fn server_acl_match_range(left:readbuf,left_offset:usize,left_length:usize,right:readbuf,right_offset:usize,right_length:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(left:readbuf,left_offset:usize,left_length:usize,right:readbuf,right_offset:usize,right_length:usize)
+  v0:usize = const() {"value":0}
+  v1:bool = compare.gt(left_length,v0)
+  v2:bool = const() {"value":false}
+  branch v1 suffix(left,left_offset,left_length,right,right_offset,right_length) prepare(left,left_offset,left_length,right,right_offset,right_length,v2)
+block suffix(suffix_left:readbuf,suffix_left_offset:usize,suffix_left_length:usize,suffix_right:readbuf,suffix_right_offset:usize,suffix_right_length:usize)
+  v3:usize = const() {"value":1}
+  v4:usize = int.sub.wrap(suffix_left_length,v3)
+  v5:usize = int.add.wrap(suffix_left_offset,v4)
+  v6:u8 = buffer.load(suffix_left,v5)
+  v7:u8 = const() {"value":42}
+  v8:bool = compare.eq(v6,v7)
+  v9:usize = const() {"value":1}
+  v10:usize = int.sub.wrap(suffix_left_length,v9)
+  v11:usize = select(v8,v10,suffix_left_length)
+  jump prepare(suffix_left,suffix_left_offset,v11,suffix_right,suffix_right_offset,suffix_right_length,v8)
+block prepare(prepare_left:readbuf,prepare_left_offset:usize,prepare_left_length:usize,prepare_right:readbuf,prepare_right_offset:usize,prepare_right_length:usize,prepare_star:bool)
+  v12:usize = int.add.wrap(prepare_left_offset,prepare_left_length)
+  v13:usize = int.add.wrap(prepare_right_offset,prepare_right_length)
+  jump scan(prepare_left,prepare_left_offset,v12,prepare_right,prepare_right_offset,v13,prepare_star)
+block scan(scan_left:readbuf,scan_p:usize,scan_pe:usize,scan_right:readbuf,scan_q:usize,scan_qe:usize,scan_star:bool)
+  v14:usize = call(scan_left,scan_p,scan_pe) {"function":"server_acl_segment_end"}
+  v15:usize = call(scan_right,scan_q,scan_qe) {"function":"server_acl_segment_end"}
+  jump segment(scan_left,scan_p,scan_pe,scan_right,scan_q,scan_qe,scan_star,v14,v15)
+block segment(segment_left:readbuf,segment_p:usize,segment_pe:usize,segment_right:readbuf,segment_q:usize,segment_qe:usize,segment_star:bool,segment_pend:usize,segment_qend:usize)
+  v16:usize = int.sub.wrap(segment_pend,segment_p)
+  v17:usize = const() {"value":1}
+  v18:bool = compare.eq(v16,v17)
+  branch v18 plus(segment_left,segment_p,segment_pe,segment_right,segment_q,segment_qe,segment_star,segment_pend,segment_qend) literal(segment_left,segment_p,segment_pe,segment_right,segment_q,segment_qe,segment_star,segment_pend,segment_qend)
+block plus(plus_left:readbuf,plus_p:usize,plus_pe:usize,plus_right:readbuf,plus_q:usize,plus_qe:usize,plus_star:bool,plus_pend:usize,plus_qend:usize)
+  v19:u8 = buffer.load(plus_left,plus_p)
+  v20:u8 = const() {"value":43}
+  v21:bool = compare.eq(v19,v20)
+  branch v21 plus_match(plus_left,plus_p,plus_pe,plus_right,plus_q,plus_qe,plus_star,plus_pend,plus_qend) literal(plus_left,plus_p,plus_pe,plus_right,plus_q,plus_qe,plus_star,plus_pend,plus_qend)
+block plus_match(plus_match_left:readbuf,plus_match_p:usize,plus_match_pe:usize,plus_match_right:readbuf,plus_match_q:usize,plus_match_qe:usize,plus_match_star:bool,plus_match_pend:usize,plus_match_qend:usize)
+  v22:bool = compare.gt(plus_match_qend,plus_match_q)
+  branch v22 matched(plus_match_left,plus_match_p,plus_match_pe,plus_match_right,plus_match_q,plus_match_qe,plus_match_star,plus_match_pend,plus_match_qend) no()
+block literal(literal_left:readbuf,literal_p:usize,literal_pe:usize,literal_right:readbuf,literal_q:usize,literal_qe:usize,literal_star:bool,literal_pend:usize,literal_qend:usize)
+  v23:bool = compare.eq(literal_pend,literal_pe)
+  v24:bool = bool.and(literal_star,v23)
+  v25:usize = int.sub.wrap(literal_pend,literal_p)
+  v26:usize = int.sub.wrap(literal_qend,literal_q)
+  v27:bool = compare.ge(v26,v25)
+  v28:bool = compare.eq(v26,v25)
+  v29:bool = select(v24,v27,v28)
+  branch v29 equal(literal_left,literal_p,literal_pe,literal_right,literal_q,literal_qe,literal_star,literal_pend,literal_qend) no()
+block equal(equal_left:readbuf,equal_p:usize,equal_pe:usize,equal_right:readbuf,equal_q:usize,equal_qe:usize,equal_star:bool,equal_pend:usize,equal_qend:usize)
+  v30:usize = int.sub.wrap(equal_pend,equal_p)
+  v31:u32 = call(equal_left,equal_p,v30,equal_right,equal_q,v30) {"function":"server_acl_compare"}
+  v32:u32 = const() {"value":0}
+  v33:bool = compare.eq(v31,v32)
+  branch v33 matched(equal_left,equal_p,equal_pe,equal_right,equal_q,equal_qe,equal_star,equal_pend,equal_qend) no()
+block matched(matched_left:readbuf,matched_p:usize,matched_pe:usize,matched_right:readbuf,matched_q:usize,matched_qe:usize,matched_star:bool,matched_pend:usize,matched_qend:usize)
+  v34:bool = compare.eq(matched_pend,matched_pe)
+  branch v34 last(matched_star,matched_qend,matched_qe) more(matched_left,matched_p,matched_pe,matched_right,matched_q,matched_qe,matched_star,matched_pend,matched_qend)
+block last(last_star:bool,last_qend:usize,last_qe:usize)
+  v35:bool = compare.eq(last_qend,last_qe)
+  v36:bool = bool.or(last_star,v35)
+  ret(v36)
+block more(more_left:readbuf,more_p:usize,more_pe:usize,more_right:readbuf,more_q:usize,more_qe:usize,more_star:bool,more_pend:usize,more_qend:usize)
+  v37:bool = compare.lt(more_qend,more_qe)
+  v38:usize = const() {"value":1}
+  v39:usize = int.add.wrap(more_pend,v38)
+  v40:usize = const() {"value":1}
+  v41:usize = int.add.wrap(more_qend,v40)
+  branch v37 scan(more_left,v39,more_pe,more_right,v41,more_qe,more_star) no()
+block no()
+  v42:bool = const() {"value":false}
+  ret(v42)
+end
+
+fn server_acl_first_wildcard(data:readbuf,offset:usize,length:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(data:readbuf,offset:usize,length:usize)
+  v0:usize = const() {"value":0}
+  jump scan(data,offset,length,v0)
+block scan(scan_data:readbuf,scan_offset:usize,scan_length:usize,scan_i:usize)
+  v1:bool = compare.lt(scan_i,scan_length)
+  branch v1 byte(scan_data,scan_offset,scan_length,scan_i) done(scan_i)
+block byte(byte_data:readbuf,byte_offset:usize,byte_length:usize,byte_i:usize)
+  v2:usize = int.add.wrap(byte_offset,byte_i)
+  v3:u8 = buffer.load(byte_data,v2)
+  v4:u8 = const() {"value":43}
+  v5:bool = compare.eq(v3,v4)
+  v6:u8 = const() {"value":42}
+  v7:bool = compare.eq(v3,v6)
+  v8:bool = bool.or(v5,v7)
+  v9:usize = const() {"value":1}
+  v10:usize = int.add.wrap(byte_i,v9)
+  branch v8 done(byte_i) scan(byte_data,byte_offset,byte_length,v10)
+block done(done_i:usize)
+  ret(done_i)
+end
+
+fn server_acl_terminal_star(data:readbuf,offset:usize,length:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(data:readbuf,offset:usize,length:usize)
+  v0:usize = const() {"value":0}
+  v1:bool = compare.gt(length,v0)
+  branch v1 last(data,offset,length) no()
+block last(last_data:readbuf,last_offset:usize,last_length:usize)
+  v2:usize = const() {"value":1}
+  v3:usize = int.sub.wrap(last_length,v2)
+  v4:usize = int.add.wrap(last_offset,v3)
+  v5:u8 = buffer.load(last_data,v4)
+  v6:u8 = const() {"value":42}
+  v7:bool = compare.eq(v5,v6)
+  ret(v7)
+block no()
+  v8:bool = const() {"value":false}
+  ret(v8)
+end
+
+fn server_acl_plus_count(data:readbuf,offset:usize,length:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(data:readbuf,offset:usize,length:usize)
+  v0:usize = int.add.wrap(offset,length)
+  v1:usize = const() {"value":0}
+  jump scan(data,offset,v0,v1)
+block scan(scan_data:readbuf,scan_i:usize,scan_end:usize,scan_count:usize)
+  v2:usize = call(scan_data,scan_i,scan_end) {"function":"server_acl_segment_end"}
+  v3:usize = int.sub.wrap(v2,scan_i)
+  v4:usize = const() {"value":1}
+  v5:bool = compare.eq(v3,v4)
+  branch v5 byte(scan_data,scan_i,scan_end,scan_count,v2) advance(scan_data,v2,scan_end,scan_count)
+block byte(byte_data:readbuf,byte_i:usize,byte_end:usize,byte_count:usize,byte_next:usize)
+  v6:u8 = buffer.load(byte_data,byte_i)
+  v7:u8 = const() {"value":43}
+  v8:bool = compare.eq(v6,v7)
+  v9:usize = const() {"value":1}
+  v10:usize = const() {"value":0}
+  v11:usize = select(v8,v9,v10)
+  v12:usize = int.add.wrap(byte_count,v11)
+  jump advance(byte_data,byte_next,byte_end,v12)
+block advance(advance_data:readbuf,advance_i:usize,advance_end:usize,advance_count:usize)
+  v13:bool = compare.lt(advance_i,advance_end)
+  v14:usize = const() {"value":1}
+  v15:usize = int.add.wrap(advance_i,v14)
+  branch v13 scan(advance_data,v15,advance_end,advance_count) done(advance_count)
+block done(done_count:usize)
+  ret(done_count)
+end
+
+fn server_acl_priority_range(left:readbuf,left_offset:usize,left_length:usize,right:readbuf,right_offset:usize,right_length:usize) -> (u32) effects(read,trap) entry(entry)
+block entry(left:readbuf,left_offset:usize,left_length:usize,right:readbuf,right_offset:usize,right_length:usize)
+  v0:usize = call(left,left_offset,left_length) {"function":"server_acl_first_wildcard"}
+  v1:usize = call(right,right_offset,right_length) {"function":"server_acl_first_wildcard"}
+  v2:bool = compare.eq(v0,v1)
+  branch v2 suffix(left,left_offset,left_length,right,right_offset,right_length) numbers(v0,v1)
+block suffix(suffix_left:readbuf,suffix_left_offset:usize,suffix_left_length:usize,suffix_right:readbuf,suffix_right_offset:usize,suffix_right_length:usize)
+  v3:bool = call(suffix_left,suffix_left_offset,suffix_left_length) {"function":"server_acl_terminal_star"}
+  v4:bool = call(suffix_right,suffix_right_offset,suffix_right_length) {"function":"server_acl_terminal_star"}
+  v5:bool = compare.eq(v3,v4)
+  branch v5 pluses(suffix_left,suffix_left_offset,suffix_left_length,suffix_right,suffix_right_offset,suffix_right_length) stars(v3)
+block stars(stars_left_star:bool)
+  v6:u32 = const() {"value":1}
+  v7:u32 = const() {"value":2}
+  v8:u32 = select(stars_left_star,v6,v7)
+  ret(v8)
+block pluses(pluses_left:readbuf,pluses_left_offset:usize,pluses_left_length:usize,pluses_right:readbuf,pluses_right_offset:usize,pluses_right_length:usize)
+  v9:usize = call(pluses_left,pluses_left_offset,pluses_left_length) {"function":"server_acl_plus_count"}
+  v10:usize = call(pluses_right,pluses_right_offset,pluses_right_length) {"function":"server_acl_plus_count"}
+  v11:bool = compare.eq(v9,v10)
+  branch v11 length(pluses_left,pluses_left_offset,pluses_left_length,pluses_right,pluses_right_offset,pluses_right_length) numbers(v10,v9)
+block length(length_left:readbuf,length_left_offset:usize,length_left_length:usize,length_right:readbuf,length_right_offset:usize,length_right_length:usize)
+  v12:bool = compare.eq(length_left_length,length_right_length)
+  branch v12 lexical(length_left,length_left_offset,length_left_length,length_right,length_right_offset,length_right_length) numbers(length_left_length,length_right_length)
+block lexical(lexical_left:readbuf,lexical_left_offset:usize,lexical_left_length:usize,lexical_right:readbuf,lexical_right_offset:usize,lexical_right_length:usize)
+  v13:u32 = call(lexical_left,lexical_left_offset,lexical_left_length,lexical_right,lexical_right_offset,lexical_right_length) {"function":"server_acl_compare"}
+  ret(v13)
+block numbers(numbers_x:usize,numbers_y:usize)
+  v14:bool = compare.lt(numbers_x,numbers_y)
+  v15:u32 = const() {"value":1}
+  v16:u32 = const() {"value":2}
+  v17:u32 = select(v14,v15,v16)
+  ret(v17)
+end
+
+fn server_acl_path_matches(left:readbuf,right:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(left:readbuf,right:readbuf)
+  v0:usize = buffer.len(left)
+  v1:usize = buffer.len(right)
+  v2:usize = const() {"value":1048576}
+  v3:bool = compare.le(v0,v2)
+  v4:usize = const() {"value":1048576}
+  v5:bool = compare.le(v1,v4)
+  v6:bool = bool.and(v3,v5)
+  branch v6 utf8(left,right,v0,v1) extent()
+block utf8(utf8_left:readbuf,utf8_right:readbuf,utf8_an:usize,utf8_bn:usize)
+  v7:usize = const() {"value":0}
+  v8:bool = call(utf8_left,v7,utf8_an) {"function":"server_acl_utf8"}
+  v9:usize = const() {"value":0}
+  v10:bool = call(utf8_right,v9,utf8_bn) {"function":"server_acl_utf8"}
+  v11:bool = bool.and(v8,v10)
+  branch v11 apply(utf8_left,utf8_right,utf8_an,utf8_bn) encoding()
+block apply(apply_left:readbuf,apply_right:readbuf,apply_an:usize,apply_bn:usize)
+  v12:usize = const() {"value":0}
+  v13:usize = const() {"value":0}
+  v14:bool = call(apply_left,v12,apply_an,apply_right,v13,apply_bn) {"function":"server_acl_match_range"}
+  v15:u32 = const() {"value":1}
+  v16:u32 = const() {"value":0}
+  v17:u32 = select(v14,v15,v16)
+  ret(v17)
+block extent()
+  v18:u32 = const() {"value":256}
+  ret(v18)
+block encoding()
+  v19:u32 = const() {"value":257}
+  ret(v19)
+end
+
+fn server_acl_priority(left:readbuf,right:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(left:readbuf,right:readbuf)
+  v0:usize = buffer.len(left)
+  v1:usize = buffer.len(right)
+  v2:usize = const() {"value":1048576}
+  v3:bool = compare.le(v0,v2)
+  v4:usize = const() {"value":1048576}
+  v5:bool = compare.le(v1,v4)
+  v6:bool = bool.and(v3,v5)
+  branch v6 utf8(left,right,v0,v1) extent()
+block utf8(utf8_left:readbuf,utf8_right:readbuf,utf8_an:usize,utf8_bn:usize)
+  v7:usize = const() {"value":0}
+  v8:bool = call(utf8_left,v7,utf8_an) {"function":"server_acl_utf8"}
+  v9:usize = const() {"value":0}
+  v10:bool = call(utf8_right,v9,utf8_bn) {"function":"server_acl_utf8"}
+  v11:bool = bool.and(v8,v10)
+  branch v11 apply(utf8_left,utf8_right,utf8_an,utf8_bn) encoding()
+block apply(apply_left:readbuf,apply_right:readbuf,apply_an:usize,apply_bn:usize)
+  v12:usize = const() {"value":0}
+  v13:usize = const() {"value":0}
+  v14:u32 = call(apply_left,v12,apply_an,apply_right,v13,apply_bn) {"function":"server_acl_priority_range"}
+  ret(v14)
+block extent()
+  v15:u32 = const() {"value":256}
+  ret(v15)
+block encoding()
+  v16:u32 = const() {"value":257}
+  ret(v16)
+end
+
+fn server_acl_validate_table(table:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(table:readbuf)
+  v0:usize = buffer.len(table)
+  v1:usize = const() {"value":16}
+  v2:bool = compare.ge(v0,v1)
+  v3:usize = const() {"value":1048576}
+  v4:bool = compare.le(v0,v3)
+  v5:bool = bool.and(v2,v4)
+  branch v5 header(table,v0) bad()
+block header(header_table:readbuf,header_length:usize)
+  v6:usize = const() {"value":0}
+  v7:usize = const() {"value":8}
+  v8:u64 = call(header_table,v6,v7) {"function":"server_acl_load"}
+  v9:usize = const() {"value":8}
+  v10:usize = const() {"value":4}
+  v11:u64 = call(header_table,v9,v10) {"function":"server_acl_load"}
+  v12:usize = const() {"value":12}
+  v13:usize = const() {"value":4}
+  v14:u64 = call(header_table,v12,v13) {"function":"server_acl_load"}
+  v15:u64 = const() {"value":3544386010844578376}
+  v16:bool = compare.eq(v8,v15)
+  v17:u64 = const() {"value":4096}
+  v18:bool = compare.le(v11,v17)
+  v19:u64 = const() {"value":0}
+  v20:bool = compare.eq(v14,v19)
+  v21:bool = bool.and(v16,v18)
+  v22:bool = bool.and(v21,v20)
+  v23:usize = int.cast(v11) {"mode":"wrap"}
+  v24:usize = const() {"value":0}
+  v25:usize = const() {"value":16}
+  branch v22 scan(header_table,header_length,v23,v24,v25) bad()
+block scan(scan_table:readbuf,scan_length:usize,scan_count:usize,scan_i:usize,scan_row:usize)
+  v26:bool = compare.lt(scan_i,scan_count)
+  branch v26 extent(scan_table,scan_length,scan_count,scan_i,scan_row) done(scan_row,scan_length)
+block extent(extent_table:readbuf,extent_length:usize,extent_count:usize,extent_i:usize,extent_row:usize)
+  v27:usize = int.sub.wrap(extent_length,extent_row)
+  v28:usize = const() {"value":8}
+  v29:bool = compare.ge(v27,v28)
+  branch v29 fields(extent_table,extent_length,extent_count,extent_i,extent_row) bad()
+block fields(fields_table:readbuf,fields_length:usize,fields_count:usize,fields_i:usize,fields_row:usize)
+  v30:usize = const() {"value":2}
+  v31:u64 = call(fields_table,fields_row,v30) {"function":"server_acl_load"}
+  v32:usize = int.cast(v31) {"mode":"wrap"}
+  v33:usize = const() {"value":2}
+  v34:usize = int.add.wrap(fields_row,v33)
+  v35:usize = const() {"value":2}
+  v36:u64 = call(fields_table,v34,v35) {"function":"server_acl_load"}
+  v37:usize = const() {"value":4}
+  v38:usize = int.add.wrap(fields_row,v37)
+  v39:usize = const() {"value":4}
+  v40:u64 = call(fields_table,v38,v39) {"function":"server_acl_load"}
+  v41:usize = const() {"value":8}
+  v42:usize = int.add.wrap(v32,v41)
+  v43:usize = int.sub.wrap(fields_length,fields_row)
+  v44:bool = compare.le(v42,v43)
+  v45:u64 = const() {"value":511}
+  v46:bool = compare.le(v36,v45)
+  v47:u64 = const() {"value":0}
+  v48:bool = compare.eq(v40,v47)
+  v49:bool = bool.and(v44,v46)
+  v50:bool = bool.and(v49,v48)
+  branch v50 pattern(fields_table,fields_length,fields_count,fields_i,fields_row,v32,v42) bad()
+block pattern(pattern_table:readbuf,pattern_length:usize,pattern_count:usize,pattern_i:usize,pattern_row:usize,pattern_plen:usize,pattern_size:usize)
+  v51:usize = const() {"value":8}
+  v52:usize = int.add.wrap(pattern_row,v51)
+  v53:bool = const() {"value":true}
+  v54:u32 = call(pattern_table,v52,pattern_plen,v53) {"function":"server_acl_validate_range"}
+  v55:u32 = const() {"value":0}
+  v56:bool = compare.eq(v54,v55)
+  v57:usize = const() {"value":1}
+  v58:usize = int.add.wrap(pattern_i,v57)
+  v59:usize = int.add.wrap(pattern_row,pattern_size)
+  branch v56 scan(pattern_table,pattern_length,pattern_count,v58,v59) bad()
+block done(done_row:usize,done_length:usize)
+  v60:bool = compare.eq(done_row,done_length)
+  branch v60 ok() bad()
+block ok()
+  v61:u32 = const() {"value":0}
+  ret(v61)
+block bad()
+  v62:u32 = const() {"value":256}
+  ret(v62)
+end
+
+fn server_acl_select(table:readbuf,path:readbuf) -> (usize) effects(read,trap) entry(entry)
+block entry(table:readbuf,path:readbuf)
+  v0:usize = buffer.len(table)
+  v1:usize = buffer.len(path)
+  v2:usize = const() {"value":16}
+  v3:usize = const() {"value":0}
+  jump scan(table,path,v0,v1,v2,v3)
+block scan(scan_table:readbuf,scan_path:readbuf,scan_length:usize,scan_path_length:usize,scan_row:usize,scan_best:usize)
+  v4:bool = compare.lt(scan_row,scan_length)
+  branch v4 row(scan_table,scan_path,scan_length,scan_path_length,scan_row,scan_best) done(scan_best)
+block row(row_table:readbuf,row_path:readbuf,row_length:usize,row_path_length:usize,row_row:usize,row_best:usize)
+  v5:usize = const() {"value":2}
+  v6:u64 = call(row_table,row_row,v5) {"function":"server_acl_load"}
+  v7:usize = int.cast(v6) {"mode":"wrap"}
+  v8:usize = const() {"value":8}
+  v9:usize = int.add.wrap(row_row,v8)
+  v10:usize = const() {"value":0}
+  v11:bool = call(row_table,v9,v7,row_path,v10,row_path_length) {"function":"server_acl_match_range"}
+  branch v11 matching(row_table,row_path,row_length,row_path_length,row_row,row_best,v7) next(row_table,row_path,row_length,row_path_length,row_row,row_best,v7)
+block matching(matching_table:readbuf,matching_path:readbuf,matching_length:usize,matching_path_length:usize,matching_row:usize,matching_best:usize,matching_plen:usize)
+  v12:usize = const() {"value":0}
+  v13:bool = compare.eq(matching_best,v12)
+  branch v13 next(matching_table,matching_path,matching_length,matching_path_length,matching_row,matching_row,matching_plen) compare(matching_table,matching_path,matching_length,matching_path_length,matching_row,matching_best,matching_plen)
+block compare(compare_table:readbuf,compare_path:readbuf,compare_length:usize,compare_path_length:usize,compare_row:usize,compare_best:usize,compare_plen:usize)
+  v14:usize = const() {"value":2}
+  v15:u64 = call(compare_table,compare_best,v14) {"function":"server_acl_load"}
+  v16:usize = int.cast(v15) {"mode":"wrap"}
+  v17:usize = const() {"value":8}
+  v18:usize = int.add.wrap(compare_row,v17)
+  v19:usize = const() {"value":8}
+  v20:usize = int.add.wrap(compare_best,v19)
+  v21:u32 = call(compare_table,v18,compare_plen,compare_table,v20,v16) {"function":"server_acl_priority_range"}
+  v22:u32 = const() {"value":2}
+  v23:bool = compare.eq(v21,v22)
+  v24:usize = select(v23,compare_row,compare_best)
+  jump next(compare_table,compare_path,compare_length,compare_path_length,compare_row,v24,compare_plen)
+block next(next_table:readbuf,next_path:readbuf,next_length:usize,next_path_length:usize,next_row:usize,next_best:usize,next_plen:usize)
+  v25:usize = const() {"value":8}
+  v26:usize = int.add.wrap(next_plen,v25)
+  v27:usize = int.add.wrap(next_row,v26)
+  jump scan(next_table,next_path,next_length,next_path_length,v27,next_best)
+block done(done_best:usize)
+  ret(done_best)
+end
+
+fn server_acl_union(table:readbuf,best:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(table:readbuf,best:usize)
+  v0:usize = const() {"value":0}
+  v1:bool = compare.eq(best,v0)
+  branch v1 none() prepare(table,best)
+block prepare(prepare_table:readbuf,prepare_best:usize)
+  v2:usize = const() {"value":2}
+  v3:u64 = call(prepare_table,prepare_best,v2) {"function":"server_acl_load"}
+  v4:usize = int.cast(v3) {"mode":"wrap"}
+  v5:usize = buffer.len(prepare_table)
+  v6:usize = const() {"value":16}
+  v7:u64 = const() {"value":0}
+  v8:u64 = const() {"value":0}
+  jump scan(prepare_table,prepare_best,v4,v5,v6,v7,v8)
+block scan(scan_table:readbuf,scan_best:usize,scan_best_length:usize,scan_length:usize,scan_row:usize,scan_mask:u64,scan_count:u64)
+  v9:bool = compare.lt(scan_row,scan_length)
+  branch v9 row(scan_table,scan_best,scan_best_length,scan_length,scan_row,scan_mask,scan_count) done(scan_mask,scan_count)
+block row(row_table:readbuf,row_best:usize,row_best_length:usize,row_length:usize,row_row:usize,row_mask:u64,row_count:u64)
+  v10:usize = const() {"value":2}
+  v11:u64 = call(row_table,row_row,v10) {"function":"server_acl_load"}
+  v12:usize = int.cast(v11) {"mode":"wrap"}
+  v13:usize = const() {"value":8}
+  v14:usize = int.add.wrap(row_row,v13)
+  v15:usize = const() {"value":8}
+  v16:usize = int.add.wrap(row_best,v15)
+  v17:u32 = call(row_table,v14,v12,row_table,v16,row_best_length) {"function":"server_acl_compare"}
+  v18:u32 = const() {"value":0}
+  v19:bool = compare.eq(v17,v18)
+  v20:usize = const() {"value":2}
+  v21:usize = int.add.wrap(row_row,v20)
+  v22:usize = const() {"value":2}
+  v23:u64 = call(row_table,v21,v22) {"function":"server_acl_load"}
+  v24:u64 = bit.or(row_mask,v23)
+  v25:u64 = select(v19,v24,row_mask)
+  v26:u64 = const() {"value":1}
+  v27:u64 = const() {"value":0}
+  v28:u64 = select(v19,v26,v27)
+  v29:u64 = int.add.wrap(row_count,v28)
+  v30:usize = const() {"value":8}
+  v31:usize = int.add.wrap(v12,v30)
+  v32:usize = int.add.wrap(row_row,v31)
+  jump scan(row_table,row_best,row_best_length,row_length,v32,v25,v29)
+block done(done_mask:u64,done_count:u64)
+  v33:u64 = const() {"value":32}
+  v34:u64 = int.shl.checked(done_count,v33)
+  v35:u64 = bit.or(done_mask,v34)
+  ret(v35)
+block none()
+  v36:u64 = const() {"value":0}
+  ret(v36)
+end
+
+fn server_acl_capability_bit(capability:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(capability:readbuf)
+  v0:usize = buffer.len(capability)
+  jump create(capability,v0)
+block create(create_capability:readbuf,create_length:usize)
+  v1:usize = const() {"value":6}
+  v2:bool = compare.eq(create_length,v1)
+  branch v2 create_bytes(create_capability,create_length) read(create_capability,create_length)
+block create_bytes(create_bytes_capability:readbuf,create_bytes_length:usize)
+  v3:usize = const() {"value":0}
+  v4:usize = const() {"value":6}
+  v5:u64 = call(create_bytes_capability,v3,v4) {"function":"server_acl_load"}
+  v6:u64 = const() {"value":111550524650083}
+  v7:bool = compare.eq(v5,v6)
+  branch v7 create_yes() read(create_bytes_capability,create_bytes_length)
+block create_yes()
+  v8:u32 = const() {"value":1}
+  ret(v8)
+block read(read_capability:readbuf,read_length:usize)
+  v9:usize = const() {"value":4}
+  v10:bool = compare.eq(read_length,v9)
+  branch v10 read_bytes(read_capability,read_length) update(read_capability,read_length)
+block read_bytes(read_bytes_capability:readbuf,read_bytes_length:usize)
+  v11:usize = const() {"value":0}
+  v12:usize = const() {"value":4}
+  v13:u64 = call(read_bytes_capability,v11,v12) {"function":"server_acl_load"}
+  v14:u64 = const() {"value":1684104562}
+  v15:bool = compare.eq(v13,v14)
+  branch v15 read_yes() update(read_bytes_capability,read_bytes_length)
+block read_yes()
+  v16:u32 = const() {"value":2}
+  ret(v16)
+block update(update_capability:readbuf,update_length:usize)
+  v17:usize = const() {"value":6}
+  v18:bool = compare.eq(update_length,v17)
+  branch v18 update_bytes(update_capability,update_length) delete(update_capability,update_length)
+block update_bytes(update_bytes_capability:readbuf,update_bytes_length:usize)
+  v19:usize = const() {"value":0}
+  v20:usize = const() {"value":6}
+  v21:u64 = call(update_bytes_capability,v19,v20) {"function":"server_acl_load"}
+  v22:u64 = const() {"value":111550524584053}
+  v23:bool = compare.eq(v21,v22)
+  branch v23 update_yes() delete(update_bytes_capability,update_bytes_length)
+block update_yes()
+  v24:u32 = const() {"value":4}
+  ret(v24)
+block delete(delete_capability:readbuf,delete_length:usize)
+  v25:usize = const() {"value":6}
+  v26:bool = compare.eq(delete_length,v25)
+  branch v26 delete_bytes(delete_capability,delete_length) list(delete_capability,delete_length)
+block delete_bytes(delete_bytes_capability:readbuf,delete_bytes_length:usize)
+  v27:usize = const() {"value":0}
+  v28:usize = const() {"value":6}
+  v29:u64 = call(delete_bytes_capability,v27,v28) {"function":"server_acl_load"}
+  v30:u64 = const() {"value":111550592214372}
+  v31:bool = compare.eq(v29,v30)
+  branch v31 delete_yes() list(delete_bytes_capability,delete_bytes_length)
+block delete_yes()
+  v32:u32 = const() {"value":8}
+  ret(v32)
+block list(list_capability:readbuf,list_length:usize)
+  v33:usize = const() {"value":4}
+  v34:bool = compare.eq(list_length,v33)
+  branch v34 list_bytes(list_capability,list_length) scan(list_capability,list_length)
+block list_bytes(list_bytes_capability:readbuf,list_bytes_length:usize)
+  v35:usize = const() {"value":0}
+  v36:usize = const() {"value":4}
+  v37:u64 = call(list_bytes_capability,v35,v36) {"function":"server_acl_load"}
+  v38:u64 = const() {"value":1953720684}
+  v39:bool = compare.eq(v37,v38)
+  branch v39 list_yes() scan(list_bytes_capability,list_bytes_length)
+block list_yes()
+  v40:u32 = const() {"value":16}
+  ret(v40)
+block scan(scan_capability:readbuf,scan_length:usize)
+  v41:usize = const() {"value":4}
+  v42:bool = compare.eq(scan_length,v41)
+  branch v42 scan_bytes(scan_capability,scan_length) patch(scan_capability,scan_length)
+block scan_bytes(scan_bytes_capability:readbuf,scan_bytes_length:usize)
+  v43:usize = const() {"value":0}
+  v44:usize = const() {"value":4}
+  v45:u64 = call(scan_bytes_capability,v43,v44) {"function":"server_acl_load"}
+  v46:u64 = const() {"value":1851876211}
+  v47:bool = compare.eq(v45,v46)
+  branch v47 scan_yes() patch(scan_bytes_capability,scan_bytes_length)
+block scan_yes()
+  v48:u32 = const() {"value":32}
+  ret(v48)
+block patch(patch_capability:readbuf,patch_length:usize)
+  v49:usize = const() {"value":5}
+  v50:bool = compare.eq(patch_length,v49)
+  branch v50 patch_bytes(patch_capability,patch_length) sudo(patch_capability,patch_length)
+block patch_bytes(patch_bytes_capability:readbuf,patch_bytes_length:usize)
+  v51:usize = const() {"value":0}
+  v52:usize = const() {"value":5}
+  v53:u64 = call(patch_bytes_capability,v51,v52) {"function":"server_acl_load"}
+  v54:u64 = const() {"value":448345170288}
+  v55:bool = compare.eq(v53,v54)
+  branch v55 patch_yes() sudo(patch_bytes_capability,patch_bytes_length)
+block patch_yes()
+  v56:u32 = const() {"value":64}
+  ret(v56)
+block sudo(sudo_capability:readbuf,sudo_length:usize)
+  v57:usize = const() {"value":4}
+  v58:bool = compare.eq(sudo_length,v57)
+  branch v58 sudo_bytes(sudo_capability,sudo_length) unknown()
+block sudo_bytes(sudo_bytes_capability:readbuf,sudo_bytes_length:usize)
+  v59:usize = const() {"value":0}
+  v60:usize = const() {"value":4}
+  v61:u64 = call(sudo_bytes_capability,v59,v60) {"function":"server_acl_load"}
+  v62:u64 = const() {"value":1868854643}
+  v63:bool = compare.eq(v61,v62)
+  branch v63 sudo_yes() unknown()
+block sudo_yes()
+  v64:u32 = const() {"value":128}
+  ret(v64)
+block unknown()
+  v65:u32 = const() {"value":0}
+  ret(v65)
+end
+
+fn server_acl_evaluate(table:readbuf,path:readbuf,capability:readbuf,require_sudo:u32) -> (u32) effects(read,trap) entry(entry)
+block entry(table:readbuf,path:readbuf,capability:readbuf,require_sudo:u32)
+  v0:u32 = const() {"value":1}
+  v1:bool = compare.le(require_sudo,v0)
+  branch v1 table(table,path,capability,require_sudo) wire()
+block table(table_table:readbuf,table_path:readbuf,table_capability:readbuf,table_require_sudo:u32)
+  v2:u32 = call(table_table) {"function":"server_acl_validate_table"}
+  v3:u32 = const() {"value":0}
+  v4:bool = compare.eq(v2,v3)
+  branch v4 path(table_table,table_path,table_capability,table_require_sudo) wire()
+block path(path_table:readbuf,path_path:readbuf,path_capability:readbuf,path_require_sudo:u32)
+  v5:usize = const() {"value":0}
+  v6:usize = buffer.len(path_path)
+  v7:bool = const() {"value":false}
+  v8:u32 = call(path_path,v5,v6,v7) {"function":"server_acl_validate_range"}
+  v9:u32 = const() {"value":0}
+  v10:bool = compare.eq(v8,v9)
+  branch v10 capability(path_table,path_path,path_capability,path_require_sudo) path_error(v8)
+block path_error(path_error_code:u32)
+  ret(path_error_code)
+block capability(capability_table:readbuf,capability_path:readbuf,capability_capability:readbuf,capability_require_sudo:u32)
+  v11:u32 = call(capability_capability) {"function":"server_acl_capability_bit"}
+  v12:u32 = const() {"value":0}
+  v13:bool = compare.ne(v11,v12)
+  branch v13 decision(capability_table,capability_path,capability_require_sudo,v11) denied()
+block decision(decision_table:readbuf,decision_path:readbuf,decision_require_sudo:u32,decision_bit:u32)
+  v14:usize = call(decision_table,decision_path) {"function":"server_acl_select"}
+  v15:u64 = call(decision_table,v14) {"function":"server_acl_union"}
+  v16:u32 = int.cast(v15) {"mode":"wrap"}
+  v17:u32 = bit.and(v16,decision_bit)
+  v18:u32 = const() {"value":0}
+  v19:bool = compare.ne(v17,v18)
+  v20:u32 = const() {"value":256}
+  v21:u32 = bit.and(v16,v20)
+  v22:u32 = const() {"value":0}
+  v23:bool = compare.ne(v21,v22)
+  v24:u32 = const() {"value":0}
+  v25:bool = compare.eq(decision_require_sudo,v24)
+  v26:u32 = const() {"value":128}
+  v27:u32 = bit.and(v16,v26)
+  v28:u32 = const() {"value":0}
+  v29:bool = compare.ne(v27,v28)
+  v30:bool = bool.or(v25,v29)
+  v31:bool = bool.not(v23)
+  v32:bool = bool.and(v19,v31)
+  v33:bool = bool.and(v32,v30)
+  branch v33 ok() denied()
+block ok()
+  v34:u32 = const() {"value":0}
+  ret(v34)
+block denied()
+  v35:u32 = const() {"value":3}
+  ret(v35)
+block wire()
+  v36:u32 = const() {"value":256}
+  ret(v36)
+end
+
+fn server_acl_inspect_rules(table:readbuf,path:readbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(table:readbuf,path:readbuf,output:mutbuf)
+  v0:u32 = call(table) {"function":"server_acl_validate_table"}
+  v1:u32 = const() {"value":0}
+  v2:bool = compare.eq(v0,v1)
+  branch v2 path(table,path,output) wire()
+block path(path_table:readbuf,path_path:readbuf,path_output:mutbuf)
+  v3:usize = buffer.len(path_path)
+  v4:usize = const() {"value":0}
+  v5:bool = compare.gt(v3,v4)
+  branch v5 utf8(path_table,path_path,path_output,v3) empty()
+block utf8(utf8_table:readbuf,utf8_path:readbuf,utf8_output:mutbuf,utf8_length:usize)
+  v6:usize = const() {"value":1048576}
+  v7:bool = compare.le(utf8_length,v6)
+  v8:usize = const() {"value":0}
+  v9:bool = call(utf8_path,v8,utf8_length) {"function":"server_acl_utf8"}
+  v10:bool = bool.and(v7,v9)
+  branch v10 select(utf8_table,utf8_path,utf8_output) encoding()
+block select(select_table:readbuf,select_path:readbuf,select_output:mutbuf)
+  v11:usize = call(select_table,select_path) {"function":"server_acl_select"}
+  v12:u64 = call(select_table,v11) {"function":"server_acl_union"}
+  v13:usize = const() {"value":0}
+  v14:bool = compare.eq(v11,v13)
+  v15:usize = const() {"value":0}
+  branch v14 extent(select_table,select_output,v11,v12,v15) selected(select_table,select_output,v11,v12)
+block selected(selected_table:readbuf,selected_output:mutbuf,selected_best:usize,selected_observation:u64)
+  v16:usize = const() {"value":2}
+  v17:u64 = call(selected_table,selected_best,v16) {"function":"server_acl_load"}
+  v18:usize = int.cast(v17) {"mode":"wrap"}
+  jump extent(selected_table,selected_output,selected_best,selected_observation,v18)
+block extent(extent_table:readbuf,extent_output:mutbuf,extent_best:usize,extent_observation:u64,extent_plen:usize)
+  v19:usize = buffer.len(extent_output)
+  v20:usize = const() {"value":16}
+  v21:usize = int.add.wrap(extent_plen,v20)
+  v22:bool = compare.ge(v19,v21)
+  branch v22 commit(extent_table,extent_output,extent_best,extent_observation,extent_plen) small()
+block commit(commit_table:readbuf,commit_output:mutbuf,commit_best:usize,commit_observation:u64,commit_plen:usize)
+  v23:u32 = int.cast(commit_observation) {"mode":"wrap"}
+  v24:u32 = const() {"value":0}
+  v25:bool = compare.eq(v23,v24)
+  v26:u32 = const() {"value":256}
+  v27:u32 = bit.and(v23,v26)
+  v28:u32 = const() {"value":0}
+  v29:bool = compare.ne(v27,v28)
+  v30:bool = bool.or(v25,v29)
+  v31:u32 = const() {"value":256}
+  v32:u32 = select(v30,v31,v23)
+  v33:u64 = const() {"value":32}
+  v34:u64 = int.shr.checked(commit_observation,v33)
+  v35:u32 = int.cast(v34) {"mode":"wrap"}
+  v36:usize = const() {"value":0}
+  v37:usize = const() {"value":4}
+  v38:u64 = int.cast(v32) {"mode":"wrap"}
+  _ = call(commit_output,v36,v37,v38) {"function":"server_acl_store"}
+  v40:usize = const() {"value":4}
+  v41:usize = const() {"value":4}
+  v42:u64 = int.cast(v23) {"mode":"wrap"}
+  _ = call(commit_output,v40,v41,v42) {"function":"server_acl_store"}
+  v44:usize = const() {"value":8}
+  v45:usize = const() {"value":4}
+  v46:u64 = int.cast(v35) {"mode":"wrap"}
+  _ = call(commit_output,v44,v45,v46) {"function":"server_acl_store"}
+  v48:usize = const() {"value":12}
+  v49:usize = const() {"value":4}
+  v50:u64 = int.cast(commit_plen) {"mode":"wrap"}
+  _ = call(commit_output,v48,v49,v50) {"function":"server_acl_store"}
+  v52:usize = const() {"value":0}
+  jump copy(commit_table,commit_output,commit_best,commit_plen,v52)
+block copy(copy_table:readbuf,copy_output:mutbuf,copy_best:usize,copy_plen:usize,copy_i:usize)
+  v53:bool = compare.lt(copy_i,copy_plen)
+  branch v53 byte(copy_table,copy_output,copy_best,copy_plen,copy_i) ok()
+block byte(byte_table:readbuf,byte_output:mutbuf,byte_best:usize,byte_plen:usize,byte_i:usize)
+  v54:usize = const() {"value":8}
+  v55:usize = int.add.wrap(byte_best,v54)
+  v56:usize = int.add.wrap(v55,byte_i)
+  v57:u8 = buffer.load(byte_table,v56)
+  v58:usize = const() {"value":16}
+  v59:usize = int.add.wrap(byte_i,v58)
+  _ = buffer.store(byte_output,v59,v57)
+  v61:usize = const() {"value":1}
+  v62:usize = int.add.wrap(byte_i,v61)
+  jump copy(byte_table,byte_output,byte_best,byte_plen,v62)
+block ok()
+  v63:u32 = const() {"value":0}
+  ret(v63)
+block empty()
+  v64:u32 = const() {"value":1}
+  ret(v64)
+block wire()
+  v65:u32 = const() {"value":256}
+  ret(v65)
+block encoding()
+  v66:u32 = const() {"value":257}
+  ret(v66)
+block small()
+  v67:u32 = const() {"value":260}
+  ret(v67)
+end

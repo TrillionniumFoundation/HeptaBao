@@ -1,12 +1,16 @@
 """Run real HIA qualification and bind observations to exact source bytes."""
 from __future__ import annotations
 import argparse
+import ctypes
 from collections import Counter
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 import platform
+import resource
+import signal
 import subprocess
 import sys
 import time
@@ -22,10 +26,12 @@ def _git(*args):
 
 def _sources():
     root=REPOSITORY_ROOT
+    if any(p.suffix in {'.pyc','.pyo'} for p in (root/'hia').rglob('*') if p.is_file()):
+        raise ValueError('Qualification refuses preexisting project bytecode; use a clean source checkout')
     paths=[p for p in (root/'hia').rglob('*') if p.is_file() and p.suffix in {'.hepta','.py','.json'}]
-    project=json.loads((root/'hia/project.json').read_text())
-    for crate in {m['legacy_crate'] for m in project['modules'].values()}:
-        paths.extend((root/'crates'/crate/'src').rglob('*.rs'))
+    paths.extend(root/name for name in ('Cargo.toml','Cargo.lock'))
+    paths.extend((root/'crates').rglob('*.rs'))
+    paths.extend((root/'crates').rglob('Cargo.toml'))
     return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
 
 
@@ -43,12 +49,56 @@ class Results(unittest.TextTestResult):
     def addSubTest(self,test,subtest,err):
         super().addSubTest(test,subtest,err)
         if err is not None:self.observations.append({'test':subtest.id(),'status':'subtest-fail'})
+    def addExpectedFailure(self,test,err):
+        super().addExpectedFailure(test,err);self.observations.append({'test':test.id(),'status':'expected-failure'})
+    def addUnexpectedSuccess(self,test):
+        super().addUnexpectedSuccess(test);self.observations.append({'test':test.id(),'status':'unexpected-success'})
+
+
+def test_ids(suite):
+    result=[]
+    for item in suite:
+        result.extend(test_ids(item) if isinstance(item,unittest.TestSuite) else [item.id()])
+    return result
+
+
+def complete_success(result,selected):
+    return (result.wasSuccessful() and not result.skipped and not result.expectedFailures and
+            not result.unexpectedSuccesses and result.testsRun==len(selected) and bool(selected) and
+            all(row['status']=='pass' for row in result.observations) and
+            Counter(row['test'] for row in result.observations)==Counter(selected))
+
+
+def bind_worker_parent(parent):
+    """On driver loss, terminate the worker's own process group."""
+    if sys.platform!='linux' or parent<=0 or os.getpgrp()!=os.getpid():
+        raise ValueError('Qualification worker requires its own Linux process group')
+    def stop_group(signum=None,frame=None):
+        os.killpg(os.getpgrp(),signal.SIGKILL)
+    signal.signal(signal.SIGTERM,stop_group)
+    libc=ctypes.CDLL(None,use_errno=True)
+    if libc.prctl(1,signal.SIGTERM,0,0,0)!=0:
+        raise OSError(ctypes.get_errno(),'Cannot bind worker parent lifetime')
+    if os.getppid()!=parent:stop_group()
 
 
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--in-process',action='store_true',help='Diagnostic full suite in one process')
+    parser.add_argument('--test-file',help=argparse.SUPPRESS)
+    parser.add_argument('--parent-pid',type=int,help=argparse.SUPPRESS)
     args=parser.parse_args(argv)
+    if args.test_file and (Path(args.test_file).name!=args.test_file or
+                          not args.test_file.startswith('test_') or not args.test_file.endswith('.py') or
+                          not (REPOSITORY_ROOT/'hia/tests'/args.test_file).is_file()):
+        parser.error('Expected one existing test module filename')
+    if args.parent_pid is not None:
+        if not args.test_file:parser.error('A parent guard belongs to a selected worker module')
+        bind_worker_parent(args.parent_pid)
+    if not args.test_file and not args.in_process:
+        from .qualify_isolated import run
+        return run(args.output)
     verify_toolchain()
     before=_sources();commit=_git('rev-parse','HEAD');tree=_git('rev-parse','HEAD^{tree}')
     dirty=_git('status','--porcelain')
@@ -78,25 +128,31 @@ def main(argv=None):
     cli_builder.build_cli=observed_cli_build
     started=datetime.now(timezone.utc).isoformat();clock=time.monotonic()
     try:
-        suite=unittest.defaultTestLoader.discover(str(REPOSITORY_ROOT/'hia/tests'),pattern='test_*.py')
+        suite=unittest.defaultTestLoader.discover(str(REPOSITORY_ROOT/'hia/tests'),pattern=args.test_file or 'test_*.py')
+        selected_ids=test_ids(suite)
         result=unittest.TextTestRunner(verbosity=2,resultclass=Results).run(suite)
     finally:
         NativeModule.__init__=original_init;NativeModule.call_many=original_calls
         cli_builder.build_cli=original_cli_build
-    unchanged=before==_sources() and commit==_git('rev-parse','HEAD')
-    passed=result.wasSuccessful() and not result.skipped and result.testsRun>0 and sum(returned.values())>0 and unchanged
+    unchanged=before==_sources() and commit==_git('rev-parse','HEAD') and tree==_git('rev-parse','HEAD^{tree}')
+    dirty=bool(dirty) or bool(_git('status','--porcelain'))
+    passed=complete_success(result,selected_ids) and not dirty and unchanged and (bool(args.test_file) or sum(returned.values())>0)
     report={'schema':'heptabao.hia-qualification.v1','result':'PASS' if passed else 'FAIL',
         'source_commit':commit,'source_tree':tree,'source_dirty':bool(dirty),'source_files':before,
         'source_unchanged_during_run':unchanged,'hepta_commit':HEPTA_COMMIT,
         'python':sys.version,'platform':platform.platform(),'machine':platform.machine(),
         'started_utc':started,'finished_utc':datetime.now(timezone.utc).isoformat(),
-        'elapsed_seconds':time.monotonic()-clock,'tests_run':result.testsRun,
+        'elapsed_seconds':time.monotonic()-clock,'peak_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'tests_run':result.testsRun,
         'failures':len(result.failures),'errors':len(result.errors),'skipped':len(result.skipped),
+        'expected_failures':len(result.expectedFailures),'unexpected_successes':len(result.unexpectedSuccesses),
         'test_observations':result.observations,'native_calls_returned':dict(sorted(returned.items())),
         'total_native_calls_returned':sum(returned.values()),'native_call_exceptions_including_negative_controls':dict(failures),
         'native_images':images,'standalone_images':standalone_images,
+        'execution_mode':'isolated-module' if args.test_file else 'in-process',
+        'test_file':args.test_file,'selected_test_ids':selected_ids,'complete_suite':not bool(args.test_file),
+        'worker_parent_pid':args.parent_pid,'worker_parent_guard':args.parent_pid is not None,
         'production_entrypoint_migrated':False,'whole_rewrite_complete':False,
-        'scope':'implemented HIA kernels and execution infrastructure only'}
+        'scope':'selected test module only' if args.test_file else 'implemented HIA kernels and execution infrastructure only'}
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(report,sort_keys=True,indent=2)+'\n')
     print(json.dumps({'result':report['result'],'tests':result.testsRun,'native_calls_returned':sum(returned.values()),'report':str(args.output.resolve())}))

@@ -38,8 +38,10 @@ native kernel libraries, not a replacement HTTP server or deployment package.
 | --- | --- | --- |
 | Domain | Exact Id and CanonicalPath validation, bounded range validation, segment prefix checks, relative offsets, child-path byte construction, checked Tick addition, secret-length validation, range zeroization and equality | JSON parser, owned secret lifecycle, service integration |
 | Policy | Validate full rule/assignment packets and evaluate original default-deny, path-segment and Sudo semantics | Policy store mutations, full server policy language, service integration |
-| Token | Issue/validate/renew/revoke with exact revocation ticks and read-only expiration checks | Token ID store, metadata, entity revocation, service integration |
-| Mount | Namespace-scoped longest-prefix routing, complete snapshot validation and route metadata | Store mutations, service integration |
+| Token | Issue/validate/renew/revoke with exact revocation ticks and read-only expiration checks | Token debug redaction and current server integration |
+| Token store | All five collection methods, real TokenId/entity/policy sets, sorted insertion, batch entity revocation and direct HIA lifecycle calls | Capacity above 128 tokens, 64 policies per token or 1 MiB, persistence and current server integration |
+| Primary-server ACL | Actual rendered-path validation/matching, five-level priority, identical-pattern capability union, deny and separate sudo grant | Policy language parsing/templates/time/parameters/wrapping, authentication and route integration |
+| Mount | Namespace-scoped longest-prefix routing, complete snapshot validation and route metadata | Current server integration; bounded store implemented separately |
 | Retention | Full policy checks, saturating prune count and begin/seal/verify/fail backup coordinator with actual digest/receipt bytes | Physical backups, persistence, scheduler and service integration |
 | Telemetry | Exact event labels, canonical last-value-wins inputs, all event getters, ordered append/count/get/events | Capacity above 128 events, current server metrics and durable audit integration |
 | KV | Full bounded version history: CAS write/read/current/delete/undelete/destroy/list, actual values, compaction and tail erasure | Capacity above 1 MiB including metadata, durable encryption, concurrency and current server integration |
@@ -47,7 +49,8 @@ native kernel libraries, not a replacement HTTP server or deployment package.
 | Identity | All nine store methods: real entity/group/alias/policy bytes, bidirectional memberships, disabled state and sorted effective policy union | Capacity above 128 relation rows, persistence and server authorization integration |
 | Namespace | Bounded full store: root/create/get/disable/seal, legacy and strict resolution, complete path qualification and sorted ID results | Capacity above 32 namespaces, persistence and main server integration |
 | Protocol | Canonical target bytes, complete query validation/sorting, canonical comparison, methods and operation classification | HTTP framing, headers, deadlines, secret Drop and server integration |
-| Lease | Issue, validate, legacy renew, bounded renew, revoke; full unsigned arithmetic, expiration and generation semantics | ID-indexed store, owner/scope metadata, prefix revocation, service integration |
+| Lease | Issue, validate, legacy renew, bounded renew, revoke; full unsigned arithmetic, expiration and generation semantics | Current server integration; bounded store implemented separately |
+| Lease store | All six methods with actual IDs, owners, scope, kind and HIA lifecycle calls, including prefix revocation and error-side expiry | Capacity above 512 records or 1 MiB, persistence and current server integration |
 
 `hia/project.json` names the supported build entrypoints. Helper symbols are
 not additional supported product APIs. The domain prefix functions return
@@ -272,3 +275,98 @@ The profile has 1..128 events. Its 7,168 original-Rust comparisons cover event
 construction/getters, complete stores, continuous appends and malformed state.
 `tests/test_telemetry.py` defines the HBL1/HBE1/HBT1/HBS1 packets. This in-memory
 store is separate from current server metrics or a durable audit sink.
+
+## Bounded token metadata store
+
+`token_store_transition` implements all five original standalone TokenStore
+methods, including `revoke_entity`, over real token/entity IDs and complete sorted
+policy sets. It calls the published `token_transition` through exact owned
+request/record buffers for every lifecycle decision. Collection mutation stays
+atomic after complete snapshot admission. Expiry remains read-only, a zero
+revocation tick remains distinct from no revocation, generation saturates, and
+revocation retains records and their capacity. The profile permits 128 tokens,
+64 policies per token and 1 MiB including metadata. The 5,120 original-Rust
+comparisons include full metadata, continuous traces and maximum combined
+boundaries. `tests/test_token_store.py` specifies HTS1 and the 4320/4352-byte
+request/output packets. This standalone model does not replace server token
+handlers or persistent key custody.
+
+## Primary-server ACL decision kernels
+
+`server_acl.hepta` ports the actual production `auth.rs`/`auth_acl.rs` decision
+surface, separate from the standalone policy crate. Its six exports validate
+rendered paths, match wildcard segments, compare all five rule priorities,
+validate a complete rule packet, evaluate capabilities and inspect the selected
+rule. Only the highest-priority matching pattern contributes; capabilities merge
+only among identical selected patterns, and deny overrides that union. Sudo is
+a separate required grant and does not supply the requested ordinary capability.
+All nine original capability names and exact UTF-8 byte semantics are retained.
+
+HBACL001 accepts at most 4,096 already selected live/rendered rules and 1 MiB.
+Original functions are compiled verbatim by the Rust oracle for 26,624 comparisons,
+including every capability subset and sudo combination. Exact maximum-packet
+and complete-output atomicity cases also execute. The packet deliberately does
+not represent JSON/HCL parsing, identity rendering, validity selection, parameter
+or wrapping constraints, authentication or full route authorization. These
+remain explicit integration gates. Full ABI and error precedence are specified
+in `tests/test_server_acl.py`.
+
+## Bounded lease metadata store
+
+`lease_store_transition` implements all six original LeaseStore methods over
+actual lease IDs, owner IDs, canonical scope and Secret/Authentication kind.
+It reuses `transition` through exact owned 32-byte request/record buffers.
+Validate, legacy renew and bounded renew retain their distinct expiry-side
+mutations and generation increments; an Expired error can legitimately change
+state while leaving output untouched. Other failures preserve both buffers.
+The complete snapshot and unused tail validate before any prefix revocation.
+A validation-only lifecycle call uses a private copy and cannot persist expiry.
+
+HLS1 permits 512 records and 1 MiB including metadata, with 1,184-byte requests
+and 1,216-byte outputs. Revoke ignores the supplied clock as the original does;
+prefix revocation matches actual path segments, skips terminal states and returns
+the exact new revocation count. All six methods, continuous state trajectories,
+wire errors and maximum combined fields are compared in 5,120 actual original-Rust
+cases. `tests/test_lease_store.py` specifies the complete format and error order.
+These bounded standalone models do not establish current server lease integration.
+
+## Fresh compiler replay and retained evidence
+
+After the initial local timeout, the complete fixed-pin cold replay was executed
+on the configured Linux x86-64 ai395 host. It completed in 71.609 seconds with
+all 5,049 nested checks passing, retaining the upstream 180-second budget,
+source isolation, B1/B2/B3 and modified-source generations. No existing compiler
+image or subset report was selected. The
+[execution observation](evidence/cold-dafd797-ai395/observation.json) binds the
+original reports and compiler by SHA-256 and records their retained archive.
+This is separate from the local application qualifications, which explicitly
+reuse an admitted earlier complete same-pin compiler qualification.
+
+Explicit bootstrap reuse now preserves the exact nested report alongside the
+unaltered cold report and compiler. The nested bytes must match the hash already
+recorded in the cold report; a changed copy is refused even if another original
+is available. Fresh replay still requires its actual newly produced nested
+report. Original removal, changed/missing evidence and subsequent reuse have
+executed regressions. GitHub workflow runs still require their own conclusions.
+
+## Complete qualification with isolated test processes
+
+The default `hia.tools.qualify` executes every discovered test module in a fresh
+owned process. The aggregate requires the exact complete test-ID multiset,
+matching source commit/tree/hashes, a clean unchanged checkout, zero failures,
+errors or skips, and actual native calls across the complete suite. Individual
+module reports explicitly say `complete_suite=false`; they cannot stand in for
+the aggregate. Logs, hashes, return codes and observed memory peaks are retained
+per module. An interrupted run never counts as a pass, and prior reports are not
+silently reused. This bounds retained Python/compiler state between modules.
+The compiler cold-replay budget and qualification families are unchanged.
+`--in-process` remains an explicitly selected diagnostic mode.
+
+The aggregate binds every Rust source and Cargo manifest in the maintained
+workspace, including original consumer files outside a selected module's owner.
+Both execution modes require every selected test to have a successful observation;
+expected failures and unexpected successes are explicit nonpassing outcomes.
+Project bytecode is refused, and workers use a new empty pycache prefix with -B.
+Workers bind their parent lifetime, remain in owned process groups, and receive
+private temporary directories cleaned by the parent after every observed exit.
+The parent retains exit status before releasing the process-group leader.

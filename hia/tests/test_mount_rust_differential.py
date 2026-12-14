@@ -231,6 +231,30 @@ class MountRustDifferentialTests(unittest.TestCase):
             inputs.append([bytes(table), ns, path, output])
         self.compare(inputs)
 
+    def test_42_order_boundaries_and_maximum_field_snapshots_match_original_rust(self):
+        inputs = []
+        namespaces = (b'a', b'aa', b'ab', b'z')
+        for count in (0, 1, 2, 3, 5, 7, 8, 9, 15, 16, 17, 31, 32, 33, 255, 256, 257, 511, 512):
+            rows = [(f'm{i:03d}', namespaces[(count - 1 - i) % 4],
+                     f'/p{(count - 1 - i) // 4:03d}', None if i % 3 else 'plugin',
+                     i % 7 != 0 or count == 1, 1 + i % 11) for i in range(count)]
+            table = mount_table_wire(rows)
+            inputs.append([table, b'aa', b'/absent', b'\xA5' * 48])
+            namespace, path = (rows[-1][1], (rows[-1][2] + '/child').encode()) if rows else (b'a', b'/')
+            inputs.append([table, namespace, path, b'\xA5' * 48])
+        namespace = b'n' * 64
+        maximal = [((f'm{i:03d}' + 'a' * 60).encode(), namespace,
+                    b'/' + b'p' * 1019 + f'{i:04d}'.encode(), b'q' * 64, True, MAX)
+                   for i in range(512)]
+        for path in (maximal[-1][2], b'/absent'):
+            inputs.append([mount_table_wire(maximal), namespace, path, b'\xA5' * 48])
+        rows = [(f'm{i}', 'team' if i % 2 else 'team-a', f'/path{i}', None, True, 1) for i in range(7)]
+        for enabled in (False, True):
+            duplicate = ('z', rows[1][1], rows[1][2], 'plugin', enabled, MAX)
+            inputs.append([mount_table_wire(rows + [duplicate]), b'absent', b'/', b'\xA5' * 48])
+        self.assertEqual(len(inputs), 42)
+        self.compare(inputs)
+
 
 if __name__ == "__main__":
     unittest.main()

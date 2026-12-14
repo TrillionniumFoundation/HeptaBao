@@ -247,53 +247,269 @@ block lengths(lengths_current:usize,lengths_previous:usize)
   v_19:u32 = select(v_16,v_17,v_18)
   ret(v_19)
 end
-fn mount_path_duplicate(data:readbuf,current:usize,ns:usize,nslen:usize,path:usize,pathlen:usize) -> (u32) effects(read,trap) entry(entry)
-block entry(data:readbuf,current:usize,ns:usize,nslen:usize,path:usize,pathlen:usize)
-  v_1:usize = const() {"value":8}
-  jump loop(data,current,ns,nslen,path,pathlen,v_1)
-block loop(loop_data:readbuf,loop_current:usize,loop_ns:usize,loop_nslen:usize,loop_path:usize,loop_pathlen:usize,loop_pos:usize)
-  v_2:bool = compare.lt(loop_pos,loop_current)
-  branch v_2 row(loop_data,loop_current,loop_ns,loop_nslen,loop_path,loop_pathlen,loop_pos) no()
-block row(row_data:readbuf,row_current:usize,row_ns:usize,row_nslen:usize,row_path:usize,row_pathlen:usize,row_pos:usize)
-  v_3:usize = const() {"value":0}
-  v_4:usize = int.add.wrap(row_pos,v_3)
-  v_5:u8 = buffer.load(row_data,v_4)
-  v_6:usize = int.cast(v_5) {"mode":"wrap"}
-  v_7:usize = const() {"value":1}
-  v_8:usize = int.add.wrap(row_pos,v_7)
-  v_9:u8 = buffer.load(row_data,v_8)
-  v_10:usize = int.cast(v_9) {"mode":"wrap"}
-  v_11:usize = const() {"value":3}
-  v_12:usize = int.add.wrap(row_pos,v_11)
-  v_13:u8 = buffer.load(row_data,v_12)
-  v_14:usize = int.cast(v_13) {"mode":"wrap"}
-  v_15:usize = const() {"value":6}
-  v_16:usize = int.add.wrap(row_pos,v_15)
-  v_17:u32 = call(row_data,v_16) {"function":"mount_read_u16"}
-  v_18:usize = int.cast(v_17) {"mode":"wrap"}
-  v_19:usize = const() {"value":16}
-  v_20:usize = int.add.wrap(row_pos,v_19)
-  v_21:usize = int.add.wrap(v_20,v_6)
-  v_22:usize = int.add.wrap(v_21,v_10)
-  v_23:usize = int.add.wrap(v_22,v_18)
-  v_24:usize = int.add.wrap(v_23,v_14)
-  v_25:u32 = call(row_data,v_21,v_10,row_data,row_ns,row_nslen) {"function":"mount_range_equal"}
-  v_26:u32 = const() {"value":1}
-  v_27:bool = compare.eq(v_25,v_26)
-  branch v_27 path(row_data,row_current,row_ns,row_nslen,row_path,row_pathlen,row_pos,v_22,v_18,v_24) loop(row_data,row_current,row_ns,row_nslen,row_path,row_pathlen,v_24)
-block path(path_data:readbuf,path_current:usize,path_ns:usize,path_nslen:usize,path_path:usize,path_pathlen:usize,path_pos:usize,path_row_path:usize,path_row_plen:usize,path_nextpos:usize)
-  v_28:u32 = call(path_data,path_row_path,path_row_plen,path_data,path_path,path_pathlen) {"function":"mount_range_equal"}
-  v_29:u32 = const() {"value":1}
-  v_30:bool = compare.eq(v_28,v_29)
-  branch v_30 yes() loop(path_data,path_current,path_ns,path_nslen,path_path,path_pathlen,path_nextpos)
-block yes()
-  v_31:u32 = const() {"value":1}
-  ret(v_31)
-block no()
-  v_32:u32 = const() {"value":0}
-  ret(v_32)
+fn mount_key_range_compare(table:readbuf,left:usize,left_len:usize,right:usize,right_len:usize) -> (u32) effects(read,trap) entry(entry)
+block entry(table:readbuf,left:usize,left_len:usize,right:usize,right_len:usize)
+  sort_v0:usize = const() {"value":0}
+  jump scan(table,left,left_len,right,right_len,sort_v0)
+block scan(scan_table:readbuf,scan_left:usize,scan_left_len:usize,scan_right:usize,scan_right_len:usize,scan_offset:usize)
+  sort_v1:bool = compare.lt(scan_offset,scan_left_len)
+  sort_v2:bool = compare.lt(scan_offset,scan_right_len)
+  sort_v3:bool = bool.and(sort_v1,sort_v2)
+  branch sort_v3 byte(scan_table,scan_left,scan_left_len,scan_right,scan_right_len,scan_offset) lengths(scan_left_len,scan_right_len)
+block byte(byte_table:readbuf,byte_left:usize,byte_left_len:usize,byte_right:usize,byte_right_len:usize,byte_offset:usize)
+  sort_v4:usize = int.add.wrap(byte_left,byte_offset)
+  sort_v5:u8 = buffer.load(byte_table,sort_v4)
+  sort_v6:usize = int.add.wrap(byte_right,byte_offset)
+  sort_v7:u8 = buffer.load(byte_table,sort_v6)
+  sort_v8:bool = compare.eq(sort_v5,sort_v7)
+  sort_v9:usize = const() {"value":1}
+  sort_v10:usize = int.add.wrap(byte_offset,sort_v9)
+  branch sort_v8 scan(byte_table,byte_left,byte_left_len,byte_right,byte_right_len,sort_v10) different(sort_v5,sort_v7)
+block different(different_left:u8,different_right:u8)
+  sort_v11:bool = compare.lt(different_left,different_right)
+  sort_v12:u32 = const() {"value":1}
+  sort_v13:u32 = const() {"value":2}
+  sort_v14:u32 = select(sort_v11,sort_v12,sort_v13)
+  ret(sort_v14)
+block lengths(lengths_left:usize,lengths_right:usize)
+  sort_v15:bool = compare.lt(lengths_left,lengths_right)
+  sort_v16:u32 = const() {"value":1}
+  sort_v17:u32 = const() {"value":2}
+  sort_v18:u32 = select(sort_v15,sort_v16,sort_v17)
+  sort_v19:bool = compare.eq(lengths_left,lengths_right)
+  sort_v20:u32 = const() {"value":0}
+  sort_v21:u32 = select(sort_v19,sort_v20,sort_v18)
+  ret(sort_v21)
 end
-fn mount_route(table:readbuf,namespace:readbuf,path:readbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+
+fn mount_key_compare(table:readbuf,left_row:usize,right_row:usize) -> (u32) effects(read,trap) entry(entry)
+block entry(table:readbuf,left_row:usize,right_row:usize)
+  sort_v0:u8 = buffer.load(table,left_row)
+  sort_v1:usize = int.cast(sort_v0) {"mode":"wrap"}
+  sort_v2:u8 = buffer.load(table,right_row)
+  sort_v3:usize = int.cast(sort_v2) {"mode":"wrap"}
+  sort_v4:usize = const() {"value":1}
+  sort_v5:usize = int.add.wrap(left_row,sort_v4)
+  sort_v6:u8 = buffer.load(table,sort_v5)
+  sort_v7:usize = int.cast(sort_v6) {"mode":"wrap"}
+  sort_v8:usize = const() {"value":1}
+  sort_v9:usize = int.add.wrap(right_row,sort_v8)
+  sort_v10:u8 = buffer.load(table,sort_v9)
+  sort_v11:usize = int.cast(sort_v10) {"mode":"wrap"}
+  sort_v12:usize = const() {"value":16}
+  sort_v13:usize = int.add.wrap(left_row,sort_v12)
+  sort_v14:usize = int.add.wrap(sort_v13,sort_v1)
+  sort_v15:usize = const() {"value":16}
+  sort_v16:usize = int.add.wrap(right_row,sort_v15)
+  sort_v17:usize = int.add.wrap(sort_v16,sort_v3)
+  sort_v18:u32 = call(table,sort_v14,sort_v7,sort_v17,sort_v11) {"function":"mount_key_range_compare"}
+  sort_v19:u32 = const() {"value":0}
+  sort_v20:bool = compare.eq(sort_v18,sort_v19)
+  sort_v21:usize = int.add.wrap(sort_v14,sort_v7)
+  sort_v22:usize = int.add.wrap(sort_v17,sort_v11)
+  branch sort_v20 path(table,left_row,right_row,sort_v21,sort_v22) result(sort_v18)
+block path(path_table:readbuf,path_left_row:usize,path_right_row:usize,path_left_path:usize,path_right_path:usize)
+  sort_v23:usize = const() {"value":6}
+  sort_v24:usize = int.add.wrap(path_left_row,sort_v23)
+  sort_v25:u32 = call(path_table,sort_v24) {"function":"mount_read_u16"}
+  sort_v26:usize = int.cast(sort_v25) {"mode":"wrap"}
+  sort_v27:usize = const() {"value":6}
+  sort_v28:usize = int.add.wrap(path_right_row,sort_v27)
+  sort_v29:u32 = call(path_table,sort_v28) {"function":"mount_read_u16"}
+  sort_v30:usize = int.cast(sort_v29) {"mode":"wrap"}
+  sort_v31:u32 = call(path_table,path_left_path,sort_v26,path_right_path,sort_v30) {"function":"mount_key_range_compare"}
+  ret(sort_v31)
+block result(result_order:u32)
+  ret(result_order)
+end
+
+fn mount_index_fill(table:readbuf,index:mutbuf,count:usize) -> () effects(read,write,trap) entry(entry)
+block entry(table:readbuf,index:mutbuf,count:usize)
+  sort_v0:usize = const() {"value":0}
+  sort_v1:usize = const() {"value":8}
+  jump scan(table,index,count,sort_v0,sort_v1)
+block scan(scan_table:readbuf,scan_index:mutbuf,scan_count:usize,scan_i:usize,scan_row:usize)
+  sort_v2:bool = compare.lt(scan_i,scan_count)
+  branch sort_v2 row(scan_table,scan_index,scan_count,scan_i,scan_row) done()
+block row(row_table:readbuf,row_index:mutbuf,row_count:usize,row_i:usize,row_row:usize)
+  sort_v3:usize = const() {"value":4}
+  sort_v4:usize = int.mul.wrap(row_i,sort_v3)
+  sort_v5:u32 = int.cast(row_row) {"mode":"wrap"}
+  _ = call(row_index,sort_v4,sort_v5) {"function":"mount_write_u32"}
+  sort_v7:u8 = buffer.load(row_table,row_row)
+  sort_v8:usize = int.cast(sort_v7) {"mode":"wrap"}
+  sort_v9:usize = const() {"value":1}
+  sort_v10:usize = int.add.wrap(row_row,sort_v9)
+  sort_v11:u8 = buffer.load(row_table,sort_v10)
+  sort_v12:usize = int.cast(sort_v11) {"mode":"wrap"}
+  sort_v13:usize = const() {"value":3}
+  sort_v14:usize = int.add.wrap(row_row,sort_v13)
+  sort_v15:u8 = buffer.load(row_table,sort_v14)
+  sort_v16:usize = int.cast(sort_v15) {"mode":"wrap"}
+  sort_v17:usize = const() {"value":6}
+  sort_v18:usize = int.add.wrap(row_row,sort_v17)
+  sort_v19:u32 = call(row_table,sort_v18) {"function":"mount_read_u16"}
+  sort_v20:usize = int.cast(sort_v19) {"mode":"wrap"}
+  sort_v21:usize = const() {"value":16}
+  sort_v22:usize = int.add.wrap(row_row,sort_v21)
+  sort_v23:usize = int.add.wrap(sort_v22,sort_v8)
+  sort_v24:usize = int.add.wrap(sort_v23,sort_v12)
+  sort_v25:usize = int.add.wrap(sort_v24,sort_v20)
+  sort_v26:usize = int.add.wrap(sort_v25,sort_v16)
+  sort_v27:usize = const() {"value":1}
+  sort_v28:usize = int.add.wrap(row_i,sort_v27)
+  jump scan(row_table,row_index,row_count,sort_v28,sort_v26)
+block done()
+  ret()
+end
+
+fn mount_index_copy(index:mutbuf,scratch:readbuf,size:usize) -> () effects(read,write,trap) entry(entry)
+block entry(index:mutbuf,scratch:readbuf,size:usize)
+  zero:usize = const() {"value":0}
+  _ = buffer.copy_range(index,scratch,zero,zero,size)
+  ret()
+end
+
+fn mount_index_sort(table:readbuf,index:mutbuf,scratch:mutbuf,count:usize) -> () effects(read,write,trap) entry(entry)
+block entry(table:readbuf,index:mutbuf,scratch:mutbuf,count:usize)
+  sort_v0:usize = const() {"value":1}
+  jump pass(table,index,scratch,count,sort_v0)
+block pass(pass_table:readbuf,pass_index:mutbuf,pass_scratch:mutbuf,pass_count:usize,pass_width:usize)
+  sort_v1:bool = compare.lt(pass_width,pass_count)
+  sort_v2:usize = const() {"value":0}
+  branch sort_v1 runs(pass_table,pass_index,pass_scratch,pass_count,pass_width,sort_v2) done()
+block runs(runs_table:readbuf,runs_index:mutbuf,runs_scratch:mutbuf,runs_count:usize,runs_width:usize,runs_start:usize)
+  sort_v3:bool = compare.lt(runs_start,runs_count)
+  branch sort_v3 prepare(runs_table,runs_index,runs_scratch,runs_count,runs_width,runs_start) copy_pass(runs_table,runs_index,runs_scratch,runs_count,runs_width)
+block prepare(prepare_table:readbuf,prepare_index:mutbuf,prepare_scratch:mutbuf,prepare_count:usize,prepare_width:usize,prepare_start:usize)
+  sort_v4:usize = int.add.wrap(prepare_start,prepare_width)
+  sort_v5:bool = compare.lt(sort_v4,prepare_count)
+  sort_v6:usize = select(sort_v5,sort_v4,prepare_count)
+  sort_v7:usize = int.add.wrap(sort_v6,prepare_width)
+  sort_v8:bool = compare.lt(sort_v7,prepare_count)
+  sort_v9:usize = select(sort_v8,sort_v7,prepare_count)
+  jump merge(prepare_table,prepare_index,prepare_scratch,prepare_count,prepare_width,sort_v6,sort_v9,prepare_start,sort_v6,prepare_start)
+block merge(merge_table:readbuf,merge_index:mutbuf,merge_scratch:mutbuf,merge_count:usize,merge_width:usize,merge_middle:usize,merge_stop:usize,merge_left:usize,merge_right:usize,merge_out:usize)
+  sort_v10:bool = compare.lt(merge_out,merge_stop)
+  branch sort_v10 choose(merge_table,merge_index,merge_scratch,merge_count,merge_width,merge_middle,merge_stop,merge_left,merge_right,merge_out) runs(merge_table,merge_index,merge_scratch,merge_count,merge_width,merge_stop)
+block choose(choose_table:readbuf,choose_index:mutbuf,choose_scratch:mutbuf,choose_count:usize,choose_width:usize,choose_middle:usize,choose_stop:usize,choose_left:usize,choose_right:usize,choose_out:usize)
+  sort_v11:bool = compare.lt(choose_left,choose_middle)
+  branch sort_v11 left_present(choose_table,choose_index,choose_scratch,choose_count,choose_width,choose_middle,choose_stop,choose_left,choose_right,choose_out) take_right(choose_table,choose_index,choose_scratch,choose_count,choose_width,choose_middle,choose_stop,choose_left,choose_right,choose_out)
+block left_present(left_present_table:readbuf,left_present_index:mutbuf,left_present_scratch:mutbuf,left_present_count:usize,left_present_width:usize,left_present_middle:usize,left_present_stop:usize,left_present_left:usize,left_present_right:usize,left_present_out:usize)
+  sort_v12:bool = compare.lt(left_present_right,left_present_stop)
+  branch sort_v12 compare(left_present_table,left_present_index,left_present_scratch,left_present_count,left_present_width,left_present_middle,left_present_stop,left_present_left,left_present_right,left_present_out) take_left(left_present_table,left_present_index,left_present_scratch,left_present_count,left_present_width,left_present_middle,left_present_stop,left_present_left,left_present_right,left_present_out)
+block compare(compare_table:readbuf,compare_index:mutbuf,compare_scratch:mutbuf,compare_count:usize,compare_width:usize,compare_middle:usize,compare_stop:usize,compare_left:usize,compare_right:usize,compare_out:usize)
+  sort_v13:usize = const() {"value":4}
+  sort_v14:usize = int.mul.wrap(compare_left,sort_v13)
+  sort_v15:u32 = call(compare_index,sort_v14) {"function":"mount_read_u32"}
+  sort_v16:usize = int.cast(sort_v15) {"mode":"wrap"}
+  sort_v17:usize = const() {"value":4}
+  sort_v18:usize = int.mul.wrap(compare_right,sort_v17)
+  sort_v19:u32 = call(compare_index,sort_v18) {"function":"mount_read_u32"}
+  sort_v20:usize = int.cast(sort_v19) {"mode":"wrap"}
+  sort_v21:u32 = call(compare_table,sort_v16,sort_v20) {"function":"mount_key_compare"}
+  sort_v22:u32 = const() {"value":2}
+  sort_v23:bool = compare.ne(sort_v21,sort_v22)
+  branch sort_v23 take_left(compare_table,compare_index,compare_scratch,compare_count,compare_width,compare_middle,compare_stop,compare_left,compare_right,compare_out) take_right(compare_table,compare_index,compare_scratch,compare_count,compare_width,compare_middle,compare_stop,compare_left,compare_right,compare_out)
+block take_left(take_left_table:readbuf,take_left_index:mutbuf,take_left_scratch:mutbuf,take_left_count:usize,take_left_width:usize,take_left_middle:usize,take_left_stop:usize,take_left_left:usize,take_left_right:usize,take_left_out:usize)
+  sort_v24:usize = const() {"value":4}
+  sort_v25:usize = int.mul.wrap(take_left_left,sort_v24)
+  sort_v26:u32 = call(take_left_index,sort_v25) {"function":"mount_read_u32"}
+  sort_v27:usize = int.cast(sort_v26) {"mode":"wrap"}
+  sort_v28:usize = const() {"value":4}
+  sort_v29:usize = int.mul.wrap(take_left_out,sort_v28)
+  sort_v30:u32 = int.cast(sort_v27) {"mode":"wrap"}
+  _ = call(take_left_scratch,sort_v29,sort_v30) {"function":"mount_write_u32"}
+  sort_v32:usize = const() {"value":1}
+  sort_v33:usize = int.add.wrap(take_left_left,sort_v32)
+  sort_v34:usize = const() {"value":1}
+  sort_v35:usize = int.add.wrap(take_left_out,sort_v34)
+  jump merge(take_left_table,take_left_index,take_left_scratch,take_left_count,take_left_width,take_left_middle,take_left_stop,sort_v33,take_left_right,sort_v35)
+block take_right(take_right_table:readbuf,take_right_index:mutbuf,take_right_scratch:mutbuf,take_right_count:usize,take_right_width:usize,take_right_middle:usize,take_right_stop:usize,take_right_left:usize,take_right_right:usize,take_right_out:usize)
+  sort_v36:usize = const() {"value":4}
+  sort_v37:usize = int.mul.wrap(take_right_right,sort_v36)
+  sort_v38:u32 = call(take_right_index,sort_v37) {"function":"mount_read_u32"}
+  sort_v39:usize = int.cast(sort_v38) {"mode":"wrap"}
+  sort_v40:usize = const() {"value":4}
+  sort_v41:usize = int.mul.wrap(take_right_out,sort_v40)
+  sort_v42:u32 = int.cast(sort_v39) {"mode":"wrap"}
+  _ = call(take_right_scratch,sort_v41,sort_v42) {"function":"mount_write_u32"}
+  sort_v44:usize = const() {"value":1}
+  sort_v45:usize = int.add.wrap(take_right_right,sort_v44)
+  sort_v46:usize = const() {"value":1}
+  sort_v47:usize = int.add.wrap(take_right_out,sort_v46)
+  jump merge(take_right_table,take_right_index,take_right_scratch,take_right_count,take_right_width,take_right_middle,take_right_stop,take_right_left,sort_v45,sort_v47)
+block copy_pass(copy_pass_table:readbuf,copy_pass_index:mutbuf,copy_pass_scratch:mutbuf,copy_pass_count:usize,copy_pass_width:usize)
+  sort_v48:usize = const() {"value":0}
+  sort_v49:usize = const() {"value":0}
+  sort_v50:usize = const() {"value":4}
+  sort_v51:usize = int.mul.wrap(copy_pass_count,sort_v50)
+  _ = call(copy_pass_index,copy_pass_scratch,sort_v51) {"function":"mount_index_copy"}
+  sort_v53:usize = const() {"value":2}
+  sort_v54:usize = int.mul.wrap(copy_pass_width,sort_v53)
+  jump pass(copy_pass_table,copy_pass_index,copy_pass_scratch,copy_pass_count,sort_v54)
+block done()
+  ret()
+end
+
+fn mount_index_unique(table:readbuf,index:readbuf,count:usize) -> (u32) effects(read,trap) entry(entry)
+block entry(table:readbuf,index:readbuf,count:usize)
+  sort_v0:usize = const() {"value":1}
+  jump scan(table,index,count,sort_v0)
+block scan(scan_table:readbuf,scan_index:readbuf,scan_count:usize,scan_i:usize)
+  sort_v1:bool = compare.lt(scan_i,scan_count)
+  branch sort_v1 pair(scan_table,scan_index,scan_count,scan_i) unique()
+block pair(pair_table:readbuf,pair_index:readbuf,pair_count:usize,pair_i:usize)
+  sort_v2:usize = const() {"value":1}
+  sort_v3:usize = int.sub.wrap(pair_i,sort_v2)
+  sort_v4:usize = const() {"value":4}
+  sort_v5:usize = int.mul.wrap(sort_v3,sort_v4)
+  sort_v6:u32 = call(pair_index,sort_v5) {"function":"mount_read_u32"}
+  sort_v7:usize = int.cast(sort_v6) {"mode":"wrap"}
+  sort_v8:usize = const() {"value":4}
+  sort_v9:usize = int.mul.wrap(pair_i,sort_v8)
+  sort_v10:u32 = call(pair_index,sort_v9) {"function":"mount_read_u32"}
+  sort_v11:usize = int.cast(sort_v10) {"mode":"wrap"}
+  sort_v12:u32 = call(pair_table,sort_v7,sort_v11) {"function":"mount_key_compare"}
+  sort_v13:u32 = const() {"value":0}
+  sort_v14:bool = compare.eq(sort_v12,sort_v13)
+  sort_v15:usize = const() {"value":1}
+  sort_v16:usize = int.add.wrap(pair_i,sort_v15)
+  branch sort_v14 duplicate() scan(pair_table,pair_index,pair_count,sort_v16)
+block unique()
+  sort_v17:u32 = const() {"value":0}
+  ret(sort_v17)
+block duplicate()
+  sort_v18:u32 = const() {"value":1}
+  ret(sort_v18)
+end
+
+fn mount_unique_paths(table:readbuf,count:usize) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(table:readbuf,count:usize)
+  sort_v0:usize = const() {"value":2}
+  sort_v1:bool = compare.lt(count,sort_v0)
+  branch sort_v1 unique() allocate(table,count)
+block allocate(allocate_table:readbuf,allocate_count:usize)
+  sort_v2:usize = const() {"value":4}
+  sort_v3:usize = int.mul.wrap(allocate_count,sort_v2)
+  sort_v4:buffer = buffer.new(sort_v3)
+  sort_v5:buffer = buffer.new(sort_v3)
+  sort_v6:mutbuf = borrow.mut(sort_v4)
+  sort_v7:mutbuf = borrow.mut(sort_v5)
+  _ = call(allocate_table,sort_v6,allocate_count) {"function":"mount_index_fill"}
+  _ = call(allocate_table,sort_v6,sort_v7,allocate_count) {"function":"mount_index_sort"}
+  sort_v10:u32 = call(allocate_table,sort_v6,allocate_count) {"function":"mount_index_unique"}
+  _ = loan.end(sort_v6)
+  _ = loan.end(sort_v7)
+  _ = owner.drop(sort_v4)
+  _ = owner.drop(sort_v5)
+  ret(sort_v10)
+block unique()
+  sort_v15:u32 = const() {"value":0}
+  ret(sort_v15)
+end
+
+fn mount_route(table:readbuf,namespace:readbuf,path:readbuf,output:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
 block entry(table:readbuf,namespace:readbuf,path:readbuf,output:mutbuf)
   v_1:u32 = call(namespace) {"function":"id_validate"}
   v_2:u32 = const() {"value":0}
@@ -420,17 +636,12 @@ block plugin(plugin_table:readbuf,plugin_namespace:readbuf,plugin_path:readbuf,p
 block ordering(ordering_table:readbuf,ordering_namespace:readbuf,ordering_path:readbuf,ordering_output:mutbuf,ordering_size:usize,ordering_count:usize,ordering_index:usize,ordering_pos:usize,ordering_previous:usize,ordering_previous_len:usize,ordering_bestpos:usize,ordering_bestindex:usize,ordering_bestlen:usize,ordering_idstart:usize,ordering_idlen:usize,ordering_nsstart:usize,ordering_nslen:usize,ordering_pstart:usize,ordering_plen:usize,ordering_pluginstart:usize,ordering_pluginlen:usize,ordering_tag:u8,ordering_enabled:u8)
   v_100:usize = const() {"value":0}
   v_101:bool = compare.eq(ordering_index,v_100)
-  branch v_101 duplicates(ordering_table,ordering_namespace,ordering_path,ordering_output,ordering_size,ordering_count,ordering_index,ordering_pos,ordering_previous,ordering_previous_len,ordering_bestpos,ordering_bestindex,ordering_bestlen,ordering_idstart,ordering_idlen,ordering_nsstart,ordering_nslen,ordering_pstart,ordering_plen,ordering_pluginstart,ordering_pluginlen,ordering_tag,ordering_enabled) id_order(ordering_table,ordering_namespace,ordering_path,ordering_output,ordering_size,ordering_count,ordering_index,ordering_pos,ordering_previous,ordering_previous_len,ordering_bestpos,ordering_bestindex,ordering_bestlen,ordering_idstart,ordering_idlen,ordering_nsstart,ordering_nslen,ordering_pstart,ordering_plen,ordering_pluginstart,ordering_pluginlen,ordering_tag,ordering_enabled)
+  branch v_101 candidate(ordering_table,ordering_namespace,ordering_path,ordering_output,ordering_size,ordering_count,ordering_index,ordering_pos,ordering_previous,ordering_previous_len,ordering_bestpos,ordering_bestindex,ordering_bestlen,ordering_idstart,ordering_idlen,ordering_nsstart,ordering_nslen,ordering_pstart,ordering_plen,ordering_pluginstart,ordering_pluginlen,ordering_tag,ordering_enabled) id_order(ordering_table,ordering_namespace,ordering_path,ordering_output,ordering_size,ordering_count,ordering_index,ordering_pos,ordering_previous,ordering_previous_len,ordering_bestpos,ordering_bestindex,ordering_bestlen,ordering_idstart,ordering_idlen,ordering_nsstart,ordering_nslen,ordering_pstart,ordering_plen,ordering_pluginstart,ordering_pluginlen,ordering_tag,ordering_enabled)
 block id_order(id_order_table:readbuf,id_order_namespace:readbuf,id_order_path:readbuf,id_order_output:mutbuf,id_order_size:usize,id_order_count:usize,id_order_index:usize,id_order_pos:usize,id_order_previous:usize,id_order_previous_len:usize,id_order_bestpos:usize,id_order_bestindex:usize,id_order_bestlen:usize,id_order_idstart:usize,id_order_idlen:usize,id_order_nsstart:usize,id_order_nslen:usize,id_order_pstart:usize,id_order_plen:usize,id_order_pluginstart:usize,id_order_pluginlen:usize,id_order_tag:u8,id_order_enabled:u8)
   v_102:u32 = call(id_order_table,id_order_idstart,id_order_idlen,id_order_previous,id_order_previous_len) {"function":"mount_id_after"}
   v_103:u32 = const() {"value":1}
   v_104:bool = compare.eq(v_102,v_103)
-  branch v_104 duplicates(id_order_table,id_order_namespace,id_order_path,id_order_output,id_order_size,id_order_count,id_order_index,id_order_pos,id_order_previous,id_order_previous_len,id_order_bestpos,id_order_bestindex,id_order_bestlen,id_order_idstart,id_order_idlen,id_order_nsstart,id_order_nslen,id_order_pstart,id_order_plen,id_order_pluginstart,id_order_pluginlen,id_order_tag,id_order_enabled) invalid_table()
-block duplicates(duplicates_table:readbuf,duplicates_namespace:readbuf,duplicates_path:readbuf,duplicates_output:mutbuf,duplicates_size:usize,duplicates_count:usize,duplicates_index:usize,duplicates_pos:usize,duplicates_previous:usize,duplicates_previous_len:usize,duplicates_bestpos:usize,duplicates_bestindex:usize,duplicates_bestlen:usize,duplicates_idstart:usize,duplicates_idlen:usize,duplicates_nsstart:usize,duplicates_nslen:usize,duplicates_pstart:usize,duplicates_plen:usize,duplicates_pluginstart:usize,duplicates_pluginlen:usize,duplicates_tag:u8,duplicates_enabled:u8)
-  v_105:u32 = call(duplicates_table,duplicates_pos,duplicates_nsstart,duplicates_nslen,duplicates_pstart,duplicates_plen) {"function":"mount_path_duplicate"}
-  v_106:u32 = const() {"value":0}
-  v_107:bool = compare.eq(v_105,v_106)
-  branch v_107 candidate(duplicates_table,duplicates_namespace,duplicates_path,duplicates_output,duplicates_size,duplicates_count,duplicates_index,duplicates_pos,duplicates_previous,duplicates_previous_len,duplicates_bestpos,duplicates_bestindex,duplicates_bestlen,duplicates_idstart,duplicates_idlen,duplicates_nsstart,duplicates_nslen,duplicates_pstart,duplicates_plen,duplicates_pluginstart,duplicates_pluginlen,duplicates_tag,duplicates_enabled) invalid_table()
+  branch v_104 candidate(id_order_table,id_order_namespace,id_order_path,id_order_output,id_order_size,id_order_count,id_order_index,id_order_pos,id_order_previous,id_order_previous_len,id_order_bestpos,id_order_bestindex,id_order_bestlen,id_order_idstart,id_order_idlen,id_order_nsstart,id_order_nslen,id_order_pstart,id_order_plen,id_order_pluginstart,id_order_pluginlen,id_order_tag,id_order_enabled) invalid_table()
 block candidate(candidate_table:readbuf,candidate_namespace:readbuf,candidate_path:readbuf,candidate_output:mutbuf,candidate_size:usize,candidate_count:usize,candidate_index:usize,candidate_pos:usize,candidate_previous:usize,candidate_previous_len:usize,candidate_bestpos:usize,candidate_bestindex:usize,candidate_bestlen:usize,candidate_idstart:usize,candidate_idlen:usize,candidate_nsstart:usize,candidate_nslen:usize,candidate_pstart:usize,candidate_plen:usize,candidate_pluginstart:usize,candidate_pluginlen:usize,candidate_tag:u8,candidate_enabled:u8)
   v_108:usize = buffer.len(candidate_namespace)
   v_109:usize = const() {"value":0}
@@ -457,7 +668,12 @@ block candidate(candidate_table:readbuf,candidate_namespace:readbuf,candidate_pa
   jump rows(candidate_table,candidate_namespace,candidate_path,candidate_output,candidate_size,candidate_count,v_129,v_127,candidate_idstart,candidate_idlen,v_124,v_125,v_126)
 block finish(finish_table:readbuf,finish_namespace:readbuf,finish_path:readbuf,finish_output:mutbuf,finish_size:usize,finish_count:usize,finish_index:usize,finish_pos:usize,finish_previous:usize,finish_previous_len:usize,finish_bestpos:usize,finish_bestindex:usize,finish_bestlen:usize)
   v_130:bool = compare.eq(finish_pos,finish_size)
-  branch v_130 matched(finish_table,finish_namespace,finish_path,finish_output,finish_size,finish_count,finish_index,finish_pos,finish_previous,finish_previous_len,finish_bestpos,finish_bestindex,finish_bestlen) invalid_table()
+  branch v_130 unique_paths(finish_table,finish_namespace,finish_path,finish_output,finish_size,finish_count,finish_index,finish_pos,finish_previous,finish_previous_len,finish_bestpos,finish_bestindex,finish_bestlen) invalid_table()
+block unique_paths(unique_paths_table:readbuf,unique_paths_namespace:readbuf,unique_paths_path:readbuf,unique_paths_output:mutbuf,unique_paths_size:usize,unique_paths_count:usize,unique_paths_index:usize,unique_paths_pos:usize,unique_paths_previous:usize,unique_paths_previous_len:usize,unique_paths_bestpos:usize,unique_paths_bestindex:usize,unique_paths_bestlen:usize)
+  v_192:u32 = call(unique_paths_table,unique_paths_count) {"function":"mount_unique_paths"}
+  v_193:u32 = const() {"value":0}
+  v_194:bool = compare.eq(v_192,v_193)
+  branch v_194 matched(unique_paths_table,unique_paths_namespace,unique_paths_path,unique_paths_output,unique_paths_size,unique_paths_count,unique_paths_index,unique_paths_pos,unique_paths_previous,unique_paths_previous_len,unique_paths_bestpos,unique_paths_bestindex,unique_paths_bestlen) invalid_table()
 block matched(matched_table:readbuf,matched_namespace:readbuf,matched_path:readbuf,matched_output:mutbuf,matched_size:usize,matched_count:usize,matched_index:usize,matched_pos:usize,matched_previous:usize,matched_previous_len:usize,matched_bestpos:usize,matched_bestindex:usize,matched_bestlen:usize)
   v_131:usize = const() {"value":0}
   v_132:bool = compare.ne(matched_bestpos,v_131)

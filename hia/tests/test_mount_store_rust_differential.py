@@ -317,6 +317,29 @@ class MountStoreRustDifferentialTests(unittest.TestCase):
                             callers.add(function['name'])
         self.assertEqual(callers, {'mount_store_validate_table', 'mount_store_route_probe'})
 
+    def test_maximum_field_remove_insert_route_matches_rust_with_original_call_budget(self):
+        namespace, plugin = b'n' * 64, b'q' * 64
+        rows = [((f'm{i:03d}' + 'a' * 60).encode(), namespace,
+                 b'/' + b'p' * 1019 + f'{i:04d}'.encode(), plugin, True, MAX_U64)
+                for i in range(512)]
+        capacity = len(mount_table_wire(rows))
+        rust_state = native_state = store_wire(rows, capacity)
+        new = (b'z' * 64, namespace, b'/' + b'p' * 1019 + b'0512', plugin)
+        self.assertEqual(self.native.timeout, 5.0)
+        for q in (request(3, rows[0][0]), request(1, *new),
+                  request(4, namespace=namespace, path=new[2])):
+            expected = self.oracle.batch([('mount_store', q, rust_state, SENTINEL)])[0]
+            observed = self.native.call('mount_store_transition',
+                                        [q, bytearray(native_state), bytearray(SENTINEL)])
+            self.assertEqual(observed['abi_status'], 0)
+            self.assertEqual(observed['result'], int(expected[0]))
+            self.assertEqual(observed['result'], 0)
+            self.assertEqual(observed['arguments'][0], q)
+            rust_state = bytes.fromhex(expected[1])
+            native_state = observed['arguments'][1]
+            self.assertEqual(native_state, rust_state)
+            self.assertEqual(observed['arguments'][2], bytes.fromhex(expected[2]))
+
     def test_2048_complete_mutations_and_route_values_match_rust(self):
         rng = random.Random(0xBA0A5E01)
         pairs = [(namespace, path) for namespace in (b'root', b'team', b'other')

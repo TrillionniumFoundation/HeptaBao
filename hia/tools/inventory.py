@@ -87,7 +87,7 @@ def inventory(root=REPOSITORY_ROOT):
         {'id':'durability-and-ha','state':'open','reason':'Journal, recovery, Raft and provider failure matrices require complete HIA implementations and execution.'},
         {'id':'clients-and-platform-bridges','state':'open','reason':'Android, Chromium, SDK/KMS bridges, clients and SQL lifecycle remain separate migration surfaces.'},
         {'id':'native-platform-matrix','state':'open','reason':'Current kernel backend is Linux x86-64; other supported product targets are not qualified.'},
-        {'id':'fresh-compiler-and-remote-ci','state':'requires-current-run-evidence','reason':'A retained complete compiler qualification and local native results do not establish fresh cold replay or a remote CI conclusion.'},
+        {'id':'remote-ci','state':'requires-current-run-evidence','reason':'The recorded fresh cold replay on ai395 and local native results do not establish a remote GitHub CI conclusion.'},
         {'id':'native-service-transport','state':'open','reason':'The current standalone application is a bounded stdin/stdout filter; network, durable filesystem and provider transports are not implemented by that entrypoint.'},
         {'id':'compatibility-and-retirement','state':'open','reason':'Full compatibility acceptance and old-runtime retirement have not been executed.'},
     ]
@@ -104,6 +104,7 @@ def inventory(root=REPOSITORY_ROOT):
             'native_hia_source_lines':sum(len((root/p).read_bytes().splitlines()) for p in hia_sources),
             'native_hia_function_definitions':sum(len(re.findall(r'^fn ',(root/p).read_text(),re.M)) for p in hia_sources),
             'standalone_entrypoints':project.get('executables',{}),
+            'recorded_fresh_compiler_observation':'hia/evidence/cold-dafd797-ai395/observation.json',
             'client_bootstrap_tool_source_files_by_suffix':dict(sorted(extensions.items())),
             'open_completion_gates':gates,'crates':crates}
 
