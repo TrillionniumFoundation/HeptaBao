@@ -44,10 +44,12 @@ native kernel libraries, not a replacement HTTP server or deployment package.
 | Policy | Validate full rule/assignment packets and evaluate original default-deny, path-segment and Sudo semantics | Policy store mutations, full server policy language, service integration |
 | Token | Issue/validate/renew/revoke with exact revocation ticks and read-only expiration checks | Token debug redaction and current server integration |
 | Token store | All five collection methods, real TokenId/entity/policy sets, sorted insertion, batch entity revocation and direct HIA lifecycle calls | Capacity above 128 tokens, 64 policies per token or 1 MiB, persistence and current server integration |
-| Domain JSON | Strict original Reject semantics within the declared profile, decoded UTF-8 strings/keys, complete typed hierarchy and unchanged numeric lexemes | Original capacities, LastWins and other JSON APIs, numeric conversion, owned secret lifecycle and server integration |
+| Domain JSON | Strict original Reject and LastWins semantics in separate entries within the declared profile, decoded UTF-8 strings/keys, complete typed hierarchy and unchanged numeric lexemes | Original capacities and other JSON APIs, numeric conversion, owned secret lifecycle and server integration |
+| KMS contracts | Actual catalog registration, capability/version/state decisions and lifecycle transitions; context, version, wrapped-length and retry-disposition rules | Provider calls, encryption, wrapped-payload ownership, persistence and server integration |
 | Primary-server auth admission | Six complete expiry/revision/TTL pure functions, full unsigned values and original error-side mutation | JSON fields, actual CAS transactions, lifecycle/authorization and persistent server integration |
 | Primary-server ACL | Actual rendered-path validation/matching, five-level priority, identical-pattern capability union, deny and separate sudo grant | Policy language parser, composition with the template/constraints/time kernels, authentication and route integration |
 | Primary-server identity templates | Actual selector parsing, template segmentation/path validation, ordered selectors and complete render options | Authoritative Identity projection, policy parser and authorization composition |
+| Primary-server policy evaluation | Original capability/wrapping loops compose live policy/rule checks, template rendering and ACL decisions; missing-default fallback uses the actual 16 compiled rules | Full authentication/Principal/Identity, parameter and control-group decisions, policy writes, persistence and service entrypoint |
 | Primary-server parameter and wrapping constraints | Actual selected-pattern constraint merging, typed deep/value matching, required/allowed/denied parameters and TTL bounds | JSON parsing and serialized-size admission, principal exemptions and authorization integration |
 | Primary-server time | Nanosecond timestamp/duration arithmetic, coarse/precise authority distinctions, policy/rule expiry and service/batch validity predicates | Clock sampling, policy parsing, lease-record admission and authentication integration |
 | Primary-server HTTP helpers | Actual query/logical-path decoding, URI escape checks, media matching and JSON ingress body budgets | Request framing, headers, JSON, authentication, sockets/TLS and production dispatch |
@@ -613,10 +615,11 @@ serde extern name; no substitute Value, Number or trait implementation is used.
 
 The 8,209 original-source comparisons observe actual decoded values and exact
 number lexemes. This includes explicitly distinguished larger-profile inputs
-that Rust accepts and this HIA profile refuses. Original 16/32 MiB capacities,
-LastWins, deserialize, HA response helpers, lossless-format decisions, Number
-conversion/classification, foreign Value materialization and its sensitive
-lifecycle, and current server dispatch remain separate work.
+that Rust accepts and this HIA profile refuses. LastWins has its own native entry
+described below. Original 16/32 MiB capacities, deserialize, HA response helpers,
+lossless-format decisions, Number conversion/classification, foreign Value
+materialization and its sensitive lifecycle, and current server dispatch remain
+separate work.
 
 ## Standalone raw JSON process
 
@@ -655,3 +658,129 @@ Qualification records both executable builds with their application-source,
 compiler, cold-report and final ELF identities. This process does not provide
 LastWins, the original larger JSON capacities, foreign Value/Drop ownership,
 network transport or the production service entrypoint.
+
+## Native LastWins JSON decoder
+
+`domain_json_lastwins_decode` adds the original explicit LastWins policy as a
+separate native entry. The frozen Reject parser and wrapper remain unchanged.
+Two exactly recorded call redirects remove duplicate refusal from the initial
+parser, while preserving complete grammar, Unicode and node construction. All
+input values count toward the profile, including overwritten values and their
+entire subtrees. Invalid or oversized old values cannot be hidden by a later
+replacement.
+
+The HIA reducer performs a stable bounded index merge sort using original parent
+identity and complete decoded key bytes. Only equal keys inside the same object
+are combined. It retains the last occurrence, propagates removed ancestor
+markers, computes a complete old-to-new node map, then rewrites parents,
+siblings, first-child links and child counts. Array elements remain distinct.
+Kept strings and keys move left in source order into a compact pool; numbers
+retain their exact original-input ranges. Publication checks the final retained
+arena size. An overwritten near-limit string can therefore produce a correctly
+small output without exposing obsolete nodes or strings.
+
+The profile remains 512 KiB input, 8,192 total input value nodes and depth 32.
+Every normal path after allocation clears the full private arena and workspace
+before releasing their owners. This is distinct from Rust's replacement-time
+Drop sequence, caller input erasure, Number ownership and abnormal-termination
+guarantees. Those lifecycle and production obligations remain open.
+
+Twenty-two tests include 8,209 actual original-Rust comparisons, full capacity
+and overwritten-subtree boundaries, unchanged Reject behavior and Core
+observations immediately before both private allocations are dropped. A
+separate reviewer added 62 original-Rust comparisons and three complete
+Core/native cleanup observations. No mismatch was found within this profile.
+The source transformation, exact functions, public ABI and limitations are
+recorded in `tests/domain_json_lastwins_provenance.json` and the companion
+support module. The raw-JSON standalone executable currently exposes Reject.
+
+## Native KMS contract catalog
+
+`kms_contracts` implements the actual `heptabao-kms-contracts` catalog methods
+and pure value decisions. Seven public entries initialize and validate the
+catalog, apply its seven operations, validate key versions and wrapped lengths,
+validate a wrapping context, and select the original retry disposition. The
+source links the existing domain identifier validator; it does not substitute
+another identifier grammar.
+
+The bounded `HBKMSC01` snapshot contains 1 to 512 fixed 96-byte records, sorted
+by complete identifier bytes. Records retain the real key version, generation,
+state, destruction deadline and five-bit capability set. A complete snapshot
+check covers every live row, reserved byte and unused row. The 112-byte
+`HBKMRQ01` command distinguishes registration, lookup, operation admission,
+disable, enable, destruction scheduling and destruction. The companion test
+module documents all offsets, statuses and exact output extents.
+
+The original error ordering and mutations are retained. In particular,
+disable, enable, schedule and destroy change the state before checking whether
+the generation can increment. Generation overflow therefore returns the
+original error with the changed state and old maximum generation, while leaving
+the result buffer untouched. Successful operation admission also leaves that
+buffer untouched. The new 512-record capacity refusal is a declared HIA profile
+rule; it does not preempt the original missing-capability or duplicate-key
+errors. Registration checks those original rules first.
+
+Context validation keeps the namespace and purpose identifier decisions and
+nonzero 32-byte associated-data digest. Key versions retain the full unsigned
+64-bit domain. Wrapped-length validation enforces the original nonempty 2 MiB
+limit without claiming payload construction or ownership. Retry disposition
+preserves all original outcome/error combinations, including the distinction
+between a known failure before provider entry and an unknown outcome requiring
+reconciliation. The pure result does not execute a retry or contact a provider.
+
+The differential oracle compiles the complete unchanged original KMS crate and
+the complete real domain library, including its JSON and SecretValue owners,
+against the actual pinned serde_json, serde_core and zeroize artifacts. It
+appends only transport and bounded-snapshot adapters. Nineteen required tests
+execute the four original KMS tests, 4,096 seeded catalog comparisons, all
+capacity boundaries and capability/state decisions, unsigned limits and
+Core/native observations. An independent review adds 43 actual original-Rust
+comparisons and six Core/native observations. Provider execution, encryption,
+key custody, full WrappedValue/Drop behavior, persistence and production
+integration remain open.
+
+## Composed primary-server policy evaluation
+
+`server_policy_evaluation` ports the complete original
+`AuthState::policy_allows_observed` and `wrapping_policy_allows` methods. Its
+native calls compose the existing time, template, ACL and wrapping-constraint
+kernels. Policy names are considered in the original order: sorted token policy
+names, followed by sorted identity policy names. Namespace/name lookup, policy
+and rule expiry, rendering errors, path specificity, identical-path unions and
+the final boolean decision keep the original ordering. An error from an earlier
+policy cannot be bypassed by a later grant.
+
+An absent `default` policy loads the actual original default. The oracle
+compiles `auth_default_policy.rs` with the unchanged original JSON/HCL policy
+parser and control-stanza projection; the resulting 16 rules are compared with
+the native default bytes. An explicitly stored default, including an expired
+default, suppresses this fallback exactly as in the source. The native runtime
+does not ask Rust or Python to parse or decide the request.
+
+`HPEV0001` snapshots contain only the fields read by these two methods. They
+are not a serialized replacement for all Policy, Principal or Identity state.
+`HPER0001` requests carry the namespace, path, capability or wrapping TTL, the
+two sorted assignment sets and explicit coarse/precise authority time. `HTV1`
+bindings supply real decoded identity strings. The profile permits 128 policies,
+1,024 rules, 1 MiB snapshot/request buffers, 128 names per assignment set and
+128 identity bindings within 16,384 bytes. Full snapshot admission precedes the
+business loop. Errors preserve the output; success writes the 16-byte result
+and preserves the remainder. Private buffers are cleared and released on normal
+returns.
+
+The Rust comparison compiles the original decision methods, ACL/template
+modules, real default compiler and the parser/time closure against actual
+locked serde_json, zeroize and chrono dependencies. The dependency recipe
+builds chrono 0.4.45, num-traits 0.2.19 and autocfg 1.5.1 from fixed clean Git
+commits, executes required build scripts and binds the compiled artifact hashes.
+Cargo.lock archive checksums are recorded as version metadata; this recipe's
+source identity is the recorded Git commit. CI prepares these dependencies from
+fresh directories and exports `HEPTABAO_POLICY_EVALUATION_DEPS`.
+
+Twenty-one required tests include 6,144 seeded actual-original comparisons,
+joint capacity boundaries, complete default-byte comparison, preserved first
+errors and five Core/native resource observations. The five-second native call
+deadline is unchanged. These two policy-stage booleans do not replace token
+authentication, live Identity acquisition, namespace admission, parameter
+constraints, control-group authorization, API policy writes, persistence or the
+production service dispatcher.

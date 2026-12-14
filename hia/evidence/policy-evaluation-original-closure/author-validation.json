@@ -1,0 +1,200 @@
+{
+  "core_vm_resource_cases": 5,
+  "corpus_cases": {
+    "admission": 1024,
+    "default": 1024,
+    "selection_wrapping": 2048,
+    "time_templates": 2048
+  },
+  "elapsed_seconds": 18.75661022999884,
+  "errors": 0,
+  "failures": 0,
+  "joint_capacity": {
+    "identity_entries": 128,
+    "identity_ids": 128,
+    "identity_value_bytes": 16384,
+    "policies": 128,
+    "rules": 1024,
+    "snapshot_bytes": 1048576,
+    "token_ids": 128
+  },
+  "maximum_32_case_native_batch_seconds": 0.04657834499994351,
+  "maximum_native_unit_call_seconds": 3.159892673000286,
+  "native_call_timeout_seconds": 5.0,
+  "native_unit_calls": 117,
+  "oracle_identity": {
+    "dependencies": {
+      "crates": {
+        "autocfg": {
+          "artifact_sha256": "bba2983dca2d06bb8e0777033b8a72183039a051260aa15450ae28985e1a17a0",
+          "cargo_lock_checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+          "commit": "2799b09c24e6632f8e653c5cd8fc303e85a906ba",
+          "features": [],
+          "source": "/tmp/heptabao-evaluation-sources/autocfg",
+          "version": "1.5.1"
+        },
+        "chrono": {
+          "artifact_sha256": "98b5ba3f5c25194928f2cad4719a6a127809b3be6042613a8b003a5237222e0d",
+          "cargo_lock_checksum": "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327",
+          "commit": "170338250e836976a211e64728ec956e45e78a39",
+          "features": [
+            "alloc",
+            "std"
+          ],
+          "source": "/tmp/heptabao-evaluation-sources/chrono",
+          "version": "0.4.45"
+        },
+        "num_traits": {
+          "artifact_sha256": "fa012580cc5677072dfb46090d725cb319c65cdbf675ed4850b1694e0f6f977b",
+          "cargo_lock_checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+          "commit": "7ec3d41d39b28190ec1d42db38021107b3951f3a",
+          "features": [
+            "std"
+          ],
+          "source": "/tmp/heptabao-evaluation-sources/num_traits",
+          "version": "0.2.19"
+        }
+      },
+      "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+      "schema": "heptabao.policy-evaluation-oracle-dependencies.v1",
+      "test_only": true
+    },
+    "domain_json_sha256": "fa950b1ab397b60d93a63753396f89878bcc1283cbdcb40700e46d2878466045",
+    "excerpts_sha256": {
+      "authority": "bae3d6d45a2802cdcb89d780d5431ec6eb1f5594e528f06badd6feab45f51a1b",
+      "batch_type": "62bde1e645ed773ed962ab658cee54f0fe977e048c09857542c2b5bb1679c625",
+      "capabilities": "19e77fb02c00aba1437ba2db05e11dc2893a53bec14c59974d13b6886d5d6cce",
+      "control_constants": "458f0015840d091d92046ab2b8f8020d6851b9c8bab994234f17bf9b61e41fc8",
+      "control_parser": "285b435cfc07d9b63c6727e890dd47601dbab41b1c43615d856b487eaaeec25f",
+      "control_types": "5de701fb84bfa9c30290f4ae00c63d09ef63e4dc21e1451a52f8d01b9281b774",
+      "duration": "bcec514fc78e1767a52264d41f73ae8572b6075ca4fe7b5003c5c472c7f1874f",
+      "engine_json_deserializer": "1ce341a35c479a347d49a44542d30cf171cd59462c5655bd785931e23f7db3fe",
+      "errors": "6829857e13d09d33023d7942b7a9f0965c37c4e060aa14954f4bd3f573ee15ad",
+      "expiration_parse": "311862bc215d8451c3aaae80e6d4170cd05ad4a6fe934b9965668451e7cf19fa",
+      "field_helpers": "a5ea685f7d20a9d6d62ffb418a3648e21b8ab2f181af8dc53d406b15a4eb2869",
+      "max_ttl": "5c7ace5ea918edd07014a0b1babdc19382716ba7d11a18d8c00326a353a1e156",
+      "name_path": "b1af7149976826a9dab184818832e69bed6c8110e8eed1f20837fce025e8420a",
+      "parser": "e24b2c76ab4dace936f67c874f95aaae6adb6653a3dc85b6d7dc0bcc0f6c5d7f",
+      "policy_allows": "85156cfa0b98b2754241b68177d8be31458b95e4eb566820769cb57b706e9086",
+      "policy_live": "cff535edcd358900f45a2b5dab340814d14a1bfa5a78803ab46ecb51127411ec",
+      "policy_render": "fd2585d4975828ff1f71e8e88debc99842840d7709ce24d8c093af0ec9b1f818",
+      "policy_type": "9264de5a39ca9c4474bd56ace399f8e8dd1c0c03baa554c01af0ae12376167ae",
+      "precision_constants": "d82be1a431930eb6d81779465e1ad8db0eeed24ec84c75cd8de3683ceb9ace4a",
+      "precision_error": "5cc603beb54cc14edb08c7d4c90df0ec03ac8655258c9439d8c30ec628ca9221",
+      "rule_live": "224297e2107a1c88191c2fdfa39a5be037474c7dfb3c642cd336f4f1c70e7981",
+      "rule_type": "bde1bdca05418f4c56fa4b1df2f142a5aae6246444181a1c775b7e2ced7b9ce0",
+      "security_type": "6ec235313883ab9111fd9dffcca0453fd1636bcd99da1e2d68d6eb4f7874faf5",
+      "service_type": "7a4cb5bb33b7b929273522e1595ca8045909f249ba63089d25b41f58b8de2f5b",
+      "timestamp_after_render": "165fc91b3c501544970fad526f565f91a4ec85c16543947847beead9a699b313",
+      "timestamp_before_render": "eb813c6f7ae7a8e567944b6a27407162d6b993964300c916822de5dc74482475",
+      "timestamp_type": "6c0d0fb48325ed16a8c94136ac8ee921272454c98a72ae4a93fbe2f4fda38ce4"
+    },
+    "executable_sha256": "0a7403faf0d7adeb522f91f6665df573db8bd203ab4a9f218b1535f12b50d0f3",
+    "json_dependencies": {
+      "crates": {
+        "itoa": {
+          "artifact_sha256": "8dca38a00bf7b4b3bdcef84e70088f82601f1a49b7ee97cda236d5f9309bf8f7",
+          "cargo_lock_checksum": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682",
+          "commit": "af77385d0daf4d0e949e81f2588be2e44f69f086",
+          "features": [],
+          "source": "/workspace/scratch/53e85f372aec/itoa-oracle-src",
+          "version": "1.0.18"
+        },
+        "memchr": {
+          "artifact_sha256": "f90d151f55001736242f23f68403790098d5386455d11afcb341df07a96ab1eb",
+          "cargo_lock_checksum": "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98",
+          "commit": "5fdb40c054e1fff359a2f7bdf7f87a13b34b465d",
+          "features": [
+            "std",
+            "alloc"
+          ],
+          "source": "/workspace/scratch/53e85f372aec/memchr-oracle-src",
+          "version": "2.8.3"
+        },
+        "serde_core": {
+          "artifact_sha256": "80140fd7b2ee01ecf464a75c0be52f40ce9fb878b396a5cf2d2c99bccd07492d",
+          "cargo_lock_checksum": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
+          "commit": "7fc3b4c30c94f73a96ebd1553f2b090d928fc3a8",
+          "features": [
+            "std"
+          ],
+          "source": "/workspace/scratch/53e85f372aec/serde-core-oracle-src",
+          "version": "1.0.229"
+        },
+        "serde_json": {
+          "artifact_sha256": "739cc409eab950723dd66fff77c80ff682e9e784422f5599cff8f28c8f74652d",
+          "cargo_lock_checksum": "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14",
+          "commit": "de8500740cdcabffb9734f503e4889def823cf10",
+          "features": [
+            "default",
+            "std",
+            "raw_value",
+            "arbitrary_precision"
+          ],
+          "source": "/workspace/scratch/53e85f372aec/serde-json-oracle-src",
+          "version": "1.0.151"
+        },
+        "zmij": {
+          "artifact_sha256": "d27a23b3fd74bc61a926ada19b77aef662f0539a0900a260d66c33be89061e58",
+          "cargo_lock_checksum": "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b",
+          "commit": "7b7cc48b58028e8af7be87e94c0c1c8936f1a57c",
+          "features": [],
+          "source": "/workspace/scratch/53e85f372aec/zmij-oracle-src",
+          "version": "1.0.23"
+        }
+      },
+      "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+      "schema": "heptabao.constraint-oracle-dependencies.v1",
+      "test_only": true
+    },
+    "original_business_methods_modified": false,
+    "principal_admission_included": false,
+    "real_default_parser_included": true,
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "source_sha256": {
+      "auth.rs": "a7db62ea92306023ba7d3c633144ef52d48e66e9b53a2ea219d7c6ac4289be46",
+      "auth_acl.rs": "8244eb1a34e197a3808c961098d306d9631bdf8e884b2960dc1352f79c56b45f",
+      "auth_acl_template.rs": "e5962d8bb3c05a5ad1506d78a7b8dd8ccde4788edac2cae4c748c64f47ae5f6c",
+      "auth_acl_wrapping.rs": "db185152026949591c021fcaeef9cd03f437b7d1375115618bdbb28b55c57c92",
+      "auth_control_groups.rs": "c6ae9a902161699609dcaf4f5104ab8629c79b18bcd9dc3c8477d6c9fe5750cb",
+      "auth_default_policy.rs": "a65b605da13b98c856898e896b131cc641183d5140f0b3635d46cb6bb5efa2ce",
+      "auth_policy_expiration.rs": "3d7ff099eb3107815fc4bf9c4695c8d8b0c37cfb603e80e7fac2088bc856562e",
+      "auth_security_contract.rs": "b2aee0d06cee6bcad1b63a58f663bd3b0da7c4e559409922a007dfdc21a6f032",
+      "auth_token_duration.rs": "363fda7d5ead7605018048f5ea79d0b963009312b862f6ac4f40ceab7bff5fa5",
+      "auth_token_go_print.rs": "19417674e24ce75b23d42dfe46ffbc5f7929c5c8ae7dded2147de683f614fb8e",
+      "auth_token_precision.rs": "d027fd3bc29e53b688aaa778842e252190a4538add0ce33fab7532af128d5d56",
+      "engines/kv_lossless.rs": "5e91cf0d28a23bfc59264256853bd1cf59783c0fb1e5212eb752459dbb6d2f3a"
+    },
+    "zeroize_dependencies": {
+      "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+      "schema": "heptabao.plugin-manifest-oracle-dependencies.v1",
+      "test_only": true,
+      "zeroize": {
+        "artifact_sha256": "2a05e3f54ec2f2a8e896e23c53a2fd2be62b5a51431445d6587dacc11a5790b6",
+        "cargo_lock_checksum": "ced3678a2879b30306d323f4542626697a464a97c0a07c9aebf7ebca65cd4dde",
+        "commit": "7050a8402b44344023cd8d27fe6e0e4055d6bdde",
+        "features": [
+          "alloc"
+        ],
+        "source": "/workspace/scratch/97f6fa5501d1/plugin-manifest-zeroize",
+        "version": "1.8.1"
+      }
+    }
+  },
+  "passed": true,
+  "schema": "heptabao.policy-evaluation-validation.v1",
+  "seeded_original_rust_differential_cases": 6144,
+  "skipped": 0,
+  "source_sha256": {
+    "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/src/server_acl.hepta": "ad0e0f475b958312e7e5688de6a46eb79046a27d5ef8152006dbde9f48231482",
+    "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/src/server_policy_constraints.hepta": "865de74032d1e8c262fd0d7e8dace3e45cf454815a8bb3940f4dfcd4f12f8ca4",
+    "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/src/server_policy_evaluation.hepta": "184b3449c941a723aaebcfa1873c516d1ec5074dff656f387e724419c8e48f56",
+    "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/src/server_policy_template.hepta": "dbc4334668627019b229065fafde6f8662e4b6bc47cac4c9ecb8b8b20dc0596c",
+    "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/src/server_policy_time.hepta": "5c7bc820c0429f53cee16cdeee86597a449cac0520f92669440045601d14deae",
+    "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/tests/server_policy_evaluation_rust_oracle.py": "7d8e3df8ecba5eff1351c87afd2c06a56bf947c2419741d607e0078e4a55bd73",
+    "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/tests/test_server_policy_evaluation.py": "490386a5c39405754af0cc5846c9555bd64f153a4238bbf0b832c392fdd08555",
+    "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/tests/test_server_policy_evaluation_rust_differential.py": "3cd6b6ff8ce92bce8d21ab4f1dc223eaf895e55ea7bfa774976f0d0c7d7c07f5"
+  },
+  "sources_stable": true,
+  "tests": 21
+}

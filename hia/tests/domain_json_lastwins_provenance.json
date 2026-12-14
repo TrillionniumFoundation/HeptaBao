@@ -1,0 +1,72 @@
+{
+  "admission_change": "String grammar runs before the success key hook. Duplicate values remain real nodes in the complete parsed arena and all consume input node/depth budget.",
+  "algorithm": "Stable bounded mergesort by original parent and exact decoded key; retain last object member, propagate removed ancestors, remap records/children, compact UTF-8 pool left, zero obsolete tail. Public normal exits clear complete private arena and workspace before owner.drop.",
+  "base_parser": {
+    "path": "hia/src/domain_json_parser.hepta",
+    "sha256": "b41146a84498815f4b8c8636600072b8a05ceb67aceae265254c2df933c40872"
+  },
+  "clones": [
+    {
+      "call_occurrences": 1,
+      "call_redirect": {
+        "domain_json_parser_5": "domain_json_lastwins_preflight"
+      },
+      "new_function": "domain_json_lastwins_parse",
+      "new_sha256": "fb26bb6ab6f7a6af4d616f4106135116f779cae316eb61abe1c684c86e24ba07",
+      "original_sha256": "9ff73ab29ac4bb2508ade67c33c62c1078f7eaa72b6d21b9eb589d0543dedbb3",
+      "source_function": "domain_json_parser_0"
+    },
+    {
+      "call_occurrences": 1,
+      "call_redirect": {
+        "domain_json_parser_9": "domain_json_lastwins_admit_key"
+      },
+      "new_function": "domain_json_lastwins_preflight",
+      "new_sha256": "982a9e036668a56182822295b7a260949c9b02061b263aa3f24561464e9d45cc",
+      "original_sha256": "ba3b3e3d5081b191efd509f70d8fd4e1adf1c7286ffcaa7c5b22e600c9364c51",
+      "source_function": "domain_json_parser_5"
+    }
+  ],
+  "exports": [
+    "domain_json_lastwins_decode"
+  ],
+  "limitations": [
+    "original 16/32 MiB profiles",
+    "higher node/depth budgets",
+    "Rust Number conversion",
+    "Rust Sensitive/Zeroizing/Drop lifecycle equivalence",
+    "serde deserialize",
+    "server integration"
+  ],
+  "original_source": {
+    "path": "crates/heptabao-domain/src/json.rs",
+    "sha256": "fa950b1ab397b60d93a63753396f89878bcc1283cbdcb40700e46d2878466045"
+  },
+  "profile": {
+    "max_arena_bytes": 983104,
+    "max_input_bytes": 524288,
+    "max_input_value_nodes": 8192,
+    "max_value_depth": 32,
+    "private_workspace_bytes": 131072
+  },
+  "schema": "heptabao.domain-json-lastwins-source.v1",
+  "sources": [
+    {
+      "bytes": 46642,
+      "path": "hia/src/domain_json_lastwins_parser.hepta",
+      "sha256": "267b7234907e2852c0e72d7b1561ce5d5b95193e97258ed567077cbc81c3be63"
+    },
+    {
+      "bytes": 43434,
+      "path": "hia/src/domain_json_lastwins.hepta",
+      "sha256": "d269960ddec2aa1a95fb6e81fa569de3ad5f16ce62aa6e436a08b86fc6af0f6c"
+    }
+  ],
+  "upstream": {
+    "bytes": 95503,
+    "commit": "dafd797f12c3175241d5977166a243db51b2cea7",
+    "path": "examples/hia_bootstrap/agent_data_json.hepta",
+    "repository": "https://github.com/TrillionniumFoundation/Hepta",
+    "sha256": "e8eb5178f37963f945ef1f9fa42b3800b0a2e31b6285a2d5a7862d52bb4627b0"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "crates": {
+    "autocfg": {
+      "artifact_sha256": "bba2983dca2d06bb8e0777033b8a72183039a051260aa15450ae28985e1a17a0",
+      "cargo_lock_checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+      "commit": "2799b09c24e6632f8e653c5cd8fc303e85a906ba",
+      "features": [],
+      "source": "/tmp/heptabao-evaluation-sources/autocfg",
+      "version": "1.5.1"
+    },
+    "chrono": {
+      "artifact_sha256": "98b5ba3f5c25194928f2cad4719a6a127809b3be6042613a8b003a5237222e0d",
+      "cargo_lock_checksum": "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327",
+      "commit": "170338250e836976a211e64728ec956e45e78a39",
+      "features": [
+        "alloc",
+        "std"
+      ],
+      "source": "/tmp/heptabao-evaluation-sources/chrono",
+      "version": "0.4.45"
+    },
+    "num_traits": {
+      "artifact_sha256": "fa012580cc5677072dfb46090d725cb319c65cdbf675ed4850b1694e0f6f977b",
+      "cargo_lock_checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+      "commit": "7ec3d41d39b28190ec1d42db38021107b3951f3a",
+      "features": [
+        "std"
+      ],
+      "source": "/tmp/heptabao-evaluation-sources/num_traits",
+      "version": "0.2.19"
+    }
+  },
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "schema": "heptabao.policy-evaluation-oracle-dependencies.v1",
+  "test_only": true
+}

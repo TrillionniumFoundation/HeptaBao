@@ -20,6 +20,7 @@ on:
       - 'crates/heptabao-telemetry/**'
       - 'crates/heptabao-plugin-contracts/**'
       - 'crates/heptabao-plugin-host/**'
+      - 'crates/heptabao-kms-contracts/**'
       - 'crates/heptabao-durable-service/**'
       - 'crates/heptabao-server/**'
       - '.github/workflows/hia-native-kernels.yml'
@@ -41,6 +42,7 @@ on:
       - 'crates/heptabao-telemetry/**'
       - 'crates/heptabao-plugin-contracts/**'
       - 'crates/heptabao-plugin-host/**'
+      - 'crates/heptabao-kms-contracts/**'
       - 'crates/heptabao-durable-service/**'
       - 'crates/heptabao-server/**'
       - '.github/workflows/hia-native-kernels.yml'
@@ -90,6 +92,12 @@ jobs:
             --fetch
           printf 'HEPTABAO_CONSTRAINTS_RUST_DEPS=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/constraints" >> "$GITHUB_ENV"
           printf 'HEPTABAO_PLUGIN_MANIFEST_DEPS=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/plugin-manifest" >> "$GITHUB_ENV"
+          python3 -B -m hia.tests.server_policy_evaluation_rust_oracle \
+            --rustc "$heptabao_oracle_rustc" \
+            --sources "$RUNNER_TEMP/heptabao-hia-oracle-sources/policy-evaluation" \
+            --output "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/policy-evaluation" \
+            --fetch
+          printf 'HEPTABAO_POLICY_EVALUATION_DEPS=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/policy-evaluation" >> "$GITHUB_ENV"
           HEPTABAO_HIA_TOOLCHAIN="$RUNNER_TEMP/heptabao-hia-toolchain" python3 -B -m hia.tools.bootstrap_cli --output "$RUNNER_TEMP/heptabao-hia-reports/bootstrap"
           printf 'HEPTABAO_HIA_COMPILER=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/bootstrap/compiler.bin" >> "$GITHUB_ENV"
           printf 'HEPTABAO_HIA_COLD_REPORT=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/bootstrap/cold.json" >> "$GITHUB_ENV"
@@ -106,6 +114,7 @@ jobs:
           set -euo pipefail
           python3 -B -m hia.tools.build --out "$RUNNER_TEMP/heptabao-hia-reports/native"
           python3 -B -m hia.tools.build_cli --output "$RUNNER_TEMP/heptabao-hia-reports/cli"
+          python3 -B -m hia.tools.build_json_cli --output "$RUNNER_TEMP/heptabao-hia-reports/json-cli"
           python3 -B -m hia.tools.inventory --output "$RUNNER_TEMP/heptabao-hia-reports/inventory.json"
           git diff --exit-code
       - name: Preserve exact native results and source bindings

@@ -312,9 +312,16 @@ class StandaloneJsonCliTests(unittest.TestCase):
 
     def test_missing_admission_and_existing_destination_do_not_publish(self):
         target = self.work / "missing-admission"
-        with patch.dict(os.environ, {}, clear=True):
-            with self.assertRaisesRegex(ValueError, "explicit HIA compiler"):
-                build_json_cli(target, toolchain=load_toolchain())
+        # Retain the explicitly selected checkout before removing compiler
+        # admission. A replay checkout need not have a sibling toolchain.
+        toolchain = load_toolchain()
+        with patch.dict(os.environ, {}, clear=True), patch(
+            "hia.tools.toolchain.DEFAULT_CHECKOUT", self.work / "no-default-toolchain"
+        ):
+            with patch("tools.qualify_hia_selfhost.compile_stage") as compile_stage:
+                with self.assertRaisesRegex(ValueError, "explicit HIA compiler"):
+                    build_json_cli(target, toolchain=toolchain)
+                compile_stage.assert_not_called()
         self.assertFalse(target.exists())
         before = {path.name: path.read_bytes() for path in self.executable.parent.iterdir()}
         with self.assertRaises(FileExistsError):

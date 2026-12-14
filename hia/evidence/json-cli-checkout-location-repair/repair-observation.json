@@ -1,0 +1,12 @@
+{
+  "schema": "heptabao.json-cli-location-repair.v1",
+  "test_source": "hia/tests/test_json_cli.py",
+  "test_source_sha256": "5c26bd3efe4bcd3112453e12ad32b62d7ca461abe7d012b6cc8fae91bfdbecdb",
+  "targeted_test_passed": true,
+  "missing_default_checkout_explicitly_exercised": true,
+  "compiler_admission_removed": true,
+  "compilation_was_not_called": true,
+  "runtime_sources_changed": false,
+  "original_failure_remains_failure": true,
+  "full_new_candidate_required": true
+}

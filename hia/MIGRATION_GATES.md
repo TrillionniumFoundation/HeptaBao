@@ -28,10 +28,11 @@ The registry also contains ports of actual primary-runtime owners:
 
 | Original source owner | Implemented bounded HIA surface | Integration still required |
 | --- | --- | --- |
-| Domain json.rs | Strict Reject parsing and decoded lexical tree within 512 KiB / 8192 nodes / depth 32 | Original capacities, LastWins, other JSON APIs, number/value lifecycle and service integration |
+| Domain json.rs | Separate Reject/LastWins parsing and decoded lexical trees within 512 KiB / 8192 total input nodes / depth 32 | Original capacities, other JSON APIs, number/value lifecycle and service integration |
 | Server auth.rs admission | Six complete expiry/revision/TTL pure functions | Actual CAS transactions, JSON fields, clock and authenticated service |
 | Server auth.rs / auth_acl.rs | Rendered path matching/priority/capabilities and parameter decisions | Policy parser, identity projection, Principal and route authorization |
 | Server auth_acl_template.rs | Complete selector/parts/render pure boundary | Authoritative Identity projection and full policy authorization |
+| Server auth.rs / auth_acl_wrapping.rs evaluation | Complete capability/wrapping policy loops, original ordering, time/template/ACL composition and actual default fallback | Full Principal/Identity, parameter/control-group decisions, policy writes and production service |
 | Server auth_acl_wrapping.rs | Original TTL bound merge and checks | Principal exemptions and actual request flow |
 | Server auth_token_precision.rs / auth_policy_expiration.rs | Nanosecond arithmetic, authority distinction and validity predicates | Clock capture, parser/write admission and authenticated record selection |
 | Server http.rs | Five original target/query/media/body-budget helpers | Full framing, JSON, transport and server entrypoint |
@@ -40,11 +41,18 @@ The registry also contains ports of actual primary-runtime owners:
 
 These entries use unchanged original Rust functions as differential oracles.
 The constraints oracle uses actual pinned serde_json; the manifest oracle uses
-actual pinned zeroize. Their source-build receipts are separate from HIA library
+actual pinned zeroize. The composed evaluation oracle also builds actual pinned
+chrono and the complete original default-policy parser closure. Their source-build receipts are separate from HIA library
 artifacts. The HTTP byte oracle declares its owning adapter and does not claim
 original Rust Drop verification. Capacity, typed-wire admission and excluded
 upstream owners are listed per profile in the registry and test ABI documents.
 None of these entries makes a whole crate or production service complete.
+
+The standalone `heptabao-kms-contracts` surface also has a bounded native
+catalog and pure value/retry decisions. It preserves original state mutation
+before generation-overflow errors and uses the unchanged complete KMS/domain
+crates as its oracle. This contract port does not implement a provider,
+cryptographic key custody, wrapped-payload ownership or a server integration.
 
 ## Outstanding product gates
 

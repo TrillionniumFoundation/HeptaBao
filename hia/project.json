@@ -29,7 +29,7 @@
       "legacy_crate": "heptabao-domain",
       "remaining": [
         "SecretValue ownership, Drop/Debug and copy lifecycle",
-        "complete domain JSON API and original capacities; bounded Reject lexical-tree decode implemented separately",
+        "complete domain JSON API and original capacities; bounded Reject and LastWins lexical-tree decoders implemented separately",
         "service integration"
       ]
     },
@@ -246,7 +246,7 @@
       "legacy_crate": "heptabao-server",
       "remaining": [
         "JSON/HCL policy parser and authoritative Identity projection",
-        "integration with separately implemented template, parameter/wrapping and precise time kernels",
+        "parameter and principal authorization composition; capability/wrapping, template and time composition is implemented in the separate bounded evaluation profile",
         "namespace, token and principal constraints, capacity above 4096 rendered rules or 1 MiB and current server route integration"
       ]
     },
@@ -317,7 +317,7 @@
       "status": "native_kernel",
       "legacy_crate": "heptabao-server",
       "remaining": [
-        "JSON/HCL parsing and original serialized-JSON size admission; composition with template and timed rule selection",
+        "JSON/HCL parsing and original serialized-JSON size admission; parameter composition with template and timed selection beyond the implemented wrapping evaluation",
         "capacity above 4096 rules/nodes, depth 32, 1 MiB or 16384 bytes per typed candidate",
         "principal exemptions, capability admission and current server authorization integration"
       ]
@@ -333,7 +333,7 @@
       "legacy_crate": "heptabao-server",
       "remaining": [
         "JSON/HCL/RFC3339 parsing, strict-future policy write admission and real clock capture/advancement",
-        "template composition, lease-record admission, current server authentication and timed rule selection integration"
+        "lease-record admission, current server authentication and clock custody; bounded policy/template evaluation is implemented separately"
       ]
     },
     "server_http": {
@@ -394,7 +394,7 @@
       "status": "native_kernel",
       "legacy_crate": "heptabao-server",
       "remaining": [
-        "authoritative Identity projection and current server authorization composition",
+        "authoritative Identity projection and current server authorization entrypoint; bounded policy-stage composition is implemented separately",
         "capacity above 4096 binding rows or 1 MiB; caller-owned snapshot secret lifecycle",
         "policy parser, persistent identity state and production entrypoint integration"
       ]
@@ -430,8 +430,73 @@
       "legacy_crate": "heptabao-domain",
       "remaining": [
         "capacity above 512 KiB input, 8192 value nodes or value depth 32; original 16/32 MiB entrypoints",
-        "LastWins, deserialize, HA response helpers, requires_lossless_format and Rust Number conversion/classification",
+        "deserialize, HA response helpers, requires_lossless_format and Rust Number conversion/classification; LastWins is a separate native entry",
         "caller-owned input/arena lifecycle, Sensitive/Zeroizing/Drop equivalence and current server integration"
+      ]
+    },
+    "kms_contracts": {
+      "sources": [
+        "hia/src/kms_contracts.hepta",
+        "hia/src/domain.hepta"
+      ],
+      "exports": [
+        "kms_catalog_init",
+        "kms_catalog_validate",
+        "kms_catalog_apply",
+        "kms_key_version",
+        "kms_wrapped_length_validate",
+        "kms_context_validate",
+        "kms_retry_disposition"
+      ],
+      "status": "bounded_native_store",
+      "legacy_crate": "heptabao-kms-contracts",
+      "remaining": [
+        "catalog capacity above 512 records, persistent custody and current server integration",
+        "actual provider calls, wrapped payload ownership and cryptographic operations",
+        "complete SecretValue, WrappedValue and Rust zeroization/Drop lifecycle",
+        "execution, retry scheduling and reconciliation transport beyond the pure disposition decision"
+      ]
+    },
+    "domain_json_lastwins": {
+      "sources": [
+        "hia/src/domain_json_parser.hepta",
+        "hia/src/domain_json.hepta",
+        "hia/src/domain_json_lastwins_parser.hepta",
+        "hia/src/domain_json_lastwins.hepta"
+      ],
+      "exports": [
+        "domain_json_lastwins_decode"
+      ],
+      "status": "native_kernel",
+      "legacy_crate": "heptabao-domain",
+      "remaining": [
+        "original 16/32 MiB capacities, input nodes above 8192 or value depth above 32",
+        "Rust Number conversion, deserialize, HA response helpers and lossless-format decisions",
+        "temporal Sensitive/Zeroizing/Drop equivalence, trap/termination erasure and caller-owned input lifecycle",
+        "standalone LastWins entry and current server integration"
+      ]
+    },
+    "server_policy_evaluation": {
+      "sources": [
+        "hia/src/server_acl.hepta",
+        "hia/src/server_policy_constraints.hepta",
+        "hia/src/server_policy_time.hepta",
+        "hia/src/server_policy_template.hepta",
+        "hia/src/server_policy_evaluation.hepta"
+      ],
+      "exports": [
+        "server_policy_evaluation_apply",
+        "server_policy_evaluation_snapshot_validate",
+        "server_policy_evaluation_request_validate",
+        "server_policy_evaluation_default"
+      ],
+      "status": "native_kernel",
+      "legacy_crate": "heptabao-server",
+      "remaining": [
+        "policy JSON/HCL write API, full Policy/Principal/Identity ownership and authoritative live identity projection",
+        "capacity above 128 policies, 1024 rules, 1 MiB snapshot/request or 128 identity binding entries/16384 bytes",
+        "parameter constraints, control groups, namespace and principal exemptions beyond the two selected policy-stage methods",
+        "clock sampling, persistence, transport and production entrypoint integration"
       ]
     }
   },

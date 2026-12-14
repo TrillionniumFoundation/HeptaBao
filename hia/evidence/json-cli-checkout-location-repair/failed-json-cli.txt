@@ -1,0 +1,36 @@
+test_actual_elf_works_under_fixed_syscall_allowlist (test_json_cli.StandaloneJsonCliTests.test_actual_elf_works_under_fixed_syscall_allowlist) ... ok
+test_all_json_kinds_unicode_and_lexemes_match_original_rust_and_shared_hia (test_json_cli.StandaloneJsonCliTests.test_all_json_kinds_unicode_and_lexemes_match_original_rust_and_shared_hia) ... ok
+test_application_payload_is_never_decoded_by_python (test_json_cli.StandaloneJsonCliTests.test_application_payload_is_never_decoded_by_python) ... ok
+test_copied_elf_needs_no_neighbor_files_or_runtime (test_json_cli.StandaloneJsonCliTests.test_copied_elf_needs_no_neighbor_files_or_runtime) ... ok
+test_core_fixed_buffers_are_cleared_on_every_parsing_return_class (test_json_cli.StandaloneJsonCliTests.test_core_fixed_buffers_are_cleared_on_every_parsing_return_class) ... ok
+test_entry_profile_checks_precede_parsing_and_leave_both_buffers_untouched (test_json_cli.StandaloneJsonCliTests.test_entry_profile_checks_precede_parsing_and_leave_both_buffers_untouched) ... ok
+test_fixed_program_has_no_dynamic_owner_operations (test_json_cli.StandaloneJsonCliTests.test_fixed_program_has_no_dynamic_owner_operations) ... ok
+test_full_transport_buffer_tails_are_cleared (test_json_cli.StandaloneJsonCliTests.test_full_transport_buffer_tails_are_cleared) ... ok
+test_invalid_syntax_unicode_and_decoded_duplicates_write_nothing (test_json_cli.StandaloneJsonCliTests.test_invalid_syntax_unicode_and_decoded_duplicates_write_nothing) ... ok
+test_linked_source_identity_mismatch_rejects_before_compilation (test_json_cli.StandaloneJsonCliTests.test_linked_source_identity_mismatch_rejects_before_compilation) ... ok
+test_missing_admission_and_existing_destination_do_not_publish (test_json_cli.StandaloneJsonCliTests.test_missing_admission_and_existing_destination_do_not_publish) ... ERROR
+test_new_bounded_profile_refusals_are_not_original_grammar_failures (test_json_cli.StandaloneJsonCliTests.test_new_bounded_profile_refusals_are_not_original_grammar_failures) ... ok
+test_parser_binding_rejects_static_nonrename_change_before_compilation (test_json_cli.StandaloneJsonCliTests.test_parser_binding_rejects_static_nonrename_change_before_compilation) ... ok
+test_profile_maxima_run_under_original_five_second_deadline (test_json_cli.StandaloneJsonCliTests.test_profile_maxima_run_under_original_five_second_deadline) ... ok
+test_static_elf_actual_compile_receipt_and_source_custody (test_json_cli.StandaloneJsonCliTests.test_static_elf_actual_compile_receipt_and_source_custody) ... ok
+test_unexpected_arguments_write_nothing (test_json_cli.StandaloneJsonCliTests.test_unexpected_arguments_write_nothing) ... ok
+
+======================================================================
+ERROR: test_missing_admission_and_existing_destination_do_not_publish (test_json_cli.StandaloneJsonCliTests.test_missing_admission_and_existing_destination_do_not_publish)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/heptabao-hia-97f6fa5501d1-replay/hia/tests/test_json_cli.py", line 317, in test_missing_admission_and_existing_destination_do_not_publish
+    build_json_cli(target, toolchain=load_toolchain())
+                                     ^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-hia-97f6fa5501d1-replay/hia/tools/toolchain.py", line 62, in load_toolchain
+    root = Path(verify_toolchain(path)["path"])
+                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-hia-97f6fa5501d1-replay/hia/tools/toolchain.py", line 45, in verify_toolchain
+    raise ToolchainError(f"Pinned Hepta checkout is missing at {root}; run "
+hia.tools.toolchain.ToolchainError: Pinned Hepta checkout is missing at /tmp/toolchain/Hepta; run python -B -m hia.tools.toolchain fetch --path <checkout> first.
+
+----------------------------------------------------------------------
+Ran 16 tests in 11.714s
+
+FAILED (errors=1)
+{"result": "FAIL", "tests": 16, "native_calls_returned": 75, "report": "/workspace/scratch/97f6fa5501d1/heptabao-hia-batch11-exact-qualification.modules/test_json_cli.py.json"}
