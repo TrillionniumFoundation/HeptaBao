@@ -1,6 +1,6 @@
-/* Reconstructed from the retained v2 ELF and exact 79b533f baseline.
- * This file is an independent review/behavior oracle, never production input.
- * Text provenance is new; no claim of recovering the lost original text hash.
+/* Initialize-empty transport review oracle, based on published f694262.
+ * Explicit syscall and owner-lifetime counterpart; production uses only the
+ * HIA instruction encoder. No assembler bytes are embedded in product sources.
  */
 .intel_syntax noprefix
 .global _start
@@ -26,7 +26,23 @@
 .equ ENUM_LEN,192
 .equ ENUM_POS,200
 .equ ENUM_STATUS,208
-
+.equ INIT_SNAPSHOT,216
+.equ INIT_LEDGER,224
+.equ INIT_JOURNAL,232
+.equ BUNDLE_INDEX,240
+.equ PUBLISHED,248
+.equ INIT_ERROR,400
+.equ INIT_CLEAN_INDEX,408
+.equ INIT_CLEAN_END,416
+.equ INIT_CLEAN_NEXT,424
+.equ INIT_CLOSE_NEXT,432
+.equ CAPTURE_SNAPSHOT_PTR,48
+.equ CAPTURE_SNAPSHOT_LEN,56
+.equ CAPTURE_LEDGER_PTR,64
+.equ CAPTURE_LEDGER_LEN,72
+.equ CAPTURE_JOURNAL_PTR,80
+.equ CAPTURE_JOURNAL_LEN,88
+.equ CAPTURE_COUNT,96
 _start:
  mov rbx,rsp
  xor r12d,r12d
@@ -34,7 +50,7 @@ _start:
  je root_argument
  cmp QWORD PTR [rbx],3
  jne usage
- mov rdx,[rbx+24]
+ mov rdx,QWORD PTR [rbx+24]
  cmp BYTE PTR [rdx],45
  jne usage
  cmp BYTE PTR [rdx+1],45
@@ -63,7 +79,7 @@ _start:
  jne usage
  mov r12d,1
 root_argument:
- mov rsi,[rbx+16]
+ mov rsi,QWORD PTR [rbx+16]
  xor ecx,ecx
 root_length:
  cmp rcx,131072
@@ -92,9 +108,9 @@ root_length_done:
  cmp rax,-4095
  jae transport_exit
  mov rbp,rax
- mov [rbp+267264],r9
- mov [rbp+267272],r8
- mov [rbp+266400],r12
+ mov QWORD PTR [rbp+267264],r9
+ mov QWORD PTR [rbp+267272],r8
+ mov QWORD PTR [rbp+266400],r12
  mov QWORD PTR [rbp+267304],-1
  mov r14,-1
  mov r15,-1
@@ -110,8 +126,8 @@ root_length_done:
  test rax,rax
  js fatal_transport
 dispatch:
- mov rdi,[rbp+267264]
- mov rsi,[rbp+267272]
+ mov rdi,QWORD PTR [rbp+267264]
+ mov rsi,QWORD PTR [rbp+267272]
  mov rdx,rbp
  mov ecx,262208
  lea r8,[rbp+266240]
@@ -170,9 +186,15 @@ policy_hole: .long 0
  je read_enum
  cmp eax,26
  je close_enum
+ cmp eax,27
+ je stat_leaf_nofollow
+ cmp eax,28
+ je rename_temporary
+ cmp eax,29
+ je close_file
  jmp internal_error
 observe:
- mov [rbp+266336],rax
+ mov QWORD PTR [rbp+266336],rax
  jmp dispatch
 lstat_root:
  mov rdi,-100
@@ -210,11 +232,11 @@ open_component:
  syscall
  test rax,rax
  js observe
- mov [rbp+267280],rax
+ mov QWORD PTR [rbp+267280],rax
  mov rdi,r14
  mov eax,3
  syscall
- mov r14,[rbp+267280]
+ mov r14,QWORD PTR [rbp+267280]
  mov rax,r14
  jmp observe
 fstat_root:
@@ -239,10 +261,10 @@ sleep_next:
  syscall
  cmp rax,-4
  jne observe
- mov rax,[rbp+266768]
- mov [rbp+266752],rax
- mov rax,[rbp+266776]
- mov [rbp+266760],rax
+ mov rax,QWORD PTR [rbp+266768]
+ mov QWORD PTR [rbp+266752],rax
+ mov rax,QWORD PTR [rbp+266776]
+ mov QWORD PTR [rbp+266760],rax
  jmp sleep_next
 mkdir_candidate:
  lea rdi,[rbp+131072]
@@ -270,27 +292,49 @@ open_enum:
  jne internal_error
  mov rdi,r14
  lea rsi,[rip+dot]
- mov rdx,[rbp+266344]
+ mov rdx,QWORD PTR [rbp+266344]
  or rdx,524288
  xor r10d,r10d
  mov eax,257
  syscall
  test rax,rax
  js observe
- mov [rbp+267304],rax
+ mov QWORD PTR [rbp+267304],rax
  jmp observe
 read_enum:
- mov rdx,[rbp+266424]
+ mov rdx,QWORD PTR [rbp+266424]
  cmp rdx,131072
  ja internal_error
- mov rdi,[rbp+267304]
+ mov rdi,QWORD PTR [rbp+267304]
  lea rsi,[rbp+131072]
  mov eax,217
  syscall
  jmp observe
 close_enum:
- mov rdi,[rbp+267304]
+ mov rdi,QWORD PTR [rbp+267304]
  mov QWORD PTR [rbp+267304],-1
+ mov eax,3
+ syscall
+ jmp observe
+stat_leaf_nofollow:
+ mov rdi,r14
+ lea rsi,[rbp+262192]
+ lea rdx,[rbp+266496]
+ mov r10d,256
+ mov eax,262
+ syscall
+ jmp observe
+rename_temporary:
+ mov rdi,r14
+ lea rsi,[rbp+131072]
+ mov rdx,r14
+ lea r10,[rbp+262192]
+ mov eax,264
+ syscall
+ jmp observe
+close_file:
+ mov rdi,r15
+ mov r15,-1
  mov eax,3
  syscall
  jmp observe
@@ -309,7 +353,7 @@ sync_root:
 open_journal:
  mov rdi,r14
  lea rsi,[rbp+262192]
- mov rdx,[rbp+266344]
+ mov rdx,QWORD PTR [rbp+266344]
  mov r10d,384
  mov eax,257
  syscall
@@ -324,6 +368,7 @@ fstat_journal:
  syscall
  jmp observe
 read_request:
+ call release_bundle
  xor edi,edi
  lea rsi,[rbp+262144]
  mov edx,32
@@ -334,25 +379,88 @@ read_request:
  je fatal_transport
  jmp observe
 read_payload:
- mov rsi,[rbp+266272]
+ cmp QWORD PTR [rbp+266248],5
+ je read_bundle_payload
+ mov rsi,QWORD PTR [rbp+266272]
  call ensure_payload
  test rax,rax
  js fatal_transport
  xor edi,edi
  mov rsi,r12
- mov rdx,[rbp+266272]
+ mov rdx,QWORD PTR [rbp+266272]
+ call read_exact
+ jmp observe
+read_bundle_payload:
+ cmp QWORD PTR [rbp+266456],67108864
+ ja internal_error
+ cmp QWORD PTR [rbp+266464],67108864
+ ja internal_error
+ cmp QWORD PTR [rbp+266472],67108864
+ ja internal_error
+ mov rax,QWORD PTR [rbp+266480]
+ mov rdx,QWORD PTR [rbp+267360]
+ cmp rax,rdx
+ jne internal_error
+ call capture_slot
+ mov rsi,QWORD PTR [rbp+266272]
+ cmp rsi,rdx
+ jne internal_error
+ cmp QWORD PTR [rbx],0
+ jne internal_error
+ cmp QWORD PTR [rbx+8],0
+ jne internal_error
+ cmp QWORD PTR [rbp+266480],0
+ jne bundle_allocate
+ call release_payload
+bundle_allocate:
+ mov rsi,QWORD PTR [rbp+266272]
+ test rsi,rsi
+ je bundle_read
+ xor edi,edi
+ mov edx,3
+ mov r10d,34
+ mov r8,-1
+ xor r9d,r9d
+ mov eax,9
+ syscall
+ cmp rax,-4095
+ jae fatal_transport
+ mov QWORD PTR [rbx],rax
+ mov rsi,QWORD PTR [rbp+266272]
+ mov QWORD PTR [rbx+8],rsi
+bundle_read:
+ mov rax,QWORD PTR [rbp+267360]
+ inc rax
+ mov QWORD PTR [rbp+267360],rax
+ xor edi,edi
+ mov rsi,QWORD PTR [rbx]
+ mov rdx,QWORD PTR [rbx+8]
  call read_exact
  jmp observe
 write_journal:
- mov rax,[rbp+266280]
- cmp rax,r13
+ cmp QWORD PTR [rbp+266248],5
+ je write_bundle
+ mov r8,r12
+ mov r9,r13
+ jmp write_capture
+write_bundle:
+ cmp QWORD PTR [rbp+267360],3
+ jne internal_error
+ call capture_slot
+ mov r8,QWORD PTR [rbx]
+ mov r9,QWORD PTR [rbx+8]
+ cmp r9,rdx
+ jne internal_error
+write_capture:
+ mov rax,QWORD PTR [rbp+266280]
+ cmp rax,r9
  ja internal_error
- mov rdx,[rbp+266368]
- mov rsi,r13
+ mov rdx,QWORD PTR [rbp+266368]
+ mov rsi,r9
  sub rsi,rax
  cmp rdx,rsi
  ja internal_error
- lea rsi,[r12+rax]
+ lea rsi,[r8+rax]
  mov rdi,r15
  mov eax,1
  syscall
@@ -367,10 +475,10 @@ read_journal:
  call ensure_payload
  test rax,rax
  js fatal_transport
- mov rax,[rbp+266280]
+ mov rax,QWORD PTR [rbp+266280]
  cmp rax,r13
  ja internal_error
- mov rdx,[rbp+266368]
+ mov rdx,QWORD PTR [rbp+266368]
  mov rsi,r13
  sub rsi,rax
  cmp rdx,rsi
@@ -382,12 +490,13 @@ read_journal:
  jmp observe
 truncate_journal:
  mov rdi,r15
- mov rsi,[rbp+266288]
+ mov rsi,QWORD PTR [rbp+266288]
  mov eax,77
  syscall
  jmp observe
 release_root:
- mov rdi,[rbp+267304]
+ call release_bundle
+ mov rdi,QWORD PTR [rbp+267304]
  test rdi,rdi
  js release_root_only
  mov QWORD PTR [rbp+267304],-1
@@ -410,6 +519,7 @@ emit_response:
  syscall
  mov r15,-1
 emit_header:
+ call release_bundle
  cmp QWORD PTR [rbp+266352],16
  jb internal_error
  lea rsi,[rbp+262176]
@@ -417,7 +527,7 @@ emit_header:
  call write_stdout
  test rax,rax
  js observe
- mov rdx,[rbp+266352]
+ mov rdx,QWORD PTR [rbp+266352]
  sub rdx,16
  cmp rdx,r13
  ja internal_error
@@ -468,10 +578,67 @@ write_stdout_return:
 write_stdout_zero:
  mov rax,-5
  ret
+capture_slot:
+ mov rcx,QWORD PTR [rbp+266480]
+ cmp rcx,3
+ jae internal_error
+ mov rax,rcx
+ add rax,rax
+ add rax,rax
+ add rax,rax
+ mov rdx,QWORD PTR [rbp+rax+266456]
+ mov rbx,rcx
+ add rbx,rbx
+ add rbx,rbx
+ add rbx,rbx
+ add rbx,rbx
+ lea rbx,[rbp+rbx+267312]
+ ret
+release_payload:
+ mov rdi,r12
+ mov rsi,r13
+ xor r12d,r12d
+ xor r13d,r13d
+ test rsi,rsi
+ je release_payload_done
+ mov eax,11
+ syscall
+release_payload_done:
+ ret
+release_bundle:
+ mov QWORD PTR [rbp+267360],0
+ mov rdi,QWORD PTR [rbp+267312]
+ mov rsi,QWORD PTR [rbp+267320]
+ mov QWORD PTR [rbp+267312],0
+ mov QWORD PTR [rbp+267320],0
+ test rsi,rsi
+ je release_bundle_next_0
+ mov eax,11
+ syscall
+release_bundle_next_0:
+ mov rdi,QWORD PTR [rbp+267328]
+ mov rsi,QWORD PTR [rbp+267336]
+ mov QWORD PTR [rbp+267328],0
+ mov QWORD PTR [rbp+267336],0
+ test rsi,rsi
+ je release_bundle_next_1
+ mov eax,11
+ syscall
+release_bundle_next_1:
+ mov rdi,QWORD PTR [rbp+267344]
+ mov rsi,QWORD PTR [rbp+267352]
+ mov QWORD PTR [rbp+267344],0
+ mov QWORD PTR [rbp+267352],0
+ test rsi,rsi
+ je release_bundle_next_2
+ mov eax,11
+ syscall
+release_bundle_next_2:
+ ret
 ensure_payload:
  cmp rsi,r13
  jbe payload_ready
- mov [rbp+267288],rsi
+ mov QWORD PTR [rbp+267288],rsi
  xor edi,edi
  mov edx,3
  mov r10d,34
@@ -481,7 +648,7 @@ ensure_payload:
  syscall
  cmp rax,-4095
  jae payload_return
- mov [rbp+267296],rax
+ mov QWORD PTR [rbp+267296],rax
  test r12,r12
  je payload_replace
  mov rdi,r12
@@ -489,8 +656,8 @@ ensure_payload:
  mov eax,11
  syscall
 payload_replace:
- mov r12,[rbp+267296]
- mov r13,[rbp+267288]
+ mov r12,QWORD PTR [rbp+267296]
+ mov r13,QWORD PTR [rbp+267288]
 payload_ready:
  xor eax,eax
 payload_return:
@@ -501,7 +668,7 @@ internal_error:
 fatal_transport:
  mov QWORD PTR [rbp+266376],74
 finish:
- mov rdi,[rbp+267304]
+ mov rdi,QWORD PTR [rbp+267304]
  test rdi,rdi
  js finish_file
  mov QWORD PTR [rbp+267304],-1
@@ -520,14 +687,10 @@ finish_root:
  mov eax,3
  syscall
 finish_capture:
- test r12,r12
- je finish_mapping
- mov rdi,r12
- mov rsi,r13
- mov eax,11
- syscall
+ call release_payload
+ call release_bundle
 finish_mapping:
- mov rbx,[rbp+266376]
+ mov rbx,QWORD PTR [rbp+266376]
  mov rdi,rbp
  mov esi,270336
  mov eax,11

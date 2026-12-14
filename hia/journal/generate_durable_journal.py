@@ -37,6 +37,9 @@ UNLINK_TEMP, FSYNC_ROOT = 19, 20
 MKDIR_CANDIDATE, STAT_CANDIDATE = 21, 22
 ENUM_GETFL, ENUM_OPEN, ENUM_READ, ENUM_CLOSE = 23, 24, 25, 26
 ROOT_NOT_EMPTY = 2
+STAT_LEAF_NOFOLLOW, RENAME_TEMP, CLOSE_FILE = 27, 28, 29
+INIT_SNAPSHOT, INIT_LEDGER, INIT_JOURNAL, BUNDLE_INDEX, PUBLISHED = 216, 224, 232, 240, 248
+INIT_ERROR, INIT_CLEAN_INDEX, INIT_CLEAN_END, INIT_CLEAN_NEXT, INIT_CLOSE_NEXT = 400, 408, 416, 424, 432
 INVALID_ROOT, MISSING, CORRUPT, IO, LOCKED, STALE, CAPACITY, UNKNOWN = 1, 3, 4, 5, 8, 9, 10, 11
 MALFORMED = 0x80030001
 code = ['hia-asm.v1 hepta.hia.program.v8 heptabao_durable_journal', '']
@@ -690,6 +693,376 @@ out, work, status = f.b('release', [('out', 'mutbuf'), ('work', 'mutbuf'), ('sta
 f.reply(out, work, f.cast(status, 'u32'), end=1)
 out, work = f.b('ready', [('out', 'mutbuf'), ('work', 'mutbuf')]); f.reply(out, work, 0); f.end()
 
+
+# Complete FileBackend::initialize_empty policy. The runtime only transports
+# three separately admitted opaque byte regions and actual syscall results.
+f = F('initialize_capacity', [('snapshot', 'u64'), ('ledger', 'u64'), ('journal', 'u64')], effects='trap')
+valid = f.both(*(f.cmp('le', 'entry_' + name, f.c(MAXIMUM, 'u64')) for name in ('snapshot', 'ledger', 'journal')))
+f.branch(valid, 'ok', (), 'capacity')
+f.b('ok'); f.retc(0); f.b('capacity'); f.retc(CAPACITY); f.end()
+
+f = F('initialize_length', [('work', 'readbuf'), ('index', 'u64')], 'u64', 'read,trap')
+for index, offset in enumerate((INIT_SNAPSHOT, INIT_LEDGER, INIT_JOURNAL)):
+    work, value = ('entry_work', 'entry_index') if index == 0 else f.b('pick_' + str(index), [('work', 'readbuf'), ('index', 'u64')])
+    f.branch(f.cmp('eq', value, f.c(index, 'u64')), 'length_' + str(index), (work,),
+             'pick_' + str(index+1) if index < 2 else 'bad', (work, value) if index < 2 else ())
+    (work,) = f.b('length_' + str(index), [('work', 'readbuf')]); f.ret(f.r(work, offset))
+f.b('bad'); f.retc((1 << 64)-1, 'u64'); f.end()
+
+f = F('initialize_names', [('out', 'mutbuf'), ('index', 'u64'), ('temporary', 'bool')])
+valid = f.both(f.cmp('ge', f.size('entry_out'), f.c(OUTPUT_BYTES)), f.cmp('lt', 'entry_index', f.c(3, 'u64')))
+f.branch(valid, 'pick_0', ('entry_out', 'entry_index', 'entry_temporary'), 'bad')
+for index, (active, temporary) in enumerate(((b'state.hbs\0', b'state.tmp\0'), (b'ledger.hbl\0', b'ledger.tmp\0'), (b'journal.hbj\0', b'journal.tmp\0'))):
+    out, value, is_temp = f.b('pick_' + str(index), [('out', 'mutbuf'), ('index', 'u64'), ('temporary', 'bool')])
+    f.branch(f.cmp('eq', value, f.c(index, 'u64')), 'name_' + str(index), (out, is_temp),
+             'pick_' + str(index+1) if index < 2 else 'bad', (out, value, is_temp) if index < 2 else ())
+    out, is_temp = f.b('name_' + str(index), [('out', 'mutbuf'), ('temporary', 'bool')])
+    for at, byte in enumerate(temporary): f.unit('buffer.store', out, f.c(COMPONENT+at), f.c(byte, 'u8'))
+    f.branch(is_temp, 'temp_' + str(index), (out,), 'active_' + str(index), (out,))
+    for label, name in (('temp_', temporary), ('active_', active)):
+        (out,) = f.b(label + str(index), [('out', 'mutbuf')])
+        for at, byte in enumerate(name): f.unit('buffer.store', out, f.c(LEAF+at), f.c(byte, 'u8'))
+        f.retc(0)
+f.b('bad'); f.retc(0xFFFFFFFF); f.end()
+
+f = F('initialize_reply', [('out', 'mutbuf'), ('work', 'mutbuf'), ('status', 'u32')])
+for at, byte in enumerate(b'journal.hbj\0'):
+    f.unit('buffer.store', 'entry_out', f.c(LEAF+at), f.c(byte, 'u8'))
+# Method failures retain the existing root owner, including OutcomeUnknown.
+f.reply('entry_out', 'entry_work', 'entry_status'); f.end()
+
+f = F('initialize_temp_prepare', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.call('initialize_names', 'u32', 'entry_out', f.r('entry_work', BUNDLE_INDEX), f.c(True, 'bool'))
+f.go('entry_work', 46, FSTAT_ROOT); f.end()
+
+f = F('initialize_publish_prepare', [('out', 'mutbuf'), ('work', 'mutbuf')])
+index = f.r('entry_work', PUBLISHED)
+f.w('entry_work', BUNDLE_INDEX, index)
+f.call('initialize_names', 'u32', 'entry_out', index, f.c(False, 'bool'))
+f.go('entry_work', 55, FSTAT_ROOT); f.end()
+
+# NEXT=0 means reply with the retained error; NEXT=1 means close the current
+# still-open failed file before cleaning earlier successful temporary names.
+f = F('initialize_cleanup_next', [('out', 'mutbuf'), ('work', 'mutbuf')])
+start, end, following, error = (f.r('entry_work', offset) for offset in (INIT_CLEAN_INDEX, INIT_CLEAN_END, INIT_CLEAN_NEXT, INIT_ERROR))
+valid_error = f.v('bool', 'bool.or', f.cmp('eq', error, f.c(IO, 'u64')), f.cmp('eq', error, f.c(UNKNOWN, 'u64')))
+valid_following = f.v('bool', 'bool.or', f.cmp('eq', following, f.c(0, 'u64')), f.cmp('eq', error, f.c(IO, 'u64')))
+valid = f.both(f.cmp('le', start, end), f.cmp('le', end, f.c(3, 'u64')), f.cmp('le', following, f.c(1, 'u64')), valid_error, valid_following)
+f.branch(valid, 'range', ('entry_out', 'entry_work', start, end, following), 'bad')
+out, work, start, end, following = f.b('range', [('out', 'mutbuf'), ('work', 'mutbuf'), ('start', 'u64'), ('end', 'u64'), ('following', 'u64')])
+f.branch(f.cmp('lt', start, end), 'remove', (out, work, start), 'done', (out, work, following))
+out, work, start = f.b('remove', [('out', 'mutbuf'), ('work', 'mutbuf'), ('start', 'u64')])
+f.call('initialize_names', 'u32', out, start, f.c(True, 'bool'))
+f.go(work, 60, FSTAT_ROOT)
+out, work, following = f.b('done', [('out', 'mutbuf'), ('work', 'mutbuf'), ('following', 'u64')])
+f.branch(f.cmp('eq', following, f.c(0, 'u64')), 'reply', (out, work), 'close', (work,))
+out, work = f.b('reply', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('initialize_reply', 'u32', out, work, f.cast(f.r(work, INIT_ERROR), 'u32')))
+(work,) = f.b('close', [('work', 'mutbuf')])
+f.wc(work, INIT_CLOSE_NEXT, 1); f.go(work, 54, CLOSE_FILE)
+f.b('bad'); f.retc(0xFFFFFFFF); f.end()
+
+f = F('initialize_cleanup_start', [('out', 'mutbuf'), ('work', 'mutbuf'), ('start', 'u64'), ('end', 'u64'), ('following', 'u64')])
+for offset, name in ((INIT_CLEAN_INDEX, 'start'), (INIT_CLEAN_END, 'end'), (INIT_CLEAN_NEXT, 'following')):
+    f.w('entry_work', offset, 'entry_' + name)
+f.ret(f.call('initialize_cleanup_next', 'u32', 'entry_out', 'entry_work')); f.end()
+
+# kind0: no current FD. kind1: opened-file postcheck failed, preserve its leaf.
+# kind2: write/fsync failed, attempt current unlink while its FD is still live.
+f = F('initialize_temp_failure', [('out', 'mutbuf'), ('work', 'mutbuf'), ('kind', 'u32')])
+f.branch(f.cmp('le', 'entry_kind', f.c(2, 'u32')), 'active', ('entry_out', 'entry_work', 'entry_kind'), 'bad')
+out, work, kind = f.b('active', [('out', 'mutbuf'), ('work', 'mutbuf'), ('kind', 'u32')])
+f.wc(work, INIT_ERROR, IO)
+f.branch(f.cmp('eq', kind, f.c(2, 'u32')), 'current', (out, work), 'which', (out, work, kind))
+out, work = f.b('current', [('out', 'mutbuf'), ('work', 'mutbuf')])
+index = f.r(work, BUNDLE_INDEX)
+f.ret(f.call('initialize_cleanup_start', 'u32', out, work, index, f.add(index, f.c(1, 'u64')), f.c(1, 'u64')))
+out, work, kind = f.b('which', [('out', 'mutbuf'), ('work', 'mutbuf'), ('kind', 'u32')])
+f.branch(f.cmp('eq', kind, f.c(1, 'u32')), 'close', (work,), 'previous', (out, work))
+(work,) = f.b('close', [('work', 'mutbuf')]); f.wc(work, INIT_CLOSE_NEXT, 1); f.go(work, 54, CLOSE_FILE)
+out, work = f.b('previous', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('initialize_cleanup_start', 'u32', out, work, f.c(0, 'u64'), f.r(work, BUNDLE_INDEX), f.c(0, 'u64')))
+f.b('bad'); f.retc(0xFFFFFFFF); f.end()
+
+f = F('initialize_entry_next', [('out', 'mutbuf'), ('work', 'mutbuf')])
+index = f.r('entry_work', BUNDLE_INDEX)
+f.branch(f.cmp('lt', index, f.c(3, 'u64')), 'check_entry', ('entry_out', 'entry_work', index), 'done', ('entry_out', 'entry_work', index))
+out, work, index = f.b('check_entry', [('out', 'mutbuf'), ('work', 'mutbuf'), ('index', 'u64')])
+f.call('initialize_names', 'u32', out, index, f.c(False, 'bool'))
+f.go(work, 44, FSTAT_ROOT)
+out, work, index = f.b('done', [('out', 'mutbuf'), ('work', 'mutbuf'), ('index', 'u64')])
+f.branch(f.cmp('eq', index, f.c(3, 'u64')), 'prepare', (out, work), 'bad')
+out, work = f.b('prepare', [('out', 'mutbuf'), ('work', 'mutbuf')]); f.wc(work, BUNDLE_INDEX, 0)
+f.ret(f.call('initialize_temp_prepare', 'u32', out, work))
+f.b('bad'); f.retc(0xFFFFFFFF); f.end()
+
+f = F('initialize_begin', [('out', 'mutbuf'), ('work', 'mutbuf')])
+admission = f.call('initialize_capacity', 'u32', *(f.r('entry_work', at) for at in (INIT_SNAPSHOT, INIT_LEDGER, INIT_JOURNAL)))
+f.branch(f.cmp('eq', admission, f.c(0, 'u32')), 'verify', ('entry_work',), 'capacity', ('entry_out', 'entry_work', admission))
+(work,) = f.b('verify', [('work', 'mutbuf')])
+for at in (BUNDLE_INDEX, PUBLISHED, INIT_ERROR, INIT_CLEAN_INDEX, INIT_CLEAN_END, INIT_CLEAN_NEXT, INIT_CLOSE_NEXT): f.wc(work, at, 0)
+f.go(work, 43, FSTAT_ROOT)
+out, work, admission = f.b('capacity', [('out', 'mutbuf'), ('work', 'mutbuf'), ('admission', 'u32')])
+f.ret(f.call('initialize_reply', 'u32', out, work, admission)); f.end()
+
+f = F('initialize_read_next', [('out', 'mutbuf'), ('work', 'mutbuf')])
+index = f.r('entry_work', BUNDLE_INDEX)
+f.branch(f.cmp('lt', index, f.c(3, 'u64')), 'read', ('entry_work', index), 'end', ('entry_out', 'entry_work', index))
+work, index = f.b('read', [('work', 'mutbuf'), ('index', 'u64')])
+f.w(work, LENGTH, f.call('initialize_length', 'u64', work, index))
+f.go(work, 42, READ_PAYLOAD)
+out, work, index = f.b('end', [('out', 'mutbuf'), ('work', 'mutbuf'), ('index', 'u64')])
+f.branch(f.cmp('eq', index, f.c(3, 'u64')), 'begin', (out, work), 'bad')
+out, work = f.b('begin', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('initialize_begin', 'u32', out, work))
+f.b('bad'); f.retc(0xFFFFFFFF); f.end()
+
+f = F('initialize_header', [('out', 'mutbuf'), ('work', 'mutbuf'), ('snapshot', 'u64'), ('ledger', 'u64'), ('journal', 'u64')])
+rc = f.call('initialize_capacity', 'u32', 'entry_snapshot', 'entry_ledger', 'entry_journal')
+fields = [('out', 'mutbuf'), ('work', 'mutbuf'), ('snapshot', 'u64'), ('ledger', 'u64'), ('journal', 'u64')]
+f.branch(f.cmp('eq', rc, f.c(0, 'u32')), 'save', tuple('entry_' + n for n, _ in fields), 'capacity', ('entry_out', 'entry_work'))
+out, work, snapshot, ledger, journal = f.b('save', fields)
+for at, value in ((INIT_SNAPSHOT, snapshot), (INIT_LEDGER, ledger), (INIT_JOURNAL, journal)): f.w(work, at, value)
+f.wc(work, OP, 5); f.wc(work, BUNDLE_INDEX, 0); f.wc(work, PUBLISHED, 0)
+f.wc(work, OFFSET, 0); f.wc(work, NEXT, 0)
+f.ret(f.call('initialize_read_next', 'u32', out, work))
+# Overlong wire declarations are rejected before capture; unread body cannot
+# be interpreted as the next header. Actual method errors use initialize_reply.
+out, work = f.b('capacity', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.reply(out, work, CAPACITY, end=1); f.end()
+
+f = F('initialize_temp_ready', [('out', 'mutbuf'), ('work', 'mutbuf')])
+length = f.call('initialize_length', 'u64', 'entry_work', f.r('entry_work', BUNDLE_INDEX))
+f.wc('entry_work', OFFSET, 0); f.w('entry_work', NEXT, length); f.w('entry_work', IO_LENGTH, length)
+f.branch(f.cmp('eq', length, f.c(0, 'u64')), 'sync', ('entry_work',), 'write', ('entry_work',))
+(work,) = f.b('sync', [('work', 'mutbuf')]); f.go(work, 53, FSYNC_FILE)
+(work,) = f.b('write', [('work', 'mutbuf')]); f.go(work, 52, WRITE_FILE); f.end()
+
+f = F('initialize_publish_failure', [('out', 'mutbuf'), ('work', 'mutbuf')])
+published = f.r('entry_work', PUBLISHED)
+error = f.v('u64', 'select', f.cmp('eq', published, f.c(0, 'u64')), f.c(IO, 'u64'), f.c(UNKNOWN, 'u64'))
+f.w('entry_work', INIT_ERROR, error)
+f.ret(f.call('initialize_cleanup_start', 'u32', 'entry_out', 'entry_work', published, f.c(3, 'u64'), f.c(0, 'u64'))); f.end()
+
+def initialize_phase(number, *, publication=False, cleanup=False):
+    f = phase(number)
+    capacity = f.call('initialize_capacity', 'u32', *(f.r(W, at) for at in (INIT_SNAPSHOT, INIT_LEDGER, INIT_JOURNAL)))
+    index, published = f.r(W, BUNDLE_INDEX), f.r(W, PUBLISHED)
+    valid = f.both(f.cmp('eq', f.r(W, OP), f.c(5, 'u64')), f.cmp('eq', capacity, f.c(0, 'u32')),
+                   f.cmp('lt', index, f.c(3, 'u64')), f.cmp('lt', published, f.c(3, 'u64')))
+    if publication:
+        valid = f.both(valid, f.cmp('eq', index, published))
+    elif not cleanup:
+        valid = f.both(valid, f.cmp('eq', published, f.c(0, 'u64')))
+    f.branch(valid, 'active', (O, W), 'bad')
+    f.b('bad'); f.retc(0xFFFFFFFF)
+    out, work = f.b('active', [('out', 'mutbuf'), ('work', 'mutbuf')])
+    return f, out, work
+
+def initialize_error(f, out, work, status):
+    f.ret(f.call('initialize_reply', 'u32', out, work, f.c(status, 'u32')))
+
+f, out, work = initialize_phase(42)
+length = f.call('initialize_length', 'u64', work, f.r(work, BUNDLE_INDEX))
+f.branch(f.cmp('eq', f.r(work, LENGTH), length), 'captured', (out, work, length), 'bad')
+out, work, length = f.b('captured', [('out', 'mutbuf'), ('work', 'mutbuf'), ('length', 'u64')])
+f.branch(f.cmp('eq', f.r(work, RESULT), length), 'next', (out, work), 'malformed', (out, work))
+out, work = f.b('next', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.w(work, BUNDLE_INDEX, f.add(f.r(work, BUNDLE_INDEX), f.c(1, 'u64')))
+f.ret(f.call('initialize_read_next', 'u32', out, work))
+out, work = f.b('malformed', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.wc(work, EXIT, 64); f.reply(out, work, MALFORMED, end=1); f.end()
+
+f, out, work = initialize_phase(43)
+f.branch(f.cmp('eq', f.r(work, RESULT), f.c(0, 'u64')), 'identity', (out, work), 'io', (out, work))
+out, work = f.b('identity', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.branch(f.call('root_matches', 'bool', work), 'entries', (out, work), 'invalid', (out, work))
+out, work = f.b('entries', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('initialize_entry_next', 'u32', out, work))
+for label, status in (('io', IO), ('invalid', INVALID_ROOT)):
+    out, work = f.b(label, [('out', 'mutbuf'), ('work', 'mutbuf')]); initialize_error(f, out, work, status)
+f.end()
+
+f, out, work = initialize_phase(44)
+ok = f.both(f.cmp('eq', f.r(work, RESULT), f.c(0, 'u64')), f.call('root_matches', 'bool', work))
+f.branch(ok, 'stat', (work,), 'error', (out, work))
+(work,) = f.b('stat', [('work', 'mutbuf')]); f.go(work, 45, STAT_LEAF_NOFOLLOW)
+out, work = f.b('error', [('out', 'mutbuf'), ('work', 'mutbuf')]); initialize_error(f, out, work, IO); f.end()
+
+f, out, work = initialize_phase(45)
+result = f.r(work, RESULT)
+f.branch(f.cmp('eq', result, f.c(0, 'u64')), 'present', (out, work), 'absent', (out, work, result))
+out, work, result = f.b('absent', [('out', 'mutbuf'), ('work', 'mutbuf'), ('result', 'u64')])
+f.branch(f.cmp('eq', result, f.c((1 << 64)-2, 'u64')), 'next', (out, work), 'error', (out, work))
+out, work = f.b('next', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.w(work, BUNDLE_INDEX, f.add(f.r(work, BUNDLE_INDEX), f.c(1, 'u64')))
+f.ret(f.call('initialize_entry_next', 'u32', out, work))
+for label, status in (('present', ROOT_NOT_EMPTY), ('error', IO)):
+    out, work = f.b(label, [('out', 'mutbuf'), ('work', 'mutbuf')]); initialize_error(f, out, work, status)
+f.end()
+
+f, out, work = initialize_phase(46)
+ok = f.both(f.cmp('eq', f.r(work, RESULT), f.c(0, 'u64')), f.call('root_matches', 'bool', work))
+f.branch(ok, 'unlink', (work,), 'error', (out, work))
+(work,) = f.b('unlink', [('work', 'mutbuf')]); f.go(work, 47, UNLINK_TEMP)
+out, work = f.b('error', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('initialize_temp_failure', 'u32', out, work, f.c(0, 'u32'))); f.end()
+
+f, out, work = initialize_phase(47)
+result = f.r(work, RESULT)
+ok = f.v('bool', 'bool.or', f.cmp('eq', result, f.c(0, 'u64')), f.cmp('eq', result, f.c((1 << 64)-2, 'u64')))
+f.branch(ok, 'open_verify', (work,), 'error', (out, work))
+(work,) = f.b('open_verify', [('work', 'mutbuf')]); f.go(work, 48, FSTAT_ROOT)
+out, work = f.b('error', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('initialize_temp_failure', 'u32', out, work, f.c(0, 'u32'))); f.end()
+
+f, out, work = initialize_phase(48)
+ok = f.both(f.cmp('eq', f.r(work, RESULT), f.c(0, 'u64')), f.call('root_matches', 'bool', work))
+f.branch(ok, 'open', (work,), 'error', (out, work))
+(work,) = f.b('open', [('work', 'mutbuf')]); f.wc(work, FLAGS, 0xA88C1); f.go(work, 49, OPEN_FILE)
+out, work = f.b('error', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('initialize_temp_failure', 'u32', out, work, f.c(0, 'u32'))); f.end()
+
+f, out, work = initialize_phase(49)
+f.branch(f.cmp('lt', f.r(work, RESULT), f.c(1 << 63, 'u64')), 'metadata', (work,), 'error', (out, work))
+(work,) = f.b('metadata', [('work', 'mutbuf')]); f.go(work, 50, FSTAT_FILE)
+out, work = f.b('error', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('initialize_temp_failure', 'u32', out, work, f.c(0, 'u32'))); f.end()
+
+f, out, work = initialize_phase(50)
+mode = f.v('u64', 'bit.and', f.r(work, STAT + 24), f.c(0xF000, 'u64'))
+ok = f.both(f.cmp('eq', f.r(work, RESULT), f.c(0, 'u64')),
+           f.cmp('eq', mode, f.c(0x8000, 'u64')), f.cmp('eq', f.r(work, STAT + 16), f.c(1, 'u64')))
+f.branch(ok, 'post_verify', (work,), 'error', (out, work))
+(work,) = f.b('post_verify', [('work', 'mutbuf')]); f.go(work, 51, FSTAT_ROOT)
+out, work = f.b('error', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('initialize_temp_failure', 'u32', out, work, f.c(1, 'u32'))); f.end()
+
+f, out, work = initialize_phase(51)
+ok = f.both(f.cmp('eq', f.r(work, RESULT), f.c(0, 'u64')), f.call('root_matches', 'bool', work))
+f.branch(ok, 'write', (out, work), 'error', (out, work))
+out, work = f.b('write', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('initialize_temp_ready', 'u32', out, work))
+out, work = f.b('error', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('initialize_temp_failure', 'u32', out, work, f.c(1, 'u32'))); f.end()
+
+f, out, work = initialize_phase(52)
+length = f.call('initialize_length', 'u64', work, f.r(work, BUNDLE_INDEX))
+offset, remaining = f.r(work, OFFSET), f.r(work, IO_LENGTH)
+shape = f.both(f.cmp('lt', offset, length), f.cmp('eq', remaining, f.sub(length, offset)),
+               f.cmp('eq', f.r(work, NEXT), length))
+f.branch(shape, 'result', (out, work, f.r(work, RESULT), remaining), 'bad')
+out, work, result, remaining = f.b('result', [('out', 'mutbuf'), ('work', 'mutbuf'), ('result', 'u64'), ('remaining', 'u64')])
+f.branch(f.cmp('eq', result, f.c((1 << 64)-4, 'u64')), 'retry', (work,), 'positive', (out, work, result, remaining))
+(work,) = f.b('retry', [('work', 'mutbuf')]); f.go(work, 52, WRITE_FILE)
+out, work, result, remaining = f.b('positive', [('out', 'mutbuf'), ('work', 'mutbuf'), ('result', 'u64'), ('remaining', 'u64')])
+progress = f.both(f.cmp('gt', result, f.c(0, 'u64')), f.cmp('lt', result, f.c(1 << 63, 'u64')))
+f.branch(progress, 'count', (out, work, result, remaining), 'error', (out, work))
+out, work, result, remaining = f.b('count', [('out', 'mutbuf'), ('work', 'mutbuf'), ('result', 'u64'), ('remaining', 'u64')])
+f.branch(f.cmp('le', result, remaining), 'advance', (work, result, remaining), 'bad')
+work, result, remaining = f.b('advance', [('work', 'mutbuf'), ('result', 'u64'), ('remaining', 'u64')])
+left = f.sub(remaining, result)
+f.w(work, OFFSET, f.add(f.r(work, OFFSET), result)); f.w(work, IO_LENGTH, left)
+f.branch(f.cmp('eq', left, f.c(0, 'u64')), 'sync', (work,), 'retry', (work,))
+(work,) = f.b('sync', [('work', 'mutbuf')]); f.go(work, 53, FSYNC_FILE)
+out, work = f.b('error', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('initialize_temp_failure', 'u32', out, work, f.c(2, 'u32'))); f.end()
+
+f, out, work = initialize_phase(53)
+length = f.call('initialize_length', 'u64', work, f.r(work, BUNDLE_INDEX))
+shape = f.both(f.cmp('eq', f.r(work, OFFSET), length), f.cmp('eq', f.r(work, NEXT), length),
+               f.cmp('eq', f.r(work, IO_LENGTH), f.c(0, 'u64')))
+f.branch(shape, 'result', (out, work, f.r(work, RESULT)), 'bad')
+out, work, result = f.b('result', [('out', 'mutbuf'), ('work', 'mutbuf'), ('result', 'u64')])
+f.branch(f.cmp('eq', result, f.c((1 << 64)-4, 'u64')), 'retry', (work,), 'complete', (out, work, result))
+(work,) = f.b('retry', [('work', 'mutbuf')]); f.go(work, 53, FSYNC_FILE)
+out, work, result = f.b('complete', [('out', 'mutbuf'), ('work', 'mutbuf'), ('result', 'u64')])
+f.branch(f.cmp('eq', result, f.c(0, 'u64')), 'close', (work,), 'error', (out, work))
+(work,) = f.b('close', [('work', 'mutbuf')]); f.wc(work, INIT_CLOSE_NEXT, 0); f.go(work, 54, CLOSE_FILE)
+out, work = f.b('error', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('initialize_temp_failure', 'u32', out, work, f.c(2, 'u32'))); f.end()
+
+f, out, work = initialize_phase(54)
+following = f.r(work, INIT_CLOSE_NEXT)
+valid = f.both(f.cmp('le', following, f.c(1, 'u64')),
+    f.v('bool', 'bool.or', f.cmp('eq', following, f.c(0, 'u64')), f.cmp('eq', f.r(work, INIT_ERROR), f.c(IO, 'u64'))))
+f.branch(valid, 'after_close', (out, work, following), 'bad')
+out, work, following = f.b('after_close', [('out', 'mutbuf'), ('work', 'mutbuf'), ('following', 'u64')])
+# Ignore the raw close result, matching File's Drop. Do not retry EINTR.
+f.branch(f.cmp('eq', following, f.c(1, 'u64')), 'failed', (out, work), 'success', (out, work))
+out, work = f.b('failed', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('initialize_cleanup_start', 'u32', out, work, f.c(0, 'u64'), f.r(work, BUNDLE_INDEX), f.c(0, 'u64')))
+out, work = f.b('success', [('out', 'mutbuf'), ('work', 'mutbuf')])
+index = f.add(f.r(work, BUNDLE_INDEX), f.c(1, 'u64')); f.w(work, BUNDLE_INDEX, index)
+f.branch(f.cmp('lt', index, f.c(3, 'u64')), 'temp', (out, work), 'publish', (out, work))
+out, work = f.b('temp', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('initialize_temp_prepare', 'u32', out, work))
+out, work = f.b('publish', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('initialize_publish_prepare', 'u32', out, work)); f.end()
+
+f, out, work = initialize_phase(55, publication=True)
+ok = f.both(f.cmp('eq', f.r(work, RESULT), f.c(0, 'u64')), f.call('root_matches', 'bool', work))
+f.branch(ok, 'rename', (work,), 'error', (out, work))
+(work,) = f.b('rename', [('work', 'mutbuf')]); f.go(work, 56, RENAME_TEMP)
+out, work = f.b('error', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('initialize_publish_failure', 'u32', out, work)); f.end()
+
+f, out, work = initialize_phase(56, publication=True)
+f.branch(f.cmp('eq', f.r(work, RESULT), f.c(0, 'u64')), 'sync_verify', (work,), 'error', (out, work))
+(work,) = f.b('sync_verify', [('work', 'mutbuf')]); f.go(work, 57, FSTAT_ROOT)
+out, work = f.b('error', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('initialize_publish_failure', 'u32', out, work)); f.end()
+
+f, out, work = initialize_phase(57, publication=True)
+ok = f.both(f.cmp('eq', f.r(work, RESULT), f.c(0, 'u64')), f.call('root_matches', 'bool', work))
+f.branch(ok, 'sync', (work,), 'error', (out, work))
+(work,) = f.b('sync', [('work', 'mutbuf')]); f.go(work, 58, FSYNC_ROOT)
+out, work = f.b('error', [('out', 'mutbuf'), ('work', 'mutbuf')]); initialize_error(f, out, work, UNKNOWN); f.end()
+
+f, out, work = initialize_phase(58, publication=True)
+result = f.r(work, RESULT)
+f.branch(f.cmp('eq', result, f.c((1 << 64)-4, 'u64')), 'retry', (work,), 'result', (out, work, result))
+(work,) = f.b('retry', [('work', 'mutbuf')]); f.go(work, 58, FSYNC_ROOT)
+out, work, result = f.b('result', [('out', 'mutbuf'), ('work', 'mutbuf'), ('result', 'u64')])
+f.branch(f.cmp('eq', result, f.c(0, 'u64')), 'post_verify', (work,), 'error', (out, work))
+(work,) = f.b('post_verify', [('work', 'mutbuf')]); f.go(work, 59, FSTAT_ROOT)
+out, work = f.b('error', [('out', 'mutbuf'), ('work', 'mutbuf')]); initialize_error(f, out, work, UNKNOWN); f.end()
+
+f, out, work = initialize_phase(59, publication=True)
+ok = f.both(f.cmp('eq', f.r(work, RESULT), f.c(0, 'u64')), f.call('root_matches', 'bool', work))
+f.branch(ok, 'advance', (out, work), 'error', (out, work))
+out, work = f.b('advance', [('out', 'mutbuf'), ('work', 'mutbuf')])
+published = f.add(f.r(work, PUBLISHED), f.c(1, 'u64')); f.w(work, PUBLISHED, published)
+f.branch(f.cmp('lt', published, f.c(3, 'u64')), 'publish', (out, work), 'done', (out, work))
+out, work = f.b('publish', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('initialize_publish_prepare', 'u32', out, work))
+out, work = f.b('done', [('out', 'mutbuf'), ('work', 'mutbuf')]); initialize_error(f, out, work, 0)
+out, work = f.b('error', [('out', 'mutbuf'), ('work', 'mutbuf')]); initialize_error(f, out, work, UNKNOWN); f.end()
+
+def initialize_cleanup_phase(number):
+    f, out, work = initialize_phase(number, cleanup=True)
+    index, end, following, error = (f.r(work, at) for at in (INIT_CLEAN_INDEX, INIT_CLEAN_END, INIT_CLEAN_NEXT, INIT_ERROR))
+    valid_error = f.v('bool', 'bool.or', f.cmp('eq', error, f.c(IO, 'u64')), f.cmp('eq', error, f.c(UNKNOWN, 'u64')))
+    valid_following = f.v('bool', 'bool.or', f.cmp('eq', following, f.c(0, 'u64')), f.cmp('eq', error, f.c(IO, 'u64')))
+    valid = f.both(f.cmp('lt', index, end), f.cmp('le', end, f.c(3, 'u64')),
+                   f.cmp('le', following, f.c(1, 'u64')), valid_error, valid_following)
+    f.branch(valid, 'cleanup', (out, work), 'bad')
+    out, work = f.b('cleanup', [('out', 'mutbuf'), ('work', 'mutbuf')])
+    return f, out, work
+
+f, out, work = initialize_cleanup_phase(60)
+ok = f.both(f.cmp('eq', f.r(work, RESULT), f.c(0, 'u64')), f.call('root_matches', 'bool', work))
+f.branch(ok, 'unlink', (work,), 'next', (out, work))
+(work,) = f.b('unlink', [('work', 'mutbuf')]); f.go(work, 61, UNLINK_TEMP)
+out, work = f.b('next', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.w(work, INIT_CLEAN_INDEX, f.add(f.r(work, INIT_CLEAN_INDEX), f.c(1, 'u64')))
+f.ret(f.call('initialize_cleanup_next', 'u32', out, work)); f.end()
+
+f, out, work = initialize_cleanup_phase(61)
+# Cleanup unlink results are intentionally ignored, including EINTR.
+f.w(work, INIT_CLEAN_INDEX, f.add(f.r(work, INIT_CLEAN_INDEX), f.c(1, 'u64')))
+f.ret(f.call('initialize_cleanup_next', 'u32', out, work)); f.end()
+
 f = phase(0)
 size = f.size(I)
 f.branch(f.both(f.cmp('gt', size, f.c(0)), f.cmp('lt', size, f.c(PATH_BYTES))), 'root', (I, O, W, size), 'error', (O, W))
@@ -803,9 +1176,15 @@ out, work = f.b('header', [('out', 'mutbuf'), ('work', 'mutbuf')])
 magic = f.call('read32', 'u32', out, f.c(REQUEST))
 op = f.cast(f.call('read32', 'u32', out, f.c(REQUEST + 4)), 'u64')
 expected, target, length = (f.r(out, REQUEST + i) for i in (8, 16, 24))
-ok = f.both(f.cmp('eq', magic, f.c(int.from_bytes(b'HJQ1', 'little'), 'u32')), f.cmp('ge', op, f.c(1, 'u64')), f.cmp('le', op, f.c(4, 'u64')))
+ok = f.both(f.cmp('eq', magic, f.c(int.from_bytes(b'HJQ1', 'little'), 'u32')), f.cmp('ge', op, f.c(1, 'u64')), f.cmp('le', op, f.c(5, 'u64')))
 hp = [('out', 'mutbuf'), ('work', 'mutbuf'), ('op', 'u64'), ('expected', 'u64'), ('target', 'u64'), ('length', 'u64')]
-f.branch(ok, 'fields', (out, work, op, expected, target, length), 'bad', (out, work))
+f.branch(ok, 'which_operation', (out, work, op, expected, target, length), 'bad', (out, work))
+out, work, op, expected, target, length = f.b('which_operation', hp)
+f.branch(f.cmp('eq', op, f.c(5, 'u64')), 'initialize', (out, work, expected, target, length),
+         'fields', (out, work, op, expected, target, length))
+out, work, snapshot, ledger, journal = f.b('initialize', [('out', 'mutbuf'), ('work', 'mutbuf'),
+    ('snapshot', 'u64'), ('ledger', 'u64'), ('journal', 'u64')])
+f.ret(f.call('initialize_header', 'u32', out, work, snapshot, ledger, journal))
 out, work, op, expected, target, length = f.b('fields', hp)
 is_append = f.cmp('eq', op, f.c(1, 'u64'))
 is_truncate = f.cmp('eq', op, f.c(2, 'u64'))

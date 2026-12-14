@@ -2167,6 +2167,2426 @@ block ready(ready_out:mutbuf,ready_work:mutbuf)
   ret(v32)
 end
 
+fn durable_journal_initialize_capacity(entry_snapshot:u64,entry_ledger:u64,entry_journal:u64) -> (u32) effects(trap) entry(entry)
+block entry(entry_snapshot:u64,entry_ledger:u64,entry_journal:u64)
+  v1:u64 = const() {"value":67108864}
+  v2:bool = compare.le(entry_snapshot,v1)
+  v3:u64 = const() {"value":67108864}
+  v4:bool = compare.le(entry_ledger,v3)
+  v5:u64 = const() {"value":67108864}
+  v6:bool = compare.le(entry_journal,v5)
+  v7:bool = bool.and(v2,v4)
+  v8:bool = bool.and(v7,v6)
+  branch v8 ok() capacity()
+block ok()
+  v9:u32 = const() {"value":0}
+  ret(v9)
+block capacity()
+  v10:u32 = const() {"value":10}
+  ret(v10)
+end
+
+fn durable_journal_initialize_length(entry_work:readbuf,entry_index:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(entry_work:readbuf,entry_index:u64)
+  v1:u64 = const() {"value":0}
+  v2:bool = compare.eq(entry_index,v1)
+  branch v2 length_0(entry_work) pick_1(entry_work,entry_index)
+block length_0(length_0_work:readbuf)
+  v3:usize = const() {"value":216}
+  v4:u64 = call(length_0_work,v3) {"function":"durable_journal_read64"}
+  ret(v4)
+block pick_1(pick_1_work:readbuf,pick_1_index:u64)
+  v5:u64 = const() {"value":1}
+  v6:bool = compare.eq(pick_1_index,v5)
+  branch v6 length_1(pick_1_work) pick_2(pick_1_work,pick_1_index)
+block length_1(length_1_work:readbuf)
+  v7:usize = const() {"value":224}
+  v8:u64 = call(length_1_work,v7) {"function":"durable_journal_read64"}
+  ret(v8)
+block pick_2(pick_2_work:readbuf,pick_2_index:u64)
+  v9:u64 = const() {"value":2}
+  v10:bool = compare.eq(pick_2_index,v9)
+  branch v10 length_2(pick_2_work) bad()
+block length_2(length_2_work:readbuf)
+  v11:usize = const() {"value":232}
+  v12:u64 = call(length_2_work,v11) {"function":"durable_journal_read64"}
+  ret(v12)
+block bad()
+  v13:u64 = const() {"value":18446744073709551615}
+  ret(v13)
+end
+
+fn durable_journal_initialize_names(entry_out:mutbuf,entry_index:u64,entry_temporary:bool) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_out:mutbuf,entry_index:u64,entry_temporary:bool)
+  v1:usize = buffer.len(entry_out)
+  v2:usize = const() {"value":262208}
+  v3:bool = compare.ge(v1,v2)
+  v4:u64 = const() {"value":3}
+  v5:bool = compare.lt(entry_index,v4)
+  v6:bool = bool.and(v3,v5)
+  branch v6 pick_0(entry_out,entry_index,entry_temporary) bad()
+block pick_0(pick_0_out:mutbuf,pick_0_index:u64,pick_0_temporary:bool)
+  v7:u64 = const() {"value":0}
+  v8:bool = compare.eq(pick_0_index,v7)
+  branch v8 name_0(pick_0_out,pick_0_temporary) pick_1(pick_0_out,pick_0_index,pick_0_temporary)
+block name_0(name_0_out:mutbuf,name_0_temporary:bool)
+  v9:usize = const() {"value":131072}
+  v10:u8 = const() {"value":115}
+  _ = buffer.store(name_0_out,v9,v10)
+  v11:usize = const() {"value":131073}
+  v12:u8 = const() {"value":116}
+  _ = buffer.store(name_0_out,v11,v12)
+  v13:usize = const() {"value":131074}
+  v14:u8 = const() {"value":97}
+  _ = buffer.store(name_0_out,v13,v14)
+  v15:usize = const() {"value":131075}
+  v16:u8 = const() {"value":116}
+  _ = buffer.store(name_0_out,v15,v16)
+  v17:usize = const() {"value":131076}
+  v18:u8 = const() {"value":101}
+  _ = buffer.store(name_0_out,v17,v18)
+  v19:usize = const() {"value":131077}
+  v20:u8 = const() {"value":46}
+  _ = buffer.store(name_0_out,v19,v20)
+  v21:usize = const() {"value":131078}
+  v22:u8 = const() {"value":116}
+  _ = buffer.store(name_0_out,v21,v22)
+  v23:usize = const() {"value":131079}
+  v24:u8 = const() {"value":109}
+  _ = buffer.store(name_0_out,v23,v24)
+  v25:usize = const() {"value":131080}
+  v26:u8 = const() {"value":112}
+  _ = buffer.store(name_0_out,v25,v26)
+  v27:usize = const() {"value":131081}
+  v28:u8 = const() {"value":0}
+  _ = buffer.store(name_0_out,v27,v28)
+  branch name_0_temporary temp_0(name_0_out) active_0(name_0_out)
+block temp_0(temp_0_out:mutbuf)
+  v29:usize = const() {"value":262192}
+  v30:u8 = const() {"value":115}
+  _ = buffer.store(temp_0_out,v29,v30)
+  v31:usize = const() {"value":262193}
+  v32:u8 = const() {"value":116}
+  _ = buffer.store(temp_0_out,v31,v32)
+  v33:usize = const() {"value":262194}
+  v34:u8 = const() {"value":97}
+  _ = buffer.store(temp_0_out,v33,v34)
+  v35:usize = const() {"value":262195}
+  v36:u8 = const() {"value":116}
+  _ = buffer.store(temp_0_out,v35,v36)
+  v37:usize = const() {"value":262196}
+  v38:u8 = const() {"value":101}
+  _ = buffer.store(temp_0_out,v37,v38)
+  v39:usize = const() {"value":262197}
+  v40:u8 = const() {"value":46}
+  _ = buffer.store(temp_0_out,v39,v40)
+  v41:usize = const() {"value":262198}
+  v42:u8 = const() {"value":116}
+  _ = buffer.store(temp_0_out,v41,v42)
+  v43:usize = const() {"value":262199}
+  v44:u8 = const() {"value":109}
+  _ = buffer.store(temp_0_out,v43,v44)
+  v45:usize = const() {"value":262200}
+  v46:u8 = const() {"value":112}
+  _ = buffer.store(temp_0_out,v45,v46)
+  v47:usize = const() {"value":262201}
+  v48:u8 = const() {"value":0}
+  _ = buffer.store(temp_0_out,v47,v48)
+  v49:u32 = const() {"value":0}
+  ret(v49)
+block active_0(active_0_out:mutbuf)
+  v50:usize = const() {"value":262192}
+  v51:u8 = const() {"value":115}
+  _ = buffer.store(active_0_out,v50,v51)
+  v52:usize = const() {"value":262193}
+  v53:u8 = const() {"value":116}
+  _ = buffer.store(active_0_out,v52,v53)
+  v54:usize = const() {"value":262194}
+  v55:u8 = const() {"value":97}
+  _ = buffer.store(active_0_out,v54,v55)
+  v56:usize = const() {"value":262195}
+  v57:u8 = const() {"value":116}
+  _ = buffer.store(active_0_out,v56,v57)
+  v58:usize = const() {"value":262196}
+  v59:u8 = const() {"value":101}
+  _ = buffer.store(active_0_out,v58,v59)
+  v60:usize = const() {"value":262197}
+  v61:u8 = const() {"value":46}
+  _ = buffer.store(active_0_out,v60,v61)
+  v62:usize = const() {"value":262198}
+  v63:u8 = const() {"value":104}
+  _ = buffer.store(active_0_out,v62,v63)
+  v64:usize = const() {"value":262199}
+  v65:u8 = const() {"value":98}
+  _ = buffer.store(active_0_out,v64,v65)
+  v66:usize = const() {"value":262200}
+  v67:u8 = const() {"value":115}
+  _ = buffer.store(active_0_out,v66,v67)
+  v68:usize = const() {"value":262201}
+  v69:u8 = const() {"value":0}
+  _ = buffer.store(active_0_out,v68,v69)
+  v70:u32 = const() {"value":0}
+  ret(v70)
+block pick_1(pick_1_out:mutbuf,pick_1_index:u64,pick_1_temporary:bool)
+  v71:u64 = const() {"value":1}
+  v72:bool = compare.eq(pick_1_index,v71)
+  branch v72 name_1(pick_1_out,pick_1_temporary) pick_2(pick_1_out,pick_1_index,pick_1_temporary)
+block name_1(name_1_out:mutbuf,name_1_temporary:bool)
+  v73:usize = const() {"value":131072}
+  v74:u8 = const() {"value":108}
+  _ = buffer.store(name_1_out,v73,v74)
+  v75:usize = const() {"value":131073}
+  v76:u8 = const() {"value":101}
+  _ = buffer.store(name_1_out,v75,v76)
+  v77:usize = const() {"value":131074}
+  v78:u8 = const() {"value":100}
+  _ = buffer.store(name_1_out,v77,v78)
+  v79:usize = const() {"value":131075}
+  v80:u8 = const() {"value":103}
+  _ = buffer.store(name_1_out,v79,v80)
+  v81:usize = const() {"value":131076}
+  v82:u8 = const() {"value":101}
+  _ = buffer.store(name_1_out,v81,v82)
+  v83:usize = const() {"value":131077}
+  v84:u8 = const() {"value":114}
+  _ = buffer.store(name_1_out,v83,v84)
+  v85:usize = const() {"value":131078}
+  v86:u8 = const() {"value":46}
+  _ = buffer.store(name_1_out,v85,v86)
+  v87:usize = const() {"value":131079}
+  v88:u8 = const() {"value":116}
+  _ = buffer.store(name_1_out,v87,v88)
+  v89:usize = const() {"value":131080}
+  v90:u8 = const() {"value":109}
+  _ = buffer.store(name_1_out,v89,v90)
+  v91:usize = const() {"value":131081}
+  v92:u8 = const() {"value":112}
+  _ = buffer.store(name_1_out,v91,v92)
+  v93:usize = const() {"value":131082}
+  v94:u8 = const() {"value":0}
+  _ = buffer.store(name_1_out,v93,v94)
+  branch name_1_temporary temp_1(name_1_out) active_1(name_1_out)
+block temp_1(temp_1_out:mutbuf)
+  v95:usize = const() {"value":262192}
+  v96:u8 = const() {"value":108}
+  _ = buffer.store(temp_1_out,v95,v96)
+  v97:usize = const() {"value":262193}
+  v98:u8 = const() {"value":101}
+  _ = buffer.store(temp_1_out,v97,v98)
+  v99:usize = const() {"value":262194}
+  v100:u8 = const() {"value":100}
+  _ = buffer.store(temp_1_out,v99,v100)
+  v101:usize = const() {"value":262195}
+  v102:u8 = const() {"value":103}
+  _ = buffer.store(temp_1_out,v101,v102)
+  v103:usize = const() {"value":262196}
+  v104:u8 = const() {"value":101}
+  _ = buffer.store(temp_1_out,v103,v104)
+  v105:usize = const() {"value":262197}
+  v106:u8 = const() {"value":114}
+  _ = buffer.store(temp_1_out,v105,v106)
+  v107:usize = const() {"value":262198}
+  v108:u8 = const() {"value":46}
+  _ = buffer.store(temp_1_out,v107,v108)
+  v109:usize = const() {"value":262199}
+  v110:u8 = const() {"value":116}
+  _ = buffer.store(temp_1_out,v109,v110)
+  v111:usize = const() {"value":262200}
+  v112:u8 = const() {"value":109}
+  _ = buffer.store(temp_1_out,v111,v112)
+  v113:usize = const() {"value":262201}
+  v114:u8 = const() {"value":112}
+  _ = buffer.store(temp_1_out,v113,v114)
+  v115:usize = const() {"value":262202}
+  v116:u8 = const() {"value":0}
+  _ = buffer.store(temp_1_out,v115,v116)
+  v117:u32 = const() {"value":0}
+  ret(v117)
+block active_1(active_1_out:mutbuf)
+  v118:usize = const() {"value":262192}
+  v119:u8 = const() {"value":108}
+  _ = buffer.store(active_1_out,v118,v119)
+  v120:usize = const() {"value":262193}
+  v121:u8 = const() {"value":101}
+  _ = buffer.store(active_1_out,v120,v121)
+  v122:usize = const() {"value":262194}
+  v123:u8 = const() {"value":100}
+  _ = buffer.store(active_1_out,v122,v123)
+  v124:usize = const() {"value":262195}
+  v125:u8 = const() {"value":103}
+  _ = buffer.store(active_1_out,v124,v125)
+  v126:usize = const() {"value":262196}
+  v127:u8 = const() {"value":101}
+  _ = buffer.store(active_1_out,v126,v127)
+  v128:usize = const() {"value":262197}
+  v129:u8 = const() {"value":114}
+  _ = buffer.store(active_1_out,v128,v129)
+  v130:usize = const() {"value":262198}
+  v131:u8 = const() {"value":46}
+  _ = buffer.store(active_1_out,v130,v131)
+  v132:usize = const() {"value":262199}
+  v133:u8 = const() {"value":104}
+  _ = buffer.store(active_1_out,v132,v133)
+  v134:usize = const() {"value":262200}
+  v135:u8 = const() {"value":98}
+  _ = buffer.store(active_1_out,v134,v135)
+  v136:usize = const() {"value":262201}
+  v137:u8 = const() {"value":108}
+  _ = buffer.store(active_1_out,v136,v137)
+  v138:usize = const() {"value":262202}
+  v139:u8 = const() {"value":0}
+  _ = buffer.store(active_1_out,v138,v139)
+  v140:u32 = const() {"value":0}
+  ret(v140)
+block pick_2(pick_2_out:mutbuf,pick_2_index:u64,pick_2_temporary:bool)
+  v141:u64 = const() {"value":2}
+  v142:bool = compare.eq(pick_2_index,v141)
+  branch v142 name_2(pick_2_out,pick_2_temporary) bad()
+block name_2(name_2_out:mutbuf,name_2_temporary:bool)
+  v143:usize = const() {"value":131072}
+  v144:u8 = const() {"value":106}
+  _ = buffer.store(name_2_out,v143,v144)
+  v145:usize = const() {"value":131073}
+  v146:u8 = const() {"value":111}
+  _ = buffer.store(name_2_out,v145,v146)
+  v147:usize = const() {"value":131074}
+  v148:u8 = const() {"value":117}
+  _ = buffer.store(name_2_out,v147,v148)
+  v149:usize = const() {"value":131075}
+  v150:u8 = const() {"value":114}
+  _ = buffer.store(name_2_out,v149,v150)
+  v151:usize = const() {"value":131076}
+  v152:u8 = const() {"value":110}
+  _ = buffer.store(name_2_out,v151,v152)
+  v153:usize = const() {"value":131077}
+  v154:u8 = const() {"value":97}
+  _ = buffer.store(name_2_out,v153,v154)
+  v155:usize = const() {"value":131078}
+  v156:u8 = const() {"value":108}
+  _ = buffer.store(name_2_out,v155,v156)
+  v157:usize = const() {"value":131079}
+  v158:u8 = const() {"value":46}
+  _ = buffer.store(name_2_out,v157,v158)
+  v159:usize = const() {"value":131080}
+  v160:u8 = const() {"value":116}
+  _ = buffer.store(name_2_out,v159,v160)
+  v161:usize = const() {"value":131081}
+  v162:u8 = const() {"value":109}
+  _ = buffer.store(name_2_out,v161,v162)
+  v163:usize = const() {"value":131082}
+  v164:u8 = const() {"value":112}
+  _ = buffer.store(name_2_out,v163,v164)
+  v165:usize = const() {"value":131083}
+  v166:u8 = const() {"value":0}
+  _ = buffer.store(name_2_out,v165,v166)
+  branch name_2_temporary temp_2(name_2_out) active_2(name_2_out)
+block temp_2(temp_2_out:mutbuf)
+  v167:usize = const() {"value":262192}
+  v168:u8 = const() {"value":106}
+  _ = buffer.store(temp_2_out,v167,v168)
+  v169:usize = const() {"value":262193}
+  v170:u8 = const() {"value":111}
+  _ = buffer.store(temp_2_out,v169,v170)
+  v171:usize = const() {"value":262194}
+  v172:u8 = const() {"value":117}
+  _ = buffer.store(temp_2_out,v171,v172)
+  v173:usize = const() {"value":262195}
+  v174:u8 = const() {"value":114}
+  _ = buffer.store(temp_2_out,v173,v174)
+  v175:usize = const() {"value":262196}
+  v176:u8 = const() {"value":110}
+  _ = buffer.store(temp_2_out,v175,v176)
+  v177:usize = const() {"value":262197}
+  v178:u8 = const() {"value":97}
+  _ = buffer.store(temp_2_out,v177,v178)
+  v179:usize = const() {"value":262198}
+  v180:u8 = const() {"value":108}
+  _ = buffer.store(temp_2_out,v179,v180)
+  v181:usize = const() {"value":262199}
+  v182:u8 = const() {"value":46}
+  _ = buffer.store(temp_2_out,v181,v182)
+  v183:usize = const() {"value":262200}
+  v184:u8 = const() {"value":116}
+  _ = buffer.store(temp_2_out,v183,v184)
+  v185:usize = const() {"value":262201}
+  v186:u8 = const() {"value":109}
+  _ = buffer.store(temp_2_out,v185,v186)
+  v187:usize = const() {"value":262202}
+  v188:u8 = const() {"value":112}
+  _ = buffer.store(temp_2_out,v187,v188)
+  v189:usize = const() {"value":262203}
+  v190:u8 = const() {"value":0}
+  _ = buffer.store(temp_2_out,v189,v190)
+  v191:u32 = const() {"value":0}
+  ret(v191)
+block active_2(active_2_out:mutbuf)
+  v192:usize = const() {"value":262192}
+  v193:u8 = const() {"value":106}
+  _ = buffer.store(active_2_out,v192,v193)
+  v194:usize = const() {"value":262193}
+  v195:u8 = const() {"value":111}
+  _ = buffer.store(active_2_out,v194,v195)
+  v196:usize = const() {"value":262194}
+  v197:u8 = const() {"value":117}
+  _ = buffer.store(active_2_out,v196,v197)
+  v198:usize = const() {"value":262195}
+  v199:u8 = const() {"value":114}
+  _ = buffer.store(active_2_out,v198,v199)
+  v200:usize = const() {"value":262196}
+  v201:u8 = const() {"value":110}
+  _ = buffer.store(active_2_out,v200,v201)
+  v202:usize = const() {"value":262197}
+  v203:u8 = const() {"value":97}
+  _ = buffer.store(active_2_out,v202,v203)
+  v204:usize = const() {"value":262198}
+  v205:u8 = const() {"value":108}
+  _ = buffer.store(active_2_out,v204,v205)
+  v206:usize = const() {"value":262199}
+  v207:u8 = const() {"value":46}
+  _ = buffer.store(active_2_out,v206,v207)
+  v208:usize = const() {"value":262200}
+  v209:u8 = const() {"value":104}
+  _ = buffer.store(active_2_out,v208,v209)
+  v210:usize = const() {"value":262201}
+  v211:u8 = const() {"value":98}
+  _ = buffer.store(active_2_out,v210,v211)
+  v212:usize = const() {"value":262202}
+  v213:u8 = const() {"value":106}
+  _ = buffer.store(active_2_out,v212,v213)
+  v214:usize = const() {"value":262203}
+  v215:u8 = const() {"value":0}
+  _ = buffer.store(active_2_out,v214,v215)
+  v216:u32 = const() {"value":0}
+  ret(v216)
+block bad()
+  v217:u32 = const() {"value":4294967295}
+  ret(v217)
+end
+
+fn durable_journal_initialize_reply(entry_out:mutbuf,entry_work:mutbuf,entry_status:u32) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_out:mutbuf,entry_work:mutbuf,entry_status:u32)
+  v1:usize = const() {"value":262192}
+  v2:u8 = const() {"value":106}
+  _ = buffer.store(entry_out,v1,v2)
+  v3:usize = const() {"value":262193}
+  v4:u8 = const() {"value":111}
+  _ = buffer.store(entry_out,v3,v4)
+  v5:usize = const() {"value":262194}
+  v6:u8 = const() {"value":117}
+  _ = buffer.store(entry_out,v5,v6)
+  v7:usize = const() {"value":262195}
+  v8:u8 = const() {"value":114}
+  _ = buffer.store(entry_out,v7,v8)
+  v9:usize = const() {"value":262196}
+  v10:u8 = const() {"value":110}
+  _ = buffer.store(entry_out,v9,v10)
+  v11:usize = const() {"value":262197}
+  v12:u8 = const() {"value":97}
+  _ = buffer.store(entry_out,v11,v12)
+  v13:usize = const() {"value":262198}
+  v14:u8 = const() {"value":108}
+  _ = buffer.store(entry_out,v13,v14)
+  v15:usize = const() {"value":262199}
+  v16:u8 = const() {"value":46}
+  _ = buffer.store(entry_out,v15,v16)
+  v17:usize = const() {"value":262200}
+  v18:u8 = const() {"value":104}
+  _ = buffer.store(entry_out,v17,v18)
+  v19:usize = const() {"value":262201}
+  v20:u8 = const() {"value":98}
+  _ = buffer.store(entry_out,v19,v20)
+  v21:usize = const() {"value":262202}
+  v22:u8 = const() {"value":106}
+  _ = buffer.store(entry_out,v21,v22)
+  v23:usize = const() {"value":262203}
+  v24:u8 = const() {"value":0}
+  _ = buffer.store(entry_out,v23,v24)
+  v25:u64 = const() {"value":0}
+  v26:u64 = const() {"value":0}
+  v27:u64 = const() {"value":0}
+  v28:u32 = call(entry_out,entry_work,entry_status,v25,v26,v27) {"function":"durable_journal_reply"}
+  ret(v28)
+end
+
+fn durable_journal_initialize_temp_prepare(entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":240}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:bool = const() {"value":true}
+  v5:u32 = call(entry_out,v3,v4) {"function":"durable_journal_initialize_names"}
+  v6:u64 = const() {"value":46}
+  v7:usize = const() {"value":0}
+  _ = call(entry_work,v7,v6) {"function":"durable_journal_write64"}
+  v8:u32 = const() {"value":4}
+  ret(v8)
+end
+
+fn durable_journal_initialize_publish_prepare(entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":248}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:usize = const() {"value":240}
+  _ = call(entry_work,v4,v3) {"function":"durable_journal_write64"}
+  v5:bool = const() {"value":false}
+  v6:u32 = call(entry_out,v3,v5) {"function":"durable_journal_initialize_names"}
+  v7:u64 = const() {"value":55}
+  v8:usize = const() {"value":0}
+  _ = call(entry_work,v8,v7) {"function":"durable_journal_write64"}
+  v9:u32 = const() {"value":4}
+  ret(v9)
+end
+
+fn durable_journal_initialize_cleanup_next(entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":408}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:usize = const() {"value":416}
+  v5:readbuf = borrow.read(entry_work)
+  v6:u64 = call(v5,v4) {"function":"durable_journal_read64"}
+  _ = loan.end(v5)
+  v7:usize = const() {"value":424}
+  v8:readbuf = borrow.read(entry_work)
+  v9:u64 = call(v8,v7) {"function":"durable_journal_read64"}
+  _ = loan.end(v8)
+  v10:usize = const() {"value":400}
+  v11:readbuf = borrow.read(entry_work)
+  v12:u64 = call(v11,v10) {"function":"durable_journal_read64"}
+  _ = loan.end(v11)
+  v13:u64 = const() {"value":5}
+  v14:bool = compare.eq(v12,v13)
+  v15:u64 = const() {"value":11}
+  v16:bool = compare.eq(v12,v15)
+  v17:bool = bool.or(v14,v16)
+  v18:u64 = const() {"value":0}
+  v19:bool = compare.eq(v9,v18)
+  v20:u64 = const() {"value":5}
+  v21:bool = compare.eq(v12,v20)
+  v22:bool = bool.or(v19,v21)
+  v23:bool = compare.le(v3,v6)
+  v24:u64 = const() {"value":3}
+  v25:bool = compare.le(v6,v24)
+  v26:u64 = const() {"value":1}
+  v27:bool = compare.le(v9,v26)
+  v28:bool = bool.and(v23,v25)
+  v29:bool = bool.and(v28,v27)
+  v30:bool = bool.and(v29,v17)
+  v31:bool = bool.and(v30,v22)
+  branch v31 range(entry_out,entry_work,v3,v6,v9) bad()
+block range(range_out:mutbuf,range_work:mutbuf,range_start:u64,range_end:u64,range_following:u64)
+  v32:bool = compare.lt(range_start,range_end)
+  branch v32 remove(range_out,range_work,range_start) done(range_out,range_work,range_following)
+block remove(remove_out:mutbuf,remove_work:mutbuf,remove_start:u64)
+  v33:bool = const() {"value":true}
+  v34:u32 = call(remove_out,remove_start,v33) {"function":"durable_journal_initialize_names"}
+  v35:u64 = const() {"value":60}
+  v36:usize = const() {"value":0}
+  _ = call(remove_work,v36,v35) {"function":"durable_journal_write64"}
+  v37:u32 = const() {"value":4}
+  ret(v37)
+block done(done_out:mutbuf,done_work:mutbuf,done_following:u64)
+  v38:u64 = const() {"value":0}
+  v39:bool = compare.eq(done_following,v38)
+  branch v39 reply(done_out,done_work) close(done_work)
+block reply(reply_out:mutbuf,reply_work:mutbuf)
+  v40:usize = const() {"value":400}
+  v41:readbuf = borrow.read(reply_work)
+  v42:u64 = call(v41,v40) {"function":"durable_journal_read64"}
+  _ = loan.end(v41)
+  v43:u32 = int.cast(v42) {"mode":"wrap"}
+  v44:u32 = call(reply_out,reply_work,v43) {"function":"durable_journal_initialize_reply"}
+  ret(v44)
+block close(close_work:mutbuf)
+  v45:u64 = const() {"value":1}
+  v46:usize = const() {"value":432}
+  _ = call(close_work,v46,v45) {"function":"durable_journal_write64"}
+  v47:u64 = const() {"value":54}
+  v48:usize = const() {"value":0}
+  _ = call(close_work,v48,v47) {"function":"durable_journal_write64"}
+  v49:u32 = const() {"value":29}
+  ret(v49)
+block bad()
+  v50:u32 = const() {"value":4294967295}
+  ret(v50)
+end
+
+fn durable_journal_initialize_cleanup_start(entry_out:mutbuf,entry_work:mutbuf,entry_start:u64,entry_end:u64,entry_following:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_out:mutbuf,entry_work:mutbuf,entry_start:u64,entry_end:u64,entry_following:u64)
+  v1:usize = const() {"value":408}
+  _ = call(entry_work,v1,entry_start) {"function":"durable_journal_write64"}
+  v2:usize = const() {"value":416}
+  _ = call(entry_work,v2,entry_end) {"function":"durable_journal_write64"}
+  v3:usize = const() {"value":424}
+  _ = call(entry_work,v3,entry_following) {"function":"durable_journal_write64"}
+  v4:u32 = call(entry_out,entry_work) {"function":"durable_journal_initialize_cleanup_next"}
+  ret(v4)
+end
+
+fn durable_journal_initialize_temp_failure(entry_out:mutbuf,entry_work:mutbuf,entry_kind:u32) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_out:mutbuf,entry_work:mutbuf,entry_kind:u32)
+  v1:u32 = const() {"value":2}
+  v2:bool = compare.le(entry_kind,v1)
+  branch v2 active(entry_out,entry_work,entry_kind) bad()
+block active(active_out:mutbuf,active_work:mutbuf,active_kind:u32)
+  v3:u64 = const() {"value":5}
+  v4:usize = const() {"value":400}
+  _ = call(active_work,v4,v3) {"function":"durable_journal_write64"}
+  v5:u32 = const() {"value":2}
+  v6:bool = compare.eq(active_kind,v5)
+  branch v6 current(active_out,active_work) which(active_out,active_work,active_kind)
+block current(current_out:mutbuf,current_work:mutbuf)
+  v7:usize = const() {"value":240}
+  v8:readbuf = borrow.read(current_work)
+  v9:u64 = call(v8,v7) {"function":"durable_journal_read64"}
+  _ = loan.end(v8)
+  v10:u64 = const() {"value":1}
+  v11:u64 = int.add.wrap(v9,v10)
+  v12:u64 = const() {"value":1}
+  v13:u32 = call(current_out,current_work,v9,v11,v12) {"function":"durable_journal_initialize_cleanup_start"}
+  ret(v13)
+block which(which_out:mutbuf,which_work:mutbuf,which_kind:u32)
+  v14:u32 = const() {"value":1}
+  v15:bool = compare.eq(which_kind,v14)
+  branch v15 close(which_work) previous(which_out,which_work)
+block close(close_work:mutbuf)
+  v16:u64 = const() {"value":1}
+  v17:usize = const() {"value":432}
+  _ = call(close_work,v17,v16) {"function":"durable_journal_write64"}
+  v18:u64 = const() {"value":54}
+  v19:usize = const() {"value":0}
+  _ = call(close_work,v19,v18) {"function":"durable_journal_write64"}
+  v20:u32 = const() {"value":29}
+  ret(v20)
+block previous(previous_out:mutbuf,previous_work:mutbuf)
+  v21:u64 = const() {"value":0}
+  v22:usize = const() {"value":240}
+  v23:readbuf = borrow.read(previous_work)
+  v24:u64 = call(v23,v22) {"function":"durable_journal_read64"}
+  _ = loan.end(v23)
+  v25:u64 = const() {"value":0}
+  v26:u32 = call(previous_out,previous_work,v21,v24,v25) {"function":"durable_journal_initialize_cleanup_start"}
+  ret(v26)
+block bad()
+  v27:u32 = const() {"value":4294967295}
+  ret(v27)
+end
+
+fn durable_journal_initialize_entry_next(entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":240}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:u64 = const() {"value":3}
+  v5:bool = compare.lt(v3,v4)
+  branch v5 check_entry(entry_out,entry_work,v3) done(entry_out,entry_work,v3)
+block check_entry(check_entry_out:mutbuf,check_entry_work:mutbuf,check_entry_index:u64)
+  v6:bool = const() {"value":false}
+  v7:u32 = call(check_entry_out,check_entry_index,v6) {"function":"durable_journal_initialize_names"}
+  v8:u64 = const() {"value":44}
+  v9:usize = const() {"value":0}
+  _ = call(check_entry_work,v9,v8) {"function":"durable_journal_write64"}
+  v10:u32 = const() {"value":4}
+  ret(v10)
+block done(done_out:mutbuf,done_work:mutbuf,done_index:u64)
+  v11:u64 = const() {"value":3}
+  v12:bool = compare.eq(done_index,v11)
+  branch v12 prepare(done_out,done_work) bad()
+block prepare(prepare_out:mutbuf,prepare_work:mutbuf)
+  v13:u64 = const() {"value":0}
+  v14:usize = const() {"value":240}
+  _ = call(prepare_work,v14,v13) {"function":"durable_journal_write64"}
+  v15:u32 = call(prepare_out,prepare_work) {"function":"durable_journal_initialize_temp_prepare"}
+  ret(v15)
+block bad()
+  v16:u32 = const() {"value":4294967295}
+  ret(v16)
+end
+
+fn durable_journal_initialize_begin(entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":216}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:usize = const() {"value":224}
+  v5:readbuf = borrow.read(entry_work)
+  v6:u64 = call(v5,v4) {"function":"durable_journal_read64"}
+  _ = loan.end(v5)
+  v7:usize = const() {"value":232}
+  v8:readbuf = borrow.read(entry_work)
+  v9:u64 = call(v8,v7) {"function":"durable_journal_read64"}
+  _ = loan.end(v8)
+  v10:u32 = call(v3,v6,v9) {"function":"durable_journal_initialize_capacity"}
+  v11:u32 = const() {"value":0}
+  v12:bool = compare.eq(v10,v11)
+  branch v12 verify(entry_work) capacity(entry_out,entry_work,v10)
+block verify(verify_work:mutbuf)
+  v13:u64 = const() {"value":0}
+  v14:usize = const() {"value":240}
+  _ = call(verify_work,v14,v13) {"function":"durable_journal_write64"}
+  v15:u64 = const() {"value":0}
+  v16:usize = const() {"value":248}
+  _ = call(verify_work,v16,v15) {"function":"durable_journal_write64"}
+  v17:u64 = const() {"value":0}
+  v18:usize = const() {"value":400}
+  _ = call(verify_work,v18,v17) {"function":"durable_journal_write64"}
+  v19:u64 = const() {"value":0}
+  v20:usize = const() {"value":408}
+  _ = call(verify_work,v20,v19) {"function":"durable_journal_write64"}
+  v21:u64 = const() {"value":0}
+  v22:usize = const() {"value":416}
+  _ = call(verify_work,v22,v21) {"function":"durable_journal_write64"}
+  v23:u64 = const() {"value":0}
+  v24:usize = const() {"value":424}
+  _ = call(verify_work,v24,v23) {"function":"durable_journal_write64"}
+  v25:u64 = const() {"value":0}
+  v26:usize = const() {"value":432}
+  _ = call(verify_work,v26,v25) {"function":"durable_journal_write64"}
+  v27:u64 = const() {"value":43}
+  v28:usize = const() {"value":0}
+  _ = call(verify_work,v28,v27) {"function":"durable_journal_write64"}
+  v29:u32 = const() {"value":4}
+  ret(v29)
+block capacity(capacity_out:mutbuf,capacity_work:mutbuf,capacity_admission:u32)
+  v30:u32 = call(capacity_out,capacity_work,capacity_admission) {"function":"durable_journal_initialize_reply"}
+  ret(v30)
+end
+
+fn durable_journal_initialize_read_next(entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":240}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:u64 = const() {"value":3}
+  v5:bool = compare.lt(v3,v4)
+  branch v5 read(entry_work,v3) end(entry_out,entry_work,v3)
+block read(read_work:mutbuf,read_index:u64)
+  v6:readbuf = borrow.read(read_work)
+  v7:u64 = call(v6,read_index) {"function":"durable_journal_initialize_length"}
+  _ = loan.end(v6)
+  v8:usize = const() {"value":32}
+  _ = call(read_work,v8,v7) {"function":"durable_journal_write64"}
+  v9:u64 = const() {"value":42}
+  v10:usize = const() {"value":0}
+  _ = call(read_work,v10,v9) {"function":"durable_journal_write64"}
+  v11:u32 = const() {"value":10}
+  ret(v11)
+block end(end_out:mutbuf,end_work:mutbuf,end_index:u64)
+  v12:u64 = const() {"value":3}
+  v13:bool = compare.eq(end_index,v12)
+  branch v13 begin(end_out,end_work) bad()
+block begin(begin_out:mutbuf,begin_work:mutbuf)
+  v14:u32 = call(begin_out,begin_work) {"function":"durable_journal_initialize_begin"}
+  ret(v14)
+block bad()
+  v15:u32 = const() {"value":4294967295}
+  ret(v15)
+end
+
+fn durable_journal_initialize_header(entry_out:mutbuf,entry_work:mutbuf,entry_snapshot:u64,entry_ledger:u64,entry_journal:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_out:mutbuf,entry_work:mutbuf,entry_snapshot:u64,entry_ledger:u64,entry_journal:u64)
+  v1:u32 = call(entry_snapshot,entry_ledger,entry_journal) {"function":"durable_journal_initialize_capacity"}
+  v2:u32 = const() {"value":0}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 save(entry_out,entry_work,entry_snapshot,entry_ledger,entry_journal) capacity(entry_out,entry_work)
+block save(save_out:mutbuf,save_work:mutbuf,save_snapshot:u64,save_ledger:u64,save_journal:u64)
+  v4:usize = const() {"value":216}
+  _ = call(save_work,v4,save_snapshot) {"function":"durable_journal_write64"}
+  v5:usize = const() {"value":224}
+  _ = call(save_work,v5,save_ledger) {"function":"durable_journal_write64"}
+  v6:usize = const() {"value":232}
+  _ = call(save_work,v6,save_journal) {"function":"durable_journal_write64"}
+  v7:u64 = const() {"value":5}
+  v8:usize = const() {"value":8}
+  _ = call(save_work,v8,v7) {"function":"durable_journal_write64"}
+  v9:u64 = const() {"value":0}
+  v10:usize = const() {"value":240}
+  _ = call(save_work,v10,v9) {"function":"durable_journal_write64"}
+  v11:u64 = const() {"value":0}
+  v12:usize = const() {"value":248}
+  _ = call(save_work,v12,v11) {"function":"durable_journal_write64"}
+  v13:u64 = const() {"value":0}
+  v14:usize = const() {"value":40}
+  _ = call(save_work,v14,v13) {"function":"durable_journal_write64"}
+  v15:u64 = const() {"value":0}
+  v16:usize = const() {"value":48}
+  _ = call(save_work,v16,v15) {"function":"durable_journal_write64"}
+  v17:u32 = call(save_out,save_work) {"function":"durable_journal_initialize_read_next"}
+  ret(v17)
+block capacity(capacity_out:mutbuf,capacity_work:mutbuf)
+  v18:u32 = const() {"value":10}
+  v19:u64 = const() {"value":0}
+  v20:u64 = const() {"value":0}
+  v21:u64 = const() {"value":1}
+  v22:u32 = call(capacity_out,capacity_work,v18,v19,v20,v21) {"function":"durable_journal_reply"}
+  ret(v22)
+end
+
+fn durable_journal_initialize_temp_ready(entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":240}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:readbuf = borrow.read(entry_work)
+  v5:u64 = call(v4,v3) {"function":"durable_journal_initialize_length"}
+  _ = loan.end(v4)
+  v6:u64 = const() {"value":0}
+  v7:usize = const() {"value":40}
+  _ = call(entry_work,v7,v6) {"function":"durable_journal_write64"}
+  v8:usize = const() {"value":48}
+  _ = call(entry_work,v8,v5) {"function":"durable_journal_write64"}
+  v9:usize = const() {"value":128}
+  _ = call(entry_work,v9,v5) {"function":"durable_journal_write64"}
+  v10:u64 = const() {"value":0}
+  v11:bool = compare.eq(v5,v10)
+  branch v11 sync(entry_work) write(entry_work)
+block sync(sync_work:mutbuf)
+  v12:u64 = const() {"value":53}
+  v13:usize = const() {"value":0}
+  _ = call(sync_work,v13,v12) {"function":"durable_journal_write64"}
+  v14:u32 = const() {"value":12}
+  ret(v14)
+block write(write_work:mutbuf)
+  v15:u64 = const() {"value":52}
+  v16:usize = const() {"value":0}
+  _ = call(write_work,v16,v15) {"function":"durable_journal_write64"}
+  v17:u32 = const() {"value":11}
+  ret(v17)
+end
+
+fn durable_journal_initialize_publish_failure(entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":248}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:u64 = const() {"value":0}
+  v5:bool = compare.eq(v3,v4)
+  v6:u64 = const() {"value":5}
+  v7:u64 = const() {"value":11}
+  v8:u64 = select(v5,v6,v7)
+  v9:usize = const() {"value":400}
+  _ = call(entry_work,v9,v8) {"function":"durable_journal_write64"}
+  v10:u64 = const() {"value":3}
+  v11:u64 = const() {"value":0}
+  v12:u32 = call(entry_out,entry_work,v3,v10,v11) {"function":"durable_journal_initialize_cleanup_start"}
+  ret(v12)
+end
+
+fn durable_journal_phase_42(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":216}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:usize = const() {"value":224}
+  v5:readbuf = borrow.read(entry_work)
+  v6:u64 = call(v5,v4) {"function":"durable_journal_read64"}
+  _ = loan.end(v5)
+  v7:usize = const() {"value":232}
+  v8:readbuf = borrow.read(entry_work)
+  v9:u64 = call(v8,v7) {"function":"durable_journal_read64"}
+  _ = loan.end(v8)
+  v10:u32 = call(v3,v6,v9) {"function":"durable_journal_initialize_capacity"}
+  v11:usize = const() {"value":240}
+  v12:readbuf = borrow.read(entry_work)
+  v13:u64 = call(v12,v11) {"function":"durable_journal_read64"}
+  _ = loan.end(v12)
+  v14:usize = const() {"value":248}
+  v15:readbuf = borrow.read(entry_work)
+  v16:u64 = call(v15,v14) {"function":"durable_journal_read64"}
+  _ = loan.end(v15)
+  v17:usize = const() {"value":8}
+  v18:readbuf = borrow.read(entry_work)
+  v19:u64 = call(v18,v17) {"function":"durable_journal_read64"}
+  _ = loan.end(v18)
+  v20:u64 = const() {"value":5}
+  v21:bool = compare.eq(v19,v20)
+  v22:u32 = const() {"value":0}
+  v23:bool = compare.eq(v10,v22)
+  v24:u64 = const() {"value":3}
+  v25:bool = compare.lt(v13,v24)
+  v26:u64 = const() {"value":3}
+  v27:bool = compare.lt(v16,v26)
+  v28:bool = bool.and(v21,v23)
+  v29:bool = bool.and(v28,v25)
+  v30:bool = bool.and(v29,v27)
+  v31:u64 = const() {"value":0}
+  v32:bool = compare.eq(v16,v31)
+  v33:bool = bool.and(v30,v32)
+  branch v33 active(entry_out,entry_work) bad()
+block bad()
+  v34:u32 = const() {"value":4294967295}
+  ret(v34)
+block active(active_out:mutbuf,active_work:mutbuf)
+  v35:usize = const() {"value":240}
+  v36:readbuf = borrow.read(active_work)
+  v37:u64 = call(v36,v35) {"function":"durable_journal_read64"}
+  _ = loan.end(v36)
+  v38:readbuf = borrow.read(active_work)
+  v39:u64 = call(v38,v37) {"function":"durable_journal_initialize_length"}
+  _ = loan.end(v38)
+  v40:usize = const() {"value":32}
+  v41:readbuf = borrow.read(active_work)
+  v42:u64 = call(v41,v40) {"function":"durable_journal_read64"}
+  _ = loan.end(v41)
+  v43:bool = compare.eq(v42,v39)
+  branch v43 captured(active_out,active_work,v39) bad()
+block captured(captured_out:mutbuf,captured_work:mutbuf,captured_length:u64)
+  v44:usize = const() {"value":96}
+  v45:readbuf = borrow.read(captured_work)
+  v46:u64 = call(v45,v44) {"function":"durable_journal_read64"}
+  _ = loan.end(v45)
+  v47:bool = compare.eq(v46,captured_length)
+  branch v47 next(captured_out,captured_work) malformed(captured_out,captured_work)
+block next(next_out:mutbuf,next_work:mutbuf)
+  v48:usize = const() {"value":240}
+  v49:readbuf = borrow.read(next_work)
+  v50:u64 = call(v49,v48) {"function":"durable_journal_read64"}
+  _ = loan.end(v49)
+  v51:u64 = const() {"value":1}
+  v52:u64 = int.add.wrap(v50,v51)
+  v53:usize = const() {"value":240}
+  _ = call(next_work,v53,v52) {"function":"durable_journal_write64"}
+  v54:u32 = call(next_out,next_work) {"function":"durable_journal_initialize_read_next"}
+  ret(v54)
+block malformed(malformed_out:mutbuf,malformed_work:mutbuf)
+  v55:u64 = const() {"value":64}
+  v56:usize = const() {"value":136}
+  _ = call(malformed_work,v56,v55) {"function":"durable_journal_write64"}
+  v57:u32 = const() {"value":2147680257}
+  v58:u64 = const() {"value":0}
+  v59:u64 = const() {"value":0}
+  v60:u64 = const() {"value":1}
+  v61:u32 = call(malformed_out,malformed_work,v57,v58,v59,v60) {"function":"durable_journal_reply"}
+  ret(v61)
+end
+
+fn durable_journal_phase_43(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":216}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:usize = const() {"value":224}
+  v5:readbuf = borrow.read(entry_work)
+  v6:u64 = call(v5,v4) {"function":"durable_journal_read64"}
+  _ = loan.end(v5)
+  v7:usize = const() {"value":232}
+  v8:readbuf = borrow.read(entry_work)
+  v9:u64 = call(v8,v7) {"function":"durable_journal_read64"}
+  _ = loan.end(v8)
+  v10:u32 = call(v3,v6,v9) {"function":"durable_journal_initialize_capacity"}
+  v11:usize = const() {"value":240}
+  v12:readbuf = borrow.read(entry_work)
+  v13:u64 = call(v12,v11) {"function":"durable_journal_read64"}
+  _ = loan.end(v12)
+  v14:usize = const() {"value":248}
+  v15:readbuf = borrow.read(entry_work)
+  v16:u64 = call(v15,v14) {"function":"durable_journal_read64"}
+  _ = loan.end(v15)
+  v17:usize = const() {"value":8}
+  v18:readbuf = borrow.read(entry_work)
+  v19:u64 = call(v18,v17) {"function":"durable_journal_read64"}
+  _ = loan.end(v18)
+  v20:u64 = const() {"value":5}
+  v21:bool = compare.eq(v19,v20)
+  v22:u32 = const() {"value":0}
+  v23:bool = compare.eq(v10,v22)
+  v24:u64 = const() {"value":3}
+  v25:bool = compare.lt(v13,v24)
+  v26:u64 = const() {"value":3}
+  v27:bool = compare.lt(v16,v26)
+  v28:bool = bool.and(v21,v23)
+  v29:bool = bool.and(v28,v25)
+  v30:bool = bool.and(v29,v27)
+  v31:u64 = const() {"value":0}
+  v32:bool = compare.eq(v16,v31)
+  v33:bool = bool.and(v30,v32)
+  branch v33 active(entry_out,entry_work) bad()
+block bad()
+  v34:u32 = const() {"value":4294967295}
+  ret(v34)
+block active(active_out:mutbuf,active_work:mutbuf)
+  v35:usize = const() {"value":96}
+  v36:readbuf = borrow.read(active_work)
+  v37:u64 = call(v36,v35) {"function":"durable_journal_read64"}
+  _ = loan.end(v36)
+  v38:u64 = const() {"value":0}
+  v39:bool = compare.eq(v37,v38)
+  branch v39 identity(active_out,active_work) io(active_out,active_work)
+block identity(identity_out:mutbuf,identity_work:mutbuf)
+  v40:readbuf = borrow.read(identity_work)
+  v41:bool = call(v40) {"function":"durable_journal_root_matches"}
+  _ = loan.end(v40)
+  branch v41 entries(identity_out,identity_work) invalid(identity_out,identity_work)
+block entries(entries_out:mutbuf,entries_work:mutbuf)
+  v42:u32 = call(entries_out,entries_work) {"function":"durable_journal_initialize_entry_next"}
+  ret(v42)
+block io(io_out:mutbuf,io_work:mutbuf)
+  v43:u32 = const() {"value":5}
+  v44:u32 = call(io_out,io_work,v43) {"function":"durable_journal_initialize_reply"}
+  ret(v44)
+block invalid(invalid_out:mutbuf,invalid_work:mutbuf)
+  v45:u32 = const() {"value":1}
+  v46:u32 = call(invalid_out,invalid_work,v45) {"function":"durable_journal_initialize_reply"}
+  ret(v46)
+end
+
+fn durable_journal_phase_44(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":216}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:usize = const() {"value":224}
+  v5:readbuf = borrow.read(entry_work)
+  v6:u64 = call(v5,v4) {"function":"durable_journal_read64"}
+  _ = loan.end(v5)
+  v7:usize = const() {"value":232}
+  v8:readbuf = borrow.read(entry_work)
+  v9:u64 = call(v8,v7) {"function":"durable_journal_read64"}
+  _ = loan.end(v8)
+  v10:u32 = call(v3,v6,v9) {"function":"durable_journal_initialize_capacity"}
+  v11:usize = const() {"value":240}
+  v12:readbuf = borrow.read(entry_work)
+  v13:u64 = call(v12,v11) {"function":"durable_journal_read64"}
+  _ = loan.end(v12)
+  v14:usize = const() {"value":248}
+  v15:readbuf = borrow.read(entry_work)
+  v16:u64 = call(v15,v14) {"function":"durable_journal_read64"}
+  _ = loan.end(v15)
+  v17:usize = const() {"value":8}
+  v18:readbuf = borrow.read(entry_work)
+  v19:u64 = call(v18,v17) {"function":"durable_journal_read64"}
+  _ = loan.end(v18)
+  v20:u64 = const() {"value":5}
+  v21:bool = compare.eq(v19,v20)
+  v22:u32 = const() {"value":0}
+  v23:bool = compare.eq(v10,v22)
+  v24:u64 = const() {"value":3}
+  v25:bool = compare.lt(v13,v24)
+  v26:u64 = const() {"value":3}
+  v27:bool = compare.lt(v16,v26)
+  v28:bool = bool.and(v21,v23)
+  v29:bool = bool.and(v28,v25)
+  v30:bool = bool.and(v29,v27)
+  v31:u64 = const() {"value":0}
+  v32:bool = compare.eq(v16,v31)
+  v33:bool = bool.and(v30,v32)
+  branch v33 active(entry_out,entry_work) bad()
+block bad()
+  v34:u32 = const() {"value":4294967295}
+  ret(v34)
+block active(active_out:mutbuf,active_work:mutbuf)
+  v35:usize = const() {"value":96}
+  v36:readbuf = borrow.read(active_work)
+  v37:u64 = call(v36,v35) {"function":"durable_journal_read64"}
+  _ = loan.end(v36)
+  v38:u64 = const() {"value":0}
+  v39:bool = compare.eq(v37,v38)
+  v40:readbuf = borrow.read(active_work)
+  v41:bool = call(v40) {"function":"durable_journal_root_matches"}
+  _ = loan.end(v40)
+  v42:bool = bool.and(v39,v41)
+  branch v42 stat(active_work) error(active_out,active_work)
+block stat(stat_work:mutbuf)
+  v43:u64 = const() {"value":45}
+  v44:usize = const() {"value":0}
+  _ = call(stat_work,v44,v43) {"function":"durable_journal_write64"}
+  v45:u32 = const() {"value":27}
+  ret(v45)
+block error(error_out:mutbuf,error_work:mutbuf)
+  v46:u32 = const() {"value":5}
+  v47:u32 = call(error_out,error_work,v46) {"function":"durable_journal_initialize_reply"}
+  ret(v47)
+end
+
+fn durable_journal_phase_45(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":216}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:usize = const() {"value":224}
+  v5:readbuf = borrow.read(entry_work)
+  v6:u64 = call(v5,v4) {"function":"durable_journal_read64"}
+  _ = loan.end(v5)
+  v7:usize = const() {"value":232}
+  v8:readbuf = borrow.read(entry_work)
+  v9:u64 = call(v8,v7) {"function":"durable_journal_read64"}
+  _ = loan.end(v8)
+  v10:u32 = call(v3,v6,v9) {"function":"durable_journal_initialize_capacity"}
+  v11:usize = const() {"value":240}
+  v12:readbuf = borrow.read(entry_work)
+  v13:u64 = call(v12,v11) {"function":"durable_journal_read64"}
+  _ = loan.end(v12)
+  v14:usize = const() {"value":248}
+  v15:readbuf = borrow.read(entry_work)
+  v16:u64 = call(v15,v14) {"function":"durable_journal_read64"}
+  _ = loan.end(v15)
+  v17:usize = const() {"value":8}
+  v18:readbuf = borrow.read(entry_work)
+  v19:u64 = call(v18,v17) {"function":"durable_journal_read64"}
+  _ = loan.end(v18)
+  v20:u64 = const() {"value":5}
+  v21:bool = compare.eq(v19,v20)
+  v22:u32 = const() {"value":0}
+  v23:bool = compare.eq(v10,v22)
+  v24:u64 = const() {"value":3}
+  v25:bool = compare.lt(v13,v24)
+  v26:u64 = const() {"value":3}
+  v27:bool = compare.lt(v16,v26)
+  v28:bool = bool.and(v21,v23)
+  v29:bool = bool.and(v28,v25)
+  v30:bool = bool.and(v29,v27)
+  v31:u64 = const() {"value":0}
+  v32:bool = compare.eq(v16,v31)
+  v33:bool = bool.and(v30,v32)
+  branch v33 active(entry_out,entry_work) bad()
+block bad()
+  v34:u32 = const() {"value":4294967295}
+  ret(v34)
+block active(active_out:mutbuf,active_work:mutbuf)
+  v35:usize = const() {"value":96}
+  v36:readbuf = borrow.read(active_work)
+  v37:u64 = call(v36,v35) {"function":"durable_journal_read64"}
+  _ = loan.end(v36)
+  v38:u64 = const() {"value":0}
+  v39:bool = compare.eq(v37,v38)
+  branch v39 present(active_out,active_work) absent(active_out,active_work,v37)
+block absent(absent_out:mutbuf,absent_work:mutbuf,absent_result:u64)
+  v40:u64 = const() {"value":18446744073709551614}
+  v41:bool = compare.eq(absent_result,v40)
+  branch v41 next(absent_out,absent_work) error(absent_out,absent_work)
+block next(next_out:mutbuf,next_work:mutbuf)
+  v42:usize = const() {"value":240}
+  v43:readbuf = borrow.read(next_work)
+  v44:u64 = call(v43,v42) {"function":"durable_journal_read64"}
+  _ = loan.end(v43)
+  v45:u64 = const() {"value":1}
+  v46:u64 = int.add.wrap(v44,v45)
+  v47:usize = const() {"value":240}
+  _ = call(next_work,v47,v46) {"function":"durable_journal_write64"}
+  v48:u32 = call(next_out,next_work) {"function":"durable_journal_initialize_entry_next"}
+  ret(v48)
+block present(present_out:mutbuf,present_work:mutbuf)
+  v49:u32 = const() {"value":2}
+  v50:u32 = call(present_out,present_work,v49) {"function":"durable_journal_initialize_reply"}
+  ret(v50)
+block error(error_out:mutbuf,error_work:mutbuf)
+  v51:u32 = const() {"value":5}
+  v52:u32 = call(error_out,error_work,v51) {"function":"durable_journal_initialize_reply"}
+  ret(v52)
+end
+
+fn durable_journal_phase_46(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":216}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:usize = const() {"value":224}
+  v5:readbuf = borrow.read(entry_work)
+  v6:u64 = call(v5,v4) {"function":"durable_journal_read64"}
+  _ = loan.end(v5)
+  v7:usize = const() {"value":232}
+  v8:readbuf = borrow.read(entry_work)
+  v9:u64 = call(v8,v7) {"function":"durable_journal_read64"}
+  _ = loan.end(v8)
+  v10:u32 = call(v3,v6,v9) {"function":"durable_journal_initialize_capacity"}
+  v11:usize = const() {"value":240}
+  v12:readbuf = borrow.read(entry_work)
+  v13:u64 = call(v12,v11) {"function":"durable_journal_read64"}
+  _ = loan.end(v12)
+  v14:usize = const() {"value":248}
+  v15:readbuf = borrow.read(entry_work)
+  v16:u64 = call(v15,v14) {"function":"durable_journal_read64"}
+  _ = loan.end(v15)
+  v17:usize = const() {"value":8}
+  v18:readbuf = borrow.read(entry_work)
+  v19:u64 = call(v18,v17) {"function":"durable_journal_read64"}
+  _ = loan.end(v18)
+  v20:u64 = const() {"value":5}
+  v21:bool = compare.eq(v19,v20)
+  v22:u32 = const() {"value":0}
+  v23:bool = compare.eq(v10,v22)
+  v24:u64 = const() {"value":3}
+  v25:bool = compare.lt(v13,v24)
+  v26:u64 = const() {"value":3}
+  v27:bool = compare.lt(v16,v26)
+  v28:bool = bool.and(v21,v23)
+  v29:bool = bool.and(v28,v25)
+  v30:bool = bool.and(v29,v27)
+  v31:u64 = const() {"value":0}
+  v32:bool = compare.eq(v16,v31)
+  v33:bool = bool.and(v30,v32)
+  branch v33 active(entry_out,entry_work) bad()
+block bad()
+  v34:u32 = const() {"value":4294967295}
+  ret(v34)
+block active(active_out:mutbuf,active_work:mutbuf)
+  v35:usize = const() {"value":96}
+  v36:readbuf = borrow.read(active_work)
+  v37:u64 = call(v36,v35) {"function":"durable_journal_read64"}
+  _ = loan.end(v36)
+  v38:u64 = const() {"value":0}
+  v39:bool = compare.eq(v37,v38)
+  v40:readbuf = borrow.read(active_work)
+  v41:bool = call(v40) {"function":"durable_journal_root_matches"}
+  _ = loan.end(v40)
+  v42:bool = bool.and(v39,v41)
+  branch v42 unlink(active_work) error(active_out,active_work)
+block unlink(unlink_work:mutbuf)
+  v43:u64 = const() {"value":47}
+  v44:usize = const() {"value":0}
+  _ = call(unlink_work,v44,v43) {"function":"durable_journal_write64"}
+  v45:u32 = const() {"value":19}
+  ret(v45)
+block error(error_out:mutbuf,error_work:mutbuf)
+  v46:u32 = const() {"value":0}
+  v47:u32 = call(error_out,error_work,v46) {"function":"durable_journal_initialize_temp_failure"}
+  ret(v47)
+end
+
+fn durable_journal_phase_47(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":216}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:usize = const() {"value":224}
+  v5:readbuf = borrow.read(entry_work)
+  v6:u64 = call(v5,v4) {"function":"durable_journal_read64"}
+  _ = loan.end(v5)
+  v7:usize = const() {"value":232}
+  v8:readbuf = borrow.read(entry_work)
+  v9:u64 = call(v8,v7) {"function":"durable_journal_read64"}
+  _ = loan.end(v8)
+  v10:u32 = call(v3,v6,v9) {"function":"durable_journal_initialize_capacity"}
+  v11:usize = const() {"value":240}
+  v12:readbuf = borrow.read(entry_work)
+  v13:u64 = call(v12,v11) {"function":"durable_journal_read64"}
+  _ = loan.end(v12)
+  v14:usize = const() {"value":248}
+  v15:readbuf = borrow.read(entry_work)
+  v16:u64 = call(v15,v14) {"function":"durable_journal_read64"}
+  _ = loan.end(v15)
+  v17:usize = const() {"value":8}
+  v18:readbuf = borrow.read(entry_work)
+  v19:u64 = call(v18,v17) {"function":"durable_journal_read64"}
+  _ = loan.end(v18)
+  v20:u64 = const() {"value":5}
+  v21:bool = compare.eq(v19,v20)
+  v22:u32 = const() {"value":0}
+  v23:bool = compare.eq(v10,v22)
+  v24:u64 = const() {"value":3}
+  v25:bool = compare.lt(v13,v24)
+  v26:u64 = const() {"value":3}
+  v27:bool = compare.lt(v16,v26)
+  v28:bool = bool.and(v21,v23)
+  v29:bool = bool.and(v28,v25)
+  v30:bool = bool.and(v29,v27)
+  v31:u64 = const() {"value":0}
+  v32:bool = compare.eq(v16,v31)
+  v33:bool = bool.and(v30,v32)
+  branch v33 active(entry_out,entry_work) bad()
+block bad()
+  v34:u32 = const() {"value":4294967295}
+  ret(v34)
+block active(active_out:mutbuf,active_work:mutbuf)
+  v35:usize = const() {"value":96}
+  v36:readbuf = borrow.read(active_work)
+  v37:u64 = call(v36,v35) {"function":"durable_journal_read64"}
+  _ = loan.end(v36)
+  v38:u64 = const() {"value":0}
+  v39:bool = compare.eq(v37,v38)
+  v40:u64 = const() {"value":18446744073709551614}
+  v41:bool = compare.eq(v37,v40)
+  v42:bool = bool.or(v39,v41)
+  branch v42 open_verify(active_work) error(active_out,active_work)
+block open_verify(open_verify_work:mutbuf)
+  v43:u64 = const() {"value":48}
+  v44:usize = const() {"value":0}
+  _ = call(open_verify_work,v44,v43) {"function":"durable_journal_write64"}
+  v45:u32 = const() {"value":4}
+  ret(v45)
+block error(error_out:mutbuf,error_work:mutbuf)
+  v46:u32 = const() {"value":0}
+  v47:u32 = call(error_out,error_work,v46) {"function":"durable_journal_initialize_temp_failure"}
+  ret(v47)
+end
+
+fn durable_journal_phase_48(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":216}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:usize = const() {"value":224}
+  v5:readbuf = borrow.read(entry_work)
+  v6:u64 = call(v5,v4) {"function":"durable_journal_read64"}
+  _ = loan.end(v5)
+  v7:usize = const() {"value":232}
+  v8:readbuf = borrow.read(entry_work)
+  v9:u64 = call(v8,v7) {"function":"durable_journal_read64"}
+  _ = loan.end(v8)
+  v10:u32 = call(v3,v6,v9) {"function":"durable_journal_initialize_capacity"}
+  v11:usize = const() {"value":240}
+  v12:readbuf = borrow.read(entry_work)
+  v13:u64 = call(v12,v11) {"function":"durable_journal_read64"}
+  _ = loan.end(v12)
+  v14:usize = const() {"value":248}
+  v15:readbuf = borrow.read(entry_work)
+  v16:u64 = call(v15,v14) {"function":"durable_journal_read64"}
+  _ = loan.end(v15)
+  v17:usize = const() {"value":8}
+  v18:readbuf = borrow.read(entry_work)
+  v19:u64 = call(v18,v17) {"function":"durable_journal_read64"}
+  _ = loan.end(v18)
+  v20:u64 = const() {"value":5}
+  v21:bool = compare.eq(v19,v20)
+  v22:u32 = const() {"value":0}
+  v23:bool = compare.eq(v10,v22)
+  v24:u64 = const() {"value":3}
+  v25:bool = compare.lt(v13,v24)
+  v26:u64 = const() {"value":3}
+  v27:bool = compare.lt(v16,v26)
+  v28:bool = bool.and(v21,v23)
+  v29:bool = bool.and(v28,v25)
+  v30:bool = bool.and(v29,v27)
+  v31:u64 = const() {"value":0}
+  v32:bool = compare.eq(v16,v31)
+  v33:bool = bool.and(v30,v32)
+  branch v33 active(entry_out,entry_work) bad()
+block bad()
+  v34:u32 = const() {"value":4294967295}
+  ret(v34)
+block active(active_out:mutbuf,active_work:mutbuf)
+  v35:usize = const() {"value":96}
+  v36:readbuf = borrow.read(active_work)
+  v37:u64 = call(v36,v35) {"function":"durable_journal_read64"}
+  _ = loan.end(v36)
+  v38:u64 = const() {"value":0}
+  v39:bool = compare.eq(v37,v38)
+  v40:readbuf = borrow.read(active_work)
+  v41:bool = call(v40) {"function":"durable_journal_root_matches"}
+  _ = loan.end(v40)
+  v42:bool = bool.and(v39,v41)
+  branch v42 open(active_work) error(active_out,active_work)
+block open(open_work:mutbuf)
+  v43:u64 = const() {"value":690369}
+  v44:usize = const() {"value":104}
+  _ = call(open_work,v44,v43) {"function":"durable_journal_write64"}
+  v45:u64 = const() {"value":49}
+  v46:usize = const() {"value":0}
+  _ = call(open_work,v46,v45) {"function":"durable_journal_write64"}
+  v47:u32 = const() {"value":7}
+  ret(v47)
+block error(error_out:mutbuf,error_work:mutbuf)
+  v48:u32 = const() {"value":0}
+  v49:u32 = call(error_out,error_work,v48) {"function":"durable_journal_initialize_temp_failure"}
+  ret(v49)
+end
+
+fn durable_journal_phase_49(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":216}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:usize = const() {"value":224}
+  v5:readbuf = borrow.read(entry_work)
+  v6:u64 = call(v5,v4) {"function":"durable_journal_read64"}
+  _ = loan.end(v5)
+  v7:usize = const() {"value":232}
+  v8:readbuf = borrow.read(entry_work)
+  v9:u64 = call(v8,v7) {"function":"durable_journal_read64"}
+  _ = loan.end(v8)
+  v10:u32 = call(v3,v6,v9) {"function":"durable_journal_initialize_capacity"}
+  v11:usize = const() {"value":240}
+  v12:readbuf = borrow.read(entry_work)
+  v13:u64 = call(v12,v11) {"function":"durable_journal_read64"}
+  _ = loan.end(v12)
+  v14:usize = const() {"value":248}
+  v15:readbuf = borrow.read(entry_work)
+  v16:u64 = call(v15,v14) {"function":"durable_journal_read64"}
+  _ = loan.end(v15)
+  v17:usize = const() {"value":8}
+  v18:readbuf = borrow.read(entry_work)
+  v19:u64 = call(v18,v17) {"function":"durable_journal_read64"}
+  _ = loan.end(v18)
+  v20:u64 = const() {"value":5}
+  v21:bool = compare.eq(v19,v20)
+  v22:u32 = const() {"value":0}
+  v23:bool = compare.eq(v10,v22)
+  v24:u64 = const() {"value":3}
+  v25:bool = compare.lt(v13,v24)
+  v26:u64 = const() {"value":3}
+  v27:bool = compare.lt(v16,v26)
+  v28:bool = bool.and(v21,v23)
+  v29:bool = bool.and(v28,v25)
+  v30:bool = bool.and(v29,v27)
+  v31:u64 = const() {"value":0}
+  v32:bool = compare.eq(v16,v31)
+  v33:bool = bool.and(v30,v32)
+  branch v33 active(entry_out,entry_work) bad()
+block bad()
+  v34:u32 = const() {"value":4294967295}
+  ret(v34)
+block active(active_out:mutbuf,active_work:mutbuf)
+  v35:usize = const() {"value":96}
+  v36:readbuf = borrow.read(active_work)
+  v37:u64 = call(v36,v35) {"function":"durable_journal_read64"}
+  _ = loan.end(v36)
+  v38:u64 = const() {"value":9223372036854775808}
+  v39:bool = compare.lt(v37,v38)
+  branch v39 metadata(active_work) error(active_out,active_work)
+block metadata(metadata_work:mutbuf)
+  v40:u64 = const() {"value":50}
+  v41:usize = const() {"value":0}
+  _ = call(metadata_work,v41,v40) {"function":"durable_journal_write64"}
+  v42:u32 = const() {"value":8}
+  ret(v42)
+block error(error_out:mutbuf,error_work:mutbuf)
+  v43:u32 = const() {"value":0}
+  v44:u32 = call(error_out,error_work,v43) {"function":"durable_journal_initialize_temp_failure"}
+  ret(v44)
+end
+
+fn durable_journal_phase_50(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":216}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:usize = const() {"value":224}
+  v5:readbuf = borrow.read(entry_work)
+  v6:u64 = call(v5,v4) {"function":"durable_journal_read64"}
+  _ = loan.end(v5)
+  v7:usize = const() {"value":232}
+  v8:readbuf = borrow.read(entry_work)
+  v9:u64 = call(v8,v7) {"function":"durable_journal_read64"}
+  _ = loan.end(v8)
+  v10:u32 = call(v3,v6,v9) {"function":"durable_journal_initialize_capacity"}
+  v11:usize = const() {"value":240}
+  v12:readbuf = borrow.read(entry_work)
+  v13:u64 = call(v12,v11) {"function":"durable_journal_read64"}
+  _ = loan.end(v12)
+  v14:usize = const() {"value":248}
+  v15:readbuf = borrow.read(entry_work)
+  v16:u64 = call(v15,v14) {"function":"durable_journal_read64"}
+  _ = loan.end(v15)
+  v17:usize = const() {"value":8}
+  v18:readbuf = borrow.read(entry_work)
+  v19:u64 = call(v18,v17) {"function":"durable_journal_read64"}
+  _ = loan.end(v18)
+  v20:u64 = const() {"value":5}
+  v21:bool = compare.eq(v19,v20)
+  v22:u32 = const() {"value":0}
+  v23:bool = compare.eq(v10,v22)
+  v24:u64 = const() {"value":3}
+  v25:bool = compare.lt(v13,v24)
+  v26:u64 = const() {"value":3}
+  v27:bool = compare.lt(v16,v26)
+  v28:bool = bool.and(v21,v23)
+  v29:bool = bool.and(v28,v25)
+  v30:bool = bool.and(v29,v27)
+  v31:u64 = const() {"value":0}
+  v32:bool = compare.eq(v16,v31)
+  v33:bool = bool.and(v30,v32)
+  branch v33 active(entry_out,entry_work) bad()
+block bad()
+  v34:u32 = const() {"value":4294967295}
+  ret(v34)
+block active(active_out:mutbuf,active_work:mutbuf)
+  v35:usize = const() {"value":280}
+  v36:readbuf = borrow.read(active_work)
+  v37:u64 = call(v36,v35) {"function":"durable_journal_read64"}
+  _ = loan.end(v36)
+  v38:u64 = const() {"value":61440}
+  v39:u64 = bit.and(v37,v38)
+  v40:usize = const() {"value":96}
+  v41:readbuf = borrow.read(active_work)
+  v42:u64 = call(v41,v40) {"function":"durable_journal_read64"}
+  _ = loan.end(v41)
+  v43:u64 = const() {"value":0}
+  v44:bool = compare.eq(v42,v43)
+  v45:u64 = const() {"value":32768}
+  v46:bool = compare.eq(v39,v45)
+  v47:usize = const() {"value":272}
+  v48:readbuf = borrow.read(active_work)
+  v49:u64 = call(v48,v47) {"function":"durable_journal_read64"}
+  _ = loan.end(v48)
+  v50:u64 = const() {"value":1}
+  v51:bool = compare.eq(v49,v50)
+  v52:bool = bool.and(v44,v46)
+  v53:bool = bool.and(v52,v51)
+  branch v53 post_verify(active_work) error(active_out,active_work)
+block post_verify(post_verify_work:mutbuf)
+  v54:u64 = const() {"value":51}
+  v55:usize = const() {"value":0}
+  _ = call(post_verify_work,v55,v54) {"function":"durable_journal_write64"}
+  v56:u32 = const() {"value":4}
+  ret(v56)
+block error(error_out:mutbuf,error_work:mutbuf)
+  v57:u32 = const() {"value":1}
+  v58:u32 = call(error_out,error_work,v57) {"function":"durable_journal_initialize_temp_failure"}
+  ret(v58)
+end
+
+fn durable_journal_phase_51(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":216}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:usize = const() {"value":224}
+  v5:readbuf = borrow.read(entry_work)
+  v6:u64 = call(v5,v4) {"function":"durable_journal_read64"}
+  _ = loan.end(v5)
+  v7:usize = const() {"value":232}
+  v8:readbuf = borrow.read(entry_work)
+  v9:u64 = call(v8,v7) {"function":"durable_journal_read64"}
+  _ = loan.end(v8)
+  v10:u32 = call(v3,v6,v9) {"function":"durable_journal_initialize_capacity"}
+  v11:usize = const() {"value":240}
+  v12:readbuf = borrow.read(entry_work)
+  v13:u64 = call(v12,v11) {"function":"durable_journal_read64"}
+  _ = loan.end(v12)
+  v14:usize = const() {"value":248}
+  v15:readbuf = borrow.read(entry_work)
+  v16:u64 = call(v15,v14) {"function":"durable_journal_read64"}
+  _ = loan.end(v15)
+  v17:usize = const() {"value":8}
+  v18:readbuf = borrow.read(entry_work)
+  v19:u64 = call(v18,v17) {"function":"durable_journal_read64"}
+  _ = loan.end(v18)
+  v20:u64 = const() {"value":5}
+  v21:bool = compare.eq(v19,v20)
+  v22:u32 = const() {"value":0}
+  v23:bool = compare.eq(v10,v22)
+  v24:u64 = const() {"value":3}
+  v25:bool = compare.lt(v13,v24)
+  v26:u64 = const() {"value":3}
+  v27:bool = compare.lt(v16,v26)
+  v28:bool = bool.and(v21,v23)
+  v29:bool = bool.and(v28,v25)
+  v30:bool = bool.and(v29,v27)
+  v31:u64 = const() {"value":0}
+  v32:bool = compare.eq(v16,v31)
+  v33:bool = bool.and(v30,v32)
+  branch v33 active(entry_out,entry_work) bad()
+block bad()
+  v34:u32 = const() {"value":4294967295}
+  ret(v34)
+block active(active_out:mutbuf,active_work:mutbuf)
+  v35:usize = const() {"value":96}
+  v36:readbuf = borrow.read(active_work)
+  v37:u64 = call(v36,v35) {"function":"durable_journal_read64"}
+  _ = loan.end(v36)
+  v38:u64 = const() {"value":0}
+  v39:bool = compare.eq(v37,v38)
+  v40:readbuf = borrow.read(active_work)
+  v41:bool = call(v40) {"function":"durable_journal_root_matches"}
+  _ = loan.end(v40)
+  v42:bool = bool.and(v39,v41)
+  branch v42 write(active_out,active_work) error(active_out,active_work)
+block write(write_out:mutbuf,write_work:mutbuf)
+  v43:u32 = call(write_out,write_work) {"function":"durable_journal_initialize_temp_ready"}
+  ret(v43)
+block error(error_out:mutbuf,error_work:mutbuf)
+  v44:u32 = const() {"value":1}
+  v45:u32 = call(error_out,error_work,v44) {"function":"durable_journal_initialize_temp_failure"}
+  ret(v45)
+end
+
+fn durable_journal_phase_52(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":216}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:usize = const() {"value":224}
+  v5:readbuf = borrow.read(entry_work)
+  v6:u64 = call(v5,v4) {"function":"durable_journal_read64"}
+  _ = loan.end(v5)
+  v7:usize = const() {"value":232}
+  v8:readbuf = borrow.read(entry_work)
+  v9:u64 = call(v8,v7) {"function":"durable_journal_read64"}
+  _ = loan.end(v8)
+  v10:u32 = call(v3,v6,v9) {"function":"durable_journal_initialize_capacity"}
+  v11:usize = const() {"value":240}
+  v12:readbuf = borrow.read(entry_work)
+  v13:u64 = call(v12,v11) {"function":"durable_journal_read64"}
+  _ = loan.end(v12)
+  v14:usize = const() {"value":248}
+  v15:readbuf = borrow.read(entry_work)
+  v16:u64 = call(v15,v14) {"function":"durable_journal_read64"}
+  _ = loan.end(v15)
+  v17:usize = const() {"value":8}
+  v18:readbuf = borrow.read(entry_work)
+  v19:u64 = call(v18,v17) {"function":"durable_journal_read64"}
+  _ = loan.end(v18)
+  v20:u64 = const() {"value":5}
+  v21:bool = compare.eq(v19,v20)
+  v22:u32 = const() {"value":0}
+  v23:bool = compare.eq(v10,v22)
+  v24:u64 = const() {"value":3}
+  v25:bool = compare.lt(v13,v24)
+  v26:u64 = const() {"value":3}
+  v27:bool = compare.lt(v16,v26)
+  v28:bool = bool.and(v21,v23)
+  v29:bool = bool.and(v28,v25)
+  v30:bool = bool.and(v29,v27)
+  v31:u64 = const() {"value":0}
+  v32:bool = compare.eq(v16,v31)
+  v33:bool = bool.and(v30,v32)
+  branch v33 active(entry_out,entry_work) bad()
+block bad()
+  v34:u32 = const() {"value":4294967295}
+  ret(v34)
+block active(active_out:mutbuf,active_work:mutbuf)
+  v35:usize = const() {"value":240}
+  v36:readbuf = borrow.read(active_work)
+  v37:u64 = call(v36,v35) {"function":"durable_journal_read64"}
+  _ = loan.end(v36)
+  v38:readbuf = borrow.read(active_work)
+  v39:u64 = call(v38,v37) {"function":"durable_journal_initialize_length"}
+  _ = loan.end(v38)
+  v40:usize = const() {"value":40}
+  v41:readbuf = borrow.read(active_work)
+  v42:u64 = call(v41,v40) {"function":"durable_journal_read64"}
+  _ = loan.end(v41)
+  v43:usize = const() {"value":128}
+  v44:readbuf = borrow.read(active_work)
+  v45:u64 = call(v44,v43) {"function":"durable_journal_read64"}
+  _ = loan.end(v44)
+  v46:bool = compare.lt(v42,v39)
+  v47:u64 = int.sub.wrap(v39,v42)
+  v48:bool = compare.eq(v45,v47)
+  v49:usize = const() {"value":48}
+  v50:readbuf = borrow.read(active_work)
+  v51:u64 = call(v50,v49) {"function":"durable_journal_read64"}
+  _ = loan.end(v50)
+  v52:bool = compare.eq(v51,v39)
+  v53:bool = bool.and(v46,v48)
+  v54:bool = bool.and(v53,v52)
+  v55:usize = const() {"value":96}
+  v56:readbuf = borrow.read(active_work)
+  v57:u64 = call(v56,v55) {"function":"durable_journal_read64"}
+  _ = loan.end(v56)
+  branch v54 result(active_out,active_work,v57,v45) bad()
+block result(result_out:mutbuf,result_work:mutbuf,result_result:u64,result_remaining:u64)
+  v58:u64 = const() {"value":18446744073709551612}
+  v59:bool = compare.eq(result_result,v58)
+  branch v59 retry(result_work) positive(result_out,result_work,result_result,result_remaining)
+block retry(retry_work:mutbuf)
+  v60:u64 = const() {"value":52}
+  v61:usize = const() {"value":0}
+  _ = call(retry_work,v61,v60) {"function":"durable_journal_write64"}
+  v62:u32 = const() {"value":11}
+  ret(v62)
+block positive(positive_out:mutbuf,positive_work:mutbuf,positive_result:u64,positive_remaining:u64)
+  v63:u64 = const() {"value":0}
+  v64:bool = compare.gt(positive_result,v63)
+  v65:u64 = const() {"value":9223372036854775808}
+  v66:bool = compare.lt(positive_result,v65)
+  v67:bool = bool.and(v64,v66)
+  branch v67 count(positive_out,positive_work,positive_result,positive_remaining) error(positive_out,positive_work)
+block count(count_out:mutbuf,count_work:mutbuf,count_result:u64,count_remaining:u64)
+  v68:bool = compare.le(count_result,count_remaining)
+  branch v68 advance(count_work,count_result,count_remaining) bad()
+block advance(advance_work:mutbuf,advance_result:u64,advance_remaining:u64)
+  v69:u64 = int.sub.wrap(advance_remaining,advance_result)
+  v70:usize = const() {"value":40}
+  v71:readbuf = borrow.read(advance_work)
+  v72:u64 = call(v71,v70) {"function":"durable_journal_read64"}
+  _ = loan.end(v71)
+  v73:u64 = int.add.wrap(v72,advance_result)
+  v74:usize = const() {"value":40}
+  _ = call(advance_work,v74,v73) {"function":"durable_journal_write64"}
+  v75:usize = const() {"value":128}
+  _ = call(advance_work,v75,v69) {"function":"durable_journal_write64"}
+  v76:u64 = const() {"value":0}
+  v77:bool = compare.eq(v69,v76)
+  branch v77 sync(advance_work) retry(advance_work)
+block sync(sync_work:mutbuf)
+  v78:u64 = const() {"value":53}
+  v79:usize = const() {"value":0}
+  _ = call(sync_work,v79,v78) {"function":"durable_journal_write64"}
+  v80:u32 = const() {"value":12}
+  ret(v80)
+block error(error_out:mutbuf,error_work:mutbuf)
+  v81:u32 = const() {"value":2}
+  v82:u32 = call(error_out,error_work,v81) {"function":"durable_journal_initialize_temp_failure"}
+  ret(v82)
+end
+
+fn durable_journal_phase_53(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":216}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:usize = const() {"value":224}
+  v5:readbuf = borrow.read(entry_work)
+  v6:u64 = call(v5,v4) {"function":"durable_journal_read64"}
+  _ = loan.end(v5)
+  v7:usize = const() {"value":232}
+  v8:readbuf = borrow.read(entry_work)
+  v9:u64 = call(v8,v7) {"function":"durable_journal_read64"}
+  _ = loan.end(v8)
+  v10:u32 = call(v3,v6,v9) {"function":"durable_journal_initialize_capacity"}
+  v11:usize = const() {"value":240}
+  v12:readbuf = borrow.read(entry_work)
+  v13:u64 = call(v12,v11) {"function":"durable_journal_read64"}
+  _ = loan.end(v12)
+  v14:usize = const() {"value":248}
+  v15:readbuf = borrow.read(entry_work)
+  v16:u64 = call(v15,v14) {"function":"durable_journal_read64"}
+  _ = loan.end(v15)
+  v17:usize = const() {"value":8}
+  v18:readbuf = borrow.read(entry_work)
+  v19:u64 = call(v18,v17) {"function":"durable_journal_read64"}
+  _ = loan.end(v18)
+  v20:u64 = const() {"value":5}
+  v21:bool = compare.eq(v19,v20)
+  v22:u32 = const() {"value":0}
+  v23:bool = compare.eq(v10,v22)
+  v24:u64 = const() {"value":3}
+  v25:bool = compare.lt(v13,v24)
+  v26:u64 = const() {"value":3}
+  v27:bool = compare.lt(v16,v26)
+  v28:bool = bool.and(v21,v23)
+  v29:bool = bool.and(v28,v25)
+  v30:bool = bool.and(v29,v27)
+  v31:u64 = const() {"value":0}
+  v32:bool = compare.eq(v16,v31)
+  v33:bool = bool.and(v30,v32)
+  branch v33 active(entry_out,entry_work) bad()
+block bad()
+  v34:u32 = const() {"value":4294967295}
+  ret(v34)
+block active(active_out:mutbuf,active_work:mutbuf)
+  v35:usize = const() {"value":240}
+  v36:readbuf = borrow.read(active_work)
+  v37:u64 = call(v36,v35) {"function":"durable_journal_read64"}
+  _ = loan.end(v36)
+  v38:readbuf = borrow.read(active_work)
+  v39:u64 = call(v38,v37) {"function":"durable_journal_initialize_length"}
+  _ = loan.end(v38)
+  v40:usize = const() {"value":40}
+  v41:readbuf = borrow.read(active_work)
+  v42:u64 = call(v41,v40) {"function":"durable_journal_read64"}
+  _ = loan.end(v41)
+  v43:bool = compare.eq(v42,v39)
+  v44:usize = const() {"value":48}
+  v45:readbuf = borrow.read(active_work)
+  v46:u64 = call(v45,v44) {"function":"durable_journal_read64"}
+  _ = loan.end(v45)
+  v47:bool = compare.eq(v46,v39)
+  v48:usize = const() {"value":128}
+  v49:readbuf = borrow.read(active_work)
+  v50:u64 = call(v49,v48) {"function":"durable_journal_read64"}
+  _ = loan.end(v49)
+  v51:u64 = const() {"value":0}
+  v52:bool = compare.eq(v50,v51)
+  v53:bool = bool.and(v43,v47)
+  v54:bool = bool.and(v53,v52)
+  v55:usize = const() {"value":96}
+  v56:readbuf = borrow.read(active_work)
+  v57:u64 = call(v56,v55) {"function":"durable_journal_read64"}
+  _ = loan.end(v56)
+  branch v54 result(active_out,active_work,v57) bad()
+block result(result_out:mutbuf,result_work:mutbuf,result_result:u64)
+  v58:u64 = const() {"value":18446744073709551612}
+  v59:bool = compare.eq(result_result,v58)
+  branch v59 retry(result_work) complete(result_out,result_work,result_result)
+block retry(retry_work:mutbuf)
+  v60:u64 = const() {"value":53}
+  v61:usize = const() {"value":0}
+  _ = call(retry_work,v61,v60) {"function":"durable_journal_write64"}
+  v62:u32 = const() {"value":12}
+  ret(v62)
+block complete(complete_out:mutbuf,complete_work:mutbuf,complete_result:u64)
+  v63:u64 = const() {"value":0}
+  v64:bool = compare.eq(complete_result,v63)
+  branch v64 close(complete_work) error(complete_out,complete_work)
+block close(close_work:mutbuf)
+  v65:u64 = const() {"value":0}
+  v66:usize = const() {"value":432}
+  _ = call(close_work,v66,v65) {"function":"durable_journal_write64"}
+  v67:u64 = const() {"value":54}
+  v68:usize = const() {"value":0}
+  _ = call(close_work,v68,v67) {"function":"durable_journal_write64"}
+  v69:u32 = const() {"value":29}
+  ret(v69)
+block error(error_out:mutbuf,error_work:mutbuf)
+  v70:u32 = const() {"value":2}
+  v71:u32 = call(error_out,error_work,v70) {"function":"durable_journal_initialize_temp_failure"}
+  ret(v71)
+end
+
+fn durable_journal_phase_54(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":216}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:usize = const() {"value":224}
+  v5:readbuf = borrow.read(entry_work)
+  v6:u64 = call(v5,v4) {"function":"durable_journal_read64"}
+  _ = loan.end(v5)
+  v7:usize = const() {"value":232}
+  v8:readbuf = borrow.read(entry_work)
+  v9:u64 = call(v8,v7) {"function":"durable_journal_read64"}
+  _ = loan.end(v8)
+  v10:u32 = call(v3,v6,v9) {"function":"durable_journal_initialize_capacity"}
+  v11:usize = const() {"value":240}
+  v12:readbuf = borrow.read(entry_work)
+  v13:u64 = call(v12,v11) {"function":"durable_journal_read64"}
+  _ = loan.end(v12)
+  v14:usize = const() {"value":248}
+  v15:readbuf = borrow.read(entry_work)
+  v16:u64 = call(v15,v14) {"function":"durable_journal_read64"}
+  _ = loan.end(v15)
+  v17:usize = const() {"value":8}
+  v18:readbuf = borrow.read(entry_work)
+  v19:u64 = call(v18,v17) {"function":"durable_journal_read64"}
+  _ = loan.end(v18)
+  v20:u64 = const() {"value":5}
+  v21:bool = compare.eq(v19,v20)
+  v22:u32 = const() {"value":0}
+  v23:bool = compare.eq(v10,v22)
+  v24:u64 = const() {"value":3}
+  v25:bool = compare.lt(v13,v24)
+  v26:u64 = const() {"value":3}
+  v27:bool = compare.lt(v16,v26)
+  v28:bool = bool.and(v21,v23)
+  v29:bool = bool.and(v28,v25)
+  v30:bool = bool.and(v29,v27)
+  v31:u64 = const() {"value":0}
+  v32:bool = compare.eq(v16,v31)
+  v33:bool = bool.and(v30,v32)
+  branch v33 active(entry_out,entry_work) bad()
+block bad()
+  v34:u32 = const() {"value":4294967295}
+  ret(v34)
+block active(active_out:mutbuf,active_work:mutbuf)
+  v35:usize = const() {"value":432}
+  v36:readbuf = borrow.read(active_work)
+  v37:u64 = call(v36,v35) {"function":"durable_journal_read64"}
+  _ = loan.end(v36)
+  v38:u64 = const() {"value":1}
+  v39:bool = compare.le(v37,v38)
+  v40:u64 = const() {"value":0}
+  v41:bool = compare.eq(v37,v40)
+  v42:usize = const() {"value":400}
+  v43:readbuf = borrow.read(active_work)
+  v44:u64 = call(v43,v42) {"function":"durable_journal_read64"}
+  _ = loan.end(v43)
+  v45:u64 = const() {"value":5}
+  v46:bool = compare.eq(v44,v45)
+  v47:bool = bool.or(v41,v46)
+  v48:bool = bool.and(v39,v47)
+  branch v48 after_close(active_out,active_work,v37) bad()
+block after_close(after_close_out:mutbuf,after_close_work:mutbuf,after_close_following:u64)
+  v49:u64 = const() {"value":1}
+  v50:bool = compare.eq(after_close_following,v49)
+  branch v50 failed(after_close_out,after_close_work) success(after_close_out,after_close_work)
+block failed(failed_out:mutbuf,failed_work:mutbuf)
+  v51:u64 = const() {"value":0}
+  v52:usize = const() {"value":240}
+  v53:readbuf = borrow.read(failed_work)
+  v54:u64 = call(v53,v52) {"function":"durable_journal_read64"}
+  _ = loan.end(v53)
+  v55:u64 = const() {"value":0}
+  v56:u32 = call(failed_out,failed_work,v51,v54,v55) {"function":"durable_journal_initialize_cleanup_start"}
+  ret(v56)
+block success(success_out:mutbuf,success_work:mutbuf)
+  v57:usize = const() {"value":240}
+  v58:readbuf = borrow.read(success_work)
+  v59:u64 = call(v58,v57) {"function":"durable_journal_read64"}
+  _ = loan.end(v58)
+  v60:u64 = const() {"value":1}
+  v61:u64 = int.add.wrap(v59,v60)
+  v62:usize = const() {"value":240}
+  _ = call(success_work,v62,v61) {"function":"durable_journal_write64"}
+  v63:u64 = const() {"value":3}
+  v64:bool = compare.lt(v61,v63)
+  branch v64 temp(success_out,success_work) publish(success_out,success_work)
+block temp(temp_out:mutbuf,temp_work:mutbuf)
+  v65:u32 = call(temp_out,temp_work) {"function":"durable_journal_initialize_temp_prepare"}
+  ret(v65)
+block publish(publish_out:mutbuf,publish_work:mutbuf)
+  v66:u32 = call(publish_out,publish_work) {"function":"durable_journal_initialize_publish_prepare"}
+  ret(v66)
+end
+
+fn durable_journal_phase_55(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":216}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:usize = const() {"value":224}
+  v5:readbuf = borrow.read(entry_work)
+  v6:u64 = call(v5,v4) {"function":"durable_journal_read64"}
+  _ = loan.end(v5)
+  v7:usize = const() {"value":232}
+  v8:readbuf = borrow.read(entry_work)
+  v9:u64 = call(v8,v7) {"function":"durable_journal_read64"}
+  _ = loan.end(v8)
+  v10:u32 = call(v3,v6,v9) {"function":"durable_journal_initialize_capacity"}
+  v11:usize = const() {"value":240}
+  v12:readbuf = borrow.read(entry_work)
+  v13:u64 = call(v12,v11) {"function":"durable_journal_read64"}
+  _ = loan.end(v12)
+  v14:usize = const() {"value":248}
+  v15:readbuf = borrow.read(entry_work)
+  v16:u64 = call(v15,v14) {"function":"durable_journal_read64"}
+  _ = loan.end(v15)
+  v17:usize = const() {"value":8}
+  v18:readbuf = borrow.read(entry_work)
+  v19:u64 = call(v18,v17) {"function":"durable_journal_read64"}
+  _ = loan.end(v18)
+  v20:u64 = const() {"value":5}
+  v21:bool = compare.eq(v19,v20)
+  v22:u32 = const() {"value":0}
+  v23:bool = compare.eq(v10,v22)
+  v24:u64 = const() {"value":3}
+  v25:bool = compare.lt(v13,v24)
+  v26:u64 = const() {"value":3}
+  v27:bool = compare.lt(v16,v26)
+  v28:bool = bool.and(v21,v23)
+  v29:bool = bool.and(v28,v25)
+  v30:bool = bool.and(v29,v27)
+  v31:bool = compare.eq(v13,v16)
+  v32:bool = bool.and(v30,v31)
+  branch v32 active(entry_out,entry_work) bad()
+block bad()
+  v33:u32 = const() {"value":4294967295}
+  ret(v33)
+block active(active_out:mutbuf,active_work:mutbuf)
+  v34:usize = const() {"value":96}
+  v35:readbuf = borrow.read(active_work)
+  v36:u64 = call(v35,v34) {"function":"durable_journal_read64"}
+  _ = loan.end(v35)
+  v37:u64 = const() {"value":0}
+  v38:bool = compare.eq(v36,v37)
+  v39:readbuf = borrow.read(active_work)
+  v40:bool = call(v39) {"function":"durable_journal_root_matches"}
+  _ = loan.end(v39)
+  v41:bool = bool.and(v38,v40)
+  branch v41 rename(active_work) error(active_out,active_work)
+block rename(rename_work:mutbuf)
+  v42:u64 = const() {"value":56}
+  v43:usize = const() {"value":0}
+  _ = call(rename_work,v43,v42) {"function":"durable_journal_write64"}
+  v44:u32 = const() {"value":28}
+  ret(v44)
+block error(error_out:mutbuf,error_work:mutbuf)
+  v45:u32 = call(error_out,error_work) {"function":"durable_journal_initialize_publish_failure"}
+  ret(v45)
+end
+
+fn durable_journal_phase_56(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":216}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:usize = const() {"value":224}
+  v5:readbuf = borrow.read(entry_work)
+  v6:u64 = call(v5,v4) {"function":"durable_journal_read64"}
+  _ = loan.end(v5)
+  v7:usize = const() {"value":232}
+  v8:readbuf = borrow.read(entry_work)
+  v9:u64 = call(v8,v7) {"function":"durable_journal_read64"}
+  _ = loan.end(v8)
+  v10:u32 = call(v3,v6,v9) {"function":"durable_journal_initialize_capacity"}
+  v11:usize = const() {"value":240}
+  v12:readbuf = borrow.read(entry_work)
+  v13:u64 = call(v12,v11) {"function":"durable_journal_read64"}
+  _ = loan.end(v12)
+  v14:usize = const() {"value":248}
+  v15:readbuf = borrow.read(entry_work)
+  v16:u64 = call(v15,v14) {"function":"durable_journal_read64"}
+  _ = loan.end(v15)
+  v17:usize = const() {"value":8}
+  v18:readbuf = borrow.read(entry_work)
+  v19:u64 = call(v18,v17) {"function":"durable_journal_read64"}
+  _ = loan.end(v18)
+  v20:u64 = const() {"value":5}
+  v21:bool = compare.eq(v19,v20)
+  v22:u32 = const() {"value":0}
+  v23:bool = compare.eq(v10,v22)
+  v24:u64 = const() {"value":3}
+  v25:bool = compare.lt(v13,v24)
+  v26:u64 = const() {"value":3}
+  v27:bool = compare.lt(v16,v26)
+  v28:bool = bool.and(v21,v23)
+  v29:bool = bool.and(v28,v25)
+  v30:bool = bool.and(v29,v27)
+  v31:bool = compare.eq(v13,v16)
+  v32:bool = bool.and(v30,v31)
+  branch v32 active(entry_out,entry_work) bad()
+block bad()
+  v33:u32 = const() {"value":4294967295}
+  ret(v33)
+block active(active_out:mutbuf,active_work:mutbuf)
+  v34:usize = const() {"value":96}
+  v35:readbuf = borrow.read(active_work)
+  v36:u64 = call(v35,v34) {"function":"durable_journal_read64"}
+  _ = loan.end(v35)
+  v37:u64 = const() {"value":0}
+  v38:bool = compare.eq(v36,v37)
+  branch v38 sync_verify(active_work) error(active_out,active_work)
+block sync_verify(sync_verify_work:mutbuf)
+  v39:u64 = const() {"value":57}
+  v40:usize = const() {"value":0}
+  _ = call(sync_verify_work,v40,v39) {"function":"durable_journal_write64"}
+  v41:u32 = const() {"value":4}
+  ret(v41)
+block error(error_out:mutbuf,error_work:mutbuf)
+  v42:u32 = call(error_out,error_work) {"function":"durable_journal_initialize_publish_failure"}
+  ret(v42)
+end
+
+fn durable_journal_phase_57(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":216}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:usize = const() {"value":224}
+  v5:readbuf = borrow.read(entry_work)
+  v6:u64 = call(v5,v4) {"function":"durable_journal_read64"}
+  _ = loan.end(v5)
+  v7:usize = const() {"value":232}
+  v8:readbuf = borrow.read(entry_work)
+  v9:u64 = call(v8,v7) {"function":"durable_journal_read64"}
+  _ = loan.end(v8)
+  v10:u32 = call(v3,v6,v9) {"function":"durable_journal_initialize_capacity"}
+  v11:usize = const() {"value":240}
+  v12:readbuf = borrow.read(entry_work)
+  v13:u64 = call(v12,v11) {"function":"durable_journal_read64"}
+  _ = loan.end(v12)
+  v14:usize = const() {"value":248}
+  v15:readbuf = borrow.read(entry_work)
+  v16:u64 = call(v15,v14) {"function":"durable_journal_read64"}
+  _ = loan.end(v15)
+  v17:usize = const() {"value":8}
+  v18:readbuf = borrow.read(entry_work)
+  v19:u64 = call(v18,v17) {"function":"durable_journal_read64"}
+  _ = loan.end(v18)
+  v20:u64 = const() {"value":5}
+  v21:bool = compare.eq(v19,v20)
+  v22:u32 = const() {"value":0}
+  v23:bool = compare.eq(v10,v22)
+  v24:u64 = const() {"value":3}
+  v25:bool = compare.lt(v13,v24)
+  v26:u64 = const() {"value":3}
+  v27:bool = compare.lt(v16,v26)
+  v28:bool = bool.and(v21,v23)
+  v29:bool = bool.and(v28,v25)
+  v30:bool = bool.and(v29,v27)
+  v31:bool = compare.eq(v13,v16)
+  v32:bool = bool.and(v30,v31)
+  branch v32 active(entry_out,entry_work) bad()
+block bad()
+  v33:u32 = const() {"value":4294967295}
+  ret(v33)
+block active(active_out:mutbuf,active_work:mutbuf)
+  v34:usize = const() {"value":96}
+  v35:readbuf = borrow.read(active_work)
+  v36:u64 = call(v35,v34) {"function":"durable_journal_read64"}
+  _ = loan.end(v35)
+  v37:u64 = const() {"value":0}
+  v38:bool = compare.eq(v36,v37)
+  v39:readbuf = borrow.read(active_work)
+  v40:bool = call(v39) {"function":"durable_journal_root_matches"}
+  _ = loan.end(v39)
+  v41:bool = bool.and(v38,v40)
+  branch v41 sync(active_work) error(active_out,active_work)
+block sync(sync_work:mutbuf)
+  v42:u64 = const() {"value":58}
+  v43:usize = const() {"value":0}
+  _ = call(sync_work,v43,v42) {"function":"durable_journal_write64"}
+  v44:u32 = const() {"value":20}
+  ret(v44)
+block error(error_out:mutbuf,error_work:mutbuf)
+  v45:u32 = const() {"value":11}
+  v46:u32 = call(error_out,error_work,v45) {"function":"durable_journal_initialize_reply"}
+  ret(v46)
+end
+
+fn durable_journal_phase_58(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":216}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:usize = const() {"value":224}
+  v5:readbuf = borrow.read(entry_work)
+  v6:u64 = call(v5,v4) {"function":"durable_journal_read64"}
+  _ = loan.end(v5)
+  v7:usize = const() {"value":232}
+  v8:readbuf = borrow.read(entry_work)
+  v9:u64 = call(v8,v7) {"function":"durable_journal_read64"}
+  _ = loan.end(v8)
+  v10:u32 = call(v3,v6,v9) {"function":"durable_journal_initialize_capacity"}
+  v11:usize = const() {"value":240}
+  v12:readbuf = borrow.read(entry_work)
+  v13:u64 = call(v12,v11) {"function":"durable_journal_read64"}
+  _ = loan.end(v12)
+  v14:usize = const() {"value":248}
+  v15:readbuf = borrow.read(entry_work)
+  v16:u64 = call(v15,v14) {"function":"durable_journal_read64"}
+  _ = loan.end(v15)
+  v17:usize = const() {"value":8}
+  v18:readbuf = borrow.read(entry_work)
+  v19:u64 = call(v18,v17) {"function":"durable_journal_read64"}
+  _ = loan.end(v18)
+  v20:u64 = const() {"value":5}
+  v21:bool = compare.eq(v19,v20)
+  v22:u32 = const() {"value":0}
+  v23:bool = compare.eq(v10,v22)
+  v24:u64 = const() {"value":3}
+  v25:bool = compare.lt(v13,v24)
+  v26:u64 = const() {"value":3}
+  v27:bool = compare.lt(v16,v26)
+  v28:bool = bool.and(v21,v23)
+  v29:bool = bool.and(v28,v25)
+  v30:bool = bool.and(v29,v27)
+  v31:bool = compare.eq(v13,v16)
+  v32:bool = bool.and(v30,v31)
+  branch v32 active(entry_out,entry_work) bad()
+block bad()
+  v33:u32 = const() {"value":4294967295}
+  ret(v33)
+block active(active_out:mutbuf,active_work:mutbuf)
+  v34:usize = const() {"value":96}
+  v35:readbuf = borrow.read(active_work)
+  v36:u64 = call(v35,v34) {"function":"durable_journal_read64"}
+  _ = loan.end(v35)
+  v37:u64 = const() {"value":18446744073709551612}
+  v38:bool = compare.eq(v36,v37)
+  branch v38 retry(active_work) result(active_out,active_work,v36)
+block retry(retry_work:mutbuf)
+  v39:u64 = const() {"value":58}
+  v40:usize = const() {"value":0}
+  _ = call(retry_work,v40,v39) {"function":"durable_journal_write64"}
+  v41:u32 = const() {"value":20}
+  ret(v41)
+block result(result_out:mutbuf,result_work:mutbuf,result_result:u64)
+  v42:u64 = const() {"value":0}
+  v43:bool = compare.eq(result_result,v42)
+  branch v43 post_verify(result_work) error(result_out,result_work)
+block post_verify(post_verify_work:mutbuf)
+  v44:u64 = const() {"value":59}
+  v45:usize = const() {"value":0}
+  _ = call(post_verify_work,v45,v44) {"function":"durable_journal_write64"}
+  v46:u32 = const() {"value":4}
+  ret(v46)
+block error(error_out:mutbuf,error_work:mutbuf)
+  v47:u32 = const() {"value":11}
+  v48:u32 = call(error_out,error_work,v47) {"function":"durable_journal_initialize_reply"}
+  ret(v48)
+end
+
+fn durable_journal_phase_59(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":216}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:usize = const() {"value":224}
+  v5:readbuf = borrow.read(entry_work)
+  v6:u64 = call(v5,v4) {"function":"durable_journal_read64"}
+  _ = loan.end(v5)
+  v7:usize = const() {"value":232}
+  v8:readbuf = borrow.read(entry_work)
+  v9:u64 = call(v8,v7) {"function":"durable_journal_read64"}
+  _ = loan.end(v8)
+  v10:u32 = call(v3,v6,v9) {"function":"durable_journal_initialize_capacity"}
+  v11:usize = const() {"value":240}
+  v12:readbuf = borrow.read(entry_work)
+  v13:u64 = call(v12,v11) {"function":"durable_journal_read64"}
+  _ = loan.end(v12)
+  v14:usize = const() {"value":248}
+  v15:readbuf = borrow.read(entry_work)
+  v16:u64 = call(v15,v14) {"function":"durable_journal_read64"}
+  _ = loan.end(v15)
+  v17:usize = const() {"value":8}
+  v18:readbuf = borrow.read(entry_work)
+  v19:u64 = call(v18,v17) {"function":"durable_journal_read64"}
+  _ = loan.end(v18)
+  v20:u64 = const() {"value":5}
+  v21:bool = compare.eq(v19,v20)
+  v22:u32 = const() {"value":0}
+  v23:bool = compare.eq(v10,v22)
+  v24:u64 = const() {"value":3}
+  v25:bool = compare.lt(v13,v24)
+  v26:u64 = const() {"value":3}
+  v27:bool = compare.lt(v16,v26)
+  v28:bool = bool.and(v21,v23)
+  v29:bool = bool.and(v28,v25)
+  v30:bool = bool.and(v29,v27)
+  v31:bool = compare.eq(v13,v16)
+  v32:bool = bool.and(v30,v31)
+  branch v32 active(entry_out,entry_work) bad()
+block bad()
+  v33:u32 = const() {"value":4294967295}
+  ret(v33)
+block active(active_out:mutbuf,active_work:mutbuf)
+  v34:usize = const() {"value":96}
+  v35:readbuf = borrow.read(active_work)
+  v36:u64 = call(v35,v34) {"function":"durable_journal_read64"}
+  _ = loan.end(v35)
+  v37:u64 = const() {"value":0}
+  v38:bool = compare.eq(v36,v37)
+  v39:readbuf = borrow.read(active_work)
+  v40:bool = call(v39) {"function":"durable_journal_root_matches"}
+  _ = loan.end(v39)
+  v41:bool = bool.and(v38,v40)
+  branch v41 advance(active_out,active_work) error(active_out,active_work)
+block advance(advance_out:mutbuf,advance_work:mutbuf)
+  v42:usize = const() {"value":248}
+  v43:readbuf = borrow.read(advance_work)
+  v44:u64 = call(v43,v42) {"function":"durable_journal_read64"}
+  _ = loan.end(v43)
+  v45:u64 = const() {"value":1}
+  v46:u64 = int.add.wrap(v44,v45)
+  v47:usize = const() {"value":248}
+  _ = call(advance_work,v47,v46) {"function":"durable_journal_write64"}
+  v48:u64 = const() {"value":3}
+  v49:bool = compare.lt(v46,v48)
+  branch v49 publish(advance_out,advance_work) done(advance_out,advance_work)
+block publish(publish_out:mutbuf,publish_work:mutbuf)
+  v50:u32 = call(publish_out,publish_work) {"function":"durable_journal_initialize_publish_prepare"}
+  ret(v50)
+block done(done_out:mutbuf,done_work:mutbuf)
+  v51:u32 = const() {"value":0}
+  v52:u32 = call(done_out,done_work,v51) {"function":"durable_journal_initialize_reply"}
+  ret(v52)
+block error(error_out:mutbuf,error_work:mutbuf)
+  v53:u32 = const() {"value":11}
+  v54:u32 = call(error_out,error_work,v53) {"function":"durable_journal_initialize_reply"}
+  ret(v54)
+end
+
+fn durable_journal_phase_60(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":216}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:usize = const() {"value":224}
+  v5:readbuf = borrow.read(entry_work)
+  v6:u64 = call(v5,v4) {"function":"durable_journal_read64"}
+  _ = loan.end(v5)
+  v7:usize = const() {"value":232}
+  v8:readbuf = borrow.read(entry_work)
+  v9:u64 = call(v8,v7) {"function":"durable_journal_read64"}
+  _ = loan.end(v8)
+  v10:u32 = call(v3,v6,v9) {"function":"durable_journal_initialize_capacity"}
+  v11:usize = const() {"value":240}
+  v12:readbuf = borrow.read(entry_work)
+  v13:u64 = call(v12,v11) {"function":"durable_journal_read64"}
+  _ = loan.end(v12)
+  v14:usize = const() {"value":248}
+  v15:readbuf = borrow.read(entry_work)
+  v16:u64 = call(v15,v14) {"function":"durable_journal_read64"}
+  _ = loan.end(v15)
+  v17:usize = const() {"value":8}
+  v18:readbuf = borrow.read(entry_work)
+  v19:u64 = call(v18,v17) {"function":"durable_journal_read64"}
+  _ = loan.end(v18)
+  v20:u64 = const() {"value":5}
+  v21:bool = compare.eq(v19,v20)
+  v22:u32 = const() {"value":0}
+  v23:bool = compare.eq(v10,v22)
+  v24:u64 = const() {"value":3}
+  v25:bool = compare.lt(v13,v24)
+  v26:u64 = const() {"value":3}
+  v27:bool = compare.lt(v16,v26)
+  v28:bool = bool.and(v21,v23)
+  v29:bool = bool.and(v28,v25)
+  v30:bool = bool.and(v29,v27)
+  branch v30 active(entry_out,entry_work) bad()
+block bad()
+  v31:u32 = const() {"value":4294967295}
+  ret(v31)
+block active(active_out:mutbuf,active_work:mutbuf)
+  v32:usize = const() {"value":408}
+  v33:readbuf = borrow.read(active_work)
+  v34:u64 = call(v33,v32) {"function":"durable_journal_read64"}
+  _ = loan.end(v33)
+  v35:usize = const() {"value":416}
+  v36:readbuf = borrow.read(active_work)
+  v37:u64 = call(v36,v35) {"function":"durable_journal_read64"}
+  _ = loan.end(v36)
+  v38:usize = const() {"value":424}
+  v39:readbuf = borrow.read(active_work)
+  v40:u64 = call(v39,v38) {"function":"durable_journal_read64"}
+  _ = loan.end(v39)
+  v41:usize = const() {"value":400}
+  v42:readbuf = borrow.read(active_work)
+  v43:u64 = call(v42,v41) {"function":"durable_journal_read64"}
+  _ = loan.end(v42)
+  v44:u64 = const() {"value":5}
+  v45:bool = compare.eq(v43,v44)
+  v46:u64 = const() {"value":11}
+  v47:bool = compare.eq(v43,v46)
+  v48:bool = bool.or(v45,v47)
+  v49:u64 = const() {"value":0}
+  v50:bool = compare.eq(v40,v49)
+  v51:u64 = const() {"value":5}
+  v52:bool = compare.eq(v43,v51)
+  v53:bool = bool.or(v50,v52)
+  v54:bool = compare.lt(v34,v37)
+  v55:u64 = const() {"value":3}
+  v56:bool = compare.le(v37,v55)
+  v57:u64 = const() {"value":1}
+  v58:bool = compare.le(v40,v57)
+  v59:bool = bool.and(v54,v56)
+  v60:bool = bool.and(v59,v58)
+  v61:bool = bool.and(v60,v48)
+  v62:bool = bool.and(v61,v53)
+  branch v62 cleanup(active_out,active_work) bad()
+block cleanup(cleanup_out:mutbuf,cleanup_work:mutbuf)
+  v63:usize = const() {"value":96}
+  v64:readbuf = borrow.read(cleanup_work)
+  v65:u64 = call(v64,v63) {"function":"durable_journal_read64"}
+  _ = loan.end(v64)
+  v66:u64 = const() {"value":0}
+  v67:bool = compare.eq(v65,v66)
+  v68:readbuf = borrow.read(cleanup_work)
+  v69:bool = call(v68) {"function":"durable_journal_root_matches"}
+  _ = loan.end(v68)
+  v70:bool = bool.and(v67,v69)
+  branch v70 unlink(cleanup_work) next(cleanup_out,cleanup_work)
+block unlink(unlink_work:mutbuf)
+  v71:u64 = const() {"value":61}
+  v72:usize = const() {"value":0}
+  _ = call(unlink_work,v72,v71) {"function":"durable_journal_write64"}
+  v73:u32 = const() {"value":19}
+  ret(v73)
+block next(next_out:mutbuf,next_work:mutbuf)
+  v74:usize = const() {"value":408}
+  v75:readbuf = borrow.read(next_work)
+  v76:u64 = call(v75,v74) {"function":"durable_journal_read64"}
+  _ = loan.end(v75)
+  v77:u64 = const() {"value":1}
+  v78:u64 = int.add.wrap(v76,v77)
+  v79:usize = const() {"value":408}
+  _ = call(next_work,v79,v78) {"function":"durable_journal_write64"}
+  v80:u32 = call(next_out,next_work) {"function":"durable_journal_initialize_cleanup_next"}
+  ret(v80)
+end
+
+fn durable_journal_phase_61(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = const() {"value":216}
+  v2:readbuf = borrow.read(entry_work)
+  v3:u64 = call(v2,v1) {"function":"durable_journal_read64"}
+  _ = loan.end(v2)
+  v4:usize = const() {"value":224}
+  v5:readbuf = borrow.read(entry_work)
+  v6:u64 = call(v5,v4) {"function":"durable_journal_read64"}
+  _ = loan.end(v5)
+  v7:usize = const() {"value":232}
+  v8:readbuf = borrow.read(entry_work)
+  v9:u64 = call(v8,v7) {"function":"durable_journal_read64"}
+  _ = loan.end(v8)
+  v10:u32 = call(v3,v6,v9) {"function":"durable_journal_initialize_capacity"}
+  v11:usize = const() {"value":240}
+  v12:readbuf = borrow.read(entry_work)
+  v13:u64 = call(v12,v11) {"function":"durable_journal_read64"}
+  _ = loan.end(v12)
+  v14:usize = const() {"value":248}
+  v15:readbuf = borrow.read(entry_work)
+  v16:u64 = call(v15,v14) {"function":"durable_journal_read64"}
+  _ = loan.end(v15)
+  v17:usize = const() {"value":8}
+  v18:readbuf = borrow.read(entry_work)
+  v19:u64 = call(v18,v17) {"function":"durable_journal_read64"}
+  _ = loan.end(v18)
+  v20:u64 = const() {"value":5}
+  v21:bool = compare.eq(v19,v20)
+  v22:u32 = const() {"value":0}
+  v23:bool = compare.eq(v10,v22)
+  v24:u64 = const() {"value":3}
+  v25:bool = compare.lt(v13,v24)
+  v26:u64 = const() {"value":3}
+  v27:bool = compare.lt(v16,v26)
+  v28:bool = bool.and(v21,v23)
+  v29:bool = bool.and(v28,v25)
+  v30:bool = bool.and(v29,v27)
+  branch v30 active(entry_out,entry_work) bad()
+block bad()
+  v31:u32 = const() {"value":4294967295}
+  ret(v31)
+block active(active_out:mutbuf,active_work:mutbuf)
+  v32:usize = const() {"value":408}
+  v33:readbuf = borrow.read(active_work)
+  v34:u64 = call(v33,v32) {"function":"durable_journal_read64"}
+  _ = loan.end(v33)
+  v35:usize = const() {"value":416}
+  v36:readbuf = borrow.read(active_work)
+  v37:u64 = call(v36,v35) {"function":"durable_journal_read64"}
+  _ = loan.end(v36)
+  v38:usize = const() {"value":424}
+  v39:readbuf = borrow.read(active_work)
+  v40:u64 = call(v39,v38) {"function":"durable_journal_read64"}
+  _ = loan.end(v39)
+  v41:usize = const() {"value":400}
+  v42:readbuf = borrow.read(active_work)
+  v43:u64 = call(v42,v41) {"function":"durable_journal_read64"}
+  _ = loan.end(v42)
+  v44:u64 = const() {"value":5}
+  v45:bool = compare.eq(v43,v44)
+  v46:u64 = const() {"value":11}
+  v47:bool = compare.eq(v43,v46)
+  v48:bool = bool.or(v45,v47)
+  v49:u64 = const() {"value":0}
+  v50:bool = compare.eq(v40,v49)
+  v51:u64 = const() {"value":5}
+  v52:bool = compare.eq(v43,v51)
+  v53:bool = bool.or(v50,v52)
+  v54:bool = compare.lt(v34,v37)
+  v55:u64 = const() {"value":3}
+  v56:bool = compare.le(v37,v55)
+  v57:u64 = const() {"value":1}
+  v58:bool = compare.le(v40,v57)
+  v59:bool = bool.and(v54,v56)
+  v60:bool = bool.and(v59,v58)
+  v61:bool = bool.and(v60,v48)
+  v62:bool = bool.and(v61,v53)
+  branch v62 cleanup(active_out,active_work) bad()
+block cleanup(cleanup_out:mutbuf,cleanup_work:mutbuf)
+  v63:usize = const() {"value":408}
+  v64:readbuf = borrow.read(cleanup_work)
+  v65:u64 = call(v64,v63) {"function":"durable_journal_read64"}
+  _ = loan.end(v64)
+  v66:u64 = const() {"value":1}
+  v67:u64 = int.add.wrap(v65,v66)
+  v68:usize = const() {"value":408}
+  _ = call(cleanup_work,v68,v67) {"function":"durable_journal_write64"}
+  v69:u32 = call(cleanup_out,cleanup_work) {"function":"durable_journal_initialize_cleanup_next"}
+  ret(v69)
+end
+
 fn durable_journal_phase_0(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
 block entry(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf)
   v1:usize = buffer.len(entry_input)
@@ -2699,83 +5119,90 @@ block header(header_out:mutbuf,header_work:mutbuf)
   v26:bool = compare.eq(v11,v25)
   v27:u64 = const() {"value":1}
   v28:bool = compare.ge(v15,v27)
-  v29:u64 = const() {"value":4}
+  v29:u64 = const() {"value":5}
   v30:bool = compare.le(v15,v29)
   v31:bool = bool.and(v26,v28)
   v32:bool = bool.and(v31,v30)
-  branch v32 fields(header_out,header_work,v15,v18,v21,v24) bad(header_out,header_work)
+  branch v32 which_operation(header_out,header_work,v15,v18,v21,v24) bad(header_out,header_work)
+block which_operation(which_operation_out:mutbuf,which_operation_work:mutbuf,which_operation_op:u64,which_operation_expected:u64,which_operation_target:u64,which_operation_length:u64)
+  v33:u64 = const() {"value":5}
+  v34:bool = compare.eq(which_operation_op,v33)
+  branch v34 initialize(which_operation_out,which_operation_work,which_operation_expected,which_operation_target,which_operation_length) fields(which_operation_out,which_operation_work,which_operation_op,which_operation_expected,which_operation_target,which_operation_length)
+block initialize(initialize_out:mutbuf,initialize_work:mutbuf,initialize_snapshot:u64,initialize_ledger:u64,initialize_journal:u64)
+  v35:u32 = call(initialize_out,initialize_work,initialize_snapshot,initialize_ledger,initialize_journal) {"function":"durable_journal_initialize_header"}
+  ret(v35)
 block fields(fields_out:mutbuf,fields_work:mutbuf,fields_op:u64,fields_expected:u64,fields_target:u64,fields_length:u64)
-  v33:u64 = const() {"value":1}
-  v34:bool = compare.eq(fields_op,v33)
-  v35:u64 = const() {"value":2}
-  v36:bool = compare.eq(fields_op,v35)
-  v37:u64 = const() {"value":3}
-  v38:bool = compare.ge(fields_op,v37)
-  v39:bool = bool.not(v34)
-  v40:u64 = const() {"value":0}
-  v41:bool = compare.eq(fields_target,v40)
-  v42:bool = bool.or(v39,v41)
+  v36:u64 = const() {"value":1}
+  v37:bool = compare.eq(fields_op,v36)
+  v38:u64 = const() {"value":2}
+  v39:bool = compare.eq(fields_op,v38)
+  v40:u64 = const() {"value":3}
+  v41:bool = compare.ge(fields_op,v40)
+  v42:bool = bool.not(v37)
   v43:u64 = const() {"value":0}
-  v44:bool = compare.eq(fields_length,v43)
-  v45:bool = bool.or(v34,v44)
-  v46:bool = bool.not(v38)
-  v47:u64 = const() {"value":0}
-  v48:bool = compare.eq(fields_expected,v47)
-  v49:u64 = const() {"value":0}
-  v50:bool = compare.eq(fields_target,v49)
-  v51:bool = bool.and(v48,v50)
-  v52:bool = bool.or(v46,v51)
-  v53:bool = bool.and(v42,v45)
-  v54:bool = bool.and(v53,v52)
-  branch v54 bound(fields_out,fields_work,fields_op,fields_expected,fields_target,fields_length) bad(fields_out,fields_work)
+  v44:bool = compare.eq(fields_target,v43)
+  v45:bool = bool.or(v42,v44)
+  v46:u64 = const() {"value":0}
+  v47:bool = compare.eq(fields_length,v46)
+  v48:bool = bool.or(v37,v47)
+  v49:bool = bool.not(v41)
+  v50:u64 = const() {"value":0}
+  v51:bool = compare.eq(fields_expected,v50)
+  v52:u64 = const() {"value":0}
+  v53:bool = compare.eq(fields_target,v52)
+  v54:bool = bool.and(v51,v53)
+  v55:bool = bool.or(v49,v54)
+  v56:bool = bool.and(v45,v48)
+  v57:bool = bool.and(v56,v55)
+  branch v57 bound(fields_out,fields_work,fields_op,fields_expected,fields_target,fields_length) bad(fields_out,fields_work)
 block bound(bound_out:mutbuf,bound_work:mutbuf,bound_op:u64,bound_expected:u64,bound_target:u64,bound_length:u64)
-  v55:u64 = const() {"value":67108864}
-  v56:bool = compare.le(bound_length,v55)
-  branch v56 save(bound_out,bound_work,bound_op,bound_expected,bound_target,bound_length) too_long(bound_out,bound_work)
+  v58:u64 = const() {"value":67108864}
+  v59:bool = compare.le(bound_length,v58)
+  branch v59 save(bound_out,bound_work,bound_op,bound_expected,bound_target,bound_length) too_long(bound_out,bound_work)
 block save(save_out:mutbuf,save_work:mutbuf,save_op:u64,save_expected:u64,save_target:u64,save_length:u64)
-  v57:usize = const() {"value":8}
-  _ = call(save_work,v57,save_op) {"function":"durable_journal_write64"}
-  v58:usize = const() {"value":16}
-  _ = call(save_work,v58,save_expected) {"function":"durable_journal_write64"}
-  v59:usize = const() {"value":24}
-  _ = call(save_work,v59,save_target) {"function":"durable_journal_write64"}
-  v60:usize = const() {"value":32}
-  _ = call(save_work,v60,save_length) {"function":"durable_journal_write64"}
-  v61:u64 = const() {"value":0}
-  v62:usize = const() {"value":40}
-  _ = call(save_work,v62,v61) {"function":"durable_journal_write64"}
-  v63:u64 = const() {"value":0}
-  v64:usize = const() {"value":48}
-  _ = call(save_work,v64,v63) {"function":"durable_journal_write64"}
-  v65:u64 = const() {"value":0}
-  v66:bool = compare.ne(save_length,v65)
-  branch v66 payload(save_work) method(save_out,save_work)
+  v60:usize = const() {"value":8}
+  _ = call(save_work,v60,save_op) {"function":"durable_journal_write64"}
+  v61:usize = const() {"value":16}
+  _ = call(save_work,v61,save_expected) {"function":"durable_journal_write64"}
+  v62:usize = const() {"value":24}
+  _ = call(save_work,v62,save_target) {"function":"durable_journal_write64"}
+  v63:usize = const() {"value":32}
+  _ = call(save_work,v63,save_length) {"function":"durable_journal_write64"}
+  v64:u64 = const() {"value":0}
+  v65:usize = const() {"value":40}
+  _ = call(save_work,v65,v64) {"function":"durable_journal_write64"}
+  v66:u64 = const() {"value":0}
+  v67:usize = const() {"value":48}
+  _ = call(save_work,v67,v66) {"function":"durable_journal_write64"}
+  v68:u64 = const() {"value":0}
+  v69:bool = compare.ne(save_length,v68)
+  branch v69 payload(save_work) method(save_out,save_work)
 block payload(payload_work:mutbuf)
-  v67:u64 = const() {"value":11}
-  v68:usize = const() {"value":0}
-  _ = call(payload_work,v68,v67) {"function":"durable_journal_write64"}
-  v69:u32 = const() {"value":10}
-  ret(v69)
+  v70:u64 = const() {"value":11}
+  v71:usize = const() {"value":0}
+  _ = call(payload_work,v71,v70) {"function":"durable_journal_write64"}
+  v72:u32 = const() {"value":10}
+  ret(v72)
 block method(method_out:mutbuf,method_work:mutbuf)
-  v70:u32 = call(method_out,method_work) {"function":"durable_journal_method_start"}
-  ret(v70)
+  v73:u32 = call(method_out,method_work) {"function":"durable_journal_method_start"}
+  ret(v73)
 block too_long(too_long_out:mutbuf,too_long_work:mutbuf)
-  v71:u32 = const() {"value":10}
-  v72:u64 = const() {"value":0}
-  v73:u64 = const() {"value":0}
-  v74:u64 = const() {"value":1}
-  v75:u32 = call(too_long_out,too_long_work,v71,v72,v73,v74) {"function":"durable_journal_reply"}
-  ret(v75)
+  v74:u32 = const() {"value":10}
+  v75:u64 = const() {"value":0}
+  v76:u64 = const() {"value":0}
+  v77:u64 = const() {"value":1}
+  v78:u32 = call(too_long_out,too_long_work,v74,v75,v76,v77) {"function":"durable_journal_reply"}
+  ret(v78)
 block bad(bad_out:mutbuf,bad_work:mutbuf)
-  v76:u64 = const() {"value":64}
-  v77:usize = const() {"value":136}
-  _ = call(bad_work,v77,v76) {"function":"durable_journal_write64"}
-  v78:u32 = const() {"value":2147680257}
-  v79:u64 = const() {"value":0}
-  v80:u64 = const() {"value":0}
-  v81:u64 = const() {"value":1}
-  v82:u32 = call(bad_out,bad_work,v78,v79,v80,v81) {"function":"durable_journal_reply"}
-  ret(v82)
+  v79:u64 = const() {"value":64}
+  v80:usize = const() {"value":136}
+  _ = call(bad_work,v80,v79) {"function":"durable_journal_write64"}
+  v81:u32 = const() {"value":2147680257}
+  v82:u64 = const() {"value":0}
+  v83:u64 = const() {"value":0}
+  v84:u64 = const() {"value":1}
+  v85:u32 = call(bad_out,bad_work,v81,v82,v83,v84) {"function":"durable_journal_reply"}
+  ret(v85)
 end
 
 fn durable_journal_phase_11(entry_input:readbuf,entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
@@ -3814,11 +6241,231 @@ block dispatch_40(dispatch_40_input:readbuf,dispatch_40_out:mutbuf,dispatch_40_w
   _ = loan.end(v254)
   v256:u64 = const() {"value":41}
   v257:bool = compare.eq(v255,v256)
-  branch v257 call_41(dispatch_40_input,dispatch_40_out,dispatch_40_work) bad()
+  branch v257 call_41(dispatch_40_input,dispatch_40_out,dispatch_40_work) dispatch_41(dispatch_40_input,dispatch_40_out,dispatch_40_work)
 block call_41(call_41_input:readbuf,call_41_out:mutbuf,call_41_work:mutbuf)
   v258:u32 = call(call_41_input,call_41_out,call_41_work) {"function":"durable_journal_phase_41"}
   ret(v258)
+block dispatch_41(dispatch_41_input:readbuf,dispatch_41_out:mutbuf,dispatch_41_work:mutbuf)
+  v259:usize = const() {"value":0}
+  v260:readbuf = borrow.read(dispatch_41_work)
+  v261:u64 = call(v260,v259) {"function":"durable_journal_read64"}
+  _ = loan.end(v260)
+  v262:u64 = const() {"value":42}
+  v263:bool = compare.eq(v261,v262)
+  branch v263 call_42(dispatch_41_input,dispatch_41_out,dispatch_41_work) dispatch_42(dispatch_41_input,dispatch_41_out,dispatch_41_work)
+block call_42(call_42_input:readbuf,call_42_out:mutbuf,call_42_work:mutbuf)
+  v264:u32 = call(call_42_input,call_42_out,call_42_work) {"function":"durable_journal_phase_42"}
+  ret(v264)
+block dispatch_42(dispatch_42_input:readbuf,dispatch_42_out:mutbuf,dispatch_42_work:mutbuf)
+  v265:usize = const() {"value":0}
+  v266:readbuf = borrow.read(dispatch_42_work)
+  v267:u64 = call(v266,v265) {"function":"durable_journal_read64"}
+  _ = loan.end(v266)
+  v268:u64 = const() {"value":43}
+  v269:bool = compare.eq(v267,v268)
+  branch v269 call_43(dispatch_42_input,dispatch_42_out,dispatch_42_work) dispatch_43(dispatch_42_input,dispatch_42_out,dispatch_42_work)
+block call_43(call_43_input:readbuf,call_43_out:mutbuf,call_43_work:mutbuf)
+  v270:u32 = call(call_43_input,call_43_out,call_43_work) {"function":"durable_journal_phase_43"}
+  ret(v270)
+block dispatch_43(dispatch_43_input:readbuf,dispatch_43_out:mutbuf,dispatch_43_work:mutbuf)
+  v271:usize = const() {"value":0}
+  v272:readbuf = borrow.read(dispatch_43_work)
+  v273:u64 = call(v272,v271) {"function":"durable_journal_read64"}
+  _ = loan.end(v272)
+  v274:u64 = const() {"value":44}
+  v275:bool = compare.eq(v273,v274)
+  branch v275 call_44(dispatch_43_input,dispatch_43_out,dispatch_43_work) dispatch_44(dispatch_43_input,dispatch_43_out,dispatch_43_work)
+block call_44(call_44_input:readbuf,call_44_out:mutbuf,call_44_work:mutbuf)
+  v276:u32 = call(call_44_input,call_44_out,call_44_work) {"function":"durable_journal_phase_44"}
+  ret(v276)
+block dispatch_44(dispatch_44_input:readbuf,dispatch_44_out:mutbuf,dispatch_44_work:mutbuf)
+  v277:usize = const() {"value":0}
+  v278:readbuf = borrow.read(dispatch_44_work)
+  v279:u64 = call(v278,v277) {"function":"durable_journal_read64"}
+  _ = loan.end(v278)
+  v280:u64 = const() {"value":45}
+  v281:bool = compare.eq(v279,v280)
+  branch v281 call_45(dispatch_44_input,dispatch_44_out,dispatch_44_work) dispatch_45(dispatch_44_input,dispatch_44_out,dispatch_44_work)
+block call_45(call_45_input:readbuf,call_45_out:mutbuf,call_45_work:mutbuf)
+  v282:u32 = call(call_45_input,call_45_out,call_45_work) {"function":"durable_journal_phase_45"}
+  ret(v282)
+block dispatch_45(dispatch_45_input:readbuf,dispatch_45_out:mutbuf,dispatch_45_work:mutbuf)
+  v283:usize = const() {"value":0}
+  v284:readbuf = borrow.read(dispatch_45_work)
+  v285:u64 = call(v284,v283) {"function":"durable_journal_read64"}
+  _ = loan.end(v284)
+  v286:u64 = const() {"value":46}
+  v287:bool = compare.eq(v285,v286)
+  branch v287 call_46(dispatch_45_input,dispatch_45_out,dispatch_45_work) dispatch_46(dispatch_45_input,dispatch_45_out,dispatch_45_work)
+block call_46(call_46_input:readbuf,call_46_out:mutbuf,call_46_work:mutbuf)
+  v288:u32 = call(call_46_input,call_46_out,call_46_work) {"function":"durable_journal_phase_46"}
+  ret(v288)
+block dispatch_46(dispatch_46_input:readbuf,dispatch_46_out:mutbuf,dispatch_46_work:mutbuf)
+  v289:usize = const() {"value":0}
+  v290:readbuf = borrow.read(dispatch_46_work)
+  v291:u64 = call(v290,v289) {"function":"durable_journal_read64"}
+  _ = loan.end(v290)
+  v292:u64 = const() {"value":47}
+  v293:bool = compare.eq(v291,v292)
+  branch v293 call_47(dispatch_46_input,dispatch_46_out,dispatch_46_work) dispatch_47(dispatch_46_input,dispatch_46_out,dispatch_46_work)
+block call_47(call_47_input:readbuf,call_47_out:mutbuf,call_47_work:mutbuf)
+  v294:u32 = call(call_47_input,call_47_out,call_47_work) {"function":"durable_journal_phase_47"}
+  ret(v294)
+block dispatch_47(dispatch_47_input:readbuf,dispatch_47_out:mutbuf,dispatch_47_work:mutbuf)
+  v295:usize = const() {"value":0}
+  v296:readbuf = borrow.read(dispatch_47_work)
+  v297:u64 = call(v296,v295) {"function":"durable_journal_read64"}
+  _ = loan.end(v296)
+  v298:u64 = const() {"value":48}
+  v299:bool = compare.eq(v297,v298)
+  branch v299 call_48(dispatch_47_input,dispatch_47_out,dispatch_47_work) dispatch_48(dispatch_47_input,dispatch_47_out,dispatch_47_work)
+block call_48(call_48_input:readbuf,call_48_out:mutbuf,call_48_work:mutbuf)
+  v300:u32 = call(call_48_input,call_48_out,call_48_work) {"function":"durable_journal_phase_48"}
+  ret(v300)
+block dispatch_48(dispatch_48_input:readbuf,dispatch_48_out:mutbuf,dispatch_48_work:mutbuf)
+  v301:usize = const() {"value":0}
+  v302:readbuf = borrow.read(dispatch_48_work)
+  v303:u64 = call(v302,v301) {"function":"durable_journal_read64"}
+  _ = loan.end(v302)
+  v304:u64 = const() {"value":49}
+  v305:bool = compare.eq(v303,v304)
+  branch v305 call_49(dispatch_48_input,dispatch_48_out,dispatch_48_work) dispatch_49(dispatch_48_input,dispatch_48_out,dispatch_48_work)
+block call_49(call_49_input:readbuf,call_49_out:mutbuf,call_49_work:mutbuf)
+  v306:u32 = call(call_49_input,call_49_out,call_49_work) {"function":"durable_journal_phase_49"}
+  ret(v306)
+block dispatch_49(dispatch_49_input:readbuf,dispatch_49_out:mutbuf,dispatch_49_work:mutbuf)
+  v307:usize = const() {"value":0}
+  v308:readbuf = borrow.read(dispatch_49_work)
+  v309:u64 = call(v308,v307) {"function":"durable_journal_read64"}
+  _ = loan.end(v308)
+  v310:u64 = const() {"value":50}
+  v311:bool = compare.eq(v309,v310)
+  branch v311 call_50(dispatch_49_input,dispatch_49_out,dispatch_49_work) dispatch_50(dispatch_49_input,dispatch_49_out,dispatch_49_work)
+block call_50(call_50_input:readbuf,call_50_out:mutbuf,call_50_work:mutbuf)
+  v312:u32 = call(call_50_input,call_50_out,call_50_work) {"function":"durable_journal_phase_50"}
+  ret(v312)
+block dispatch_50(dispatch_50_input:readbuf,dispatch_50_out:mutbuf,dispatch_50_work:mutbuf)
+  v313:usize = const() {"value":0}
+  v314:readbuf = borrow.read(dispatch_50_work)
+  v315:u64 = call(v314,v313) {"function":"durable_journal_read64"}
+  _ = loan.end(v314)
+  v316:u64 = const() {"value":51}
+  v317:bool = compare.eq(v315,v316)
+  branch v317 call_51(dispatch_50_input,dispatch_50_out,dispatch_50_work) dispatch_51(dispatch_50_input,dispatch_50_out,dispatch_50_work)
+block call_51(call_51_input:readbuf,call_51_out:mutbuf,call_51_work:mutbuf)
+  v318:u32 = call(call_51_input,call_51_out,call_51_work) {"function":"durable_journal_phase_51"}
+  ret(v318)
+block dispatch_51(dispatch_51_input:readbuf,dispatch_51_out:mutbuf,dispatch_51_work:mutbuf)
+  v319:usize = const() {"value":0}
+  v320:readbuf = borrow.read(dispatch_51_work)
+  v321:u64 = call(v320,v319) {"function":"durable_journal_read64"}
+  _ = loan.end(v320)
+  v322:u64 = const() {"value":52}
+  v323:bool = compare.eq(v321,v322)
+  branch v323 call_52(dispatch_51_input,dispatch_51_out,dispatch_51_work) dispatch_52(dispatch_51_input,dispatch_51_out,dispatch_51_work)
+block call_52(call_52_input:readbuf,call_52_out:mutbuf,call_52_work:mutbuf)
+  v324:u32 = call(call_52_input,call_52_out,call_52_work) {"function":"durable_journal_phase_52"}
+  ret(v324)
+block dispatch_52(dispatch_52_input:readbuf,dispatch_52_out:mutbuf,dispatch_52_work:mutbuf)
+  v325:usize = const() {"value":0}
+  v326:readbuf = borrow.read(dispatch_52_work)
+  v327:u64 = call(v326,v325) {"function":"durable_journal_read64"}
+  _ = loan.end(v326)
+  v328:u64 = const() {"value":53}
+  v329:bool = compare.eq(v327,v328)
+  branch v329 call_53(dispatch_52_input,dispatch_52_out,dispatch_52_work) dispatch_53(dispatch_52_input,dispatch_52_out,dispatch_52_work)
+block call_53(call_53_input:readbuf,call_53_out:mutbuf,call_53_work:mutbuf)
+  v330:u32 = call(call_53_input,call_53_out,call_53_work) {"function":"durable_journal_phase_53"}
+  ret(v330)
+block dispatch_53(dispatch_53_input:readbuf,dispatch_53_out:mutbuf,dispatch_53_work:mutbuf)
+  v331:usize = const() {"value":0}
+  v332:readbuf = borrow.read(dispatch_53_work)
+  v333:u64 = call(v332,v331) {"function":"durable_journal_read64"}
+  _ = loan.end(v332)
+  v334:u64 = const() {"value":54}
+  v335:bool = compare.eq(v333,v334)
+  branch v335 call_54(dispatch_53_input,dispatch_53_out,dispatch_53_work) dispatch_54(dispatch_53_input,dispatch_53_out,dispatch_53_work)
+block call_54(call_54_input:readbuf,call_54_out:mutbuf,call_54_work:mutbuf)
+  v336:u32 = call(call_54_input,call_54_out,call_54_work) {"function":"durable_journal_phase_54"}
+  ret(v336)
+block dispatch_54(dispatch_54_input:readbuf,dispatch_54_out:mutbuf,dispatch_54_work:mutbuf)
+  v337:usize = const() {"value":0}
+  v338:readbuf = borrow.read(dispatch_54_work)
+  v339:u64 = call(v338,v337) {"function":"durable_journal_read64"}
+  _ = loan.end(v338)
+  v340:u64 = const() {"value":55}
+  v341:bool = compare.eq(v339,v340)
+  branch v341 call_55(dispatch_54_input,dispatch_54_out,dispatch_54_work) dispatch_55(dispatch_54_input,dispatch_54_out,dispatch_54_work)
+block call_55(call_55_input:readbuf,call_55_out:mutbuf,call_55_work:mutbuf)
+  v342:u32 = call(call_55_input,call_55_out,call_55_work) {"function":"durable_journal_phase_55"}
+  ret(v342)
+block dispatch_55(dispatch_55_input:readbuf,dispatch_55_out:mutbuf,dispatch_55_work:mutbuf)
+  v343:usize = const() {"value":0}
+  v344:readbuf = borrow.read(dispatch_55_work)
+  v345:u64 = call(v344,v343) {"function":"durable_journal_read64"}
+  _ = loan.end(v344)
+  v346:u64 = const() {"value":56}
+  v347:bool = compare.eq(v345,v346)
+  branch v347 call_56(dispatch_55_input,dispatch_55_out,dispatch_55_work) dispatch_56(dispatch_55_input,dispatch_55_out,dispatch_55_work)
+block call_56(call_56_input:readbuf,call_56_out:mutbuf,call_56_work:mutbuf)
+  v348:u32 = call(call_56_input,call_56_out,call_56_work) {"function":"durable_journal_phase_56"}
+  ret(v348)
+block dispatch_56(dispatch_56_input:readbuf,dispatch_56_out:mutbuf,dispatch_56_work:mutbuf)
+  v349:usize = const() {"value":0}
+  v350:readbuf = borrow.read(dispatch_56_work)
+  v351:u64 = call(v350,v349) {"function":"durable_journal_read64"}
+  _ = loan.end(v350)
+  v352:u64 = const() {"value":57}
+  v353:bool = compare.eq(v351,v352)
+  branch v353 call_57(dispatch_56_input,dispatch_56_out,dispatch_56_work) dispatch_57(dispatch_56_input,dispatch_56_out,dispatch_56_work)
+block call_57(call_57_input:readbuf,call_57_out:mutbuf,call_57_work:mutbuf)
+  v354:u32 = call(call_57_input,call_57_out,call_57_work) {"function":"durable_journal_phase_57"}
+  ret(v354)
+block dispatch_57(dispatch_57_input:readbuf,dispatch_57_out:mutbuf,dispatch_57_work:mutbuf)
+  v355:usize = const() {"value":0}
+  v356:readbuf = borrow.read(dispatch_57_work)
+  v357:u64 = call(v356,v355) {"function":"durable_journal_read64"}
+  _ = loan.end(v356)
+  v358:u64 = const() {"value":58}
+  v359:bool = compare.eq(v357,v358)
+  branch v359 call_58(dispatch_57_input,dispatch_57_out,dispatch_57_work) dispatch_58(dispatch_57_input,dispatch_57_out,dispatch_57_work)
+block call_58(call_58_input:readbuf,call_58_out:mutbuf,call_58_work:mutbuf)
+  v360:u32 = call(call_58_input,call_58_out,call_58_work) {"function":"durable_journal_phase_58"}
+  ret(v360)
+block dispatch_58(dispatch_58_input:readbuf,dispatch_58_out:mutbuf,dispatch_58_work:mutbuf)
+  v361:usize = const() {"value":0}
+  v362:readbuf = borrow.read(dispatch_58_work)
+  v363:u64 = call(v362,v361) {"function":"durable_journal_read64"}
+  _ = loan.end(v362)
+  v364:u64 = const() {"value":59}
+  v365:bool = compare.eq(v363,v364)
+  branch v365 call_59(dispatch_58_input,dispatch_58_out,dispatch_58_work) dispatch_59(dispatch_58_input,dispatch_58_out,dispatch_58_work)
+block call_59(call_59_input:readbuf,call_59_out:mutbuf,call_59_work:mutbuf)
+  v366:u32 = call(call_59_input,call_59_out,call_59_work) {"function":"durable_journal_phase_59"}
+  ret(v366)
+block dispatch_59(dispatch_59_input:readbuf,dispatch_59_out:mutbuf,dispatch_59_work:mutbuf)
+  v367:usize = const() {"value":0}
+  v368:readbuf = borrow.read(dispatch_59_work)
+  v369:u64 = call(v368,v367) {"function":"durable_journal_read64"}
+  _ = loan.end(v368)
+  v370:u64 = const() {"value":60}
+  v371:bool = compare.eq(v369,v370)
+  branch v371 call_60(dispatch_59_input,dispatch_59_out,dispatch_59_work) dispatch_60(dispatch_59_input,dispatch_59_out,dispatch_59_work)
+block call_60(call_60_input:readbuf,call_60_out:mutbuf,call_60_work:mutbuf)
+  v372:u32 = call(call_60_input,call_60_out,call_60_work) {"function":"durable_journal_phase_60"}
+  ret(v372)
+block dispatch_60(dispatch_60_input:readbuf,dispatch_60_out:mutbuf,dispatch_60_work:mutbuf)
+  v373:usize = const() {"value":0}
+  v374:readbuf = borrow.read(dispatch_60_work)
+  v375:u64 = call(v374,v373) {"function":"durable_journal_read64"}
+  _ = loan.end(v374)
+  v376:u64 = const() {"value":61}
+  v377:bool = compare.eq(v375,v376)
+  branch v377 call_61(dispatch_60_input,dispatch_60_out,dispatch_60_work) bad()
+block call_61(call_61_input:readbuf,call_61_out:mutbuf,call_61_work:mutbuf)
+  v378:u32 = call(call_61_input,call_61_out,call_61_work) {"function":"durable_journal_phase_61"}
+  ret(v378)
 block bad()
-  v259:u32 = const() {"value":4294967295}
-  ret(v259)
+  v379:u32 = const() {"value":4294967295}
+  ret(v379)
 end

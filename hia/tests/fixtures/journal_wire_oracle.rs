@@ -1,6 +1,6 @@
 //! Test-only wire bridge. Every journal mutation calls the original Rust backend.
 //! No original business method is copied, substituted, or weakened here.
-use heptabao_durable_service::{BackendError, DurableBackend, FileBackend};
+use heptabao_durable_service::{BackendBundle, BackendError, DurableBackend, FileBackend};
 use std::io::{self, Read, Write};
 
 const MAXIMUM: u64 = 64 * 1024 * 1024;
@@ -72,6 +72,32 @@ fn session() -> io::Result<i32> {
         let expected = u64_at(&header, 8);
         let target = u64_at(&header, 16);
         let length = u64_at(&header, 24);
+        if &header[..4] == b"HJQ1" && op == 5 {
+            let lengths = [expected, target, length];
+            if lengths.iter().any(|&value| value > MAXIMUM) {
+                reply(&mut output, status(BackendError::Capacity), 0, &[])?;
+                return Ok(0);
+            }
+            // Admission precedes all capture; the original method runs only
+            // after all three caller-sealed byte strings have arrived.
+            let mut snapshot = vec![0u8; lengths[0] as usize];
+            let mut ledger = vec![0u8; lengths[1] as usize];
+            let mut journal = vec![0u8; lengths[2] as usize];
+            if input.read_exact(&mut snapshot).is_err()
+                || input.read_exact(&mut ledger).is_err()
+                || input.read_exact(&mut journal).is_err()
+            {
+                reply(&mut output, MALFORMED, 0, &[])?;
+                return Ok(64);
+            }
+            let bundle = BackendBundle { snapshot, ledger, journal };
+            match backend.initialize_empty(&bundle) {
+                Ok(()) => reply(&mut output, 0, 0, &[])?,
+                Err(error) => reply(&mut output, status(error), 0, &[])?,
+            }
+            // Method errors retain the same backend owner and writer fence.
+            continue;
+        }
         let valid = &header[..4] == b"HJQ1" && (1..=4).contains(&op)
             && (op != 1 || target == 0)
             && (op == 1 || length == 0)

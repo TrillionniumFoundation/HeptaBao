@@ -7,11 +7,17 @@ HeptaBao rewrite and the production entrypoint migration are incomplete.**
 The Rust service remains the product entrypoint. No legacy implementation or
 historical acceptance evidence has been removed by this migration.
 
-The [native journal session](journal/README.md) adds bounded create_new with
-original parent creation, writer fencing, 36-name cleanup and empty-directory
-admission. Component tests passed 42 full pairs, three live-fence cases and 329
-new Core/native phases. Discovery retains 991 methods and adds thirteen; every
-new candidate still requires its own complete source-bound CI qualification.
+The [native journal session](journal/README.md) now includes explicit
+`initialize_empty` alongside open/create_new, append, truncate, read and close.
+HIA controls three-artifact preparation, ordered rename and directory sync,
+error cleanup and the retained writer fence. The transport captures three
+independently bounded 64 MiB bodies. All seventeen original-Rust/native
+component methods passed, including actual comparison of all 192 MiB at the
+maximum size, with 154 paired observations and 274 writer-fence checks.
+Permanent discovery retains all 1,004 earlier tests and adds eighteen, for
+1,022 methods in 87 modules. These component results are recorded separately
+from the new commit's required complete CI and final artifact publication.
+All Rust crates and the original production entrypoint remain in place.
 
 ## Build and execute
 

@@ -42,6 +42,7 @@ def generate(policy_generator, program_path):
     label_ids = {name: i for i, name in enumerate(labels)}
     # Keep natural transport sections inside the original per-function limits.
     boundaries = [('program_startup', '_start'), ('program_actions', 'dispatch'),
+                  ('program_requests', 'read_request'),
                   ('program_streams', 'read_exact'), ('program_exit', 'internal_error')]
     offsets = [next(i for i, row in enumerate(program) if row == ('label', label))
                for _, label in boundaries]

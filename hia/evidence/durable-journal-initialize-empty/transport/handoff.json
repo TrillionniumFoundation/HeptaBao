@@ -1,0 +1,237 @@
+{
+  "schema": "heptabao.initializer-transport-development-evidence.v1",
+  "status": "COMPONENT_PASS",
+  "component_scope": "Initializer transport source generation, ordinary matching-cold build, original 116 policy phases, 23 native packer calls and complete independent decoding. Candidate full CI and production activation are separate.",
+  "toolchain": {
+    "commit": "a4b61a87fb59eaa432f2aa37f43209624c90f853",
+    "tree": "acda5cbd4f810bdc873046e64c01a0749634583b",
+    "source_clean": true,
+    "complete_source_files": 1151,
+    "compiler_bytes": 677160,
+    "compiler_sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+    "cold_report_sha256": "c3875d77ce681a8085b10f3ac566eadc16fbcda8bf30e67f84cfaa90eda32153",
+    "cold_mode": "complete retained matching report admitted; no cold rerun claimed"
+  },
+  "source": {
+    "hia/journal/build_durable_journal_cli.py": {
+      "bytes": 9456,
+      "sha256": "655fd445ad9f5a4e4eda7e185e530df6f42f645c7bcb1365f2ecc786e65c9705",
+      "git_blob": "2651f1288d992cdfff328ee94566f972910f6751"
+    },
+    "hia/journal/durable_journal_policy.hepta": {
+      "bytes": 277642,
+      "sha256": "c46fc4ca2728573ace6d12b9f8302b8aae53050643d607293fc3e7d56428e6d0",
+      "git_blob": "c50740376cc51d20f069a713356aa15f42bab8a0"
+    },
+    "hia/journal/durable_journal_transport.authoring.json": {
+      "bytes": 2247,
+      "sha256": "09512e5a199baba172f0af074d2b7d66ebe7890248644f91d3a17a89cce94a9d",
+      "git_blob": "ba04973017b5d26e31cbff35d35189fcfac84915"
+    },
+    "hia/journal/durable_journal_transport.hepta": {
+      "bytes": 229508,
+      "sha256": "ea5facecb0b7f3fa081ccbbaeda7771be9be03fc28e07659525ecb76a283c0cd",
+      "git_blob": "cf0422bdb56c0ba311a51090343fcfdcef04724b"
+    },
+    "hia/journal/durable_journal_transport_program.py": {
+      "bytes": 24533,
+      "sha256": "c82e38b1f0f6b54ab139df74f6331e5554b058042d839ec3412a88713ad117c5",
+      "git_blob": "c5fe947468cc23709336b3c3a69036ce2afe2d13"
+    },
+    "hia/journal/generate_durable_journal.py": {
+      "bytes": 82258,
+      "sha256": "6a8f0dd8bc0346cf3d5ba832d140e12a8a2a1d8aaae190e9a7dc8966009a2516",
+      "git_blob": "6bca24cf3b39dfdae42657d00b9157e5f1c1cf92"
+    },
+    "hia/journal/generate_durable_journal_transport.py": {
+      "bytes": 20563,
+      "sha256": "64aa6e2c821443cf5dbddf20d97e453ebc3d380c1140a39b77e22eb2d5f488b9",
+      "git_blob": "4bf69f31b7e0eebbe99a45750fa07228a8464682"
+    },
+    "hia/tests/fixtures/journal_transport_oracle.S": {
+      "bytes": 12069,
+      "sha256": "79aa9abc50b0f635fbc09447fefc47cad250b1b5182eb67a26e7bd1ba80ec451",
+      "git_blob": "ec558cba30a712cf535116c8f04b5cc51353cb93"
+    },
+    "hia/tests/journal_transport_review.py": {
+      "bytes": 24245,
+      "sha256": "7c34ff413143a4100602e57db46eba85b20f6d7aee76787032a0248374a15388",
+      "git_blob": "860e4be3b2af702c10e14bd1ab9c56838e1f32ff"
+    }
+  },
+  "encoder_fix": {
+    "previous_sections": 4,
+    "current_sections": 5,
+    "current_functions": 21,
+    "current_max_definitions": 1311,
+    "exact_generator_change": {
+      "first_changed_line": 45,
+      "old_changed": [],
+      "new_changed": [
+        "                  ('program_requests', 'read_request'),"
+      ],
+      "old_sha256": "b11827f6c9d8e40cd114fdf3b6e30d083b101da605b25152fe3d35e01b2f7f52",
+      "new_sha256": "64aa6e2c821443cf5dbddf20d97e453ebc3d380c1140a39b77e22eb2d5f488b9"
+    },
+    "program_rows_unchanged": true,
+    "assembly_oracle_unchanged": true,
+    "authoring_metadata_unchanged": true,
+    "compiler_limits_changed": false,
+    "builder_changed": false,
+    "policy_function_count": 102,
+    "symbolic_rows": 666,
+    "instructions": 591,
+    "labels": 74,
+    "work_bytes": 592
+  },
+  "failed_ordinary_build": {
+    "job_id": "1a276c1e767-10ced-1b4d9",
+    "authoritative_state": "failed",
+    "exit_code": 1,
+    "receipt": "native-build-result-v1.json",
+    "source_bytes": 231245,
+    "source_sha256": "9d7ebd81d656e104f1e895ea553bb09d01d2a108a3336681393d293f972df431",
+    "compiler_core_u32": 4294967295,
+    "workspace_source_cursor": 171001,
+    "source_cursor_literal": "v2045",
+    "later_literal_v2048_offset": 171188,
+    "diagnostic_note": "Do not conflate the compiler SSA index, which also counts parameters, with the textual vN label. The retained refusal precedes the successful natural-section split."
+  },
+  "ordinary_build": {
+    "job_id": "1a276c5733f-10ced-1b50c",
+    "authoritative_state": "succeeded",
+    "exit_code": 0,
+    "receipt": "ordinary-build.json",
+    "result": "native-build-result-v2.json",
+    "elapsed_seconds": 1.7872659526765347,
+    "executable_bytes": 244837,
+    "executable_sha256": "ee9f5e3440b9be468a81b86ce20899621bde945689aad9455e5ddc918475b4d5",
+    "policy_image_sha256": "d7d95207b4c647b100049a9322d752c439929168c14854512f9855877b1188d5",
+    "transport_image_sha256": "59e60c934bd2392116ed4fd7640841081f1fa0e68ee0489b38eb3598223f8eea"
+  },
+  "regression": {
+    "result": "result.json",
+    "status": "PASS",
+    "elapsed_seconds": 3.359160757623613,
+    "old_phase_fixture_git_blob": "8e62ce1c2b3fee996adc8a4b7b7d201eba14bb47",
+    "transport_test_git_blob": "e21bdfa5e8645e474e49719705fb519aff1ed406",
+    "phase_exit_code": 0,
+    "phase_native_and_full_core_cases": 116,
+    "all_three_buffers_compared": true,
+    "phase_resources_balanced": true,
+    "transport_tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "native_packer_calls": 23,
+    "malformed_refusals": 9,
+    "capacity_refusals": 11,
+    "successful_exact_elf_emissions": 3,
+    "refusals_preserve_entire_output_and_workspace": true,
+    "instructions_checked": 591,
+    "labels_checked": 74,
+    "reference_targets_checked": 157,
+    "assembler_or_linker_used": false,
+    "encoder_imported_by_independent_verifier": false,
+    "decoder_is_diagnostic_not_execution_count": true,
+    "phase_build_receipt": "ordinary-build.json",
+    "packer_and_decoder_build_receipt": "transport-test-build.json",
+    "two_builds_have_identical_application_source_complete_cold_manifest_and_output_image_hashes": true,
+    "original_regression_supervisor_job_id": null,
+    "original_job_identity_note": "Complete durable reports and unittest log were recovered and checked. Original supervisor ID was not recovered from the timed-out metadata inventory; no test replay or fresh supervisor exit-status claim is made here."
+  },
+  "readback": {
+    "source_and_elf_job": "1a276d0a247-10ced-1b5d9",
+    "report_and_fixture_job": "1a276d3ceb2-10ced-1b61b",
+    "both_exit_codes": 0,
+    "all_full_reports_read_with_fixed_file_versions": true,
+    "all_full_report_sha256_verified": true,
+    "all_evidence_git_blobs_fetched_back_byte_exact": true,
+    "test_build_receipt": "Original bytes recovered losslessly from the nested build observation; SHA256 exactly equals the independently recorded 472d1fcd0ad4e8be2008e288c3891937c7c5564a11a905ad920d067907e3d58e.",
+    "diagnostic_read_attempt": {
+      "job_id": "1a276da0217-10ced-1b6a0",
+      "exit_code": 1,
+      "reason": "Read-only literal-location assertion expected v2048 near cursor171001; direct source read corrected label to v2045. This was not a compiler or application rerun."
+    }
+  },
+  "limits": {
+    "changed": false,
+    "native_child_address_bytes": 268435456,
+    "native_child_cpu_seconds": 10,
+    "native_child_stack_bytes": 8388608,
+    "native_packer_observer_timeout_seconds": 3,
+    "core_phase_step_budget": 8000000,
+    "cold_wall_seconds": 180,
+    "cold_cleanup_seconds": 3,
+    "module_wall_seconds": 180,
+    "session_exchange_seconds": 5,
+    "worker_reap_seconds": 5,
+    "maximum_oracle_workers": 2,
+    "native_ci_minutes": 15
+  },
+  "artifacts": {
+    "old-116-policy.json": {
+      "git_blob": "8cf7ac30b5a5766d5065b52f1a67b9fee47cae60",
+      "bytes": 146413,
+      "sha256": "355620f1c7f1bd683f6171314c05bfe300e7f329e25358f132921c72d80280f9"
+    },
+    "transport-observations.json": {
+      "git_blob": "fcbc9ad1a0ccfbaa616dd31faa6be2db0ce13989",
+      "bytes": 229561,
+      "sha256": "8af28698630cfd9c20c7c84dc8f0f2f46f9714155ca4c6107dc614740ab88d46"
+    },
+    "transport-disassembly.json": {
+      "git_blob": "fc652bd857619b684badd4a5fff8e7bfd2064b43",
+      "bytes": 220803,
+      "sha256": "6870c27d9e6eab1b9265bc36f17f5449fb9690cd16b897d47e78a7a212b469f3"
+    },
+    "ordinary-build.json": {
+      "git_blob": "dc65174499d54d2a4497d6abcbc65685e8aaa00b",
+      "bytes": 146811,
+      "sha256": "160671d519c20bd942aeee0c015642bd09721e8d0be1b6c5fee25552af7d1479"
+    },
+    "transport-test-build.json": {
+      "git_blob": "405c677b426db5d930b1855b6e60a2a4c5e5ef91",
+      "bytes": 146909,
+      "sha256": "472d1fcd0ad4e8be2008e288c3891937c7c5564a11a905ad920d067907e3d58e"
+    },
+    "result.json": {
+      "git_blob": "d9b65f96ae158d7212ee896e9818b0ab11d5238b",
+      "bytes": 3211,
+      "sha256": "5a3363b09d4e2fc2971c61b106aebb81ddce9ee1d76dae01f1c59ae8afe9a352"
+    },
+    "source-generation-v3.json": {
+      "git_blob": "ec25d17af5bcda6e7edfbec2275e8dd91295becb",
+      "bytes": 3940,
+      "sha256": "53cd93e30afe7097ab3703accf73931e078d9c3f8d66cda8ed21bfad3f6df17f"
+    },
+    "native-build-result-v2.json": {
+      "git_blob": "3c9362ba0937637d1d45d4713fcbf0ac7481ca8b",
+      "bytes": 4084,
+      "sha256": "21e41c61658a5eab2801d9592c4f49cc4775b040bd45368f4c3b09cf9a734034"
+    },
+    "native-build-result-v1.json": {
+      "git_blob": "e10689baba6607caf34a3715ff4d017adf44d70d",
+      "bytes": 3908,
+      "sha256": "fbc458e781078fd4845ee9a3f23b76f1b279cddd3ba5119ff74c19155728801e"
+    },
+    "transport-unittest.log": {
+      "git_blob": "52fae836cc07d6adc6e1084dd81ef5074a5baebb",
+      "bytes": 676,
+      "sha256": "f9f4f23a664b293cae8656db88166d6a658eb0e148c7ec7667dd69ce06d8646a"
+    },
+    "cold-admission-v1.json": {
+      "git_blob": "5a3ed6b690ffcaf0475c7e831a0cdd7a06b6c910",
+      "bytes": 2166,
+      "sha256": "a8eb8d4e33d3647c3607fa9c7e6589fdc03c1b8770701a95264bf623f7db2d10"
+    }
+  },
+  "claims": {
+    "full_rewrite_complete": false,
+    "production_server_activated": false,
+    "whole_durable_backend_replaced": false,
+    "generic_linear_fd_ownership_claimed": false,
+    "journal_sessions_qualified_by_this_component": false,
+    "original_tests_replayed_after_context_reset": false
+  }
+}
