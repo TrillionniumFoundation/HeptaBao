@@ -1,0 +1,7 @@
+{
+  "schema": "heptabao.raw-log-evidence.v1",
+  "original_filename": "test_mount_rust_differential.log",
+  "bytes": 715,
+  "sha256": "198009729934e9711453274649a9398f1037d28fe4de29ab67164ecd0da483f5",
+  "utf8": "test_1024_mutated_snapshots_and_atomic_error_precedence_match_rust (hia.tests.test_mount_rust_differential.MountRustDifferentialTests.test_1024_mutated_snapshots_and_atomic_error_precedence_match_rust) ... ok\ntest_2048_snapshots_match_original_rust_mount_and_route (hia.tests.test_mount_rust_differential.MountRustDifferentialTests.test_2048_snapshots_match_original_rust_mount_and_route) ... ok\ntest_42_order_boundaries_and_maximum_field_snapshots_match_original_rust (hia.tests.test_mount_rust_differential.MountRustDifferentialTests.test_42_order_boundaries_and_maximum_field_snapshots_match_original_rust) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 2.938s\n\nOK\n"
+}

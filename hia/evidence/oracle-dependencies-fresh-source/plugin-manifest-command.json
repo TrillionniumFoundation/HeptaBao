@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "hia.tests.plugin_manifest_rust_oracle",
+    "--rustc",
+    "/workspace/scratch/97f6fa5501d1/rust-oracle-toolchain/bin/rustc",
+    "--source",
+    "/tmp/heptabao-batch8-fresh-fetch-nvvsywcf/sources/zeroize",
+    "--build-dependencies",
+    "/tmp/heptabao-batch8-fresh-fetch-nvvsywcf/deps/plugin-manifest",
+    "--fetch"
+  ],
+  "elapsed_seconds": 8.367,
+  "fresh_sources_and_output": true,
+  "kind": "plugin-manifest",
+  "returncode": 0,
+  "started_at": "2026-12-14T06:55:31.560287+00:00",
+  "stderr": "",
+  "stdout": "{\n  \"rustc\": \"rustc 1.95.0 (59807616e 2026-04-14)\",\n  \"schema\": \"heptabao.plugin-manifest-oracle-dependencies.v1\",\n  \"test_only\": true,\n  \"zeroize\": {\n    \"artifact_sha256\": \"aeedf7e54e0542896934c5f0129ff854dccf11dbcdcb23630392410413b7692d\",\n    \"cargo_lock_checksum\": \"ced3678a2879b30306d323f4542626697a464a97c0a07c9aebf7ebca65cd4dde\",\n    \"commit\": \"7050a8402b44344023cd8d27fe6e0e4055d6bdde\",\n    \"features\": [\n      \"alloc\"\n    ],\n    \"source\": \"/tmp/heptabao-batch8-fresh-fetch-nvvsywcf/sources/zeroize\",\n    \"version\": \"1.8.1\"\n  }\n}\n"
+}

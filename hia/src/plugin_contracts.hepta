@@ -1,0 +1,1264 @@
+hia-asm.v1 hepta.hia.program.v8 heptabao_plugin_contracts
+
+fn plugin_contracts_read_u16(entry_s:readbuf,entry_p:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize)
+  v1:usize = const() {"value":0}
+  v2:usize = const() {"value":0}
+  v3:usize = int.add.wrap(entry_p,v2)
+  v4:u8 = buffer.load(entry_s,v3)
+  v5:usize = int.cast(v4) {"mode":"wrap"}
+  v6:usize = bit.or(v1,v5)
+  v7:usize = const() {"value":1}
+  v8:usize = int.add.wrap(entry_p,v7)
+  v9:u8 = buffer.load(entry_s,v8)
+  v10:usize = int.cast(v9) {"mode":"wrap"}
+  v11:usize = const() {"value":8}
+  v12:usize = int.shl.checked(v10,v11)
+  v13:usize = bit.or(v6,v12)
+  ret(v13)
+end
+
+fn plugin_contracts_write_u16(entry_s:mutbuf,entry_p:usize,entry_v:usize) -> () effects(write,trap) entry(entry)
+block entry(entry_s:mutbuf,entry_p:usize,entry_v:usize)
+  v1:usize = const() {"value":0}
+  v2:usize = int.add.wrap(entry_p,v1)
+  v3:u8 = int.cast(entry_v) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v2,v3)
+  v5:usize = const() {"value":8}
+  v6:usize = int.shr.checked(entry_v,v5)
+  v7:usize = const() {"value":1}
+  v8:usize = int.add.wrap(entry_p,v7)
+  v9:u8 = int.cast(v6) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v8,v9)
+  ret()
+end
+
+fn plugin_contracts_read_u32(entry_s:readbuf,entry_p:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize)
+  v1:usize = const() {"value":0}
+  v2:usize = const() {"value":0}
+  v3:usize = int.add.wrap(entry_p,v2)
+  v4:u8 = buffer.load(entry_s,v3)
+  v5:usize = int.cast(v4) {"mode":"wrap"}
+  v6:usize = bit.or(v1,v5)
+  v7:usize = const() {"value":1}
+  v8:usize = int.add.wrap(entry_p,v7)
+  v9:u8 = buffer.load(entry_s,v8)
+  v10:usize = int.cast(v9) {"mode":"wrap"}
+  v11:usize = const() {"value":8}
+  v12:usize = int.shl.checked(v10,v11)
+  v13:usize = bit.or(v6,v12)
+  v14:usize = const() {"value":2}
+  v15:usize = int.add.wrap(entry_p,v14)
+  v16:u8 = buffer.load(entry_s,v15)
+  v17:usize = int.cast(v16) {"mode":"wrap"}
+  v18:usize = const() {"value":16}
+  v19:usize = int.shl.checked(v17,v18)
+  v20:usize = bit.or(v13,v19)
+  v21:usize = const() {"value":3}
+  v22:usize = int.add.wrap(entry_p,v21)
+  v23:u8 = buffer.load(entry_s,v22)
+  v24:usize = int.cast(v23) {"mode":"wrap"}
+  v25:usize = const() {"value":24}
+  v26:usize = int.shl.checked(v24,v25)
+  v27:usize = bit.or(v20,v26)
+  ret(v27)
+end
+
+fn plugin_contracts_write_u32(entry_s:mutbuf,entry_p:usize,entry_v:usize) -> () effects(write,trap) entry(entry)
+block entry(entry_s:mutbuf,entry_p:usize,entry_v:usize)
+  v1:usize = const() {"value":0}
+  v2:usize = int.add.wrap(entry_p,v1)
+  v3:u8 = int.cast(entry_v) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v2,v3)
+  v5:usize = const() {"value":8}
+  v6:usize = int.shr.checked(entry_v,v5)
+  v7:usize = const() {"value":1}
+  v8:usize = int.add.wrap(entry_p,v7)
+  v9:u8 = int.cast(v6) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v8,v9)
+  v11:usize = const() {"value":16}
+  v12:usize = int.shr.checked(entry_v,v11)
+  v13:usize = const() {"value":2}
+  v14:usize = int.add.wrap(entry_p,v13)
+  v15:u8 = int.cast(v12) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v14,v15)
+  v17:usize = const() {"value":24}
+  v18:usize = int.shr.checked(entry_v,v17)
+  v19:usize = const() {"value":3}
+  v20:usize = int.add.wrap(entry_p,v19)
+  v21:u8 = int.cast(v18) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v20,v21)
+  ret()
+end
+
+fn plugin_contracts_read_u64(entry_s:readbuf,entry_p:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize)
+  v1:u64 = const() {"value":0}
+  v2:usize = const() {"value":0}
+  v3:usize = int.add.wrap(entry_p,v2)
+  v4:u8 = buffer.load(entry_s,v3)
+  v5:u64 = int.cast(v4) {"mode":"wrap"}
+  v6:u64 = bit.or(v1,v5)
+  v7:usize = const() {"value":1}
+  v8:usize = int.add.wrap(entry_p,v7)
+  v9:u8 = buffer.load(entry_s,v8)
+  v10:u64 = int.cast(v9) {"mode":"wrap"}
+  v11:u64 = const() {"value":8}
+  v12:u64 = int.shl.checked(v10,v11)
+  v13:u64 = bit.or(v6,v12)
+  v14:usize = const() {"value":2}
+  v15:usize = int.add.wrap(entry_p,v14)
+  v16:u8 = buffer.load(entry_s,v15)
+  v17:u64 = int.cast(v16) {"mode":"wrap"}
+  v18:u64 = const() {"value":16}
+  v19:u64 = int.shl.checked(v17,v18)
+  v20:u64 = bit.or(v13,v19)
+  v21:usize = const() {"value":3}
+  v22:usize = int.add.wrap(entry_p,v21)
+  v23:u8 = buffer.load(entry_s,v22)
+  v24:u64 = int.cast(v23) {"mode":"wrap"}
+  v25:u64 = const() {"value":24}
+  v26:u64 = int.shl.checked(v24,v25)
+  v27:u64 = bit.or(v20,v26)
+  v28:usize = const() {"value":4}
+  v29:usize = int.add.wrap(entry_p,v28)
+  v30:u8 = buffer.load(entry_s,v29)
+  v31:u64 = int.cast(v30) {"mode":"wrap"}
+  v32:u64 = const() {"value":32}
+  v33:u64 = int.shl.checked(v31,v32)
+  v34:u64 = bit.or(v27,v33)
+  v35:usize = const() {"value":5}
+  v36:usize = int.add.wrap(entry_p,v35)
+  v37:u8 = buffer.load(entry_s,v36)
+  v38:u64 = int.cast(v37) {"mode":"wrap"}
+  v39:u64 = const() {"value":40}
+  v40:u64 = int.shl.checked(v38,v39)
+  v41:u64 = bit.or(v34,v40)
+  v42:usize = const() {"value":6}
+  v43:usize = int.add.wrap(entry_p,v42)
+  v44:u8 = buffer.load(entry_s,v43)
+  v45:u64 = int.cast(v44) {"mode":"wrap"}
+  v46:u64 = const() {"value":48}
+  v47:u64 = int.shl.checked(v45,v46)
+  v48:u64 = bit.or(v41,v47)
+  v49:usize = const() {"value":7}
+  v50:usize = int.add.wrap(entry_p,v49)
+  v51:u8 = buffer.load(entry_s,v50)
+  v52:u64 = int.cast(v51) {"mode":"wrap"}
+  v53:u64 = const() {"value":56}
+  v54:u64 = int.shl.checked(v52,v53)
+  v55:u64 = bit.or(v48,v54)
+  ret(v55)
+end
+
+fn plugin_contracts_write_u64(entry_s:mutbuf,entry_p:usize,entry_v:u64) -> () effects(write,trap) entry(entry)
+block entry(entry_s:mutbuf,entry_p:usize,entry_v:u64)
+  v1:usize = const() {"value":0}
+  v2:usize = int.add.wrap(entry_p,v1)
+  v3:u8 = int.cast(entry_v) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v2,v3)
+  v5:u64 = const() {"value":8}
+  v6:u64 = int.shr.checked(entry_v,v5)
+  v7:usize = const() {"value":1}
+  v8:usize = int.add.wrap(entry_p,v7)
+  v9:u8 = int.cast(v6) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v8,v9)
+  v11:u64 = const() {"value":16}
+  v12:u64 = int.shr.checked(entry_v,v11)
+  v13:usize = const() {"value":2}
+  v14:usize = int.add.wrap(entry_p,v13)
+  v15:u8 = int.cast(v12) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v14,v15)
+  v17:u64 = const() {"value":24}
+  v18:u64 = int.shr.checked(entry_v,v17)
+  v19:usize = const() {"value":3}
+  v20:usize = int.add.wrap(entry_p,v19)
+  v21:u8 = int.cast(v18) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v20,v21)
+  v23:u64 = const() {"value":32}
+  v24:u64 = int.shr.checked(entry_v,v23)
+  v25:usize = const() {"value":4}
+  v26:usize = int.add.wrap(entry_p,v25)
+  v27:u8 = int.cast(v24) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v26,v27)
+  v29:u64 = const() {"value":40}
+  v30:u64 = int.shr.checked(entry_v,v29)
+  v31:usize = const() {"value":5}
+  v32:usize = int.add.wrap(entry_p,v31)
+  v33:u8 = int.cast(v30) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v32,v33)
+  v35:u64 = const() {"value":48}
+  v36:u64 = int.shr.checked(entry_v,v35)
+  v37:usize = const() {"value":6}
+  v38:usize = int.add.wrap(entry_p,v37)
+  v39:u8 = int.cast(v36) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v38,v39)
+  v41:u64 = const() {"value":56}
+  v42:u64 = int.shr.checked(entry_v,v41)
+  v43:usize = const() {"value":7}
+  v44:usize = int.add.wrap(entry_p,v43)
+  v45:u8 = int.cast(v42) {"mode":"wrap"}
+  _ = buffer.store(entry_s,v44,v45)
+  ret()
+end
+
+fn plugin_contracts_copy(entry_s:readbuf,entry_o:mutbuf,entry_p:usize,entry_q:usize,entry_n:usize) -> () effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_o:mutbuf,entry_p:usize,entry_q:usize,entry_n:usize)
+  _ = buffer.copy_range(entry_o,entry_s,entry_q,entry_p,entry_n)
+  ret()
+end
+
+fn plugin_contracts_zero(entry_s:readbuf,entry_p:usize,entry_n:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize,entry_n:usize)
+  v1:usize = const() {"value":0}
+  jump loop(entry_s,entry_p,entry_n,v1)
+block loop(loop_s:readbuf,loop_p:usize,loop_n:usize,loop_i:usize)
+  v2:bool = compare.eq(loop_i,loop_n)
+  branch v2 yes() byte(loop_s,loop_p,loop_n,loop_i)
+block byte(byte_s:readbuf,byte_p:usize,byte_n:usize,byte_i:usize)
+  v3:usize = int.add.wrap(byte_p,byte_i)
+  v4:u8 = buffer.load(byte_s,v3)
+  v5:u8 = const() {"value":0}
+  v6:bool = compare.eq(v4,v5)
+  v7:usize = const() {"value":1}
+  v8:usize = int.add.wrap(byte_i,v7)
+  branch v6 loop(byte_s,byte_p,byte_n,v8) no()
+block yes()
+  v9:bool = const() {"value":true}
+  ret(v9)
+block no()
+  v10:bool = const() {"value":false}
+  ret(v10)
+end
+
+fn plugin_contracts_equal(entry_a:readbuf,entry_ap:usize,entry_an:usize,entry_b:readbuf,entry_bp:usize,entry_bn:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_a:readbuf,entry_ap:usize,entry_an:usize,entry_b:readbuf,entry_bp:usize,entry_bn:usize)
+  v1:bool = compare.eq(entry_an,entry_bn)
+  branch v1 start(entry_a,entry_ap,entry_an,entry_b,entry_bp,entry_bn) no()
+block start(start_a:readbuf,start_ap:usize,start_an:usize,start_b:readbuf,start_bp:usize,start_bn:usize)
+  v2:usize = const() {"value":0}
+  jump loop(start_a,start_ap,start_an,start_b,start_bp,start_bn,v2)
+block loop(loop_a:readbuf,loop_ap:usize,loop_an:usize,loop_b:readbuf,loop_bp:usize,loop_bn:usize,loop_i:usize)
+  v3:bool = compare.lt(loop_i,loop_an)
+  v4:bool = compare.lt(loop_i,loop_bn)
+  v5:bool = bool.and(v3,v4)
+  branch v5 byte(loop_a,loop_ap,loop_an,loop_b,loop_bp,loop_bn,loop_i) end(loop_a,loop_ap,loop_an,loop_b,loop_bp,loop_bn)
+block byte(byte_a:readbuf,byte_ap:usize,byte_an:usize,byte_b:readbuf,byte_bp:usize,byte_bn:usize,byte_i:usize)
+  v6:usize = int.add.wrap(byte_ap,byte_i)
+  v7:u8 = buffer.load(byte_a,v6)
+  v8:usize = int.add.wrap(byte_bp,byte_i)
+  v9:u8 = buffer.load(byte_b,v8)
+  v10:bool = compare.eq(v7,v9)
+  v11:usize = const() {"value":1}
+  v12:usize = int.add.wrap(byte_i,v11)
+  branch v10 loop(byte_a,byte_ap,byte_an,byte_b,byte_bp,byte_bn,v12) no()
+block end(end_a:readbuf,end_ap:usize,end_an:usize,end_b:readbuf,end_bp:usize,end_bn:usize)
+  v13:bool = compare.eq(end_an,end_bn)
+  ret(v13)
+block no()
+  v14:bool = const() {"value":false}
+  ret(v14)
+end
+
+fn plugin_contracts_less(entry_a:readbuf,entry_ap:usize,entry_an:usize,entry_b:readbuf,entry_bp:usize,entry_bn:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_a:readbuf,entry_ap:usize,entry_an:usize,entry_b:readbuf,entry_bp:usize,entry_bn:usize)
+  v1:usize = const() {"value":0}
+  jump loop(entry_a,entry_ap,entry_an,entry_b,entry_bp,entry_bn,v1)
+block loop(loop_a:readbuf,loop_ap:usize,loop_an:usize,loop_b:readbuf,loop_bp:usize,loop_bn:usize,loop_i:usize)
+  v2:bool = compare.lt(loop_i,loop_an)
+  v3:bool = compare.lt(loop_i,loop_bn)
+  v4:bool = bool.and(v2,v3)
+  branch v4 byte(loop_a,loop_ap,loop_an,loop_b,loop_bp,loop_bn,loop_i) end(loop_a,loop_ap,loop_an,loop_b,loop_bp,loop_bn)
+block byte(byte_a:readbuf,byte_ap:usize,byte_an:usize,byte_b:readbuf,byte_bp:usize,byte_bn:usize,byte_i:usize)
+  v5:usize = int.add.wrap(byte_ap,byte_i)
+  v6:u8 = buffer.load(byte_a,v5)
+  v7:usize = int.add.wrap(byte_bp,byte_i)
+  v8:u8 = buffer.load(byte_b,v7)
+  v9:bool = compare.eq(v6,v8)
+  v10:usize = const() {"value":1}
+  v11:usize = int.add.wrap(byte_i,v10)
+  v12:bool = compare.lt(v6,v8)
+  branch v9 loop(byte_a,byte_ap,byte_an,byte_b,byte_bp,byte_bn,v11) answer(v12)
+block answer(answer_v:bool)
+  ret(answer_v)
+block end(end_a:readbuf,end_ap:usize,end_an:usize,end_b:readbuf,end_bp:usize,end_bn:usize)
+  v13:bool = compare.lt(end_an,end_bn)
+  ret(v13)
+end
+
+fn plugin_contracts_id_field(entry_q:readbuf,entry_p:usize,entry_n:usize,entry_required:bool) -> (u32) effects(read,trap) entry(entry)
+block entry(entry_q:readbuf,entry_p:usize,entry_n:usize,entry_required:bool)
+  v1:usize = const() {"value":64}
+  v2:bool = compare.le(entry_n,v1)
+  branch v2 padding(entry_q,entry_p,entry_n,entry_required) bad()
+block padding(padding_q:readbuf,padding_p:usize,padding_n:usize,padding_required:bool)
+  v3:usize = int.add.wrap(padding_p,padding_n)
+  v4:usize = const() {"value":64}
+  v5:usize = int.sub.wrap(v4,padding_n)
+  v6:bool = call(padding_q,v3,v5) {"function":"plugin_contracts_zero"}
+  branch v6 which(padding_q,padding_p,padding_n,padding_required) bad()
+block which(which_q:readbuf,which_p:usize,which_n:usize,which_required:bool)
+  branch which_required parse(which_q,which_p,which_n,which_required) unused(which_q,which_p,which_n,which_required)
+block unused(unused_q:readbuf,unused_p:usize,unused_n:usize,unused_required:bool)
+  v7:usize = const() {"value":0}
+  v8:bool = compare.eq(unused_n,v7)
+  branch v8 ok() bad()
+block parse(parse_q:readbuf,parse_p:usize,parse_n:usize,parse_required:bool)
+  v9:u32 = call(parse_q,parse_p,parse_n) {"function":"id_range_validate"}
+  v10:u32 = const() {"value":0}
+  v11:bool = compare.eq(v9,v10)
+  v12:u32 = const() {"value":4096}
+  v13:u32 = bit.or(v9,v12)
+  v14:u32 = select(v11,v9,v13)
+  ret(v14)
+block ok()
+  v15:u32 = const() {"value":0}
+  ret(v15)
+block bad()
+  v16:u32 = const() {"value":7}
+  ret(v16)
+end
+
+fn plugin_contracts_path_field(entry_q:readbuf,entry_p:usize,entry_n:usize,entry_required:bool) -> (u32) effects(read,trap) entry(entry)
+block entry(entry_q:readbuf,entry_p:usize,entry_n:usize,entry_required:bool)
+  v1:usize = const() {"value":1024}
+  v2:bool = compare.le(entry_n,v1)
+  branch v2 padding(entry_q,entry_p,entry_n,entry_required) bad()
+block padding(padding_q:readbuf,padding_p:usize,padding_n:usize,padding_required:bool)
+  v3:usize = int.add.wrap(padding_p,padding_n)
+  v4:usize = const() {"value":1024}
+  v5:usize = int.sub.wrap(v4,padding_n)
+  v6:bool = call(padding_q,v3,v5) {"function":"plugin_contracts_zero"}
+  branch v6 which(padding_q,padding_p,padding_n,padding_required) bad()
+block which(which_q:readbuf,which_p:usize,which_n:usize,which_required:bool)
+  branch which_required parse(which_q,which_p,which_n,which_required) unused(which_q,which_p,which_n,which_required)
+block unused(unused_q:readbuf,unused_p:usize,unused_n:usize,unused_required:bool)
+  v7:usize = const() {"value":0}
+  v8:bool = compare.eq(unused_n,v7)
+  branch v8 ok() bad()
+block parse(parse_q:readbuf,parse_p:usize,parse_n:usize,parse_required:bool)
+  v9:u32 = call(parse_q,parse_p,parse_n) {"function":"path_range_validate"}
+  v10:u32 = const() {"value":0}
+  v11:bool = compare.eq(v9,v10)
+  v12:u32 = const() {"value":4096}
+  v13:u32 = bit.or(v9,v12)
+  v14:u32 = select(v11,v9,v13)
+  ret(v14)
+block ok()
+  v15:u32 = const() {"value":0}
+  ret(v15)
+block bad()
+  v16:u32 = const() {"value":7}
+  ret(v16)
+end
+
+fn plugin_contracts_descriptor_valid(entry_s:readbuf,entry_p:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize)
+  v1:u8 = buffer.load(entry_s,entry_p)
+  v2:usize = int.cast(v1) {"mode":"wrap"}
+  v3:usize = const() {"value":4}
+  v4:usize = int.add.wrap(entry_p,v3)
+  v5:usize = call(entry_s,v4) {"function":"plugin_contracts_read_u16"}
+  v6:usize = const() {"value":64}
+  v7:bool = compare.le(v2,v6)
+  v8:usize = const() {"value":1024}
+  v9:bool = compare.le(v5,v8)
+  v10:usize = const() {"value":1}
+  v11:usize = int.add.wrap(entry_p,v10)
+  v12:u8 = buffer.load(entry_s,v11)
+  v13:u8 = const() {"value":4}
+  v14:bool = compare.le(v12,v13)
+  v15:usize = const() {"value":2}
+  v16:usize = int.add.wrap(entry_p,v15)
+  v17:u8 = buffer.load(entry_s,v16)
+  v18:u8 = const() {"value":3}
+  v19:bool = compare.le(v17,v18)
+  v20:usize = const() {"value":3}
+  v21:usize = int.add.wrap(entry_p,v20)
+  v22:u8 = buffer.load(entry_s,v21)
+  v23:u8 = const() {"value":0}
+  v24:bool = compare.eq(v22,v23)
+  v25:usize = const() {"value":6}
+  v26:usize = int.add.wrap(entry_p,v25)
+  v27:usize = call(entry_s,v26) {"function":"plugin_contracts_read_u16"}
+  v28:usize = const() {"value":0}
+  v29:bool = compare.ne(v27,v28)
+  v30:usize = const() {"value":8}
+  v31:usize = int.add.wrap(entry_p,v30)
+  v32:u64 = call(entry_s,v31) {"function":"plugin_contracts_read_u64"}
+  v33:u64 = const() {"value":0}
+  v34:bool = compare.ne(v32,v33)
+  v35:bool = bool.and(v7,v9)
+  v36:bool = bool.and(v35,v14)
+  v37:bool = bool.and(v36,v19)
+  v38:bool = bool.and(v37,v24)
+  v39:bool = bool.and(v38,v29)
+  v40:bool = bool.and(v39,v34)
+  branch v40 metadata(entry_s,entry_p) no()
+block metadata(metadata_s:readbuf,metadata_p:usize)
+  v41:usize = const() {"value":48}
+  v42:usize = int.add.wrap(metadata_p,v41)
+  v43:u8 = buffer.load(metadata_s,metadata_p)
+  v44:usize = int.cast(v43) {"mode":"wrap"}
+  v45:bool = const() {"value":true}
+  v46:u32 = call(metadata_s,v42,v44,v45) {"function":"plugin_contracts_id_field"}
+  v47:usize = const() {"value":112}
+  v48:usize = int.add.wrap(metadata_p,v47)
+  v49:usize = const() {"value":4}
+  v50:usize = int.add.wrap(metadata_p,v49)
+  v51:usize = call(metadata_s,v50) {"function":"plugin_contracts_read_u16"}
+  v52:bool = const() {"value":true}
+  v53:u32 = call(metadata_s,v48,v51,v52) {"function":"plugin_contracts_path_field"}
+  v54:u32 = const() {"value":0}
+  v55:bool = compare.eq(v46,v54)
+  v56:u32 = const() {"value":0}
+  v57:bool = compare.eq(v53,v56)
+  v58:usize = const() {"value":16}
+  v59:usize = int.add.wrap(metadata_p,v58)
+  v60:usize = const() {"value":32}
+  v61:bool = call(metadata_s,v59,v60) {"function":"plugin_contracts_zero"}
+  v62:bool = const() {"value":false}
+  v63:bool = compare.eq(v61,v62)
+  v64:bool = bool.and(v55,v57)
+  v65:bool = bool.and(v64,v63)
+  ret(v65)
+block no()
+  v66:bool = const() {"value":false}
+  ret(v66)
+end
+
+fn plugin_contracts_descriptor_request_valid(entry_q:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(entry_q:readbuf)
+  v1:usize = buffer.len(entry_q)
+  v2:usize = const() {"value":1136}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 header(entry_q) bad()
+block header(header_q:readbuf)
+  v4:usize = const() {"value":3}
+  v5:u8 = buffer.load(header_q,v4)
+  v6:usize = const() {"value":1}
+  v7:u8 = buffer.load(header_q,v6)
+  v8:u8 = const() {"value":1}
+  v9:bool = compare.ge(v5,v8)
+  v10:u8 = const() {"value":2}
+  v11:bool = compare.le(v5,v10)
+  v12:usize = const() {"value":2}
+  v13:u8 = buffer.load(header_q,v12)
+  v14:u8 = const() {"value":0}
+  v15:bool = compare.eq(v13,v14)
+  v16:u8 = const() {"value":4}
+  v17:bool = compare.le(v7,v16)
+  v18:u8 = const() {"value":1}
+  v19:bool = compare.eq(v5,v18)
+  v20:u8 = const() {"value":0}
+  v21:bool = compare.eq(v7,v20)
+  v22:bool = bool.or(v19,v21)
+  v23:usize = const() {"value":8}
+  v24:usize = const() {"value":8}
+  v25:bool = call(header_q,v23,v24) {"function":"plugin_contracts_zero"}
+  v26:bool = bool.and(v9,v11)
+  v27:bool = bool.and(v26,v15)
+  v28:bool = bool.and(v27,v17)
+  v29:bool = bool.and(v28,v22)
+  v30:bool = bool.and(v29,v25)
+  branch v30 id(header_q) bad()
+block id(id_q:readbuf)
+  v31:usize = const() {"value":48}
+  v32:usize = const() {"value":0}
+  v33:u8 = buffer.load(id_q,v32)
+  v34:usize = int.cast(v33) {"mode":"wrap"}
+  v35:usize = const() {"value":3}
+  v36:u8 = buffer.load(id_q,v35)
+  v37:u8 = const() {"value":1}
+  v38:bool = compare.eq(v36,v37)
+  v39:u32 = call(id_q,v31,v34,v38) {"function":"plugin_contracts_id_field"}
+  v40:u32 = const() {"value":0}
+  v41:bool = compare.eq(v39,v40)
+  branch v41 command(id_q) result(v39)
+block command(command_q:readbuf)
+  v42:usize = const() {"value":112}
+  v43:usize = const() {"value":4}
+  v44:usize = call(command_q,v43) {"function":"plugin_contracts_read_u16"}
+  v45:bool = const() {"value":true}
+  v46:u32 = call(command_q,v42,v44,v45) {"function":"plugin_contracts_path_field"}
+  ret(v46)
+block result(result_code:u32)
+  ret(result_code)
+block bad()
+  v47:u32 = const() {"value":7}
+  ret(v47)
+end
+
+fn plugin_contracts_descriptor(entry_q:readbuf,entry_s:readbuf,entry_o:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:readbuf,entry_o:mutbuf)
+  v1:usize = buffer.len(entry_o)
+  v2:usize = const() {"value":1136}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 request(entry_q,entry_s,entry_o) bad()
+block request(request_q:readbuf,request_s:readbuf,request_o:mutbuf)
+  v4:u32 = call(request_q) {"function":"plugin_contracts_descriptor_request_valid"}
+  v5:u32 = const() {"value":0}
+  v6:bool = compare.eq(v4,v5)
+  branch v6 source(request_q,request_s,request_o) result(v4)
+block source(source_q:readbuf,source_s:readbuf,source_o:mutbuf)
+  v7:usize = const() {"value":3}
+  v8:u8 = buffer.load(source_q,v7)
+  v9:u8 = const() {"value":1}
+  v10:bool = compare.eq(v8,v9)
+  branch v10 new_source(source_q,source_s,source_o) replace_source(source_q,source_s,source_o)
+block new_source(new_source_q:readbuf,new_source_s:readbuf,new_source_o:mutbuf)
+  v11:usize = buffer.len(new_source_s)
+  v12:usize = const() {"value":0}
+  v13:bool = compare.eq(v11,v12)
+  branch v13 checksum(new_source_q,new_source_s,new_source_o) bad()
+block replace_source(replace_source_q:readbuf,replace_source_s:readbuf,replace_source_o:mutbuf)
+  v14:usize = buffer.len(replace_source_s)
+  v15:usize = const() {"value":1136}
+  v16:bool = compare.eq(v14,v15)
+  branch v16 source_valid(replace_source_q,replace_source_s,replace_source_o) bad()
+block source_valid(source_valid_q:readbuf,source_valid_s:readbuf,source_valid_o:mutbuf)
+  v17:usize = const() {"value":0}
+  v18:bool = call(source_valid_s,v17) {"function":"plugin_contracts_descriptor_valid"}
+  branch v18 checksum(source_valid_q,source_valid_s,source_valid_o) bad()
+block checksum(checksum_q:readbuf,checksum_s:readbuf,checksum_o:mutbuf)
+  v19:usize = const() {"value":16}
+  v20:usize = const() {"value":32}
+  v21:bool = call(checksum_q,v19,v20) {"function":"plugin_contracts_zero"}
+  branch v21 checksum_error() protocol(checksum_q,checksum_s,checksum_o)
+block protocol(protocol_q:readbuf,protocol_s:readbuf,protocol_o:mutbuf)
+  v22:usize = const() {"value":6}
+  v23:usize = call(protocol_q,v22) {"function":"plugin_contracts_read_u16"}
+  v24:usize = const() {"value":0}
+  v25:bool = compare.eq(v23,v24)
+  branch v25 protocol_error() operation(protocol_q,protocol_s,protocol_o)
+block operation(operation_q:readbuf,operation_s:readbuf,operation_o:mutbuf)
+  v26:usize = const() {"value":3}
+  v27:u8 = buffer.load(operation_q,v26)
+  v28:u8 = const() {"value":1}
+  v29:bool = compare.eq(v27,v28)
+  branch v29 new(operation_q,operation_s,operation_o) replace(operation_q,operation_s,operation_o)
+block new(new_q:readbuf,new_s:readbuf,new_o:mutbuf)
+  v30:usize = const() {"value":0}
+  v31:usize = const() {"value":0}
+  v32:usize = const() {"value":1136}
+  _ = call(new_q,new_o,v30,v31,v32) {"function":"plugin_contracts_copy"}
+  v34:usize = const() {"value":3}
+  v35:u8 = const() {"value":0}
+  _ = buffer.store(new_o,v34,v35)
+  v37:usize = const() {"value":8}
+  v38:u64 = const() {"value":1}
+  _ = call(new_o,v37,v38) {"function":"plugin_contracts_write_u64"}
+  v40:u32 = const() {"value":0}
+  ret(v40)
+block replace(replace_q:readbuf,replace_s:readbuf,replace_o:mutbuf)
+  v41:usize = const() {"value":8}
+  v42:u64 = call(replace_s,v41) {"function":"plugin_contracts_read_u64"}
+  v43:u64 = const() {"value":18446744073709551615}
+  v44:bool = compare.eq(v42,v43)
+  branch v44 overflow() replace_commit(replace_q,replace_s,replace_o)
+block replace_commit(replace_commit_q:readbuf,replace_commit_s:readbuf,replace_commit_o:mutbuf)
+  v45:usize = const() {"value":0}
+  v46:usize = const() {"value":0}
+  v47:usize = const() {"value":1136}
+  _ = call(replace_commit_q,replace_commit_o,v45,v46,v47) {"function":"plugin_contracts_copy"}
+  v49:usize = const() {"value":0}
+  v50:usize = const() {"value":0}
+  v51:u8 = buffer.load(replace_commit_s,v50)
+  _ = buffer.store(replace_commit_o,v49,v51)
+  v53:usize = const() {"value":1}
+  v54:usize = const() {"value":1}
+  v55:u8 = buffer.load(replace_commit_s,v54)
+  _ = buffer.store(replace_commit_o,v53,v55)
+  v57:usize = const() {"value":3}
+  v58:u8 = const() {"value":0}
+  _ = buffer.store(replace_commit_o,v57,v58)
+  v60:usize = const() {"value":48}
+  v61:usize = const() {"value":48}
+  v62:usize = const() {"value":64}
+  _ = call(replace_commit_s,replace_commit_o,v60,v61,v62) {"function":"plugin_contracts_copy"}
+  v64:usize = const() {"value":8}
+  v65:u64 = call(replace_commit_s,v64) {"function":"plugin_contracts_read_u64"}
+  v66:u64 = const() {"value":1}
+  v67:u64 = int.add.wrap(v65,v66)
+  v68:usize = const() {"value":8}
+  _ = call(replace_commit_o,v68,v67) {"function":"plugin_contracts_write_u64"}
+  v70:u32 = const() {"value":0}
+  ret(v70)
+block result(result_code:u32)
+  ret(result_code)
+block bad()
+  v71:u32 = const() {"value":7}
+  ret(v71)
+block checksum_error()
+  v72:u32 = const() {"value":1}
+  ret(v72)
+block protocol_error()
+  v73:u32 = const() {"value":2}
+  ret(v73)
+block overflow()
+  v74:u32 = const() {"value":6}
+  ret(v74)
+end
+
+fn plugin_contracts_registry_request_valid(entry_q:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(entry_q:readbuf)
+  v1:usize = buffer.len(entry_q)
+  v2:usize = const() {"value":1216}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 header(entry_q) bad()
+block header(header_q:readbuf)
+  v4:usize = const() {"value":0}
+  v5:u8 = buffer.load(header_q,v4)
+  v6:u8 = const() {"value":1}
+  v7:bool = compare.ge(v5,v6)
+  v8:u8 = const() {"value":6}
+  v9:bool = compare.le(v5,v8)
+  v10:usize = const() {"value":2}
+  v11:usize = const() {"value":14}
+  v12:bool = call(header_q,v10,v11) {"function":"plugin_contracts_zero"}
+  v13:bool = bool.and(v7,v9)
+  v14:bool = bool.and(v13,v12)
+  branch v14 id(header_q) bad()
+block id(id_q:readbuf)
+  v15:usize = const() {"value":16}
+  v16:usize = const() {"value":1}
+  v17:u8 = buffer.load(id_q,v16)
+  v18:usize = int.cast(v17) {"mode":"wrap"}
+  v19:usize = const() {"value":0}
+  v20:u8 = buffer.load(id_q,v19)
+  v21:u8 = const() {"value":1}
+  v22:bool = compare.ne(v20,v21)
+  v23:u32 = call(id_q,v15,v18,v22) {"function":"plugin_contracts_id_field"}
+  v24:u32 = const() {"value":0}
+  v25:bool = compare.eq(v23,v24)
+  branch v25 candidate(id_q) result(v23)
+block candidate(candidate_q:readbuf)
+  v26:usize = const() {"value":0}
+  v27:u8 = buffer.load(candidate_q,v26)
+  v28:u8 = const() {"value":1}
+  v29:bool = compare.eq(v27,v28)
+  v30:u8 = const() {"value":6}
+  v31:bool = compare.eq(v27,v30)
+  v32:bool = bool.or(v29,v31)
+  branch v32 candidate_valid(candidate_q) candidate_zero(candidate_q)
+block candidate_valid(candidate_valid_q:readbuf)
+  v33:usize = const() {"value":80}
+  v34:bool = call(candidate_valid_q,v33) {"function":"plugin_contracts_descriptor_valid"}
+  branch v34 ok() bad()
+block candidate_zero(candidate_zero_q:readbuf)
+  v35:usize = const() {"value":80}
+  v36:usize = const() {"value":1136}
+  v37:bool = call(candidate_zero_q,v35,v36) {"function":"plugin_contracts_zero"}
+  branch v37 ok() bad()
+block ok()
+  v38:u32 = const() {"value":0}
+  ret(v38)
+block result(result_code:u32)
+  ret(result_code)
+block bad()
+  v39:u32 = const() {"value":7}
+  ret(v39)
+end
+
+fn plugin_contracts_row_end(entry_s:readbuf,entry_p:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize)
+  v1:usize = const() {"value":48}
+  v2:usize = int.add.wrap(entry_p,v1)
+  v3:u8 = buffer.load(entry_s,entry_p)
+  v4:usize = int.cast(v3) {"mode":"wrap"}
+  v5:usize = int.add.wrap(v2,v4)
+  v6:usize = const() {"value":4}
+  v7:usize = int.add.wrap(entry_p,v6)
+  v8:usize = call(entry_s,v7) {"function":"plugin_contracts_read_u16"}
+  v9:usize = int.add.wrap(v5,v8)
+  ret(v9)
+end
+
+fn plugin_contracts_validate(entry_s:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf)
+  v1:usize = buffer.len(entry_s)
+  v2:usize = const() {"value":16}
+  v3:bool = compare.ge(v1,v2)
+  branch v3 header(entry_s) bad()
+block header(header_s:readbuf)
+  v4:usize = const() {"value":4}
+  v5:usize = call(header_s,v4) {"function":"plugin_contracts_read_u32"}
+  v6:usize = const() {"value":8}
+  v7:usize = call(header_s,v6) {"function":"plugin_contracts_read_u32"}
+  v8:usize = const() {"value":12}
+  v9:usize = call(header_s,v8) {"function":"plugin_contracts_read_u32"}
+  v10:usize = const() {"value":0}
+  v11:u8 = buffer.load(header_s,v10)
+  v12:u8 = const() {"value":72}
+  v13:bool = compare.eq(v11,v12)
+  v14:usize = const() {"value":1}
+  v15:u8 = buffer.load(header_s,v14)
+  v16:u8 = const() {"value":80}
+  v17:bool = compare.eq(v15,v16)
+  v18:usize = const() {"value":2}
+  v19:u8 = buffer.load(header_s,v18)
+  v20:u8 = const() {"value":67}
+  v21:bool = compare.eq(v19,v20)
+  v22:usize = const() {"value":3}
+  v23:u8 = buffer.load(header_s,v22)
+  v24:u8 = const() {"value":49}
+  v25:bool = compare.eq(v23,v24)
+  v26:usize = const() {"value":1048560}
+  v27:bool = compare.le(v5,v26)
+  v28:usize = buffer.len(header_s)
+  v29:usize = const() {"value":16}
+  v30:usize = int.add.wrap(v5,v29)
+  v31:bool = compare.eq(v28,v30)
+  v32:bool = compare.le(v7,v5)
+  v33:usize = const() {"value":512}
+  v34:bool = compare.le(v9,v33)
+  v35:bool = bool.and(v13,v17)
+  v36:bool = bool.and(v35,v21)
+  v37:bool = bool.and(v36,v25)
+  v38:bool = bool.and(v37,v27)
+  v39:bool = bool.and(v38,v31)
+  v40:bool = bool.and(v39,v32)
+  v41:bool = bool.and(v40,v34)
+  branch v41 tail(header_s) bad()
+block tail(tail_s:readbuf)
+  v42:usize = const() {"value":4}
+  v43:usize = call(tail_s,v42) {"function":"plugin_contracts_read_u32"}
+  v44:usize = const() {"value":8}
+  v45:usize = call(tail_s,v44) {"function":"plugin_contracts_read_u32"}
+  v46:usize = const() {"value":16}
+  v47:usize = int.add.wrap(v45,v46)
+  v48:usize = int.sub.wrap(v43,v45)
+  v49:bool = call(tail_s,v47,v48) {"function":"plugin_contracts_zero"}
+  v50:usize = const() {"value":0}
+  v51:usize = const() {"value":16}
+  v52:usize = const() {"value":0}
+  v53:usize = const() {"value":0}
+  branch v49 loop(tail_s,v50,v51,v52,v53) bad()
+block loop(loop_s:readbuf,loop_i:usize,loop_p:usize,loop_previous:usize,loop_previous_len:usize)
+  v54:usize = const() {"value":12}
+  v55:usize = call(loop_s,v54) {"function":"plugin_contracts_read_u32"}
+  v56:bool = compare.lt(loop_i,v55)
+  branch v56 room(loop_s,loop_i,loop_p,loop_previous,loop_previous_len) finish(loop_s,loop_i,loop_p,loop_previous,loop_previous_len)
+block room(room_s:readbuf,room_i:usize,room_p:usize,room_previous:usize,room_previous_len:usize)
+  v57:usize = const() {"value":8}
+  v58:usize = call(room_s,v57) {"function":"plugin_contracts_read_u32"}
+  v59:usize = const() {"value":16}
+  v60:usize = int.add.wrap(v58,v59)
+  v61:usize = int.sub.wrap(v60,room_p)
+  v62:usize = const() {"value":48}
+  v63:bool = compare.ge(v61,v62)
+  branch v63 row(room_s,room_i,room_p,room_previous,room_previous_len) bad()
+block row(row_s:readbuf,row_i:usize,row_p:usize,row_previous:usize,row_previous_len:usize)
+  v64:u8 = buffer.load(row_s,row_p)
+  v65:usize = int.cast(v64) {"mode":"wrap"}
+  v66:usize = const() {"value":4}
+  v67:usize = int.add.wrap(row_p,v66)
+  v68:usize = call(row_s,v67) {"function":"plugin_contracts_read_u16"}
+  v69:usize = const() {"value":8}
+  v70:usize = call(row_s,v69) {"function":"plugin_contracts_read_u32"}
+  v71:usize = const() {"value":16}
+  v72:usize = int.add.wrap(v70,v71)
+  v73:usize = const() {"value":64}
+  v74:bool = compare.le(v65,v73)
+  v75:usize = const() {"value":1024}
+  v76:bool = compare.le(v68,v75)
+  v77:usize = const() {"value":1}
+  v78:usize = int.add.wrap(row_p,v77)
+  v79:u8 = buffer.load(row_s,v78)
+  v80:u8 = const() {"value":4}
+  v81:bool = compare.le(v79,v80)
+  v82:usize = const() {"value":2}
+  v83:usize = int.add.wrap(row_p,v82)
+  v84:u8 = buffer.load(row_s,v83)
+  v85:u8 = const() {"value":3}
+  v86:bool = compare.le(v84,v85)
+  v87:usize = const() {"value":3}
+  v88:usize = int.add.wrap(row_p,v87)
+  v89:u8 = buffer.load(row_s,v88)
+  v90:u8 = const() {"value":0}
+  v91:bool = compare.eq(v89,v90)
+  v92:usize = const() {"value":6}
+  v93:usize = int.add.wrap(row_p,v92)
+  v94:usize = call(row_s,v93) {"function":"plugin_contracts_read_u16"}
+  v95:usize = const() {"value":0}
+  v96:bool = compare.ne(v94,v95)
+  v97:usize = const() {"value":8}
+  v98:usize = int.add.wrap(row_p,v97)
+  v99:u64 = call(row_s,v98) {"function":"plugin_contracts_read_u64"}
+  v100:u64 = const() {"value":0}
+  v101:bool = compare.ne(v99,v100)
+  v102:usize = call(row_s,row_p) {"function":"plugin_contracts_row_end"}
+  v103:bool = compare.le(v102,v72)
+  v104:usize = const() {"value":16}
+  v105:usize = int.add.wrap(row_p,v104)
+  v106:usize = const() {"value":32}
+  v107:bool = call(row_s,v105,v106) {"function":"plugin_contracts_zero"}
+  v108:bool = const() {"value":false}
+  v109:bool = compare.eq(v107,v108)
+  v110:bool = bool.and(v74,v76)
+  v111:bool = bool.and(v110,v81)
+  v112:bool = bool.and(v111,v86)
+  v113:bool = bool.and(v112,v91)
+  v114:bool = bool.and(v113,v96)
+  v115:bool = bool.and(v114,v101)
+  v116:bool = bool.and(v115,v103)
+  v117:bool = bool.and(v116,v109)
+  branch v117 metadata(row_s,row_i,row_p,row_previous,row_previous_len) bad()
+block metadata(metadata_s:readbuf,metadata_i:usize,metadata_p:usize,metadata_previous:usize,metadata_previous_len:usize)
+  v118:u8 = buffer.load(metadata_s,metadata_p)
+  v119:usize = int.cast(v118) {"mode":"wrap"}
+  v120:usize = const() {"value":48}
+  v121:usize = int.add.wrap(metadata_p,v120)
+  v122:u32 = call(metadata_s,v121,v119) {"function":"id_range_validate"}
+  v123:usize = const() {"value":48}
+  v124:usize = int.add.wrap(metadata_p,v123)
+  v125:usize = int.add.wrap(v124,v119)
+  v126:usize = const() {"value":4}
+  v127:usize = int.add.wrap(metadata_p,v126)
+  v128:usize = call(metadata_s,v127) {"function":"plugin_contracts_read_u16"}
+  v129:u32 = call(metadata_s,v125,v128) {"function":"path_range_validate"}
+  v130:u32 = const() {"value":0}
+  v131:bool = compare.eq(v122,v130)
+  v132:u32 = const() {"value":0}
+  v133:bool = compare.eq(v129,v132)
+  v134:bool = bool.and(v131,v133)
+  branch v134 order(metadata_s,metadata_i,metadata_p,metadata_previous,metadata_previous_len) bad()
+block order(order_s:readbuf,order_i:usize,order_p:usize,order_previous:usize,order_previous_len:usize)
+  v135:usize = const() {"value":48}
+  v136:usize = int.add.wrap(order_p,v135)
+  v137:u8 = buffer.load(order_s,order_p)
+  v138:usize = int.cast(v137) {"mode":"wrap"}
+  v139:bool = call(order_s,order_previous,order_previous_len,order_s,v136,v138) {"function":"plugin_contracts_less"}
+  v140:usize = const() {"value":0}
+  v141:bool = compare.eq(order_i,v140)
+  v142:bool = bool.or(v141,v139)
+  v143:usize = const() {"value":1}
+  v144:usize = int.add.wrap(order_i,v143)
+  v145:usize = call(order_s,order_p) {"function":"plugin_contracts_row_end"}
+  v146:usize = const() {"value":48}
+  v147:usize = int.add.wrap(order_p,v146)
+  v148:u8 = buffer.load(order_s,order_p)
+  v149:usize = int.cast(v148) {"mode":"wrap"}
+  branch v142 loop(order_s,v144,v145,v147,v149) bad()
+block finish(finish_s:readbuf,finish_i:usize,finish_p:usize,finish_previous:usize,finish_previous_len:usize)
+  v150:usize = const() {"value":8}
+  v151:usize = call(finish_s,v150) {"function":"plugin_contracts_read_u32"}
+  v152:usize = const() {"value":16}
+  v153:usize = int.add.wrap(v151,v152)
+  v154:bool = compare.eq(finish_p,v153)
+  branch v154 ok() bad()
+block ok()
+  v155:u32 = const() {"value":0}
+  ret(v155)
+block bad()
+  v156:u32 = const() {"value":7}
+  ret(v156)
+end
+
+fn plugin_contracts_find_id(entry_q:readbuf,entry_ip:usize,entry_il:usize,entry_s:readbuf) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_q:readbuf,entry_ip:usize,entry_il:usize,entry_s:readbuf)
+  v1:usize = const() {"value":16}
+  jump loop(entry_q,entry_ip,entry_il,entry_s,v1)
+block loop(loop_q:readbuf,loop_ip:usize,loop_il:usize,loop_s:readbuf,loop_p:usize)
+  v2:usize = const() {"value":8}
+  v3:usize = call(loop_s,v2) {"function":"plugin_contracts_read_u32"}
+  v4:usize = const() {"value":16}
+  v5:usize = int.add.wrap(v3,v4)
+  v6:bool = compare.lt(loop_p,v5)
+  branch v6 row(loop_q,loop_ip,loop_il,loop_s,loop_p) end(loop_p)
+block row(row_q:readbuf,row_ip:usize,row_il:usize,row_s:readbuf,row_p:usize)
+  v7:usize = const() {"value":48}
+  v8:usize = int.add.wrap(row_p,v7)
+  v9:u8 = buffer.load(row_s,row_p)
+  v10:usize = int.cast(v9) {"mode":"wrap"}
+  v11:bool = call(row_q,row_ip,row_il,row_s,v8,v10) {"function":"plugin_contracts_equal"}
+  v12:usize = call(row_s,row_p) {"function":"plugin_contracts_row_end"}
+  branch v11 found(row_p) loop(row_q,row_ip,row_il,row_s,v12)
+block found(found_p:usize)
+  ret(found_p)
+block end(end_p:usize)
+  v13:usize = const() {"value":0}
+  ret(v13)
+end
+
+fn plugin_contracts_find_insert(entry_q:readbuf,entry_ip:usize,entry_il:usize,entry_s:readbuf) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_q:readbuf,entry_ip:usize,entry_il:usize,entry_s:readbuf)
+  v1:usize = const() {"value":16}
+  jump loop(entry_q,entry_ip,entry_il,entry_s,v1)
+block loop(loop_q:readbuf,loop_ip:usize,loop_il:usize,loop_s:readbuf,loop_p:usize)
+  v2:usize = const() {"value":8}
+  v3:usize = call(loop_s,v2) {"function":"plugin_contracts_read_u32"}
+  v4:usize = const() {"value":16}
+  v5:usize = int.add.wrap(v3,v4)
+  v6:bool = compare.lt(loop_p,v5)
+  branch v6 row(loop_q,loop_ip,loop_il,loop_s,loop_p) end(loop_p)
+block row(row_q:readbuf,row_ip:usize,row_il:usize,row_s:readbuf,row_p:usize)
+  v7:usize = const() {"value":48}
+  v8:usize = int.add.wrap(row_p,v7)
+  v9:u8 = buffer.load(row_s,row_p)
+  v10:usize = int.cast(v9) {"mode":"wrap"}
+  v11:bool = call(row_q,row_ip,row_il,row_s,v8,v10) {"function":"plugin_contracts_less"}
+  v12:usize = call(row_s,row_p) {"function":"plugin_contracts_row_end"}
+  branch v11 found(row_p) loop(row_q,row_ip,row_il,row_s,v12)
+block found(found_p:usize)
+  ret(found_p)
+block end(end_p:usize)
+  ret(end_p)
+end
+
+fn plugin_contracts_emit_unit(entry_o:mutbuf) -> () effects(read,write,trap) entry(entry)
+block entry(entry_o:mutbuf)
+  v1:u8 = const() {"value":0}
+  _ = buffer.fill(entry_o,v1)
+  ret()
+end
+
+fn plugin_contracts_emit_descriptor(entry_s:readbuf,entry_p:usize,entry_o:mutbuf) -> () effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize,entry_o:mutbuf)
+  v1:u8 = buffer.load(entry_s,entry_p)
+  v2:usize = int.cast(v1) {"mode":"wrap"}
+  v3:usize = const() {"value":4}
+  v4:usize = int.add.wrap(entry_p,v3)
+  v5:usize = call(entry_s,v4) {"function":"plugin_contracts_read_u16"}
+  _ = call(entry_o) {"function":"plugin_contracts_emit_unit"}
+  v7:usize = const() {"value":0}
+  v8:usize = const() {"value":48}
+  _ = call(entry_s,entry_o,entry_p,v7,v8) {"function":"plugin_contracts_copy"}
+  v10:usize = const() {"value":48}
+  v11:usize = int.add.wrap(entry_p,v10)
+  v12:usize = const() {"value":48}
+  _ = call(entry_s,entry_o,v11,v12,v2) {"function":"plugin_contracts_copy"}
+  v14:usize = const() {"value":48}
+  v15:usize = int.add.wrap(entry_p,v14)
+  v16:usize = int.add.wrap(v15,v2)
+  v17:usize = const() {"value":112}
+  _ = call(entry_s,entry_o,v16,v17,v5) {"function":"plugin_contracts_copy"}
+  ret()
+end
+
+fn plugin_contracts_pack_candidate(entry_q:readbuf,entry_s:mutbuf,entry_p:usize) -> () effects(read,write,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:mutbuf,entry_p:usize)
+  v1:usize = const() {"value":80}
+  v2:u8 = buffer.load(entry_q,v1)
+  v3:usize = int.cast(v2) {"mode":"wrap"}
+  v4:usize = const() {"value":84}
+  v5:usize = call(entry_q,v4) {"function":"plugin_contracts_read_u16"}
+  v6:usize = const() {"value":80}
+  v7:usize = const() {"value":48}
+  _ = call(entry_q,entry_s,v6,entry_p,v7) {"function":"plugin_contracts_copy"}
+  v9:usize = const() {"value":128}
+  v10:usize = const() {"value":48}
+  v11:usize = int.add.wrap(entry_p,v10)
+  _ = call(entry_q,entry_s,v9,v11,v3) {"function":"plugin_contracts_copy"}
+  v13:usize = const() {"value":192}
+  v14:usize = const() {"value":48}
+  v15:usize = int.add.wrap(entry_p,v14)
+  v16:usize = int.add.wrap(v15,v3)
+  _ = call(entry_q,entry_s,v13,v16,v5) {"function":"plugin_contracts_copy"}
+  ret()
+end
+
+fn plugin_contracts_register(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf)
+  v1:usize = const() {"value":128}
+  v2:usize = const() {"value":80}
+  v3:u8 = buffer.load(entry_q,v2)
+  v4:usize = int.cast(v3) {"mode":"wrap"}
+  v5:usize = call(entry_q,v1,v4,entry_s) {"function":"plugin_contracts_find_id"}
+  v6:usize = const() {"value":0}
+  v7:bool = compare.eq(v5,v6)
+  branch v7 capacity(entry_q,entry_s,entry_o) duplicate()
+block capacity(capacity_q:readbuf,capacity_s:mutbuf,capacity_o:mutbuf)
+  v8:usize = const() {"value":80}
+  v9:u8 = buffer.load(capacity_q,v8)
+  v10:usize = int.cast(v9) {"mode":"wrap"}
+  v11:usize = const() {"value":84}
+  v12:usize = call(capacity_q,v11) {"function":"plugin_contracts_read_u16"}
+  v13:usize = int.add.wrap(v10,v12)
+  v14:usize = const() {"value":48}
+  v15:usize = int.add.wrap(v13,v14)
+  v16:usize = const() {"value":8}
+  v17:usize = call(capacity_s,v16) {"function":"plugin_contracts_read_u32"}
+  v18:usize = int.add.wrap(v17,v15)
+  v19:usize = const() {"value":4}
+  v20:usize = call(capacity_s,v19) {"function":"plugin_contracts_read_u32"}
+  v21:bool = compare.le(v18,v20)
+  v22:usize = const() {"value":12}
+  v23:usize = call(capacity_s,v22) {"function":"plugin_contracts_read_u32"}
+  v24:usize = const() {"value":512}
+  v25:bool = compare.lt(v23,v24)
+  v26:bool = bool.and(v21,v25)
+  branch v26 commit(capacity_q,capacity_s,capacity_o) full()
+block commit(commit_q:readbuf,commit_s:mutbuf,commit_o:mutbuf)
+  v27:usize = const() {"value":80}
+  v28:u8 = buffer.load(commit_q,v27)
+  v29:usize = int.cast(v28) {"mode":"wrap"}
+  v30:usize = const() {"value":84}
+  v31:usize = call(commit_q,v30) {"function":"plugin_contracts_read_u16"}
+  v32:usize = int.add.wrap(v29,v31)
+  v33:usize = const() {"value":48}
+  v34:usize = int.add.wrap(v32,v33)
+  v35:usize = const() {"value":8}
+  v36:usize = call(commit_s,v35) {"function":"plugin_contracts_read_u32"}
+  v37:usize = const() {"value":128}
+  v38:usize = call(commit_q,v37,v29,commit_s) {"function":"plugin_contracts_find_insert"}
+  v39:usize = int.add.wrap(v38,v34)
+  v40:usize = const() {"value":16}
+  v41:usize = int.add.wrap(v36,v40)
+  v42:usize = int.sub.wrap(v41,v38)
+  _ = buffer.move_within(commit_s,v39,v38,v42)
+  _ = call(commit_q,commit_s,v38) {"function":"plugin_contracts_pack_candidate"}
+  v45:usize = const() {"value":8}
+  v46:usize = int.add.wrap(v36,v34)
+  _ = call(commit_s,v45,v46) {"function":"plugin_contracts_write_u32"}
+  v48:usize = const() {"value":12}
+  v49:usize = const() {"value":12}
+  v50:usize = call(commit_s,v49) {"function":"plugin_contracts_read_u32"}
+  v51:usize = const() {"value":1}
+  v52:usize = int.add.wrap(v50,v51)
+  _ = call(commit_s,v48,v52) {"function":"plugin_contracts_write_u32"}
+  _ = call(commit_o) {"function":"plugin_contracts_emit_unit"}
+  v55:u32 = const() {"value":0}
+  ret(v55)
+block duplicate()
+  v56:u32 = const() {"value":3}
+  ret(v56)
+block full()
+  v57:u32 = const() {"value":8}
+  ret(v57)
+end
+
+fn plugin_contracts_advance_generation(entry_s:mutbuf,entry_p:usize) -> () effects(read,write,trap) entry(entry)
+block entry(entry_s:mutbuf,entry_p:usize)
+  v1:usize = const() {"value":8}
+  v2:usize = int.add.wrap(entry_p,v1)
+  v3:u64 = call(entry_s,v2) {"function":"plugin_contracts_read_u64"}
+  v4:u64 = const() {"value":1}
+  v5:u64 = int.add.wrap(v3,v4)
+  v6:u64 = const() {"value":18446744073709551615}
+  v7:bool = compare.eq(v3,v6)
+  v8:u64 = select(v7,v3,v5)
+  v9:usize = const() {"value":8}
+  v10:usize = int.add.wrap(entry_p,v9)
+  _ = call(entry_s,v10,v8) {"function":"plugin_contracts_write_u64"}
+  ret()
+end
+
+fn plugin_contracts_lifecycle(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf,entry_p:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf,entry_p:usize)
+  v1:usize = const() {"value":0}
+  v2:u8 = buffer.load(entry_q,v1)
+  v3:usize = const() {"value":2}
+  v4:usize = int.add.wrap(entry_p,v3)
+  v5:u8 = buffer.load(entry_s,v4)
+  v6:u8 = const() {"value":3}
+  v7:bool = compare.eq(v2,v6)
+  v8:u8 = const() {"value":0}
+  v9:bool = compare.eq(v5,v8)
+  v10:u8 = const() {"value":2}
+  v11:bool = compare.eq(v5,v10)
+  v12:bool = bool.or(v9,v11)
+  v13:bool = bool.and(v7,v12)
+  v14:u8 = const() {"value":4}
+  v15:bool = compare.eq(v2,v14)
+  v16:u8 = const() {"value":1}
+  v17:bool = compare.eq(v5,v16)
+  v18:bool = bool.and(v15,v17)
+  v19:u8 = const() {"value":5}
+  v20:bool = compare.eq(v2,v19)
+  v21:u8 = const() {"value":3}
+  v22:bool = compare.ne(v5,v21)
+  v23:bool = bool.and(v20,v22)
+  v24:bool = bool.or(v18,v23)
+  v25:bool = bool.or(v13,v24)
+  branch v25 commit(entry_q,entry_s,entry_o,entry_p) invalid()
+block commit(commit_q:readbuf,commit_s:mutbuf,commit_o:mutbuf,commit_p:usize)
+  v26:usize = const() {"value":0}
+  v27:u8 = buffer.load(commit_q,v26)
+  v28:u8 = const() {"value":2}
+  v29:u8 = int.sub.wrap(v27,v28)
+  v30:usize = const() {"value":2}
+  v31:usize = int.add.wrap(commit_p,v30)
+  _ = buffer.store(commit_s,v31,v29)
+  _ = call(commit_s,commit_p) {"function":"plugin_contracts_advance_generation"}
+  _ = call(commit_o) {"function":"plugin_contracts_emit_unit"}
+  v35:u32 = const() {"value":0}
+  ret(v35)
+block invalid()
+  v36:u32 = const() {"value":5}
+  ret(v36)
+end
+
+fn plugin_contracts_upgrade(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf,entry_p:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf,entry_p:usize)
+  v1:usize = const() {"value":80}
+  v2:u8 = buffer.load(entry_q,v1)
+  v3:usize = int.cast(v2) {"mode":"wrap"}
+  v4:usize = const() {"value":128}
+  v5:usize = const() {"value":16}
+  v6:usize = const() {"value":1}
+  v7:u8 = buffer.load(entry_q,v6)
+  v8:usize = int.cast(v7) {"mode":"wrap"}
+  v9:bool = call(entry_q,v4,v3,entry_q,v5,v8) {"function":"plugin_contracts_equal"}
+  v10:usize = const() {"value":2}
+  v11:usize = int.add.wrap(entry_p,v10)
+  v12:u8 = buffer.load(entry_s,v11)
+  v13:u8 = const() {"value":1}
+  v14:bool = compare.eq(v12,v13)
+  v15:usize = const() {"value":81}
+  v16:u8 = buffer.load(entry_q,v15)
+  v17:usize = const() {"value":1}
+  v18:usize = int.add.wrap(entry_p,v17)
+  v19:u8 = buffer.load(entry_s,v18)
+  v20:bool = compare.eq(v16,v19)
+  v21:usize = const() {"value":82}
+  v22:u8 = buffer.load(entry_q,v21)
+  v23:u8 = const() {"value":0}
+  v24:bool = compare.eq(v22,v23)
+  v25:usize = const() {"value":88}
+  v26:u64 = call(entry_q,v25) {"function":"plugin_contracts_read_u64"}
+  v27:usize = const() {"value":8}
+  v28:usize = int.add.wrap(entry_p,v27)
+  v29:u64 = call(entry_s,v28) {"function":"plugin_contracts_read_u64"}
+  v30:bool = compare.gt(v26,v29)
+  v31:bool = bool.and(v14,v9)
+  v32:bool = bool.and(v31,v20)
+  v33:bool = bool.and(v32,v24)
+  v34:bool = bool.and(v33,v30)
+  branch v34 capacity(entry_q,entry_s,entry_o,entry_p) invalid()
+block capacity(capacity_q:readbuf,capacity_s:mutbuf,capacity_o:mutbuf,capacity_p:usize)
+  v35:usize = const() {"value":80}
+  v36:u8 = buffer.load(capacity_q,v35)
+  v37:usize = int.cast(v36) {"mode":"wrap"}
+  v38:usize = const() {"value":84}
+  v39:usize = call(capacity_q,v38) {"function":"plugin_contracts_read_u16"}
+  v40:usize = int.add.wrap(v37,v39)
+  v41:usize = const() {"value":48}
+  v42:usize = int.add.wrap(v40,v41)
+  v43:usize = call(capacity_s,capacity_p) {"function":"plugin_contracts_row_end"}
+  v44:usize = int.sub.wrap(v43,capacity_p)
+  v45:usize = const() {"value":8}
+  v46:usize = call(capacity_s,v45) {"function":"plugin_contracts_read_u32"}
+  v47:usize = int.sub.wrap(v46,v44)
+  v48:usize = int.add.wrap(v47,v42)
+  v49:usize = const() {"value":4}
+  v50:usize = call(capacity_s,v49) {"function":"plugin_contracts_read_u32"}
+  v51:bool = compare.le(v48,v50)
+  branch v51 commit(capacity_q,capacity_s,capacity_o,capacity_p) full()
+block commit(commit_q:readbuf,commit_s:mutbuf,commit_o:mutbuf,commit_p:usize)
+  v52:usize = const() {"value":80}
+  v53:u8 = buffer.load(commit_q,v52)
+  v54:usize = int.cast(v53) {"mode":"wrap"}
+  v55:usize = const() {"value":84}
+  v56:usize = call(commit_q,v55) {"function":"plugin_contracts_read_u16"}
+  v57:usize = int.add.wrap(v54,v56)
+  v58:usize = const() {"value":48}
+  v59:usize = int.add.wrap(v57,v58)
+  v60:usize = call(commit_s,commit_p) {"function":"plugin_contracts_row_end"}
+  v61:usize = const() {"value":8}
+  v62:usize = call(commit_s,v61) {"function":"plugin_contracts_read_u32"}
+  v63:usize = int.sub.wrap(v60,commit_p)
+  v64:usize = int.sub.wrap(v62,v63)
+  v65:usize = int.add.wrap(v64,v59)
+  v66:usize = int.add.wrap(commit_p,v59)
+  v67:usize = const() {"value":16}
+  v68:usize = int.add.wrap(v62,v67)
+  v69:usize = int.sub.wrap(v68,v60)
+  _ = buffer.move_within(commit_s,v66,v60,v69)
+  _ = call(commit_q,commit_s,commit_p) {"function":"plugin_contracts_pack_candidate"}
+  v72:usize = const() {"value":2}
+  v73:usize = int.add.wrap(commit_p,v72)
+  v74:u8 = const() {"value":1}
+  _ = buffer.store(commit_s,v73,v74)
+  v76:usize = const() {"value":8}
+  _ = call(commit_s,v76,v65) {"function":"plugin_contracts_write_u32"}
+  v78:usize = const() {"value":16}
+  v79:usize = int.add.wrap(v65,v78)
+  v80:usize = const() {"value":4}
+  v81:usize = call(commit_s,v80) {"function":"plugin_contracts_read_u32"}
+  v82:usize = int.sub.wrap(v81,v65)
+  v83:u8 = const() {"value":0}
+  _ = buffer.fill_range(commit_s,v79,v82,v83)
+  _ = call(commit_o) {"function":"plugin_contracts_emit_unit"}
+  v86:u32 = const() {"value":0}
+  ret(v86)
+block invalid()
+  v87:u32 = const() {"value":5}
+  ret(v87)
+block full()
+  v88:u32 = const() {"value":8}
+  ret(v88)
+end
+
+fn plugin_contracts_existing(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf)
+  v1:usize = const() {"value":16}
+  v2:usize = const() {"value":1}
+  v3:u8 = buffer.load(entry_q,v2)
+  v4:usize = int.cast(v3) {"mode":"wrap"}
+  v5:usize = call(entry_q,v1,v4,entry_s) {"function":"plugin_contracts_find_id"}
+  v6:usize = const() {"value":0}
+  v7:bool = compare.eq(v5,v6)
+  branch v7 missing() operation(entry_q,entry_s,entry_o,v5)
+block operation(operation_q:readbuf,operation_s:mutbuf,operation_o:mutbuf,operation_p:usize)
+  v8:usize = const() {"value":0}
+  v9:u8 = buffer.load(operation_q,v8)
+  v10:u8 = const() {"value":2}
+  v11:bool = compare.eq(v9,v10)
+  branch v11 get(operation_q,operation_s,operation_o,operation_p) mutation(operation_q,operation_s,operation_o,operation_p)
+block get(get_q:readbuf,get_s:mutbuf,get_o:mutbuf,get_p:usize)
+  _ = call(get_s,get_p,get_o) {"function":"plugin_contracts_emit_descriptor"}
+  v13:u32 = const() {"value":0}
+  ret(v13)
+block mutation(mutation_q:readbuf,mutation_s:mutbuf,mutation_o:mutbuf,mutation_p:usize)
+  v14:usize = const() {"value":0}
+  v15:u8 = buffer.load(mutation_q,v14)
+  v16:u8 = const() {"value":6}
+  v17:bool = compare.eq(v15,v16)
+  branch v17 upgrade(mutation_q,mutation_s,mutation_o,mutation_p) lifecycle(mutation_q,mutation_s,mutation_o,mutation_p)
+block upgrade(upgrade_q:readbuf,upgrade_s:mutbuf,upgrade_o:mutbuf,upgrade_p:usize)
+  v18:u32 = call(upgrade_q,upgrade_s,upgrade_o,upgrade_p) {"function":"plugin_contracts_upgrade"}
+  ret(v18)
+block lifecycle(lifecycle_q:readbuf,lifecycle_s:mutbuf,lifecycle_o:mutbuf,lifecycle_p:usize)
+  v19:u32 = call(lifecycle_q,lifecycle_s,lifecycle_o,lifecycle_p) {"function":"plugin_contracts_lifecycle"}
+  ret(v19)
+block missing()
+  v20:u32 = const() {"value":4}
+  ret(v20)
+end
+
+fn plugin_contracts_registry(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_q:readbuf,entry_s:mutbuf,entry_o:mutbuf)
+  v1:usize = buffer.len(entry_o)
+  v2:usize = const() {"value":1136}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 request(entry_q,entry_s,entry_o) bad()
+block request(request_q:readbuf,request_s:mutbuf,request_o:mutbuf)
+  v4:u32 = call(request_q) {"function":"plugin_contracts_registry_request_valid"}
+  v5:u32 = const() {"value":0}
+  v6:bool = compare.eq(v4,v5)
+  branch v6 store(request_q,request_s,request_o) result(v4)
+block store(store_q:readbuf,store_s:mutbuf,store_o:mutbuf)
+  v7:u32 = call(store_s) {"function":"plugin_contracts_validate"}
+  v8:u32 = const() {"value":0}
+  v9:bool = compare.eq(v7,v8)
+  branch v9 operation(store_q,store_s,store_o) result(v7)
+block operation(operation_q:readbuf,operation_s:mutbuf,operation_o:mutbuf)
+  v10:usize = const() {"value":0}
+  v11:u8 = buffer.load(operation_q,v10)
+  v12:u8 = const() {"value":1}
+  v13:bool = compare.eq(v11,v12)
+  branch v13 register(operation_q,operation_s,operation_o) existing(operation_q,operation_s,operation_o)
+block register(register_q:readbuf,register_s:mutbuf,register_o:mutbuf)
+  v14:u32 = call(register_q,register_s,register_o) {"function":"plugin_contracts_register"}
+  ret(v14)
+block existing(existing_q:readbuf,existing_s:mutbuf,existing_o:mutbuf)
+  v15:u32 = call(existing_q,existing_s,existing_o) {"function":"plugin_contracts_existing"}
+  ret(v15)
+block result(result_code:u32)
+  ret(result_code)
+block bad()
+  v16:u32 = const() {"value":7}
+  ret(v16)
+end

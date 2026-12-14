@@ -1,0 +1,7 @@
+{
+  "schema": "heptabao.raw-log-evidence.v1",
+  "original_filename": "test_mount_store_rust_differential.log",
+  "bytes": 1164,
+  "sha256": "f8e409be1cf5521ae7c769a0475361a213fcf6708705a02e33dca6c23585dc52",
+  "utf8": "test_1024_wire_cases_compare_full_state_and_output_atomicity (hia.tests.test_mount_store_rust_differential.MountStoreRustDifferentialTests.test_1024_wire_cases_compare_full_state_and_output_atomicity) ... ok\ntest_2048_complete_mutations_and_route_values_match_rust (hia.tests.test_mount_store_rust_differential.MountStoreRustDifferentialTests.test_2048_complete_mutations_and_route_values_match_rust) ... ok\ntest_2048_trace_steps_reuse_capacity_and_preserve_full_records (hia.tests.test_mount_store_rust_differential.MountStoreRustDifferentialTests.test_2048_trace_steps_reuse_capacity_and_preserve_full_records) ... ok\ntest_maximum_field_remove_insert_route_matches_rust_with_original_call_budget (hia.tests.test_mount_store_rust_differential.MountStoreRustDifferentialTests.test_maximum_field_remove_insert_route_matches_rust_with_original_call_budget) ... ok\ntest_original_rust_source_and_published_hia_route_are_used (hia.tests.test_mount_store_rust_differential.MountStoreRustDifferentialTests.test_original_rust_source_and_published_hia_route_are_used) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 5.700s\n\nOK\n"
+}

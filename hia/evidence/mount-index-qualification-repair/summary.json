@@ -1,0 +1,25 @@
+{
+  "runs": [
+    {
+      "module": "hia.tests.test_mount",
+      "returncode": 0,
+      "elapsed_seconds": 1.6255467790015246
+    },
+    {
+      "module": "hia.tests.test_mount_store",
+      "returncode": 0,
+      "elapsed_seconds": 2.9031127950001974
+    },
+    {
+      "module": "hia.tests.test_mount_rust_differential",
+      "returncode": 0,
+      "elapsed_seconds": 3.3874696580005548
+    },
+    {
+      "module": "hia.tests.test_mount_store_rust_differential",
+      "returncode": 0,
+      "elapsed_seconds": 6.1586731980005425
+    }
+  ],
+  "not_full_qualification": true
+}

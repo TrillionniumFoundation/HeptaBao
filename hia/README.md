@@ -29,7 +29,11 @@ HEPTABAO_RUSTC=/path/to/rustc python3 -B -m unittest hia.tests.test_rust_differe
 `HEPTABAO_HIA_TOOLCHAIN` or `--toolchain` selects an existing checkout of the
 same immutable compiler commit. `build` requires a new output directory and
 produces a shared ELF library for each module and `build.json`, which binds
-source hashes, Core hashes, artifact hashes and the compiler pin. These are
+source hashes, Core hashes, artifact hashes and the compiler pin. The build
+receipt checks that its manifest and every linked HIA source retain the exact
+bytes actually compiled, including repeated inputs across modules. It records
+the source commit/tree and dirty state. This input binding does not claim that
+every unrelated repository file was held unchanged during compilation. These are
 native kernel libraries, not a replacement HTTP server or deployment package.
 
 ## Current implemented scope
@@ -40,7 +44,13 @@ native kernel libraries, not a replacement HTTP server or deployment package.
 | Policy | Validate full rule/assignment packets and evaluate original default-deny, path-segment and Sudo semantics | Policy store mutations, full server policy language, service integration |
 | Token | Issue/validate/renew/revoke with exact revocation ticks and read-only expiration checks | Token debug redaction and current server integration |
 | Token store | All five collection methods, real TokenId/entity/policy sets, sorted insertion, batch entity revocation and direct HIA lifecycle calls | Capacity above 128 tokens, 64 policies per token or 1 MiB, persistence and current server integration |
-| Primary-server ACL | Actual rendered-path validation/matching, five-level priority, identical-pattern capability union, deny and separate sudo grant | Policy language parsing/templates/time/parameters/wrapping, authentication and route integration |
+| Primary-server ACL | Actual rendered-path validation/matching, five-level priority, identical-pattern capability union, deny and separate sudo grant | Policy language parsing/templates, composition with the separate constraints/time kernels, authentication and route integration |
+| Primary-server parameter and wrapping constraints | Actual selected-pattern constraint merging, typed deep/value matching, required/allowed/denied parameters and TTL bounds | JSON parsing and serialized-size admission, principal exemptions and authorization integration |
+| Primary-server time | Nanosecond timestamp/duration arithmetic, coarse/precise authority distinctions, policy/rule expiry and service/batch validity predicates | Clock sampling, policy parsing, lease-record admission and authentication integration |
+| Primary-server HTTP helpers | Actual query/logical-path decoding, URI escape checks, media matching and JSON ingress body budgets | Request framing, headers, JSON, authentication, sockets/TLS and production dispatch |
+| Plugin SDK paths | All five actual SDK metadata/path functions with radix precedence, login wildcard matching and LIST/SCAN normalization | Metadata parsing, principal admission and current server SDK routing |
+| Plugin descriptor and registry | Descriptor constructors/getters and all six registry methods with real IDs, command, protocol, checksum, status and generation | Capacity above 512 records or 1 MiB, generic result payload ownership and persistent server integration |
+| Plugin manifest and environment | Actual limits/sandbox/manifest constructors, kind-operation admission and complete 64-entry secret-environment insert/iteration | Executable verification, plugin process custody, provider transport, caller-copy lifecycle and server integration |
 | Mount | Namespace-scoped longest-prefix routing, complete snapshot validation and route metadata | Current server integration; bounded store implemented separately |
 | Retention | Full policy checks, saturating prune count and begin/seal/verify/fail backup coordinator with actual digest/receipt bytes | Physical backups, persistence, scheduler and service integration |
 | Telemetry | Exact event labels, canonical last-value-wins inputs, all event getters, ordered append/count/get/events | Capacity above 128 events, current server metrics and durable audit integration |
@@ -370,3 +380,145 @@ Project bytecode is refused, and workers use a new empty pycache prefix with -B.
 Workers bind their parent lifetime, remain in owned process groups, and receive
 private temporary directories cleaned by the parent after every observed exit.
 The parent retains exit status before releasing the process-group leader.
+
+## Primary-server parameter and wrapping constraints
+
+`server_policy_constraints.hepta` implements the actual `Decision` parameter
+and wrapping behavior in `auth_acl.rs` and `auth_acl_wrapping.rs`. It reuses
+HIA ACL path matching and priority. Only identical highest-priority patterns
+merge. Required keys remain case sensitive, allowed/denied keys use the
+original ASCII normalization, empty candidate lists retain their original
+meaning, and glob matching applies only at the original top level. Numeric
+values never compare equal at this policy boundary, including inside nested
+arrays/objects. This unusual original behavior is preserved.
+
+The typed packet retains actual UTF-8 strings, arrays, sorted object keys and
+finite binary64 bytes. Bounds are 4,096 nodes/rules, depth 32 and 1 MiB; each
+typed candidate is limited to 16,384 bytes. That last wire bound is distinct
+from the original parser's serialized-JSON length check, which remains upstream.
+Wrapping merges the shortest nonzero bounds and preserves absent TTL versus
+`Some(0)`. It runs before method/parameter checks. Only GET, HEAD, POST, PUT and
+PATCH evaluate parameters, as in the original call graph. The 15,360 Rust
+comparisons compile the unchanged methods against the real pinned
+`serde_json::Value`; no replacement JSON value type supplies the answer.
+See `tests/test_server_policy_constraints.py` for the complete ABI and scope.
+
+## Primary-server nanosecond time semantics
+
+`server_policy_time_apply` covers actual Timestamp, DurationNanos and
+AuthorityTime arithmetic plus Deadline, Rule, Policy, service-token and
+batch-token validity predicates. It keeps the original distinction between a
+coarse clock and a precise observation: missing precise authority is an error,
+not an invented clock value. Policy/precise expiration is inclusive at equality;
+legacy coarse expiration remains exclusive. The batch predicate retains its
+whole-second creation anchor. No valid-from policy field is invented.
+
+The fixed 80-byte request and 32-byte output represent 16 operations, including
+signed remaining-time truncation, duration rounding, checked overflow and
+expiry-at-compile with an actual optional observation. Failed operations leave
+all output bytes unchanged. The deterministic original-Rust corpus has 17,408
+comparisons, with separate Core VM resource checks. Policy parsing, actual clock
+sampling/advancement, strict-future write admission, lease-record admission and
+full authentication remain outside this kernel. The full wire is in
+`tests/test_server_policy_time.py`.
+
+## Primary-server HTTP byte helpers
+
+`server_http.hepta` implements five complete functions from the actual server's
+`http.rs`: media matching, JSON ingress body budgets, URI escape validation,
+query decoding and native logical-path decoding. These rules are distinct from
+the standalone protocol crate. Exact decoded bytes, error precedence, query
+plus handling, the no-percent logical-path fast path and the conditional encoded
+length restriction are preserved. Output changes only after successful business
+validation and sufficient capacity; every error preserves the complete output.
+Decoder scratch is erased and released at normal exits.
+
+Each input is bounded to 1 MiB. Non-ASCII alphanumeric classification is generated
+from the actual Rust 1.95.0 compiler's Unicode 17.0.0 profile: 841 ranges, with all
+1,114,112 code points compared by the differential suite. The original-function
+corpus has 65,536 comparisons. The oracle's owning byte adapter does not certify
+the original Rust zeroize Drop implementation; it compares the original byte
+business functions. Request-head/header framing, JSON, tokens, authentication,
+sockets/TLS and response writing remain product work. See
+`tests/test_server_http.py` for the exact bounded profile.
+
+## Plugin SDK paths, descriptors and registry
+
+`plugin_paths.hepta` covers all five pure `sdk_paths.rs` functions used by the
+primary server and plugin host. Root patterns retain literal radix behavior,
+last duplicate precedence and longer exact-pattern shadowing; login paths retain
+the separate wildcard pattern set, including empty-segment matches. LIST/SCAN
+append a slash only when the original function does. HSP1 preserves up to 4,096
+ordered patterns and 1 MiB. The original metadata limits remain boolean business
+results, separate from packet admission. The actual-Rust corpus contains 25,714
+comparisons. The format is in `tests/test_plugin_paths.py`.
+
+`plugin_contracts.hepta` covers descriptor construction/replacement, all seven
+getters and register/get/enable/disable/revoke/upgrade. Returned data retains
+actual command bytes, ID, kind, 32-byte checksum, protocol, status and generation.
+Replacement checks generation overflow; lifecycle updates saturate; upgrade
+accepts a greater generation and does not add an extra increment. HPC1 permits
+512 descriptors and 1 MiB including metadata. All 7,168 Rust comparisons use
+the original crate implementation. Generic call-outcome payload ownership and
+persistent integration remain separate. See `tests/test_plugin_contracts.py`.
+
+## Plugin manifest and secret environment
+
+`plugin_manifest.hepta` implements actual limit/sandbox/manifest admission,
+operation names/tags, kind-operation capability sets and all secret-environment
+construction/insertion/iteration semantics. It preserves the original
+NotEnabled, CapabilityDenied, InvalidEnvironment, InvalidLimits error order.
+The standalone sandbox constructor rejects an all-zero checksum; the manifest
+constructor preserves the original public-field binding behavior without
+silently re-running that constructor.
+
+The environment uses a 4,624-byte index and a separate value pool up to 1 MiB,
+retaining the full original 64 entries with 16 KiB per value. Values are actual
+UTF-8 and may contain newlines; NUL and empty values are rejected. Replacement
+at full entry capacity remains permitted, preserves sorted iteration and clears
+unused tails after shrinking. Complete snapshot admission precedes mutation,
+and errors preserve every mutable buffer. The 8,192 Rust comparisons link the
+actual pinned `zeroize::Zeroizing<String>`. This does not establish zeroization
+of arbitrary caller copies, plugin execution or provider memory. Exact packets
+and error mappings are in `tests/test_plugin_manifest.py`.
+
+## Preparing the additional original-Rust oracle dependencies
+
+The complete suite needs Rust 1.95.0 plus real pinned serde_json dependencies
+and zeroize. Fetching is explicit; each dependency preparation requires a new
+output directory and verifies the upstream Git revision, clean source, Cargo
+version/lock metadata, compiler identity and resulting library hash. Git source
+pins are the integrity boundary; lockfile archive checksums are recorded metadata,
+not a claim that a crates.io archive was downloaded and checked.
+
+```sh
+python3 -B -m hia.tests.server_policy_constraints_oracle \
+  --rustc /path/to/rustc-1.95.0 --sources /new/serde-sources \
+  --output /new/serde-deps --fetch
+python3 -B -m hia.tests.plugin_manifest_rust_oracle \
+  --rustc /path/to/rustc-1.95.0 --source /new/zeroize-source \
+  --build-dependencies /new/zeroize-deps --fetch
+export HEPTABAO_CONSTRAINTS_RUST_DEPS=/new/serde-deps
+export HEPTABAO_PLUGIN_MANIFEST_DEPS=/new/zeroize-deps
+```
+
+Keep these variables when running the complete qualification shown above. The
+workflow executes the same explicit preparation with Rust 1.95.0. These libraries
+are oracle dependencies only; no Rust library is linked into the HIA artifacts.
+The [fresh source-build observations](evidence/oracle-dependencies-fresh-source/README.md)
+retain both successful explicit fetch/build executions, dependency verification
+and a real linked Rust probe. They do not substitute for a candidate's complete
+HIA application qualification or a GitHub workflow conclusion.
+
+## Bounded mount uniqueness performance repair
+
+A complete qualification found the existing 512-row maximum-field route exceeded
+the original 5-second native deadline. The HIA validator now uses two private
+row-offset arrays and a bottom-up merge sort over the actual namespace/path
+bytes. Duplicate admission changes from O(n² × field length) to
+O(n log n × field length), with at most 4,096 bytes of index memory. Original
+row order, route offsets, all-field validation and output/error semantics remain.
+Both arrays and loans close on each normal result; the store's existing two
+route calls and the deadline are unchanged. The
+[retained failure and repair observations](evidence/mount-index-qualification-repair/README.md)
+include the old failed qualification and actual original-Rust regressions.

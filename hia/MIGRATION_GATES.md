@@ -22,6 +22,27 @@ workspace crates. The full rewrite must migrate both maintained surfaces and
 their consumers. No percentage derived from module count or source lines is
 accepted as product completion.
 
+## Primary runtime surfaces now implemented as HIA kernels
+
+The registry also contains ports of actual primary-runtime owners:
+
+| Original source owner | Implemented bounded HIA surface | Integration still required |
+| --- | --- | --- |
+| Server auth.rs / auth_acl.rs | Rendered path matching/priority/capabilities and parameter decisions | Policy parser, identity projection, Principal and route authorization |
+| Server auth_acl_wrapping.rs | Original TTL bound merge and checks | Principal exemptions and actual request flow |
+| Server auth_token_precision.rs / auth_policy_expiration.rs | Nanosecond arithmetic, authority distinction and validity predicates | Clock capture, parser/write admission and authenticated record selection |
+| Server http.rs | Five original target/query/media/body-budget helpers | Full framing, JSON, transport and server entrypoint |
+| Plugin contracts lib.rs / sdk_paths.rs | Descriptor/registry methods and complete SDK path rules | Persistent registry, generic payload ownership and SDK authorization |
+| Plugin host lib.rs | Manifest, limits, sandbox, kind-operation sets and secret environment | Executable verification, process custody, provider calls and cleanup |
+
+These entries use unchanged original Rust functions as differential oracles.
+The constraints oracle uses actual pinned serde_json; the manifest oracle uses
+actual pinned zeroize. Their source-build receipts are separate from HIA library
+artifacts. The HTTP byte oracle declares its owning adapter and does not claim
+original Rust Drop verification. Capacity, typed-wire admission and excluded
+upstream owners are listed per profile in the registry and test ABI documents.
+None of these entries makes a whole crate or production service complete.
+
 ## Outstanding product gates
 
 | Gate | Concrete work and evidence needed |

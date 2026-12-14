@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'Cargo.toml'
+      - 'Cargo.lock'
       - 'hia/**'
       - 'crates/heptabao-domain/**'
       - 'crates/heptabao-lease/**'
@@ -16,11 +18,15 @@ on:
       - 'crates/heptabao-identity/**'
       - 'crates/heptabao-kv-engine/**'
       - 'crates/heptabao-telemetry/**'
-      - 'crates/heptabao-server/src/auth.rs'
-      - 'crates/heptabao-server/src/auth_acl.rs'
+      - 'crates/heptabao-plugin-contracts/**'
+      - 'crates/heptabao-plugin-host/**'
+      - 'crates/heptabao-durable-service/**'
+      - 'crates/heptabao-server/**'
       - '.github/workflows/hia-native-kernels.yml'
   pull_request:
     paths:
+      - 'Cargo.toml'
+      - 'Cargo.lock'
       - 'hia/**'
       - 'crates/heptabao-domain/**'
       - 'crates/heptabao-lease/**'
@@ -33,8 +39,10 @@ on:
       - 'crates/heptabao-identity/**'
       - 'crates/heptabao-kv-engine/**'
       - 'crates/heptabao-telemetry/**'
-      - 'crates/heptabao-server/src/auth.rs'
-      - 'crates/heptabao-server/src/auth_acl.rs'
+      - 'crates/heptabao-plugin-contracts/**'
+      - 'crates/heptabao-plugin-host/**'
+      - 'crates/heptabao-durable-service/**'
+      - 'crates/heptabao-server/**'
       - '.github/workflows/hia-native-kernels.yml'
   workflow_dispatch:
 
@@ -66,8 +74,22 @@ jobs:
           set -euo pipefail
           python3 -B -m hia.tools.toolchain fetch --path "$RUNNER_TEMP/heptabao-hia-toolchain"
           rustup toolchain install 1.95.0 --profile minimal
+          heptabao_oracle_rustc="$(rustup which --toolchain 1.95.0 rustc)"
+          [[ "$("$heptabao_oracle_rustc" --version)" == 'rustc 1.95.0 '* ]]
           printf 'HEPTABAO_HIA_TOOLCHAIN=%s\n' "$RUNNER_TEMP/heptabao-hia-toolchain" >> "$GITHUB_ENV"
-          printf 'HEPTABAO_RUSTC=%s\n' "$(rustup which --toolchain 1.95.0 rustc)" >> "$GITHUB_ENV"
+          printf 'HEPTABAO_RUSTC=%s\n' "$heptabao_oracle_rustc" >> "$GITHUB_ENV"
+          python3 -B -m hia.tests.server_policy_constraints_oracle \
+            --rustc "$heptabao_oracle_rustc" \
+            --sources "$RUNNER_TEMP/heptabao-hia-oracle-sources/constraints" \
+            --output "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/constraints" \
+            --fetch
+          python3 -B -m hia.tests.plugin_manifest_rust_oracle \
+            --rustc "$heptabao_oracle_rustc" \
+            --source "$RUNNER_TEMP/heptabao-hia-oracle-sources/zeroize" \
+            --build-dependencies "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/plugin-manifest" \
+            --fetch
+          printf 'HEPTABAO_CONSTRAINTS_RUST_DEPS=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/constraints" >> "$GITHUB_ENV"
+          printf 'HEPTABAO_PLUGIN_MANIFEST_DEPS=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/plugin-manifest" >> "$GITHUB_ENV"
           HEPTABAO_HIA_TOOLCHAIN="$RUNNER_TEMP/heptabao-hia-toolchain" python3 -B -m hia.tools.bootstrap_cli --output "$RUNNER_TEMP/heptabao-hia-reports/bootstrap"
           printf 'HEPTABAO_HIA_COMPILER=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/bootstrap/compiler.bin" >> "$GITHUB_ENV"
           printf 'HEPTABAO_HIA_COLD_REPORT=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/bootstrap/cold.json" >> "$GITHUB_ENV"

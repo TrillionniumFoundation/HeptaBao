@@ -245,9 +245,9 @@
       "status": "native_kernel",
       "legacy_crate": "heptabao-server",
       "remaining": [
-        "JSON/HCL policy parser, identity templates and timed rule selection",
-        "parameter, wrapping, namespace, token and principal constraints",
-        "capacity above 4096 rendered rules or 1 MiB and current server route integration"
+        "JSON/HCL policy parser and identity templates",
+        "integration with separately implemented parameter/wrapping and precise time kernels",
+        "namespace, token and principal constraints, capacity above 4096 rendered rules or 1 MiB and current server route integration"
       ]
     },
     "lease_store": {
@@ -264,6 +264,118 @@
       "remaining": [
         "capacity above 512 records or 1 MiB including metadata",
         "persistent custody and current server lease integration"
+      ]
+    },
+    "plugin_paths": {
+      "sources": [
+        "hia/src/plugin_paths.hepta"
+      ],
+      "exports": [
+        "plugin_paths_valid_root",
+        "plugin_paths_valid",
+        "plugin_paths_root_matches",
+        "plugin_paths_matches",
+        "plugin_paths_request_path"
+      ],
+      "status": "native_kernel",
+      "legacy_crate": "heptabao-plugin-contracts",
+      "remaining": [
+        "capacity above 4096 ordered patterns or 1 MiB",
+        "metadata JSON parsing, identity admission, plugin process custody and current server SDK routing integration"
+      ]
+    },
+    "plugin_contracts": {
+      "sources": [
+        "hia/src/domain.hepta",
+        "hia/src/plugin_contracts.hepta"
+      ],
+      "exports": [
+        "plugin_contracts_descriptor",
+        "plugin_contracts_registry"
+      ],
+      "status": "bounded_native_store",
+      "legacy_crate": "heptabao-plugin-contracts",
+      "remaining": [
+        "registry capacity above 512 descriptors or 1 MiB including metadata",
+        "generic PluginCallOutcome payload ownership, persistent registry and current server integration"
+      ]
+    },
+    "server_policy_constraints": {
+      "sources": [
+        "hia/src/server_policy_constraints.hepta",
+        "hia/src/server_acl.hepta"
+      ],
+      "exports": [
+        "server_constraints_validate_value",
+        "server_constraints_validate_table",
+        "server_constraints_deep_equal",
+        "server_constraints_value_matches",
+        "server_constraints_parameters",
+        "server_constraints_wrapping",
+        "server_constraints_evaluate"
+      ],
+      "status": "native_kernel",
+      "legacy_crate": "heptabao-server",
+      "remaining": [
+        "JSON/HCL parsing and original serialized-JSON size admission; identity templates and timed rule selection",
+        "capacity above 4096 rules/nodes, depth 32, 1 MiB or 16384 bytes per typed candidate",
+        "principal exemptions, capability admission and current server authorization integration"
+      ]
+    },
+    "server_policy_time": {
+      "sources": [
+        "hia/src/server_policy_time.hepta"
+      ],
+      "exports": [
+        "server_policy_time_apply"
+      ],
+      "status": "native_kernel",
+      "legacy_crate": "heptabao-server",
+      "remaining": [
+        "JSON/HCL/RFC3339 parsing, strict-future policy write admission and real clock capture/advancement",
+        "identity templates, lease-record admission, current server authentication and timed rule selection integration"
+      ]
+    },
+    "server_http": {
+      "sources": [
+        "hia/src/server_http.hepta"
+      ],
+      "exports": [
+        "server_http_uri_escapes",
+        "server_http_decode_query",
+        "server_http_decode_logical_path",
+        "server_http_media_type_is",
+        "server_http_json_body_limit"
+      ],
+      "status": "native_kernel",
+      "legacy_crate": "heptabao-server",
+      "remaining": [
+        "input capacity above 1 MiB; Unicode classifier profile pinned to actual Rust 1.95.0 Unicode 17.0.0",
+        "request-head/header/framing, JSON, authentication, consistency tokens, sockets/TLS and response writing",
+        "original Rust zeroize Drop and production HTTP transport integration"
+      ]
+    },
+    "plugin_manifest": {
+      "sources": [
+        "hia/src/domain.hepta",
+        "hia/src/plugin_contracts.hepta",
+        "hia/src/server_acl.hepta",
+        "hia/src/plugin_manifest.hepta"
+      ],
+      "exports": [
+        "plugin_manifest_limits",
+        "plugin_manifest_sandbox",
+        "plugin_manifest_new",
+        "plugin_manifest_operation",
+        "plugin_manifest_environment_new",
+        "plugin_manifest_environment_insert",
+        "plugin_manifest_environment_validate"
+      ],
+      "status": "bounded_native_store",
+      "legacy_crate": "heptabao-plugin-host",
+      "remaining": [
+        "caller copy/secret lifecycle, persistent configuration and current server integration",
+        "executable verification, plugin process custody, provider transport and execution/reconciliation"
       ]
     }
   },

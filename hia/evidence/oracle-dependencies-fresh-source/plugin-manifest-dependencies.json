@@ -1,0 +1,15 @@
+{
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "schema": "heptabao.plugin-manifest-oracle-dependencies.v1",
+  "test_only": true,
+  "zeroize": {
+    "artifact_sha256": "aeedf7e54e0542896934c5f0129ff854dccf11dbcdcb23630392410413b7692d",
+    "cargo_lock_checksum": "ced3678a2879b30306d323f4542626697a464a97c0a07c9aebf7ebca65cd4dde",
+    "commit": "7050a8402b44344023cd8d27fe6e0e4055d6bdde",
+    "features": [
+      "alloc"
+    ],
+    "source": "/tmp/heptabao-batch8-fresh-fetch-nvvsywcf/sources/zeroize",
+    "version": "1.8.1"
+  }
+}

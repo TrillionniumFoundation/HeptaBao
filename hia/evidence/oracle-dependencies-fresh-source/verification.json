@@ -1,0 +1,105 @@
+{
+  "actual_library_link_probe": {
+    "executable": "/tmp/heptabao-batch8-fresh-fetch-nvvsywcf/fresh_dependency_probe",
+    "executable_sha256": "d2eb152f6d9efbe083dea8afec07734644edb111b6e15868e8c56d9ff295aee5",
+    "source": "/tmp/heptabao-batch8-fresh-fetch-nvvsywcf/fresh_dependency_probe.rs",
+    "source_sha256": "28393d745b6de703ae3d5a9d2e9fe6fbcaabd2ae09cb8118eec1deb68403b85e",
+    "stdout": "fresh serde_json and zeroize dependencies linked and executed"
+  },
+  "existing_dependencies_reused": false,
+  "finished_at": "2026-12-14T06:57:25.108656+00:00",
+  "fresh_cli_fetches": 2,
+  "receipt_directory_apparent_bytes": 6372,
+  "receipts": "/workspace/scratch/97f6fa5501d1/heptabao-batch8-fresh-fetch-nvvsywcf",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "schema": "heptabao.batch8-fresh-fetch-verification.v1",
+  "source_sha256": {
+    ".github/workflows/hia-native-kernels.yml": "b151b6f9713dd603550f653f0780d086e6287152de6de257d2fe7fcc5a388546",
+    "Cargo.lock": "25ca249c868aece0f70eadbb99f6e689509c9164e860aeb9cce4de8dec88e48e",
+    "hia/tests/plugin_manifest_rust_oracle.py": "af41ff37df599563b7dd805bbf2cbf4572ece0b54503f7ebf0ad721ee0f5dc46",
+    "hia/tests/server_policy_constraints_oracle.py": "efdc709072cfd7923ffec7458f932f848cfce79d93584c01ea62a18948d60f5b"
+  },
+  "status": "PASS",
+  "tested_sources_unchanged": true,
+  "tmp_free_bytes_after": 1814724608,
+  "tmp_tree_apparent_bytes": 91288758,
+  "validation_functions": {
+    "plugin_manifest_rust_oracle.verified_dependencies": "PASS",
+    "server_policy_constraints_oracle.verified_dependencies": "PASS"
+  },
+  "verified_pinned_crates": [
+    {
+      "artifact": "/tmp/heptabao-batch8-fresh-fetch-nvvsywcf/deps/constraints/libitoa.rlib",
+      "artifact_bytes": 94786,
+      "artifact_sha256": "25eda5c2c18f755631fbe4f5a693857a1e9d821f1c3b3ef680111efde2bd7bc4",
+      "cargo_lock_checksum": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682",
+      "commit": "af77385d0daf4d0e949e81f2588be2e44f69f086",
+      "fresh_shallow_history_count": 1,
+      "name": "itoa",
+      "source": "/tmp/heptabao-batch8-fresh-fetch-nvvsywcf/sources/constraints/itoa",
+      "source_clean": true,
+      "version": "1.0.18"
+    },
+    {
+      "artifact": "/tmp/heptabao-batch8-fresh-fetch-nvvsywcf/deps/constraints/libmemchr.rlib",
+      "artifact_bytes": 1527380,
+      "artifact_sha256": "0dbbcb7987237f3880ae465228b2686027c0d2f4a55b3d69be568ab1556031f1",
+      "cargo_lock_checksum": "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98",
+      "commit": "5fdb40c054e1fff359a2f7bdf7f87a13b34b465d",
+      "fresh_shallow_history_count": 1,
+      "name": "memchr",
+      "source": "/tmp/heptabao-batch8-fresh-fetch-nvvsywcf/sources/constraints/memchr",
+      "source_clean": true,
+      "version": "2.8.3"
+    },
+    {
+      "artifact": "/tmp/heptabao-batch8-fresh-fetch-nvvsywcf/deps/constraints/libzmij.rlib",
+      "artifact_bytes": 469336,
+      "artifact_sha256": "789b10c7b54f966179fa8e721bc11c3eb4786a73c3cdcf0956a0b9b88ff355d7",
+      "cargo_lock_checksum": "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b",
+      "commit": "7b7cc48b58028e8af7be87e94c0c1c8936f1a57c",
+      "fresh_shallow_history_count": 1,
+      "name": "zmij",
+      "source": "/tmp/heptabao-batch8-fresh-fetch-nvvsywcf/sources/constraints/zmij",
+      "source_clean": true,
+      "version": "1.0.23"
+    },
+    {
+      "artifact": "/tmp/heptabao-batch8-fresh-fetch-nvvsywcf/deps/constraints/libserde_core.rlib",
+      "artifact_bytes": 5429552,
+      "artifact_sha256": "6103e9f7f79fd17c9e213ffac5d557bbc6d92b2e6dedaab9e56436518672b497",
+      "cargo_lock_checksum": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
+      "commit": "7fc3b4c30c94f73a96ebd1553f2b090d928fc3a8",
+      "fresh_shallow_history_count": 1,
+      "name": "serde_core",
+      "source": "/tmp/heptabao-batch8-fresh-fetch-nvvsywcf/sources/constraints/serde_core",
+      "source_clean": true,
+      "version": "1.0.229"
+    },
+    {
+      "artifact": "/tmp/heptabao-batch8-fresh-fetch-nvvsywcf/deps/constraints/libserde_json.rlib",
+      "artifact_bytes": 3017318,
+      "artifact_sha256": "e454595114742b0449ae37b11f5b97eafd62df7959c5ba4b5d8c160576dee466",
+      "cargo_lock_checksum": "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14",
+      "commit": "de8500740cdcabffb9734f503e4889def823cf10",
+      "fresh_shallow_history_count": 1,
+      "name": "serde_json",
+      "source": "/tmp/heptabao-batch8-fresh-fetch-nvvsywcf/sources/constraints/serde_json",
+      "source_clean": true,
+      "version": "1.0.151"
+    },
+    {
+      "artifact": "/tmp/heptabao-batch8-fresh-fetch-nvvsywcf/deps/plugin-manifest/libzeroize.rlib",
+      "artifact_bytes": 435612,
+      "artifact_sha256": "aeedf7e54e0542896934c5f0129ff854dccf11dbcdcb23630392410413b7692d",
+      "cargo_lock_checksum": "ced3678a2879b30306d323f4542626697a464a97c0a07c9aebf7ebca65cd4dde",
+      "commit": "7050a8402b44344023cd8d27fe6e0e4055d6bdde",
+      "fresh_shallow_history_count": 1,
+      "name": "zeroize",
+      "source": "/tmp/heptabao-batch8-fresh-fetch-nvvsywcf/sources/zeroize",
+      "source_clean": true,
+      "version": "1.8.1"
+    }
+  ],
+  "work": "/tmp/heptabao-batch8-fresh-fetch-nvvsywcf"
+}
