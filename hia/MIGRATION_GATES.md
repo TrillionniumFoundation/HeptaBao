@@ -40,7 +40,8 @@ The registry also contains ports of actual primary-runtime owners:
 | Server token-duration / HTTP scalar parsers | Complete signed integer and present wrapping-header TTL helpers | Token fields, header absence/framing and service integration |
 | Server auth_token_duration.rs | Complete duration parser, original binary64 steps and exact error formatting | Capacity above 65,536 bytes, token-field/API selection and production integration |
 | Server http_consistency_duration.rs | Complete listener-duration grammar, original 128-byte rule and 60-second budget | Listener configuration, clock/deadline capture, consistency waiting and production transport |
-| Server http_consistency.rs RawHeaders | Complete default/push/finish, original base64 and IndexValue serde visitor | Headers::decide, authoritative observations, response index creation, waiting, HTTP framing and production listener |
+| Server http_consistency.rs RawHeaders | Complete default/push/finish, original base64 and IndexValue serde visitor | Authoritative observations, response index creation, waiting, HTTP framing and production listener |
+| Server http_consistency.rs Settings / IndexValue / ResponseIndex / Headers | Complete defaults, checked listener settings, full-width index parsing and pure decision ordering | Live observations, actual clock/lock/sleep/deadlines, forwarding, response publication and production admit integration |
 | Plugin contracts lib.rs / sdk_paths.rs | Descriptor/registry methods and complete SDK path rules | Persistent registry, generic payload ownership and SDK authorization |
 | Plugin host lib.rs | Manifest, limits, sandbox, kind-operation sets and secret environment | Executable verification, process custody, provider calls and cleanup |
 | Durable-service / server snapshot / Transit helpers | Original framed SHA256, recovery reference, snapshot sums and selected HMAC-SHA256 tag/verify | Full APIs, other algorithms, providers/key custody, machine timing and encrypted durability |
@@ -116,7 +117,11 @@ with all 5,149 nested checks passing, including 100 owned-executable checks.
 This integration explicitly reuses that completed qualification and revalidates
 its full nested report and all 1,138 source files. The
 [current observation](evidence/cold-29ce89e-ai395/observation.json) distinguishes
-the recorded fresh run from this reuse. Neither is a GitHub runner conclusion.
+the recorded fresh run from this reuse. A separate
+[GitHub observation for e06dd82](evidence/ci-e06dd82/observation.json) now records
+an actual fresh-source replay with 5,149 checks and the complete application
+suite: 818 tests, 419,054 native calls, zero failures/errors/skips, and clean
+unchanged source. Its commit/tree binding applies only to that recorded candidate.
 
 GitHub Actions has a separate required observation: inspect the actual workflow
 run conclusion for the candidate. A workflow definition or queued run is not a

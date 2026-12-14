@@ -662,7 +662,7 @@
       "legacy_crate": "heptabao-server",
       "remaining": [
         "standalone policy string/state capacity above the explicit 1 MiB snapshot profile",
-        "Headers::decide, listener settings and authoritative replication observations",
+        "authoritative replication observations; bounded Headers::decide and listener Settings helpers are implemented separately",
         "response index production, HTTP framing/body I/O, waiting and production transport",
         "foreign caller-buffer ownership and original consuming Rust Drop equivalence"
       ]
@@ -697,6 +697,30 @@
         "persistent/network/crypto/concurrency integration and primary server dispatch",
         "arbitrary external commit callbacks, concurrent intermediate-state visibility and Rust destructor timing",
         "standalone executable and complete original server migration"
+      ]
+    },
+    "server_consistency_decision": {
+      "sources": [
+        "hia/src/server_acl.hepta",
+        "hia/src/server_duration_binary64.hepta",
+        "hia/src/server_consistency_duration.hepta",
+        "hia/src/server_consistency_headers.hepta",
+        "hia/src/server_consistency_decision.hepta"
+      ],
+      "exports": [
+        "server_consistency_decision_settings_default",
+        "server_consistency_decision_settings_checked",
+        "server_consistency_decision_raft_index",
+        "server_consistency_decision_response_index",
+        "server_consistency_decision_decide"
+      ],
+      "status": "native_kernel",
+      "legacy_crate": "heptabao-server",
+      "remaining": [
+        "caller extents above 1 MiB and authoritative live replication observations",
+        "admit loop, real Instant sampling, waiting, locking and transport deadlines",
+        "forwarding, response-index publication and production listener integration",
+        "foreign caller ownership and full consuming Rust Drop equivalence"
       ]
     }
   },

@@ -1,0 +1,32 @@
+{
+  "schema": "heptabao.github-hia-qualification-observation.v1",
+  "source_commit": "e06dd82a307f5a808d25d37d24c4e161f33c7aa8",
+  "source_tree": "ddfab5edfaa40401f0efbb5f6166b0efc8dbca75",
+  "run_id": 49290189003,
+  "job_id": 151655310997,
+  "run_url": "https://github.com/TrillionniumFoundation/HeptaBao/actions/runs/49290189003",
+  "conclusion": "success",
+  "complete_suite": true,
+  "tests": 818,
+  "native_calls": 419054,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "source_dirty": false,
+  "source_unchanged_during_run": true,
+  "compiler_mode": "fresh-source-cold",
+  "compiler_checks": 5149,
+  "compiler_commit": "29ce89eda8ecfaf914f458db23f361bee2314cf7",
+  "compiler_sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+  "cold_report_sha256": "f81194d529447ccaaf07e317547c0dc368aba7feafc5e1f1b835a6241986fed4",
+  "artifact": {
+    "id": 16755996769,
+    "bytes": 99128225,
+    "sha256": "dc9883c48c99488917fa4580fd5d0dd76f9d1818f0cfade113ace948926988e4",
+    "expires": "2026-12-28",
+    "qualification_sha256": "f7ce609420db7e458ec0e62b97afb8803bf051fff42ae7abef1a5978f29d8e03"
+  },
+  "current_tree_equivalence_claimed": false,
+  "rewrite_complete": false,
+  "production_entrypoint_migrated": false
+}

@@ -1,0 +1,39 @@
+{
+  "application_commit": "e06dd82a307f5a808d25d37d24c4e161f33c7aa8",
+  "classes": {
+    "differential": {
+      "comparisons": 6144,
+      "core_observations": 0,
+      "core_sha256": "9c0ade0c6c8c6b0cf73ca7f375d536d71160dfee1ba45cc31ef7ad2c4830b95f",
+      "foreign_extent_limit": 1048576,
+      "native_measurement_max_seconds": 0.013477052561938763,
+      "native_timeout": 5,
+      "native_timing_measurements": 192,
+      "zeroed_owner_drops": 0
+    },
+    "native": {
+      "comparisons": 540,
+      "core_observations": 14,
+      "core_sha256": "9c0ade0c6c8c6b0cf73ca7f375d536d71160dfee1ba45cc31ef7ad2c4830b95f",
+      "foreign_extent_limit": 1048576,
+      "native_measurement_max_seconds": 0.07078857906162739,
+      "native_timeout": 5,
+      "native_timing_measurements": 540,
+      "zeroed_owner_drops": 18
+    }
+  },
+  "compressed_report_sha256": "9d19609e9573f06cbfa1ad644780ea8af99526fd60949645a2ec51e129947b5c",
+  "elapsed_ns": 5808955786,
+  "error_count": 0,
+  "failure_count": 0,
+  "implementation_changes_from_frozen_peer": false,
+  "passed": true,
+  "peer_worktree_modified": false,
+  "production_listener_integration_claimed": false,
+  "schema": "heptabao.consistency-decision-independent-review.v1",
+  "skipped_count": 0,
+  "test_log_sha256": "f4e43c19adcd6feeb6b1c0c70c818c185e4d1a436c7c0b5b1392b7ecabe4928f",
+  "tests": 20,
+  "wait_loop_forwarding_or_response_publication_included": false,
+  "whole_profile_exhaustive_equivalence_claimed": false
+}

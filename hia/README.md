@@ -1127,8 +1127,9 @@ closure from checksum-verified official archives and records its identity.
 
 Snapshots are 32 bytes to 1 MiB. This covers the current HTTP reader's 16 KiB
 header domain, while the original standalone policy-string API is unbounded.
-The profile does not replace HTTP framing, Headers::decide, waiting, response
-metadata production, caller-buffer Drop ownership or the production service.
+The header profile does not replace HTTP framing, waiting, response metadata
+production, caller-buffer Drop ownership or the production service. Complete
+bounded Headers::decide and listener Settings helpers are implemented separately.
 
 ## Owned executable compiler upgrade
 
@@ -1169,3 +1170,23 @@ and Core checks additionally cover profile refusal, the exact combined limit,
 malformed inputs, mutation order and drop-time resource observations. The
 primary server, external callbacks, concurrency, encrypted persistence and
 network entrypoint still require migration.
+
+## Native consistency settings and decisions
+
+`server_consistency_decision` implements the five complete original Settings,
+index and Headers::decide methods. The [ABI](SERVER_CONSISTENCY_DECISION_ABI.md)
+retains full u64 counters, optional index presence, original error precedence,
+listener-duration rounding, the minimum wait clamp and exact output-tail rules.
+The response-index API keeps its original absence of the separate RawHeaders
+12 KiB limit. All external borrowed extents retain the 1 MiB native bound.
+
+Twenty component tests passed with 6,144 generated and 540 directed original-Rust
+comparisons, 14 Core comparisons and 18 observed zeroed private-owner drops.
+Real observations, clock sampling, admit/sleep/locking, transport deadlines,
+forwarding and response publication remain production integration work.
+
+The [exact e06dd82 GitHub observation](evidence/ci-e06dd82/observation.json)
+records the preceding complete suite: 818 tests and 419,054 native calls with
+zero failures, errors or skips, a clean unchanged source tree, and a fresh
+29ce89e cold replay with 5,149 passing checks. This historical receipt identifies
+its exact commit; later source trees need their own qualification.
