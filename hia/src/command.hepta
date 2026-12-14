@@ -95,7 +95,7 @@ block choose_lease(lease_source:readbuf,lease_output:mutbuf,lease_workspace:mutb
   lease_b_ok:bool = compare.eq(lease_blen,lease_record)
   lease_lengths:bool = bool.and(lease_a_ok,lease_b_ok)
   lease_valid:bool = bool.and(is_lease,lease_lengths)
-  branch lease_valid lease_run(lease_source,lease_output,lease_workspace,lease_bstart) invalid()
+  branch lease_valid lease_run(lease_source,lease_output,lease_workspace,lease_bstart) choose_token(lease_source,lease_output,lease_workspace,lease_operation,lease_alen,lease_blen,lease_bstart)
 block lease_run(apply_source:readbuf,apply_output:mutbuf,apply_workspace:mutbuf,apply_bstart:usize)
   apply_zero:usize = const() {"value":0}
   apply_start:usize = const() {"value":24}
@@ -112,6 +112,78 @@ block lease_run(apply_source:readbuf,apply_output:mutbuf,apply_workspace:mutbuf,
   apply_payload:u32 = const() {"value":32}
   apply_size:u32 = call(apply_output,apply_status,apply_payload) {"function":"command_reply"}
   ret(apply_size)
+block choose_token(token_source:readbuf,token_output:mutbuf,token_workspace:mutbuf,token_operation:u32,token_alen:usize,token_blen:usize,token_bstart:usize)
+  token_code:u32 = const() {"value":6}
+  token_selected:bool = compare.eq(token_operation,token_code)
+  token_a:usize = const() {"value":32}
+  token_b:usize = const() {"value":40}
+  token_a_valid:bool = compare.eq(token_alen,token_a)
+  token_b_valid:bool = compare.eq(token_blen,token_b)
+  token_lengths:bool = bool.and(token_a_valid,token_b_valid)
+  token_valid:bool = bool.and(token_selected,token_lengths)
+  branch token_valid token_capacity(token_source,token_output,token_workspace,token_bstart) choose_retention(token_source,token_output,token_workspace,token_operation,token_alen,token_blen,token_bstart)
+block token_capacity(token_cs:readbuf,token_co:mutbuf,token_cw:mutbuf,token_cp:usize)
+  token_clo:usize = buffer.len(token_co)
+  token_clw:usize = buffer.len(token_cw)
+  token_required_o:usize = const() {"value":56}
+  token_required_w:usize = const() {"value":40}
+  token_capacity_o:bool = compare.ge(token_clo,token_required_o)
+  token_capacity_w:bool = compare.ge(token_clw,token_required_w)
+  token_fits:bool = bool.and(token_capacity_o,token_capacity_w)
+  branch token_fits token_run(token_cs,token_co,token_cw,token_cp) no_space()
+block token_run(token_rs:readbuf,token_ro:mutbuf,token_rw:mutbuf,token_rp:usize)
+  token_zero:usize = const() {"value":0}
+  token_start:usize = const() {"value":24}
+  token_request_count:usize = const() {"value":32}
+  token_record_count:usize = const() {"value":40}
+  _ = buffer.copy_range(token_ro,token_rs,token_zero,token_start,token_request_count)
+  _ = buffer.copy_range(token_rw,token_rs,token_zero,token_rp,token_record_count)
+  token_view:readbuf = borrow.read(token_ro)
+  token_status:u32 = call(token_view,token_rw) {"function":"command_token_transition"}
+  _ = loan.end(token_view)
+  token_record_view:readbuf = borrow.read(token_rw)
+  token_destination:usize = const() {"value":16}
+  _ = buffer.copy_range(token_ro,token_record_view,token_destination,token_zero,token_record_count)
+  _ = loan.end(token_record_view)
+  token_payload:u32 = const() {"value":40}
+  token_size:u32 = call(token_ro,token_status,token_payload) {"function":"command_reply"}
+  ret(token_size)
+block choose_retention(retention_source:readbuf,retention_output:mutbuf,retention_workspace:mutbuf,retention_operation:u32,retention_alen:usize,retention_blen:usize,retention_bstart:usize)
+  retention_code:u32 = const() {"value":7}
+  retention_selected:bool = compare.eq(retention_operation,retention_code)
+  retention_a:usize = const() {"value":64}
+  retention_b:usize = const() {"value":80}
+  retention_a_valid:bool = compare.eq(retention_alen,retention_a)
+  retention_b_valid:bool = compare.eq(retention_blen,retention_b)
+  retention_lengths:bool = bool.and(retention_a_valid,retention_b_valid)
+  retention_valid:bool = bool.and(retention_selected,retention_lengths)
+  branch retention_valid retention_capacity(retention_source,retention_output,retention_workspace,retention_bstart) invalid()
+block retention_capacity(retention_cs:readbuf,retention_co:mutbuf,retention_cw:mutbuf,retention_cp:usize)
+  retention_clo:usize = buffer.len(retention_co)
+  retention_clw:usize = buffer.len(retention_cw)
+  retention_required_o:usize = const() {"value":96}
+  retention_required_w:usize = const() {"value":80}
+  retention_capacity_o:bool = compare.ge(retention_clo,retention_required_o)
+  retention_capacity_w:bool = compare.ge(retention_clw,retention_required_w)
+  retention_fits:bool = bool.and(retention_capacity_o,retention_capacity_w)
+  branch retention_fits retention_run(retention_cs,retention_co,retention_cw,retention_cp) no_space()
+block retention_run(retention_rs:readbuf,retention_ro:mutbuf,retention_rw:mutbuf,retention_rp:usize)
+  retention_zero:usize = const() {"value":0}
+  retention_start:usize = const() {"value":24}
+  retention_request_count:usize = const() {"value":64}
+  retention_record_count:usize = const() {"value":80}
+  _ = buffer.copy_range(retention_ro,retention_rs,retention_zero,retention_start,retention_request_count)
+  _ = buffer.copy_range(retention_rw,retention_rs,retention_zero,retention_rp,retention_record_count)
+  retention_view:readbuf = borrow.read(retention_ro)
+  retention_status:u32 = call(retention_view,retention_rw) {"function":"command_retention_transition"}
+  _ = loan.end(retention_view)
+  retention_record_view:readbuf = borrow.read(retention_rw)
+  retention_destination:usize = const() {"value":16}
+  _ = buffer.copy_range(retention_ro,retention_record_view,retention_destination,retention_zero,retention_record_count)
+  _ = loan.end(retention_record_view)
+  retention_payload:u32 = const() {"value":80}
+  retention_size:u32 = call(retention_ro,retention_status,retention_payload) {"function":"command_reply"}
+  ret(retention_size)
 block invalid()
   invalid_result:u32 = const() {"value":4294967295}
   ret(invalid_result)
@@ -257,4 +329,256 @@ block revoke(revoke_request:readbuf,revoke_record:mutbuf)
 block invalid_wire()
   status_89:u32 = const() {"value":7}
   ret(status_89)
+end
+
+fn command_token_transition(request:readbuf,record:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(request:readbuf,record:mutbuf)
+  request_length:usize = buffer.len(request)
+  record_length:usize = buffer.len(record)
+  request_size:usize = const() {"value":32}
+  record_size:usize = const() {"value":40}
+  request_fits:bool = compare.ge(request_length,request_size)
+  record_fits:bool = compare.ge(record_length,record_size)
+  lengths_fit:bool = bool.and(request_fits,record_fits)
+  branch lengths_fit request_wire(request,record) invalid_wire()
+block request_wire(q_request:readbuf,q_record:mutbuf)
+  q_zero:usize = const() {"value":0}
+  q_one:usize = const() {"value":1}
+  q_tail:usize = const() {"value":24}
+  q_header:u64 = call(q_request,q_zero) {"function":"token_read_request_u64"}
+  q_tail_word:u64 = call(q_request,q_tail) {"function":"token_read_request_u64"}
+  q_shift:u64 = const() {"value":16}
+  q_reserved:u64 = int.shr.checked(q_header,q_shift)
+  q_reserved_all:u64 = bit.or(q_reserved,q_tail_word)
+  q_zero_word:u64 = const() {"value":0}
+  q_reserved_valid:bool = compare.eq(q_reserved_all,q_zero_word)
+  q_operation:u8 = buffer.load(q_request,q_zero)
+  q_renewable:u8 = buffer.load(q_request,q_one)
+  q_min_operation:u8 = const() {"value":1}
+  q_max_operation:u8 = const() {"value":4}
+  q_bool_max:u8 = const() {"value":1}
+  q_lower:bool = compare.ge(q_operation,q_min_operation)
+  q_upper:bool = compare.le(q_operation,q_max_operation)
+  q_operation_valid:bool = bool.and(q_lower,q_upper)
+  q_renewable_valid:bool = compare.le(q_renewable,q_bool_max)
+  q_fields_valid:bool = bool.and(q_operation_valid,q_renewable_valid)
+  q_valid:bool = bool.and(q_reserved_valid,q_fields_valid)
+  branch q_valid record_wire(q_request,q_record) invalid_wire()
+block record_wire(r_request:readbuf,r_record:mutbuf)
+  r_zero:usize = const() {"value":0}
+  r_one:usize = const() {"value":1}
+  r_two:usize = const() {"value":2}
+  r_header:u64 = call(r_record,r_zero) {"function":"token_read_record_u64"}
+  r_shift:u64 = const() {"value":24}
+  r_reserved:u64 = int.shr.checked(r_header,r_shift)
+  r_zero_word:u64 = const() {"value":0}
+  r_reserved_valid:bool = compare.eq(r_reserved,r_zero_word)
+  r_present:u8 = buffer.load(r_record,r_zero)
+  r_revoked:u8 = buffer.load(r_record,r_one)
+  r_renewable:u8 = buffer.load(r_record,r_two)
+  r_bool_max:u8 = const() {"value":1}
+  r_present_valid:bool = compare.le(r_present,r_bool_max)
+  r_revoked_valid:bool = compare.le(r_revoked,r_bool_max)
+  r_renewable_valid:bool = compare.le(r_renewable,r_bool_max)
+  r_flags_valid:bool = bool.and(r_present_valid,r_revoked_valid)
+  r_all_flags:bool = bool.and(r_flags_valid,r_renewable_valid)
+  r_valid:bool = bool.and(r_reserved_valid,r_all_flags)
+  branch r_valid presence(r_request,r_record) invalid_wire()
+block presence(p_request:readbuf,p_record:mutbuf)
+  p_zero:usize = const() {"value":0}
+  p_flag:u8 = buffer.load(p_record,p_zero)
+  p_absent:u8 = const() {"value":0}
+  p_is_absent:bool = compare.eq(p_flag,p_absent)
+  branch p_is_absent absent_record(p_request,p_record) present_record(p_request,p_record)
+block absent_record(a_request:readbuf,a_record:mutbuf)
+  a_offset0:usize = const() {"value":0}
+  a_offset8:usize = const() {"value":8}
+  a_offset16:usize = const() {"value":16}
+  a_offset24:usize = const() {"value":24}
+  a_offset32:usize = const() {"value":32}
+  a_word0:u64 = call(a_record,a_offset0) {"function":"token_read_record_u64"}
+  a_word8:u64 = call(a_record,a_offset8) {"function":"token_read_record_u64"}
+  a_word16:u64 = call(a_record,a_offset16) {"function":"token_read_record_u64"}
+  a_word24:u64 = call(a_record,a_offset24) {"function":"token_read_record_u64"}
+  a_word32:u64 = call(a_record,a_offset32) {"function":"token_read_record_u64"}
+  a_or1:u64 = bit.or(a_word0,a_word8)
+  a_or2:u64 = bit.or(a_or1,a_word16)
+  a_or3:u64 = bit.or(a_or2,a_word24)
+  a_or4:u64 = bit.or(a_or3,a_word32)
+  a_zero:u64 = const() {"value":0}
+  a_valid:bool = compare.eq(a_or4,a_zero)
+  branch a_valid dispatch(a_request,a_record) invalid_wire()
+block present_record(e_request:readbuf,e_record:mutbuf)
+  e_offset24:usize = const() {"value":24}
+  e_generation:u64 = call(e_record,e_offset24) {"function":"token_read_record_u64"}
+  e_zero:u64 = const() {"value":0}
+  e_generation_valid:bool = compare.ne(e_generation,e_zero)
+  branch e_generation_valid revocation_wire(e_request,e_record) invalid_wire()
+block revocation_wire(v_request:readbuf,v_record:mutbuf)
+  v_one:usize = const() {"value":1}
+  v_offset32:usize = const() {"value":32}
+  v_revoked:u8 = buffer.load(v_record,v_one)
+  v_revoked_at:u64 = call(v_record,v_offset32) {"function":"token_read_record_u64"}
+  v_true:u8 = const() {"value":1}
+  v_zero:u64 = const() {"value":0}
+  v_has_time:bool = compare.eq(v_revoked,v_true)
+  v_empty_time:bool = compare.eq(v_revoked_at,v_zero)
+  v_valid:bool = bool.or(v_has_time,v_empty_time)
+  branch v_valid dispatch(v_request,v_record) invalid_wire()
+block dispatch(d_request:readbuf,d_record:mutbuf)
+  d_zero:usize = const() {"value":0}
+  d_operation:u8 = buffer.load(d_request,d_zero)
+  d_issue:u8 = const() {"value":1}
+  d_is_issue:bool = compare.eq(d_operation,d_issue)
+  branch d_is_issue issue(d_request,d_record) choose_validate(d_request,d_record,d_operation)
+block choose_validate(c_request:readbuf,c_record:mutbuf,c_operation:u8)
+  c_validate:u8 = const() {"value":2}
+  c_is_validate:bool = compare.eq(c_operation,c_validate)
+  branch c_is_validate validate(c_request,c_record) choose_renew(c_request,c_record,c_operation)
+block choose_renew(n_request:readbuf,n_record:mutbuf,n_operation:u8)
+  n_renew:u8 = const() {"value":3}
+  n_is_renew:bool = compare.eq(n_operation,n_renew)
+  branch n_is_renew renew(n_request,n_record) revoke(n_request,n_record)
+block issue(i_request:readbuf,i_record:mutbuf)
+  i_result:u32 = call(i_request,i_record) {"function":"token_issue_record"}
+  ret(i_result)
+block validate(l_request:readbuf,l_record:mutbuf)
+  l_result:u32 = call(l_request,l_record) {"function":"token_validate_record"}
+  ret(l_result)
+block renew(w_request:readbuf,w_record:mutbuf)
+  w_result:u32 = call(w_request,w_record) {"function":"token_renew_record"}
+  ret(w_result)
+block revoke(k_request:readbuf,k_record:mutbuf)
+  k_result:u32 = call(k_request,k_record) {"function":"token_revoke_record"}
+  ret(k_result)
+block invalid_wire()
+  invalid_wire_code:u32 = const() {"value":7}
+  ret(invalid_wire_code)
+end
+
+fn command_retention_transition(request:readbuf,record:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(request:readbuf,record:mutbuf)
+  request_length:usize = buffer.len(request)
+  record_length:usize = buffer.len(record)
+  request_size:usize = const() {"value":64}
+  record_size:usize = const() {"value":80}
+  request_fits:bool = compare.ge(request_length,request_size)
+  record_fits:bool = compare.ge(record_length,record_size)
+  lengths_fit:bool = bool.and(request_fits,record_fits)
+  branch lengths_fit request_wire(request,record) invalid_wire()
+block request_wire(q_request:readbuf,q_record:mutbuf)
+  q_zero:usize = const() {"value":0}
+  q_tail:usize = const() {"value":24}
+  q_header:u64 = call(q_request,q_zero) {"function":"retention_read_request_u64"}
+  q_tail_word:u64 = call(q_request,q_tail) {"function":"retention_read_request_u64"}
+  q_shift:u64 = const() {"value":8}
+  q_reserved:u64 = int.shr.checked(q_header,q_shift)
+  q_all_reserved:u64 = bit.or(q_reserved,q_tail_word)
+  q_zero_word:u64 = const() {"value":0}
+  q_reserved_valid:bool = compare.eq(q_all_reserved,q_zero_word)
+  q_operation:u8 = buffer.load(q_request,q_zero)
+  q_min:u8 = const() {"value":1}
+  q_max:u8 = const() {"value":4}
+  q_lower:bool = compare.ge(q_operation,q_min)
+  q_upper:bool = compare.le(q_operation,q_max)
+  q_operation_valid:bool = bool.and(q_lower,q_upper)
+  q_valid:bool = bool.and(q_reserved_valid,q_operation_valid)
+  branch q_valid record_wire(q_request,q_record) invalid_wire()
+block record_wire(r_request:readbuf,r_record:mutbuf)
+  r_zero:usize = const() {"value":0}
+  r_one:usize = const() {"value":1}
+  r_two:usize = const() {"value":2}
+  r_three:usize = const() {"value":3}
+  r_header:u64 = call(r_record,r_zero) {"function":"retention_read_record_u64"}
+  r_shift:u64 = const() {"value":32}
+  r_reserved:u64 = int.shr.checked(r_header,r_shift)
+  r_zero_word:u64 = const() {"value":0}
+  r_reserved_valid:bool = compare.eq(r_reserved,r_zero_word)
+  r_state:u8 = buffer.load(r_record,r_zero)
+  r_progress:u8 = buffer.load(r_record,r_one)
+  r_started:u8 = buffer.load(r_record,r_two)
+  r_receipt:u8 = buffer.load(r_record,r_three)
+  r_state_max:u8 = const() {"value":4}
+  r_bool_max:u8 = const() {"value":1}
+  r_state_valid:bool = compare.le(r_state,r_state_max)
+  r_progress_valid:bool = compare.le(r_progress,r_bool_max)
+  r_started_valid:bool = compare.le(r_started,r_bool_max)
+  r_receipt_valid:bool = compare.le(r_receipt,r_bool_max)
+  r_valid1:bool = bool.and(r_reserved_valid,r_state_valid)
+  r_valid2:bool = bool.and(r_progress_valid,r_started_valid)
+  r_valid3:bool = bool.and(r_valid1,r_valid2)
+  r_valid4:bool = bool.and(r_valid3,r_receipt_valid)
+  branch r_valid4 optional_fields(r_request,r_record) invalid_wire()
+block optional_fields(o_request:readbuf,o_record:mutbuf)
+  o_one:usize = const() {"value":1}
+  o_two:usize = const() {"value":2}
+  o_offset16:usize = const() {"value":16}
+  o_offset24:usize = const() {"value":24}
+  o_progress:u8 = buffer.load(o_record,o_one)
+  o_started:u8 = buffer.load(o_record,o_two)
+  o_progress_value:u64 = call(o_record,o_offset16) {"function":"retention_read_record_u64"}
+  o_started_value:u64 = call(o_record,o_offset24) {"function":"retention_read_record_u64"}
+  o_true:u8 = const() {"value":1}
+  o_zero:u64 = const() {"value":0}
+  o_has_progress:bool = compare.eq(o_progress,o_true)
+  o_has_started:bool = compare.eq(o_started,o_true)
+  o_progress_empty:bool = compare.eq(o_progress_value,o_zero)
+  o_started_empty:bool = compare.eq(o_started_value,o_zero)
+  o_progress_valid:bool = bool.or(o_has_progress,o_progress_empty)
+  o_started_valid:bool = bool.or(o_has_started,o_started_empty)
+  o_valid:bool = bool.and(o_progress_valid,o_started_valid)
+  branch o_valid receipt_wire(o_request,o_record) invalid_wire()
+block receipt_wire(c_request:readbuf,c_record:mutbuf)
+  c_three:usize = const() {"value":3}
+  c_flag:u8 = buffer.load(c_record,c_three)
+  c_true:u8 = const() {"value":1}
+  c_present:bool = compare.eq(c_flag,c_true)
+  branch c_present dispatch(c_request,c_record) receipt_absent(c_request,c_record)
+block receipt_absent(a_request:readbuf,a_record:mutbuf)
+  a_start:usize = const() {"value":32}
+  a_end:usize = const() {"value":80}
+  a_zero:u8 = const() {"value":0}
+  jump scan_absent(a_request,a_record,a_start,a_end,a_zero)
+block scan_absent(s_request:readbuf,s_record:mutbuf,s_index:usize,s_end:usize,s_accumulator:u8)
+  s_more:bool = compare.lt(s_index,s_end)
+  branch s_more absent_byte(s_request,s_record,s_index,s_end,s_accumulator) absent_result(s_request,s_record,s_accumulator)
+block absent_byte(b_request:readbuf,b_record:mutbuf,b_index:usize,b_end:usize,b_accumulator:u8)
+  b_byte:u8 = buffer.load(b_record,b_index)
+  b_next_accumulator:u8 = bit.or(b_accumulator,b_byte)
+  b_one:usize = const() {"value":1}
+  b_next_index:usize = int.add.wrap(b_index,b_one)
+  jump scan_absent(b_request,b_record,b_next_index,b_end,b_next_accumulator)
+block absent_result(e_request:readbuf,e_record:mutbuf,e_accumulator:u8)
+  e_zero:u8 = const() {"value":0}
+  e_valid:bool = compare.eq(e_accumulator,e_zero)
+  branch e_valid dispatch(e_request,e_record) invalid_wire()
+block dispatch(d_request:readbuf,d_record:mutbuf)
+  d_zero:usize = const() {"value":0}
+  d_operation:u8 = buffer.load(d_request,d_zero)
+  d_begin:u8 = const() {"value":1}
+  d_is_begin:bool = compare.eq(d_operation,d_begin)
+  branch d_is_begin begin(d_request,d_record) choose_seal(d_request,d_record,d_operation)
+block choose_seal(k_request:readbuf,k_record:mutbuf,k_operation:u8)
+  k_seal:u8 = const() {"value":2}
+  k_is_seal:bool = compare.eq(k_operation,k_seal)
+  branch k_is_seal seal(k_request,k_record) choose_verify(k_request,k_record,k_operation)
+block choose_verify(v_request:readbuf,v_record:mutbuf,v_operation:u8)
+  v_verify:u8 = const() {"value":3}
+  v_is_verify:bool = compare.eq(v_operation,v_verify)
+  branch v_is_verify verify(v_request,v_record) fail(v_record)
+block begin(i_request:readbuf,i_record:mutbuf)
+  i_result:u32 = call(i_request,i_record) {"function":"retention_begin"}
+  ret(i_result)
+block seal(l_request:readbuf,l_record:mutbuf)
+  l_result:u32 = call(l_request,l_record) {"function":"retention_seal"}
+  ret(l_result)
+block verify(w_request:readbuf,w_record:mutbuf)
+  w_result:u32 = call(w_request,w_record) {"function":"retention_verify"}
+  ret(w_result)
+block fail(f_record:mutbuf)
+  f_result:u32 = call(f_record) {"function":"retention_fail"}
+  ret(f_result)
+block invalid_wire()
+  wire_code:u32 = const() {"value":5}
+  ret(wire_code)
 end

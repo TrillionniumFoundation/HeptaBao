@@ -131,6 +131,37 @@
         "request deadlines and secret ownership/Drop",
         "server integration"
       ]
+    },
+    "namespace": {
+      "sources": [
+        "hia/src/domain.hepta",
+        "hia/src/namespace.hepta"
+      ],
+      "exports": [
+        "namespace_transition"
+      ],
+      "status": "bounded_native_store",
+      "legacy_crate": "heptabao-namespace",
+      "remaining": [
+        "capacity above the explicit 32-slot native profile",
+        "persistent ownership and server integration"
+      ]
+    },
+    "identity": {
+      "sources": [
+        "hia/src/domain.hepta",
+        "hia/src/identity.hepta"
+      ],
+      "exports": [
+        "identity_validate",
+        "identity_transition"
+      ],
+      "status": "bounded_native_store",
+      "legacy_crate": "heptabao-identity",
+      "remaining": [
+        "capacity above the explicit 128-relation-row profile",
+        "persistent ownership and server authorization integration"
+      ]
     }
   },
   "executables": {
@@ -138,7 +169,9 @@
       "sources": [
         "hia/src/command.hepta",
         "hia/src/domain.hepta",
-        "hia/src/lease.hepta"
+        "hia/src/lease.hepta",
+        "hia/src/token.hepta",
+        "hia/src/retention.hepta"
       ],
       "target": "linux-x86_64",
       "build": "python3 -B -m hia.tools.build_cli --output OUTPUT",
@@ -146,7 +179,9 @@
       "production_service": false,
       "commands": [
         "domain values",
-        "single-record lease lifecycle"
+        "single-record lease lifecycle",
+        "single-record token lifecycle",
+        "backup coordinator"
       ]
     }
   }

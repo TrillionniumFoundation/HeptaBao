@@ -12,6 +12,8 @@ on:
       - 'crates/heptabao-mount-router/**'
       - 'crates/heptabao-retention/**'
       - 'crates/heptabao-protocol/**'
+      - 'crates/heptabao-namespace/**'
+      - 'crates/heptabao-identity/**'
       - '.github/workflows/hia-native-kernels.yml'
   pull_request:
     paths:
@@ -23,6 +25,8 @@ on:
       - 'crates/heptabao-mount-router/**'
       - 'crates/heptabao-retention/**'
       - 'crates/heptabao-protocol/**'
+      - 'crates/heptabao-namespace/**'
+      - 'crates/heptabao-identity/**'
       - '.github/workflows/hia-native-kernels.yml'
   workflow_dispatch:
 

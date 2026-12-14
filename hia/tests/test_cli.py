@@ -210,6 +210,46 @@ class StandaloneCliTests(unittest.TestCase):
             with self.subTest(command=command.hex(), before=before.hex()):
                 self.assertEqual((7, before), self.observe(5, command, before))
 
+    def test_token_commands_match_original_rust_records_and_trajectories(self):
+        from hia.tests.test_token import request as token_request, record as token_record
+        states = [bytes(40), token_record(), token_record(renewable=False),
+                  token_record(revoked_at=0), token_record(revoked_at=MAX),
+                  token_record(generation=MAX), token_record(issued=MAX-2, expires=MAX)]
+        rng = random.Random(0xC11A06)
+        cases = [(token_request(rng.randint(1, 4), rng.choice([0, 1, 10, 20, MAX]),
+                                rng.choice([0, 1, 7, MAX]), bool(rng.randrange(2))),
+                  rng.choice(states)) for _ in range(256)]
+        expected = self.oracle.batch([('token', command, before) for command, before in cases])
+        for (command, before), result in zip(cases, expected):
+            self.assertEqual((int(result[0]), bytes.fromhex(result[1])), self.observe(6, command, before))
+        state = bytes(40)
+        for command in [token_request(1, 5, 10, True), token_request(2, 15), token_request(2, 6),
+                        token_request(3, 6, 20), token_request(4, 0), token_request(2, 6)]:
+            expected = self.oracle.batch([('token', command, state)])[0]
+            status, state = self.observe(6, command, state)
+            self.assertEqual((int(expected[0]), bytes.fromhex(expected[1])), (status, state))
+
+    def test_retention_commands_match_original_rust_receipts_and_failures(self):
+        from hia.tests.test_retention import request as retention_request, record as retention_record
+        digest = bytes(range(32))
+        states = [bytes(80), retention_record(1, 0, 7, 10), retention_record(1, MAX, 7, 10),
+                  retention_record(2, 1, 7, 10, (7, 10, digest)),
+                  retention_record(3, 1, 7, 10, (7, 10, digest)),
+                  retention_record(4, 1, 7, 10, (7, 10, digest)),
+                  retention_record(1, 0, None, 10), retention_record(2, 1)]
+        cases = [(retention_request(op, MAX, MAX, value), before)
+                 for op in range(1, 5) for value in (bytes(32), digest, b'Z'*32) for before in states]
+        expected = self.oracle.batch([('retention', command, before) for command, before in cases])
+        for (command, before), result in zip(cases, expected):
+            self.assertEqual((int(result[0]), bytes.fromhex(result[1])), self.observe(7, command, before))
+        state = bytes(80)
+        for command in [retention_request(1), retention_request(2, digest=digest),
+                        retention_request(3, digest=b'Z'*32), retention_request(1, 9, 20),
+                        retention_request(2, digest=digest), retention_request(3, digest=digest)]:
+            expected = self.oracle.batch([('retention', command, state)])[0]
+            status, state = self.observe(7, command, state)
+            self.assertEqual((int(expected[0]), bytes.fromhex(expected[1])), (status, state))
+
     def test_envelope_rejection_emits_no_partial_response(self):
         valid = packet(5, request(1, 5, 10), EMPTY)
         invalid = [valid[:end] for end in range(len(valid))]
@@ -262,7 +302,7 @@ class StandaloneCliTests(unittest.TestCase):
         before = 'id_limit:usize = const() {"value":64}'
         self.assertEqual(1, raw.count(before))
         changed.write_text(raw.replace(before, 'id_limit:usize = const() {"value":63}', 1))
-        image = build_cli(self.work / "changed", sources=(SOURCES[0], changed, SOURCES[2]))
+        image = build_cli(self.work / "changed", sources=(SOURCES[0], changed, *SOURCES[2:]))
         self.assertNotEqual(self.executable.read_bytes(), image.read_bytes())
         self.assertEqual((0, b""), self.observe(1, b"a" * 64))
         self.assertEqual((2, b""), self.observe(1, b"a" * 64, executable=image))
@@ -295,8 +335,34 @@ class StandaloneCliTests(unittest.TestCase):
                                       "compare.eq(request_len_1,record_size_3)", 1))
         output = self.work / "stale-build"
         with self.assertRaisesRegex(ValueError, "admission no longer matches"):
-            build_cli(output, sources=(changed, SOURCES[1], SOURCES[2]))
+            build_cli(output, sources=(changed, *SOURCES[1:]))
         self.assertFalse(output.exists())
+
+    def test_lifecycle_envelope_lengths_and_backing_capacity_are_atomic(self):
+        for op, a, b in ((6, 32, 40), (7, 64, 80)):
+            for alen, blen in ((a-1, b), (a+1, b), (a, b-1), (a, b+1)):
+                result = self.execute(packet(op, bytes(alen), bytes(blen)))
+                self.assertEqual((2, b'', b''), (result.returncode, result.stdout, result.stderr))
+        with NativeModule(SOURCES, exports=('command',), maximum_bytes=256) as native:
+            for op, alen, blen in ((6, 32, 40), (7, 64, 80)):
+                for outlen, worklen in ((16+blen-1, blen), (16+blen, blen-1)):
+                    args = [packet(op, bytes(alen), bytes(blen)), b'X'*outlen, b'Z'*worklen]
+                    result = native.call('command', args)
+                    self.assertEqual((0, 0xFFFFFFFE, args),
+                                     (result['abi_status'], result['result'], result['arguments']))
+
+    def test_lifecycle_adapters_are_source_bound_before_publication(self):
+        for name in ('token', 'retention'):
+            raw = SOURCES[0].read_text()
+            start = raw.index(f'fn command_{name}_transition(')
+            changed = self.work / f'command-stale-{name}.hepta'
+            changed.write_text(raw[:start] + raw[start:].replace(
+                'compare.ge(request_length,request_size)',
+                'compare.eq(request_length,request_size)', 1))
+            output = self.work / f'stale-{name}-build'
+            with self.assertRaisesRegex(ValueError, 'admission no longer matches'):
+                build_cli(output, sources=(changed, *SOURCES[1:]))
+            self.assertFalse(output.exists())
 
     def test_existing_output_is_not_replaced(self):
         before = {path.name: path.read_bytes() for path in self.executable.parent.iterdir()}
@@ -308,6 +374,8 @@ class StandaloneCliTests(unittest.TestCase):
         cases = [packet(1, b"allowed"), packet(2, b"/a/b"), packet(3, b"/a/b", b"/a"),
                  packet(4, b"/a/b", b"/a"), packet(5, request(1, 5, 10), EMPTY),
                  packet(5, request(4, MAX, MAX, MAX), record()),
+                 packet(6, struct.pack("<BB6xQQQ", 1, 1, 7, 10, 0), bytes(40)),
+                 packet(7, struct.pack("<B7xQQQ32s", 1, 42, 7, 0, bytes(32)), bytes(80)),
                  packet(1, b"a", reserved=1), b"a" * (INPUT_LIMIT + 1)]
         for data in cases:
             with self.subTest(header=data[:24].hex(), length=len(data)):

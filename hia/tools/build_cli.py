@@ -3,13 +3,15 @@
 An admitted, source-matched HIA compiler emits the complete ELF using its
 existing selfhost_exec transport. Python verifies inputs and owns build files;
 the delivered binary needs no Python, Rust, libc, linker, or dynamic loader.
-It is a bounded domain/lease command filter, not the HeptaBao network server.
+It is a bounded domain/lifecycle command filter, not the HeptaBao network server.
 
 The process accepts no arguments. One stdin request is HBAOCMD1 followed by
 little-endian u32 operation, A length, B length, reserved zero, then A and B.
 Operations 1/2 validate an identifier/path in A (B must be empty); operations
 3/4 compute path-prefix matching/relative offset using A and B. Operation 5
 accepts the lease module's exact 32-byte request and 32-byte lifecycle record.
+Operation 6 accepts the token module's 32-byte request and 40-byte record;
+operation 7 accepts the retention coordinator's 64-byte request and 80-byte record.
 The response is HBAORES1 followed by little-endian u32 core status and payload
 length, then the payload (empty for domain, updated 32-byte record for lease).
 Domain/lease errors are core statuses, with successful transport exit zero.
@@ -31,10 +33,17 @@ from hia.tools.native import _load_sources
 from hia.tools.toolchain import HEPTA_COMMIT, REPOSITORY_ROOT, load_toolchain, verify_toolchain
 
 SOURCES = tuple(REPOSITORY_ROOT / "hia" / "src" / name
-                for name in ("command.hepta", "domain.hepta", "lease.hepta"))
+                for name in ("command.hepta", "domain.hepta", "lease.hepta",
+                             "token.hepta", "retention.hepta"))
 REQUEST_MAGIC = b"HBAOCMD1"
 RESPONSE_MAGIC = b"HBAORES1"
 INPUT_LIMIT = 1 << 20
+
+
+def _function(source, name):
+    start = source.index(f"fn {name}(")
+    end = source.index("\nend\n", start) + len("\nend\n")
+    return source[start:end]
 
 
 def _check_lease_admission(command_source, lease_source):
@@ -45,18 +54,28 @@ def _check_lease_admission(command_source, lease_source):
     length checks become >=32. All field checks and business calls stay exact.
     The source files are never modified by this build-time consistency check.
     """
-    start = lease_source.index("fn transition(")
-    end = lease_source.index("fn issue_record(")
-    expected = lease_source[start:end]
+    expected = _function(lease_source, "transition")
     expected = expected.replace("fn transition(", "fn command_lease_transition(", 1)
     for name in ("request_len_1", "record_len_2"):
         before = f"compare.eq({name},record_size_3)"
         if expected.count(before) != 1:
             raise ValueError("Lease admission source changed; review the command adapter")
         expected = expected.replace(before, f"compare.ge({name},record_size_3)", 1)
-    actual = command_source[command_source.index("fn command_lease_transition("):]
+    actual = _function(command_source, "command_lease_transition")
     if actual != expected:
         raise ValueError("Command lease admission no longer matches the original HIA transition")
+
+
+def _check_record_admission(command_source, module_source, name):
+    expected = _function(module_source, f"{name}_transition")
+    expected = expected.replace(f"fn {name}_transition(", f"fn command_{name}_transition(", 1)
+    for length, size in (("request_length", "request_size"), ("record_length", "record_size")):
+        before = f"compare.eq({length},{size})"
+        if expected.count(before) != 1:
+            raise ValueError(f"{name} admission source changed; review the command adapter")
+        expected = expected.replace(before, f"compare.ge({length},{size})", 1)
+    if _function(command_source, f"command_{name}_transition") != expected:
+        raise ValueError(f"Command {name} admission no longer matches the original HIA transition")
 
 
 def build_cli(output, *, compiler=None, cold_report=None, toolchain=None, sources=None):
@@ -74,10 +93,12 @@ def build_cli(output, *, compiler=None, cold_report=None, toolchain=None, source
     if destination.exists():
         raise FileExistsError("CLI output directory already exists; no files were replaced")
     selected = tuple(Path(source).resolve() for source in (SOURCES if sources is None else sources))
-    if len(selected) != 3:
-        raise ValueError("CLI build requires command, domain and lease sources in that order")
+    if len(selected) != 5:
+        raise ValueError("CLI build requires command, domain, lease, token and retention sources in that order")
     raw_sources = {path: path.read_bytes() for path in selected}
     _check_lease_admission(raw_sources[selected[0]].decode(), raw_sources[selected[2]].decode())
+    for index, name in ((3, "token"), (4, "retention")):
+        _check_record_admission(raw_sources[selected[0]].decode(), raw_sources[selected[index]].decode(), name)
     compiler_bytes, cold_bytes = compiler.read_bytes(), cold_report.read_bytes()
     from hepta.hia_agent_assembly import render_assembly
     from hepta.hia_program import verify_program
@@ -130,7 +151,8 @@ def build_cli(output, *, compiler=None, cold_report=None, toolchain=None, source
                                          "io_or_mmap_failure": 4, "unexpected_argument": 64},
                           "sigpipe": "inherited; a closed output pipe may terminate with SIGPIPE"},
             "commands": {"1": "id_validate", "2": "path_validate", "3": "path_matches_prefix",
-                         "4": "path_relative_offset", "5": "single_record_lease_transition"},
+                         "4": "path_relative_offset", "5": "single_record_lease_transition",
+                         "6": "single_record_token_transition", "7": "backup_coordinator_transition"},
             "request": "HBAOCMD1 + little-endian u32(op,a_bytes,b_bytes,0) + a + b",
             "response": "HBAORES1 + little-endian u32(core_status,payload_bytes) + payload",
             "claims": {"application_dispatch_and_validation_in_hia": True,

@@ -41,6 +41,8 @@ native kernel libraries, not a replacement HTTP server or deployment package.
 | Token | Issue/validate/renew/revoke with exact revocation ticks and read-only expiration checks | Token ID store, metadata, entity revocation, service integration |
 | Mount | Namespace-scoped longest-prefix routing, complete snapshot validation and route metadata | Store mutations, service integration |
 | Retention | Full policy checks, saturating prune count and begin/seal/verify/fail backup coordinator with actual digest/receipt bytes | Physical backups, persistence, scheduler and service integration |
+| Identity | All nine store methods: real entity/group/alias/policy bytes, bidirectional memberships, disabled state and sorted effective policy union | Capacity above 128 relation rows, persistence and server authorization integration |
+| Namespace | Bounded full store: root/create/get/disable/seal, legacy and strict resolution, complete path qualification and sorted ID results | Capacity above 32 namespaces, persistence and main server integration |
 | Protocol | Canonical target bytes, complete query validation/sorting, canonical comparison, methods and operation classification | HTTP framing, headers, deadlines, secret Drop and server integration |
 | Lease | Issue, validate, legacy renew, bounded renew, revoke; full unsigned arithmetic, expiration and generation semantics | ID-indexed store, owner/scope metadata, prefix revocation, service integration |
 
@@ -154,8 +156,8 @@ semantics and do not claim that a real backup was generated or restored.
 
 `command.hepta` is a real application entrypoint compiled by the admitted HIA
 selfhost compiler into a static Linux x86-64 ELF. It accepts one bounded binary
-request on stdin and returns one binary response on stdout. Its domain and
-single-record lease operations execute without Python, Rust, libc or a dynamic
+request on stdin and returns one binary response on stdout. Its domain,
+lease/token lifecycle and backup coordinator operations execute without Python, Rust, libc or a dynamic
 loader in the application process. Build custody and qualification still use
 Python. This command filter is a migration entrypoint; the network service,
 persistent storage and the main server remain outstanding.
@@ -185,8 +187,10 @@ The packet ABI is `HBAOCMD1` followed by four little-endian u32 fields
 `operation, A length, B length, reserved=0`, then A and B. Operations 1 and 2
 validate ID/path in A and require empty B; operations 3 and 4 compute prefix
 match/relative offset using A and B; operation 5 accepts a 32-byte lease request
-and 32-byte record. The response is `HBAORES1`, u32 business status, u32 payload
-length and payload. Lease responses include the full updated record. Envelope,
+and 32-byte record. Operation 6 takes the 32-byte token request and 40-byte
+record; operation 7 takes the 64-byte backup request and 80-byte coordinator
+record. The response is `HBAORES1`, u32 business status, u32 payload
+length and payload. Lifecycle responses include the full updated record. Envelope,
 capacity and I/O failures use process exit codes 2, 3 and 4; unexpected arguments
 use 64. The upstream syscall transport caps input/output/workspace at 1 MiB.
 
@@ -200,3 +204,34 @@ Protocol adds 14,336 original-Rust value comparisons, and mount routing adds
 3,072 original-Rust snapshot/output comparisons. Protocol differential extraction
 retains exact original value functions and excludes secret-memory Drop and HTTP
 framing. Complete memory ownership and HTTP integration remain separate gates.
+
+## Bounded namespace store
+
+`namespace_transition` performs all namespace state operations in HIA over real
+ID, parent ID and path bytes. Its store has 1..32 slots, validates complete tree
+relationships and unused bytes, and preserves exact legacy fallback versus
+strict ancestor checks. Failure leaves both store and output unchanged; disable
+and subtree seal use saturating generations. Seal returns actual IDs sorted by
+bytes. The fixed packet formats and full slot layout are documented in
+`tests/test_namespace.py`. These bounded-store decisions are explicit ABI
+choices; they do not turn the original dynamic BTreeMap into a completed
+unbounded replacement. The namespace differential corpus adds 5,120 actual
+Rust comparisons, including continuous state trajectories and atomic errors.
+
+## Bounded identity store
+
+`identity_validate` and `identity_transition` implement the nine original store
+methods, using 1..128 fixed relation rows containing actual IDs. The HBI1
+snapshot validates all owners, reverse membership edges, global alias identity,
+ordering, padding and unused slots before executing a request. Entity and group
+names may share bytes; their original namespaces remain distinct. Disabled
+entities still support the original reads and mutations and are refused only
+where the original effective-policy method refuses them.
+
+Effective policies are an actual sorted, deduplicated union. Group creation and
+both membership directions preflight all capacity, so a failed operation cannot
+publish half a relationship. Existing memberships and policy attachments remain
+idempotent when capacity is full. `tests/test_identity.py` defines every wire
+field; new profile errors 8/9/10 distinguish wire, capacity and output extent
+from original errors 1..7. The complete original Rust identity module supplies
+7,168 differential results, comparing full state and output bytes.
