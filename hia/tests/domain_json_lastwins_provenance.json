@@ -27,6 +27,293 @@
       "source_function": "domain_json_parser_5"
     }
   ],
+  "compaction_source_split": {
+    "destination": "hia/src/domain_json_lastwins_compact.hepta",
+    "function_bodies_changed": true,
+    "function_operations_changed": false,
+    "function_order_changed": false,
+    "functions": [
+      {
+        "function": "domain_json_lastwins_load",
+        "original_sha256": "f01aaa92ad13c8a062438f81e9704ce0b309cbfdef4873ee15073304953f9574",
+        "parameter_type_adaptations": [
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "byte_data",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 2,
+            "from": "readbuf",
+            "parameter": "data",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "scan_data",
+            "to": "mutbuf"
+          }
+        ],
+        "sha256": "13118f1d5178c299ce33ea1de99cbaafdeb99d7af1d48f54c7bf8f152374bd2e"
+      },
+      {
+        "function": "domain_json_lastwins_store",
+        "original_sha256": "fb23560c0f94f81a499dd518a4a138eccfc26e9fee1545f22e33922ec84c98d7",
+        "parameter_type_adaptations": [],
+        "sha256": "fb23560c0f94f81a499dd518a4a138eccfc26e9fee1545f22e33922ec84c98d7"
+      },
+      {
+        "function": "domain_json_lastwins_copy_forward",
+        "original_sha256": "a908885e60a044e81039bc891263e8fda0fd965fd715e84a0c88dd32d991f57e",
+        "parameter_type_adaptations": [],
+        "sha256": "a908885e60a044e81039bc891263e8fda0fd965fd715e84a0c88dd32d991f57e"
+      },
+      {
+        "function": "domain_json_lastwins_zero",
+        "original_sha256": "5162adf40aec638f255c419f6dd7c85a45e7035574d14b7a4cd9ebc92621b21b",
+        "parameter_type_adaptations": [],
+        "sha256": "5162adf40aec638f255c419f6dd7c85a45e7035574d14b7a4cd9ebc92621b21b"
+      },
+      {
+        "function": "domain_json_lastwins_key_compare",
+        "original_sha256": "9e6f47712ff8a102f2ccabb70b0fb7ae72d3997d981af47d7423dfa48d3de3ee",
+        "parameter_type_adaptations": [
+          {
+            "declarations": 2,
+            "from": "readbuf",
+            "parameter": "arena",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "byte_arena",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "byte_gt_arena",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "keys_arena",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "parent_gt_arena",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "scan_arena",
+            "to": "mutbuf"
+          }
+        ],
+        "sha256": "0b5bcb35a5e51026e76b48e53af9da8d0b5508a540b92ef6fff5ae23ac3c47cb"
+      },
+      {
+        "function": "domain_json_lastwins_init",
+        "original_sha256": "0556b622577c6e76aecd60a3ddb9f47bc1f63dc42c184caf407708e7399e7cd3",
+        "parameter_type_adaptations": [],
+        "sha256": "0556b622577c6e76aecd60a3ddb9f47bc1f63dc42c184caf407708e7399e7cd3"
+      },
+      {
+        "function": "domain_json_lastwins_sort",
+        "original_sha256": "8ea4b9262af5924ed77574ce4051c8e6b91ca6adfdd52dc775c6cef1f59478f1",
+        "parameter_type_adaptations": [
+          {
+            "declarations": 2,
+            "from": "readbuf",
+            "parameter": "arena",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "compare_arena",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "copied_arena",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "left_arena",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "left_available_arena",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "merge_arena",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "pass_arena",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "range_arena",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "right_arena",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "right_available_arena",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "width_arena",
+            "to": "mutbuf"
+          }
+        ],
+        "sha256": "9709af64a43c98020f92ef3eb0c9d7dd0ce66deda080a8108b995602cdc56312"
+      },
+      {
+        "function": "domain_json_lastwins_mark",
+        "original_sha256": "ead474c48a416b32c273ecfd60714bfe2c52163f078319afa1c4059c7f8ea1d6",
+        "parameter_type_adaptations": [
+          {
+            "declarations": 2,
+            "from": "readbuf",
+            "parameter": "arena",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "compare_arena",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "pair_arena",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "parent_arena",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "remove_arena",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "scan_arena",
+            "to": "mutbuf"
+          }
+        ],
+        "sha256": "69eb182ddd97def6ebed28a89b23359a1ea7469670c81d0e832e69a9d962b7aa"
+      },
+      {
+        "function": "domain_json_lastwins_map",
+        "original_sha256": "d5f9c16937de5509cfde509aa4074d7b059be3ad99598c5f14efb4a105cf8458",
+        "parameter_type_adaptations": [
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "ancestor_arena",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 2,
+            "from": "readbuf",
+            "parameter": "arena",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "marked_arena",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "parent_arena",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "remove_arena",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "retain_arena",
+            "to": "mutbuf"
+          },
+          {
+            "declarations": 1,
+            "from": "readbuf",
+            "parameter": "scan_arena",
+            "to": "mutbuf"
+          }
+        ],
+        "sha256": "dce3c9097af8d7cd64400fd47157c3e3e1970b2a25e7d8da11ba9c456f14d572"
+      },
+      {
+        "function": "domain_json_lastwins_records",
+        "original_sha256": "7ad860527df80e8898e9acc3ede361e8794770bc41246a2e76a62587175ed950",
+        "parameter_type_adaptations": [],
+        "sha256": "7ad860527df80e8898e9acc3ede361e8794770bc41246a2e76a62587175ed950"
+      },
+      {
+        "function": "domain_json_lastwins_pool",
+        "original_sha256": "8032e294fdb864f6c6451d47b201f99500a0c385797f55b16a549e5e79d00bb8",
+        "parameter_type_adaptations": [],
+        "sha256": "8032e294fdb864f6c6451d47b201f99500a0c385797f55b16a549e5e79d00bb8"
+      },
+      {
+        "function": "domain_json_lastwins_compact",
+        "original_sha256": "b1c62b179102c05e05975eee597d66b589aa49a8936ebb3f99354d54610a5b61",
+        "parameter_type_adaptations": [],
+        "sha256": "b1c62b179102c05e05975eee597d66b589aa49a8936ebb3f99354d54610a5b61"
+      }
+    ],
+    "original_commit": "c6cb935800f92a2cedb949f99465235e61d039c4",
+    "original_path": "hia/src/domain_json_lastwins.hepta",
+    "original_sha256": "d269960ddec2aa1a95fb6e81fa569de3ad5f16ce62aa6e436a08b86fc6af0f6c",
+    "reason": "The pinned selfhost backend requires exact call argument loan types. All internal compaction callers already own mutable arena/workspace loans; 38 parameter declarations are narrowed from readbuf to mutbuf. Operations and algorithm are unchanged."
+  },
   "exports": [
     "domain_json_lastwins_decode"
   ],
@@ -57,9 +344,14 @@
       "sha256": "267b7234907e2852c0e72d7b1561ce5d5b95193e97258ed567077cbc81c3be63"
     },
     {
-      "bytes": 43434,
+      "bytes": 40247,
+      "path": "hia/src/domain_json_lastwins_compact.hepta",
+      "sha256": "8f6a836ddd8a1415efb20bfcf201653e8e069f3b50a44d2e88072437017fce6b"
+    },
+    {
+      "bytes": 3220,
       "path": "hia/src/domain_json_lastwins.hepta",
-      "sha256": "d269960ddec2aa1a95fb6e81fa569de3ad5f16ce62aa6e436a08b86fc6af0f6c"
+      "sha256": "d8735506cfb41bc8f87ed069b0522032deb4fba5e70df77250c354e7f6e75044"
     }
   ],
   "upstream": {

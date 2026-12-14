@@ -8,12 +8,23 @@ import sys
 import tempfile
 import unittest
 
-from hia.tools.qualify import Results, complete_success, test_ids
+from hia.tools.qualify import Results, complete_success, json_executable_profile, test_ids
 from hia.tools.qualify_isolated import validate_module, run_worker
 from hia.tools.toolchain import HEPTA_COMMIT
 
 
 class QualificationIsolationTests(unittest.TestCase):
+    def test_json_artifact_observation_uses_the_built_duplicate_policy(self):
+        for policy,profile in [('Reject','raw-json-reject'),('LastWins','raw-json-lastwins')]:
+            receipt={'json_profile':{'duplicate_key_policy':policy},
+                     'claims':{'last_wins_implemented':policy=='LastWins'}}
+            self.assertEqual(json_executable_profile(receipt),profile)
+            receipt['claims']['last_wins_implemented']=policy!='LastWins'
+            with self.assertRaises(ValueError):json_executable_profile(receipt)
+        for receipt in ({},{'json_profile':{'duplicate_key_policy':'FirstWins'}},
+                        {'json_profile':{'duplicate_key_policy':'Reject'},'claims':{}}):
+            with self.assertRaises(ValueError):json_executable_profile(receipt)
+
     def setUp(self):
         self.name='test_fixture.py';self.ids=['fixture.Case.test_observation']
         self.sources={'fixture.py':'fixture-source-hash'}

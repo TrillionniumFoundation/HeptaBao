@@ -664,6 +664,28 @@ compiler, cold-report and final ELF identities. This process does not provide
 LastWins, the original larger JSON capacities, foreign Value/Drop ownership,
 network transport or the production service entrypoint.
 
+## Standalone LastWins process
+
+Build the separate native LastWins executable with the same qualified compiler:
+
+```sh
+python3 -B -m hia.tools.build_json_cli --duplicate-policy LastWins --output ../heptabao-json-lastwins
+```
+
+The resulting ELF reads one raw JSON document and writes a compact HIADATA1
+arena without Python, Rust or libc at runtime. It uses fixed transport buffers:
+512 KiB input, 8192 total input nodes, depth 32. Replaced values still count
+toward admission. Numeric and literal ranges refer to the original input,
+which the consumer must retain. Success clears workspace and output tail;
+parse failure clears both working buffers and publishes no stdout. The atomic
+library API and standalone owned-allocation prerequisite remain separate.
+
+Twelve compaction helpers are shared between library and executable. Exact
+selfhost call types require 38 internal `readbuf` declarations in five helpers
+to become `mutbuf`; operations and control flow are unchanged. Provenance binds
+the original and adapted functions. Qualification records Reject and LastWins
+as separate executable profiles.
+
 ## Native LastWins JSON decoder
 
 `domain_json_lastwins_decode` adds the original explicit LastWins policy as a
@@ -697,7 +719,7 @@ separate reviewer added 62 original-Rust comparisons and three complete
 Core/native cleanup observations. No mismatch was found within this profile.
 The source transformation, exact functions, public ABI and limitations are
 recorded in `tests/domain_json_lastwins_provenance.json` and the companion
-support module. The raw-JSON standalone executable currently exposes Reject.
+support module. The separate raw-JSON LastWins process above shares the same parser and compaction helpers.
 
 ## Native policy collection
 

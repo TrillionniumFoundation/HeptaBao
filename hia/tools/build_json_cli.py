@@ -1,4 +1,4 @@
-"""Build a source-bound standalone Linux x86-64 raw JSON Reject decoder.
+"""Build source-bound standalone Linux x86-64 raw JSON Reject or LastWins decoders.
 
 The admitted HIA compiler emits the complete ELF with the existing selfhost_exec
 transport. Its first HIA function consumes one raw JSON document from stdin and
@@ -8,18 +8,21 @@ publication; it never decodes the application payload or generates host code.
 The fixed process profile is 512 KiB input, 8192 value nodes and value depth 32
 (root zero). Input, output and workspace are separate 1 MiB syscall-transport
 buffers. The command requires output >=983104 and workspace >=131072 before
-writing. It uses those buffers directly, with no HIA allocation. After parsing,
+writing. It uses those buffers directly, with no HIA allocation. LastWins admits
+all input syntax and values before compacting the final retained tree in HIA.
+After parsing and any compaction,
 it clears the workspace and the unpublished output tail on success, or both
 entire buffers on error. A failed entry precheck changes neither output buffer.
 This dedicated process adapter is not the general atomic domain_json_decode
 API: its internal working output may change before a parse failure is returned.
 
-Exit 0 writes one arena; syntax/Unicode/decoded duplicates exit 2, profile or
+Exit 0 writes one arena; syntax/Unicode errors and Reject duplicates exit 2, profile or
 capacity errors exit 3, I/O/mmap errors exit 4, and arguments exit 64. All parse
 and profile failures write no stdout. An I/O failure can follow a partial write.
 Number and literal ranges in HIADATA1 refer to the original stdin bytes, which
 the caller must retain. This does not materialize a foreign Value or implement
-the network service, its larger JSON profiles, or LastWins behavior.
+the network service or its larger JSON profiles. LastWins and Reject are
+separate fixed-policy binaries; the existing default remains Reject.
 """
 from __future__ import annotations
 
@@ -38,6 +41,12 @@ from hia.tools.toolchain import HEPTA_COMMIT, REPOSITORY_ROOT, load_toolchain, v
 
 SOURCES = tuple(REPOSITORY_ROOT / "hia" / "src" / name
                 for name in ("json_command.hepta", "domain_json_parser.hepta"))
+LASTWINS_SOURCES = tuple(REPOSITORY_ROOT / "hia" / "src" / name for name in (
+    "json_lastwins_command.hepta", "domain_json_parser.hepta",
+    "domain_json_lastwins_parser.hepta", "domain_json_lastwins_compact.hepta"))
+COMPACTION_FUNCTIONS = tuple("domain_json_lastwins_" + name for name in (
+    "load", "store", "copy_forward", "zero", "key_compare", "init", "sort", "mark",
+    "map", "records", "pool", "compact"))
 PARSER_SOURCE = "examples/hia_bootstrap/agent_data_json.hepta"
 TRANSPORT_LIMIT = 1 << 20
 INPUT_LIMIT = 524288
@@ -76,14 +85,56 @@ def _parser_binding(upstream, actual):
             "other_changes": False}
 
 
-def _require_fixed_entry(document):
+def _lastwins_parser_binding(base, actual):
+    """Bind the two complete parser clones and their exact decoded-key hook."""
+    clones = []
+    expected = b"hia-asm.v1 hepta.hia.program.v8 heptabao_domain_json_lastwins_parser\n\n"
+    for source, target, old_call, new_call in (
+        ("domain_json_parser_0", "domain_json_lastwins_parse",
+         "domain_json_parser_5", "domain_json_lastwins_preflight"),
+        ("domain_json_parser_5", "domain_json_lastwins_preflight",
+         "domain_json_parser_9", "domain_json_lastwins_admit_key"),
+    ):
+        matches = re.findall(rb"(?ms)^fn " + source.encode() + rb"\(.*?^end\n", base)
+        if len(matches) != 1:
+            raise ValueError("LastWins requires its exact frozen base parser functions")
+        original = matches[0]
+        renamed = original.replace(b"fn " + source.encode() + b"(",
+                                   b"fn " + target.encode() + b"(", 1)
+        call = b'"function":"' + old_call.encode() + b'"'
+        if renamed.count(call) != 1:
+            raise ValueError("LastWins parser clone call site changed")
+        renamed = renamed.replace(call, b'"function":"' + new_call.encode() + b'"', 1)
+        expected += renamed
+        clones.append({"source_function": source, "new_function": target,
+                       "original_sha256": sha256(original).hexdigest(),
+                       "new_sha256": sha256(renamed).hexdigest(),
+                       "call_redirect": {old_call: new_call}, "call_occurrences": 1})
+    hook = (b"fn domain_json_lastwins_admit_key(input:readbuf,keys:mutbuf,state:mutbuf,slots:u64,scope:u64,start:u64) -> (u64) effects(read,write,trap) entry(entry)\n"
+            b"block entry(input:readbuf,keys:mutbuf,state:mutbuf,slots:u64,scope:u64,start:u64)\n"
+            b'  accepted:u64 = const() {"value":0}\n  ret(accepted)\nend\n')
+    expected += b"\n" + hook
+    if actual != expected:
+        raise ValueError("LastWins parser differs from its exact frozen clone and key hook")
+    return {"base_sha256": sha256(base).hexdigest(),
+            "adapted_sha256": sha256(actual).hexdigest(), "adapted_bytes": len(actual),
+            "clones": clones, "admit_key_sha256": sha256(hook).hexdigest(),
+            "all_input_values_validated_before_compaction": True}
+
+
+def _require_fixed_entry(document, duplicate_policy="Reject"):
+    if duplicate_policy not in {"Reject", "LastWins"}:
+        raise ValueError("JSON CLI duplicate policy must be Reject or LastWins")
+    expected = [f"domain_json_parser_{i}" for i in range(15)]
+    if duplicate_policy == "LastWins":
+        expected += ["domain_json_lastwins_parse", "domain_json_lastwins_preflight",
+                     "domain_json_lastwins_admit_key", *COMPACTION_FUNCTIONS]
     first = document["functions"][0]
     if (first["name"] != "command"
             or [p["type"] for p in first["params"]] != ["readbuf", "mutbuf", "mutbuf"]
             or first["returns"] != ["u32"] or "exports" in document
-            or [f["name"] for f in document["functions"][1:]]
-                != [f"domain_json_parser_{i}" for i in range(15)]):
-        raise ValueError("JSON CLI requires its three-buffer command followed by the frozen parser")
+            or [f["name"] for f in document["functions"][1:]] != expected):
+        raise ValueError("JSON CLI requires its exact fixed-policy three-buffer source graph")
     for function in document["functions"]:
         if set(function["effects"]) - {"read", "write", "trap"}:
             raise ValueError("JSON CLI must use only its fixed transport buffers")
@@ -93,10 +144,13 @@ def _require_fixed_entry(document):
                     raise ValueError("JSON CLI must not allocate or create local owner loans")
 
 
-def build_json_cli(output, *, compiler=None, cold_report=None, toolchain=None, sources=None):
+def build_json_cli(output, *, compiler=None, cold_report=None, toolchain=None, sources=None,
+                   duplicate_policy="Reject"):
     """Publish a new directory only after an admitted compiler emits a real ELF."""
     if platform.system() != "Linux" or platform.machine().lower() not in {"x86_64", "amd64"}:
         raise ValueError("The standalone JSON decoder requires Linux x86-64")
+    if duplicate_policy not in {"Reject", "LastWins"}:
+        raise ValueError("JSON CLI duplicate policy must be Reject or LastWins")
     root = load_toolchain(toolchain)
     compiler = compiler or os.environ.get("HEPTABAO_HIA_COMPILER")
     cold_report = cold_report or os.environ.get("HEPTABAO_HIA_COLD_REPORT")
@@ -107,13 +161,17 @@ def build_json_cli(output, *, compiler=None, cold_report=None, toolchain=None, s
     destination = Path(output).resolve()
     if destination.exists():
         raise FileExistsError("JSON CLI output directory already exists; no files were replaced")
-    selected = tuple(Path(source).resolve() for source in (SOURCES if sources is None else sources))
-    if len(selected) != 2 or len(set(selected)) != 2:
-        raise ValueError("JSON CLI build requires command and frozen parser sources in that order")
+    defaults = LASTWINS_SOURCES if duplicate_policy == "LastWins" else SOURCES
+    selected = tuple(Path(source).resolve() for source in (defaults if sources is None else sources))
+    if len(selected) != len(defaults) or len(set(selected)) != len(defaults):
+        raise ValueError("JSON CLI build requires its complete fixed-policy source order")
     raw_sources = {path: path.read_bytes() for path in selected}
     upstream_path = root / PARSER_SOURCE
     upstream_bytes = upstream_path.read_bytes()
     parser_binding = _parser_binding(upstream_bytes, raw_sources[selected[1]])
+    lastwins_binding = (_lastwins_parser_binding(raw_sources[selected[1]], raw_sources[selected[2]])
+                       if duplicate_policy == "LastWins" else None)
+    executable_name = "heptabao-json-lastwins" if duplicate_policy == "LastWins" else "heptabao-json"
     compiler_bytes, cold_bytes = compiler.read_bytes(), cold_report.read_bytes()
     from hepta.hia_agent_assembly import render_assembly
     from hepta.hia_program import verify_program
@@ -124,7 +182,7 @@ def build_json_cli(output, *, compiler=None, cold_report=None, toolchain=None, s
     checked, identities = _load_sources(selected)
     _require_source_identity(raw_sources, identities)
     document = checked.as_dict()
-    _require_fixed_entry(document)
+    _require_fixed_entry(document, duplicate_policy)
     document["module"] = "selfhost_exec"
     linked = verify_program(document)
     assembly = render_assembly(linked).encode()
@@ -132,7 +190,7 @@ def build_json_cli(output, *, compiler=None, cold_report=None, toolchain=None, s
         work = Path(temporary)
         captured_compiler = work / "compiler.image.bin"
         captured_compiler.write_bytes(compiler_bytes)
-        image, receipt = compile_stage(work, "heptabao-json", captured_compiler, assembly,
+        image, receipt = compile_stage(work, executable_name, captured_compiler, assembly,
                                        output_extension=".elf")
         executable_bytes = image.read_bytes()
         inspection = inspect_executable(executable_bytes)
@@ -155,6 +213,7 @@ def build_json_cli(output, *, compiler=None, cold_report=None, toolchain=None, s
             "executable": inspection,
             "native_compile_receipt": receipt,
             "parser_binding": parser_binding,
+            "lastwins_parser_binding": lastwins_binding,
             "transport": {"owner": "Hepta selfhost_exec",
                           "source": "tools/hia_selfhost_cli.py",
                           "source_sha256": admitted["tools/hia_selfhost_cli.py"],
@@ -164,7 +223,7 @@ def build_json_cli(output, *, compiler=None, cold_report=None, toolchain=None, s
                                          "profile_or_capacity": 3, "io_or_mmap_failure": 4,
                                          "unexpected_argument": 64},
                           "sigpipe": "inherited; a closed output pipe may terminate with SIGPIPE"},
-            "json_profile": {"duplicate_key_policy": "Reject", "input_limit": INPUT_LIMIT,
+            "json_profile": {"duplicate_key_policy": duplicate_policy, "input_limit": INPUT_LIMIT,
                              "node_limit": NODE_LIMIT, "value_depth_limit": DEPTH_LIMIT,
                              "root_depth": 0, "output_minimum": OUTPUT_MINIMUM,
                              "workspace_minimum": WORKSPACE_MINIMUM,
@@ -182,7 +241,7 @@ def build_json_cli(output, *, compiler=None, cold_report=None, toolchain=None, s
                        "runtime_python_required": False, "runtime_rust_required": False,
                        "runtime_libc_required": False, "external_linker_used": False,
                        "fallback_used": False, "network_service_implemented": False,
-                       "last_wins_implemented": False, "foreign_value_materialization": False,
+                       "last_wins_implemented": duplicate_policy == "LastWins", "foreign_value_materialization": False,
                        "full_heptabao_rewrite_complete": False},
         }
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -190,7 +249,7 @@ def build_json_cli(output, *, compiler=None, cold_report=None, toolchain=None, s
         created = []
         try:
             for name, data, mode in (
-                ("heptabao-json", executable_bytes, 0o500),
+                (executable_name, executable_bytes, 0o500),
                 ("program.hepta", assembly, 0o400),
                 ("build.json", (json.dumps(report, indent=2, sort_keys=True) + "\n").encode(), 0o400),
             ):
@@ -206,7 +265,7 @@ def build_json_cli(output, *, compiler=None, cold_report=None, toolchain=None, s
                 path.unlink()
             destination.rmdir()
             raise
-    return destination / "heptabao-json"
+    return destination / executable_name
 
 
 def main(argv=None):
@@ -215,9 +274,10 @@ def main(argv=None):
     parser.add_argument("--compiler", type=Path)
     parser.add_argument("--cold-report", type=Path)
     parser.add_argument("--toolchain", type=Path)
+    parser.add_argument("--duplicate-policy", choices=("Reject", "LastWins"), default="Reject")
     args = parser.parse_args(argv)
     print(build_json_cli(args.output, compiler=args.compiler, cold_report=args.cold_report,
-                         toolchain=args.toolchain))
+                         toolchain=args.toolchain, duplicate_policy=args.duplicate_policy))
     return 0
 
 

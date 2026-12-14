@@ -462,6 +462,7 @@
         "hia/src/domain_json_parser.hepta",
         "hia/src/domain_json.hepta",
         "hia/src/domain_json_lastwins_parser.hepta",
+        "hia/src/domain_json_lastwins_compact.hepta",
         "hia/src/domain_json_lastwins.hepta"
       ],
       "exports": [
@@ -473,7 +474,7 @@
         "original 16/32 MiB capacities, input nodes above 8192 or value depth above 32",
         "Rust Number conversion, deserialize, HA response helpers and lossless-format decisions",
         "temporal Sensitive/Zeroizing/Drop equivalence, trap/termination erasure and caller-owned input lifecycle",
-        "standalone LastWins entry and current server integration"
+        "current server integration and standalone atomic owned-buffer API"
       ]
     },
     "server_policy_evaluation": {
@@ -649,8 +650,31 @@
       "root_depth": 0,
       "dynamic_hia_allocations": 0,
       "remaining": [
-        "LastWins process entrypoint",
         "original larger JSON capacities and remaining Value APIs",
+        "network service and persistent dispatch integration"
+      ]
+    },
+    "json_decoder_lastwins": {
+      "sources": [
+        "hia/src/json_lastwins_command.hepta",
+        "hia/src/domain_json_parser.hepta",
+        "hia/src/domain_json_lastwins_parser.hepta",
+        "hia/src/domain_json_lastwins_compact.hepta"
+      ],
+      "target": "linux-x86_64",
+      "build": "python3 -B -m hia.tools.build_json_cli --duplicate-policy LastWins --output OUTPUT",
+      "runtime": "standalone HIA ELF",
+      "production_service": false,
+      "input": "raw JSON UTF-8 bytes; LastWins decoded duplicate-key policy",
+      "output": "compacted HIADATA1 arena; preserve input for numeric and literal byte ranges",
+      "max_input_bytes": 524288,
+      "max_value_nodes": 8192,
+      "max_value_depth": 32,
+      "root_depth": 0,
+      "dynamic_hia_allocations": 0,
+      "remaining": [
+        "original larger JSON capacities and remaining Value APIs",
+        "atomic owned-buffer API in standalone executable mode",
         "network service and persistent dispatch integration"
       ]
     }

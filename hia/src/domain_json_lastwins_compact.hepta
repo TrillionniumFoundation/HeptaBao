@@ -1,0 +1,794 @@
+hia-asm.v1 hepta.hia.program.v8 heptabao_domain_json_lastwins_compact
+
+fn domain_json_lastwins_load(data:mutbuf,offset:usize,width:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(data:mutbuf,offset:usize,width:usize)
+  v0:usize = const() {"value":0}
+  v1:u64 = const() {"value":0}
+  jump scan(data,offset,width,v0,v1)
+block scan(scan_data:mutbuf,scan_offset:usize,scan_width:usize,scan_i:usize,scan_acc:u64)
+  v2:bool = compare.lt(scan_i,scan_width)
+  branch v2 byte(scan_data,scan_offset,scan_width,scan_i,scan_acc) done(scan_acc)
+block byte(byte_data:mutbuf,byte_offset:usize,byte_width:usize,byte_i:usize,byte_acc:u64)
+  v3:usize = int.add.wrap(byte_offset,byte_i)
+  v4:u8 = buffer.load(byte_data,v3)
+  v5:u64 = int.cast(byte_i) {"mode":"wrap"}
+  v6:u64 = const() {"value":8}
+  v7:u64 = int.mul.wrap(v5,v6)
+  v8:u64 = int.cast(v4) {"mode":"wrap"}
+  v9:u64 = int.shl.checked(v8,v7)
+  v10:usize = const() {"value":1}
+  v11:usize = int.add.wrap(byte_i,v10)
+  v12:u64 = bit.or(byte_acc,v9)
+  jump scan(byte_data,byte_offset,byte_width,v11,v12)
+block done(done_value:u64)
+  ret(done_value)
+end
+
+fn domain_json_lastwins_store(output:mutbuf,offset:usize,width:usize,value:u64) -> () effects(read,write,trap) entry(entry)
+block entry(output:mutbuf,offset:usize,width:usize,value:u64)
+  v0:usize = const() {"value":0}
+  jump scan(output,offset,width,value,v0)
+block scan(scan_output:mutbuf,scan_offset:usize,scan_width:usize,scan_value:u64,scan_i:usize)
+  v1:bool = compare.lt(scan_i,scan_width)
+  branch v1 byte(scan_output,scan_offset,scan_width,scan_value,scan_i) done()
+block byte(byte_output:mutbuf,byte_offset:usize,byte_width:usize,byte_value:u64,byte_i:usize)
+  v2:u64 = int.cast(byte_i) {"mode":"wrap"}
+  v3:u64 = const() {"value":8}
+  v4:u64 = int.mul.wrap(v2,v3)
+  v5:u64 = int.shr.checked(byte_value,v4)
+  v6:u8 = int.cast(v5) {"mode":"wrap"}
+  v7:usize = int.add.wrap(byte_offset,byte_i)
+  _ = buffer.store(byte_output,v7,v6)
+  v9:usize = const() {"value":1}
+  v10:usize = int.add.wrap(byte_i,v9)
+  jump scan(byte_output,byte_offset,byte_width,byte_value,v10)
+block done()
+  ret()
+end
+
+fn domain_json_lastwins_copy_forward(data:mutbuf,destination:usize,source:usize,length:usize) -> () effects(read,write,trap) entry(entry)
+block entry(data:mutbuf,destination:usize,source:usize,length:usize)
+  v0:usize = const() {"value":0}
+  jump scan(data,destination,source,length,v0)
+block scan(scan_data:mutbuf,scan_destination:usize,scan_source:usize,scan_length:usize,scan_i:usize)
+  v1:bool = compare.lt(scan_i,scan_length)
+  branch v1 byte(scan_data,scan_destination,scan_source,scan_length,scan_i) done()
+block byte(byte_data:mutbuf,byte_destination:usize,byte_source:usize,byte_length:usize,byte_i:usize)
+  v2:usize = int.add.wrap(byte_source,byte_i)
+  v3:u8 = buffer.load(byte_data,v2)
+  v4:usize = int.add.wrap(byte_destination,byte_i)
+  _ = buffer.store(byte_data,v4,v3)
+  v6:usize = const() {"value":1}
+  v7:usize = int.add.wrap(byte_i,v6)
+  jump scan(byte_data,byte_destination,byte_source,byte_length,v7)
+block done()
+  ret()
+end
+
+fn domain_json_lastwins_zero(data:mutbuf,start:usize,end:usize) -> () effects(read,write,trap) entry(entry)
+block entry(data:mutbuf,start:usize,end:usize)
+  jump scan(data,start,end)
+block scan(scan_data:mutbuf,scan_start:usize,scan_end:usize)
+  v0:bool = compare.lt(scan_start,scan_end)
+  branch v0 byte(scan_data,scan_start,scan_end) done()
+block byte(byte_data:mutbuf,byte_start:usize,byte_end:usize)
+  v1:u8 = const() {"value":0}
+  _ = buffer.store(byte_data,byte_start,v1)
+  v3:usize = const() {"value":1}
+  v4:usize = int.add.wrap(byte_start,v3)
+  jump scan(byte_data,v4,byte_end)
+block done()
+  ret()
+end
+
+fn domain_json_lastwins_key_compare(arena:mutbuf,left:usize,right:usize) -> (u32) effects(read,trap) entry(entry)
+block entry(arena:mutbuf,left:usize,right:usize)
+  v0:usize = const() {"value":56}
+  v1:usize = int.mul.wrap(left,v0)
+  v2:usize = const() {"value":64}
+  v3:usize = int.add.wrap(v1,v2)
+  v4:usize = const() {"value":8}
+  v5:usize = int.add.wrap(v3,v4)
+  v6:usize = const() {"value":8}
+  v7:u64 = call(arena,v5,v6) {"function":"domain_json_lastwins_load"}
+  v8:usize = const() {"value":56}
+  v9:usize = int.mul.wrap(right,v8)
+  v10:usize = const() {"value":64}
+  v11:usize = int.add.wrap(v9,v10)
+  v12:usize = const() {"value":8}
+  v13:usize = int.add.wrap(v11,v12)
+  v14:usize = const() {"value":8}
+  v15:u64 = call(arena,v13,v14) {"function":"domain_json_lastwins_load"}
+  v16:bool = compare.lt(v7,v15)
+  branch v16 less() parent_gt(arena,left,right,v7,v15)
+block parent_gt(parent_gt_arena:mutbuf,parent_gt_left:usize,parent_gt_right:usize,parent_gt_lp:u64,parent_gt_rp:u64)
+  v17:bool = compare.gt(parent_gt_lp,parent_gt_rp)
+  branch v17 greater() keys(parent_gt_arena,parent_gt_left,parent_gt_right)
+block keys(keys_arena:mutbuf,keys_left:usize,keys_right:usize)
+  v18:usize = const() {"value":56}
+  v19:usize = int.mul.wrap(keys_left,v18)
+  v20:usize = const() {"value":64}
+  v21:usize = int.add.wrap(v19,v20)
+  v22:usize = const() {"value":40}
+  v23:usize = int.add.wrap(v21,v22)
+  v24:usize = const() {"value":8}
+  v25:u64 = call(keys_arena,v23,v24) {"function":"domain_json_lastwins_load"}
+  v26:usize = int.cast(v25) {"mode":"wrap"}
+  v27:usize = const() {"value":56}
+  v28:usize = int.mul.wrap(keys_left,v27)
+  v29:usize = const() {"value":64}
+  v30:usize = int.add.wrap(v28,v29)
+  v31:usize = const() {"value":48}
+  v32:usize = int.add.wrap(v30,v31)
+  v33:usize = const() {"value":8}
+  v34:u64 = call(keys_arena,v32,v33) {"function":"domain_json_lastwins_load"}
+  v35:usize = int.cast(v34) {"mode":"wrap"}
+  v36:usize = const() {"value":56}
+  v37:usize = int.mul.wrap(keys_right,v36)
+  v38:usize = const() {"value":64}
+  v39:usize = int.add.wrap(v37,v38)
+  v40:usize = const() {"value":40}
+  v41:usize = int.add.wrap(v39,v40)
+  v42:usize = const() {"value":8}
+  v43:u64 = call(keys_arena,v41,v42) {"function":"domain_json_lastwins_load"}
+  v44:usize = int.cast(v43) {"mode":"wrap"}
+  v45:usize = const() {"value":56}
+  v46:usize = int.mul.wrap(keys_right,v45)
+  v47:usize = const() {"value":64}
+  v48:usize = int.add.wrap(v46,v47)
+  v49:usize = const() {"value":48}
+  v50:usize = int.add.wrap(v48,v49)
+  v51:usize = const() {"value":8}
+  v52:u64 = call(keys_arena,v50,v51) {"function":"domain_json_lastwins_load"}
+  v53:usize = int.cast(v52) {"mode":"wrap"}
+  v54:usize = const() {"value":0}
+  jump scan(keys_arena,v26,v35,v44,v53,v54)
+block scan(scan_arena:mutbuf,scan_lo:usize,scan_ln:usize,scan_ro:usize,scan_rn:usize,scan_i:usize)
+  v55:bool = compare.lt(scan_i,scan_ln)
+  v56:bool = compare.lt(scan_i,scan_rn)
+  v57:bool = bool.and(v55,v56)
+  branch v57 byte(scan_arena,scan_lo,scan_ln,scan_ro,scan_rn,scan_i) lengths(scan_ln,scan_rn)
+block byte(byte_arena:mutbuf,byte_lo:usize,byte_ln:usize,byte_ro:usize,byte_rn:usize,byte_i:usize)
+  v58:usize = int.add.wrap(byte_lo,byte_i)
+  v59:u8 = buffer.load(byte_arena,v58)
+  v60:usize = int.add.wrap(byte_ro,byte_i)
+  v61:u8 = buffer.load(byte_arena,v60)
+  v62:bool = compare.lt(v59,v61)
+  branch v62 less() byte_gt(byte_arena,byte_lo,byte_ln,byte_ro,byte_rn,byte_i,v59,v61)
+block byte_gt(byte_gt_arena:mutbuf,byte_gt_lo:usize,byte_gt_ln:usize,byte_gt_ro:usize,byte_gt_rn:usize,byte_gt_i:usize,byte_gt_l:u8,byte_gt_r:u8)
+  v63:bool = compare.gt(byte_gt_l,byte_gt_r)
+  v64:usize = const() {"value":1}
+  v65:usize = int.add.wrap(byte_gt_i,v64)
+  branch v63 greater() scan(byte_gt_arena,byte_gt_lo,byte_gt_ln,byte_gt_ro,byte_gt_rn,v65)
+block lengths(lengths_left:usize,lengths_right:usize)
+  v66:bool = compare.lt(lengths_left,lengths_right)
+  branch v66 less() length_gt(lengths_left,lengths_right)
+block length_gt(length_gt_left:usize,length_gt_right:usize)
+  v67:bool = compare.gt(length_gt_left,length_gt_right)
+  branch v67 greater() equal()
+block equal()
+  v68:u32 = const() {"value":0}
+  ret(v68)
+block less()
+  v69:u32 = const() {"value":1}
+  ret(v69)
+block greater()
+  v70:u32 = const() {"value":2}
+  ret(v70)
+end
+
+fn domain_json_lastwins_init(work:mutbuf,count:usize) -> () effects(read,write,trap) entry(entry)
+block entry(work:mutbuf,count:usize)
+  v0:usize = const() {"value":0}
+  jump scan(work,count,v0)
+block scan(scan_work:mutbuf,scan_count:usize,scan_i:usize)
+  v1:bool = compare.lt(scan_i,scan_count)
+  branch v1 entry_row(scan_work,scan_count,scan_i) done()
+block entry_row(entry_row_work:mutbuf,entry_row_count:usize,entry_row_i:usize)
+  v2:usize = const() {"value":0}
+  v3:usize = const() {"value":4}
+  v4:usize = int.mul.wrap(entry_row_i,v3)
+  v5:usize = int.add.wrap(v2,v4)
+  v6:usize = const() {"value":4}
+  v7:u64 = int.cast(entry_row_i) {"mode":"wrap"}
+  _ = call(entry_row_work,v5,v6,v7) {"function":"domain_json_lastwins_store"}
+  v9:usize = const() {"value":8}
+  v10:usize = int.mul.wrap(entry_row_count,v9)
+  v11:usize = const() {"value":0}
+  v12:usize = const() {"value":4}
+  v13:usize = int.mul.wrap(entry_row_i,v12)
+  v14:usize = int.add.wrap(v10,v13)
+  v15:usize = const() {"value":4}
+  v16:u64 = int.cast(v11) {"mode":"wrap"}
+  _ = call(entry_row_work,v14,v15,v16) {"function":"domain_json_lastwins_store"}
+  v18:usize = const() {"value":12}
+  v19:usize = int.mul.wrap(entry_row_count,v18)
+  v20:usize = const() {"value":4294967295}
+  v21:usize = const() {"value":4}
+  v22:usize = int.mul.wrap(entry_row_i,v21)
+  v23:usize = int.add.wrap(v19,v22)
+  v24:usize = const() {"value":4}
+  v25:u64 = int.cast(v20) {"mode":"wrap"}
+  _ = call(entry_row_work,v23,v24,v25) {"function":"domain_json_lastwins_store"}
+  v27:usize = const() {"value":1}
+  v28:usize = int.add.wrap(entry_row_i,v27)
+  jump scan(entry_row_work,entry_row_count,v28)
+block done()
+  ret()
+end
+
+fn domain_json_lastwins_sort(arena:mutbuf,work:mutbuf,count:usize) -> () effects(read,write,trap) entry(entry)
+block entry(arena:mutbuf,work:mutbuf,count:usize)
+  v0:usize = const() {"value":1}
+  jump width(arena,work,count,v0)
+block width(width_arena:mutbuf,width_work:mutbuf,width_count:usize,width_width:usize)
+  v1:bool = compare.lt(width_width,width_count)
+  v2:usize = const() {"value":0}
+  branch v1 pass(width_arena,width_work,width_count,width_width,v2) done()
+block pass(pass_arena:mutbuf,pass_work:mutbuf,pass_count:usize,pass_width:usize,pass_start:usize)
+  v3:bool = compare.lt(pass_start,pass_count)
+  branch v3 range(pass_arena,pass_work,pass_count,pass_width,pass_start) copied(pass_arena,pass_work,pass_count,pass_width)
+block range(range_arena:mutbuf,range_work:mutbuf,range_count:usize,range_width:usize,range_start:usize)
+  v4:usize = int.add.wrap(range_start,range_width)
+  v5:bool = compare.lt(v4,range_count)
+  v6:usize = select(v5,v4,range_count)
+  v7:usize = const() {"value":2}
+  v8:usize = int.mul.wrap(range_width,v7)
+  v9:usize = int.add.wrap(range_start,v8)
+  v10:bool = compare.lt(v9,range_count)
+  v11:usize = select(v10,v9,range_count)
+  jump merge(range_arena,range_work,range_count,range_width,range_start,v6,v6,v11,range_start)
+block merge(merge_arena:mutbuf,merge_work:mutbuf,merge_count:usize,merge_width:usize,merge_left:usize,merge_mid:usize,merge_right:usize,merge_end:usize,merge_out:usize)
+  v12:bool = compare.lt(merge_out,merge_end)
+  branch v12 left_available(merge_arena,merge_work,merge_count,merge_width,merge_left,merge_mid,merge_right,merge_end,merge_out) pass(merge_arena,merge_work,merge_count,merge_width,merge_end)
+block left_available(left_available_arena:mutbuf,left_available_work:mutbuf,left_available_count:usize,left_available_width:usize,left_available_left:usize,left_available_mid:usize,left_available_right:usize,left_available_end:usize,left_available_out:usize)
+  v13:bool = compare.lt(left_available_left,left_available_mid)
+  branch v13 right_available(left_available_arena,left_available_work,left_available_count,left_available_width,left_available_left,left_available_mid,left_available_right,left_available_end,left_available_out) right(left_available_arena,left_available_work,left_available_count,left_available_width,left_available_left,left_available_mid,left_available_right,left_available_end,left_available_out)
+block right_available(right_available_arena:mutbuf,right_available_work:mutbuf,right_available_count:usize,right_available_width:usize,right_available_left:usize,right_available_mid:usize,right_available_right:usize,right_available_end:usize,right_available_out:usize)
+  v14:bool = compare.lt(right_available_right,right_available_end)
+  branch v14 compare(right_available_arena,right_available_work,right_available_count,right_available_width,right_available_left,right_available_mid,right_available_right,right_available_end,right_available_out) left(right_available_arena,right_available_work,right_available_count,right_available_width,right_available_left,right_available_mid,right_available_right,right_available_end,right_available_out)
+block compare(compare_arena:mutbuf,compare_work:mutbuf,compare_count:usize,compare_width:usize,compare_left:usize,compare_mid:usize,compare_right:usize,compare_end:usize,compare_out:usize)
+  v15:usize = const() {"value":0}
+  v16:usize = const() {"value":4}
+  v17:usize = int.mul.wrap(compare_left,v16)
+  v18:usize = int.add.wrap(v15,v17)
+  v19:usize = const() {"value":4}
+  v20:u64 = call(compare_work,v18,v19) {"function":"domain_json_lastwins_load"}
+  v21:usize = int.cast(v20) {"mode":"wrap"}
+  v22:usize = const() {"value":0}
+  v23:usize = const() {"value":4}
+  v24:usize = int.mul.wrap(compare_right,v23)
+  v25:usize = int.add.wrap(v22,v24)
+  v26:usize = const() {"value":4}
+  v27:u64 = call(compare_work,v25,v26) {"function":"domain_json_lastwins_load"}
+  v28:usize = int.cast(v27) {"mode":"wrap"}
+  v29:u32 = call(compare_arena,v21,v28) {"function":"domain_json_lastwins_key_compare"}
+  v30:u32 = const() {"value":2}
+  v31:bool = compare.ne(v29,v30)
+  branch v31 left(compare_arena,compare_work,compare_count,compare_width,compare_left,compare_mid,compare_right,compare_end,compare_out) right(compare_arena,compare_work,compare_count,compare_width,compare_left,compare_mid,compare_right,compare_end,compare_out)
+block left(left_arena:mutbuf,left_work:mutbuf,left_count:usize,left_width:usize,left_left:usize,left_mid:usize,left_right:usize,left_end:usize,left_out:usize)
+  v32:usize = const() {"value":0}
+  v33:usize = const() {"value":4}
+  v34:usize = int.mul.wrap(left_left,v33)
+  v35:usize = int.add.wrap(v32,v34)
+  v36:usize = const() {"value":4}
+  v37:u64 = call(left_work,v35,v36) {"function":"domain_json_lastwins_load"}
+  v38:usize = int.cast(v37) {"mode":"wrap"}
+  v39:usize = const() {"value":4}
+  v40:usize = int.mul.wrap(left_count,v39)
+  v41:usize = const() {"value":4}
+  v42:usize = int.mul.wrap(left_out,v41)
+  v43:usize = int.add.wrap(v40,v42)
+  v44:usize = const() {"value":4}
+  v45:u64 = int.cast(v38) {"mode":"wrap"}
+  _ = call(left_work,v43,v44,v45) {"function":"domain_json_lastwins_store"}
+  v47:usize = const() {"value":1}
+  v48:usize = int.add.wrap(left_left,v47)
+  v49:usize = const() {"value":1}
+  v50:usize = int.add.wrap(left_out,v49)
+  jump merge(left_arena,left_work,left_count,left_width,v48,left_mid,left_right,left_end,v50)
+block right(right_arena:mutbuf,right_work:mutbuf,right_count:usize,right_width:usize,right_left:usize,right_mid:usize,right_right:usize,right_end:usize,right_out:usize)
+  v51:usize = const() {"value":0}
+  v52:usize = const() {"value":4}
+  v53:usize = int.mul.wrap(right_right,v52)
+  v54:usize = int.add.wrap(v51,v53)
+  v55:usize = const() {"value":4}
+  v56:u64 = call(right_work,v54,v55) {"function":"domain_json_lastwins_load"}
+  v57:usize = int.cast(v56) {"mode":"wrap"}
+  v58:usize = const() {"value":4}
+  v59:usize = int.mul.wrap(right_count,v58)
+  v60:usize = const() {"value":4}
+  v61:usize = int.mul.wrap(right_out,v60)
+  v62:usize = int.add.wrap(v59,v61)
+  v63:usize = const() {"value":4}
+  v64:u64 = int.cast(v57) {"mode":"wrap"}
+  _ = call(right_work,v62,v63,v64) {"function":"domain_json_lastwins_store"}
+  v66:usize = const() {"value":1}
+  v67:usize = int.add.wrap(right_right,v66)
+  v68:usize = const() {"value":1}
+  v69:usize = int.add.wrap(right_out,v68)
+  jump merge(right_arena,right_work,right_count,right_width,right_left,right_mid,v67,right_end,v69)
+block copied(copied_arena:mutbuf,copied_work:mutbuf,copied_count:usize,copied_width:usize)
+  v70:usize = const() {"value":0}
+  v71:usize = const() {"value":4}
+  v72:usize = int.mul.wrap(copied_count,v71)
+  v73:usize = const() {"value":4}
+  v74:usize = int.mul.wrap(copied_count,v73)
+  _ = call(copied_work,v70,v72,v74) {"function":"domain_json_lastwins_copy_forward"}
+  v76:usize = const() {"value":2}
+  v77:usize = int.mul.wrap(copied_width,v76)
+  jump width(copied_arena,copied_work,copied_count,v77)
+block done()
+  ret()
+end
+
+fn domain_json_lastwins_mark(arena:mutbuf,work:mutbuf,count:usize) -> () effects(read,write,trap) entry(entry)
+block entry(arena:mutbuf,work:mutbuf,count:usize)
+  v0:usize = const() {"value":1}
+  jump scan(arena,work,count,v0)
+block scan(scan_arena:mutbuf,scan_work:mutbuf,scan_count:usize,scan_i:usize)
+  v1:bool = compare.lt(scan_i,scan_count)
+  branch v1 pair(scan_arena,scan_work,scan_count,scan_i) done()
+block pair(pair_arena:mutbuf,pair_work:mutbuf,pair_count:usize,pair_i:usize)
+  v2:usize = const() {"value":0}
+  v3:usize = const() {"value":1}
+  v4:usize = int.sub.wrap(pair_i,v3)
+  v5:usize = const() {"value":4}
+  v6:usize = int.mul.wrap(v4,v5)
+  v7:usize = int.add.wrap(v2,v6)
+  v8:usize = const() {"value":4}
+  v9:u64 = call(pair_work,v7,v8) {"function":"domain_json_lastwins_load"}
+  v10:usize = int.cast(v9) {"mode":"wrap"}
+  v11:usize = const() {"value":0}
+  v12:usize = const() {"value":4}
+  v13:usize = int.mul.wrap(pair_i,v12)
+  v14:usize = int.add.wrap(v11,v13)
+  v15:usize = const() {"value":4}
+  v16:u64 = call(pair_work,v14,v15) {"function":"domain_json_lastwins_load"}
+  v17:usize = int.cast(v16) {"mode":"wrap"}
+  v18:usize = const() {"value":56}
+  v19:usize = int.mul.wrap(v10,v18)
+  v20:usize = const() {"value":64}
+  v21:usize = int.add.wrap(v19,v20)
+  v22:usize = const() {"value":8}
+  v23:usize = int.add.wrap(v21,v22)
+  v24:usize = const() {"value":8}
+  v25:u64 = call(pair_arena,v23,v24) {"function":"domain_json_lastwins_load"}
+  v26:u64 = const() {"value":18446744073709551615}
+  v27:bool = compare.ne(v25,v26)
+  v28:usize = int.cast(v25) {"mode":"wrap"}
+  v29:usize = const() {"value":1}
+  v30:usize = int.add.wrap(pair_i,v29)
+  branch v27 parent(pair_arena,pair_work,pair_count,pair_i,v10,v17,v28) scan(pair_arena,pair_work,pair_count,v30)
+block parent(parent_arena:mutbuf,parent_work:mutbuf,parent_count:usize,parent_i:usize,parent_left:usize,parent_right:usize,parent_parent:usize)
+  v31:usize = const() {"value":56}
+  v32:usize = int.mul.wrap(parent_parent,v31)
+  v33:usize = const() {"value":64}
+  v34:usize = int.add.wrap(v32,v33)
+  v35:usize = const() {"value":8}
+  v36:u64 = call(parent_arena,v34,v35) {"function":"domain_json_lastwins_load"}
+  v37:u64 = const() {"value":6}
+  v38:bool = compare.eq(v36,v37)
+  v39:usize = const() {"value":1}
+  v40:usize = int.add.wrap(parent_i,v39)
+  branch v38 compare(parent_arena,parent_work,parent_count,parent_i,parent_left,parent_right) scan(parent_arena,parent_work,parent_count,v40)
+block compare(compare_arena:mutbuf,compare_work:mutbuf,compare_count:usize,compare_i:usize,compare_left:usize,compare_right:usize)
+  v41:u32 = call(compare_arena,compare_left,compare_right) {"function":"domain_json_lastwins_key_compare"}
+  v42:u32 = const() {"value":0}
+  v43:bool = compare.eq(v41,v42)
+  v44:usize = const() {"value":1}
+  v45:usize = int.add.wrap(compare_i,v44)
+  branch v43 remove(compare_arena,compare_work,compare_count,compare_i,compare_left) scan(compare_arena,compare_work,compare_count,v45)
+block remove(remove_arena:mutbuf,remove_work:mutbuf,remove_count:usize,remove_i:usize,remove_left:usize)
+  v46:usize = const() {"value":8}
+  v47:usize = int.mul.wrap(remove_count,v46)
+  v48:usize = const() {"value":4294967295}
+  v49:usize = const() {"value":4}
+  v50:usize = int.mul.wrap(remove_left,v49)
+  v51:usize = int.add.wrap(v47,v50)
+  v52:usize = const() {"value":4}
+  v53:u64 = int.cast(v48) {"mode":"wrap"}
+  _ = call(remove_work,v51,v52,v53) {"function":"domain_json_lastwins_store"}
+  v55:usize = const() {"value":1}
+  v56:usize = int.add.wrap(remove_i,v55)
+  jump scan(remove_arena,remove_work,remove_count,v56)
+block done()
+  ret()
+end
+
+fn domain_json_lastwins_map(arena:mutbuf,work:mutbuf,count:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(arena:mutbuf,work:mutbuf,count:usize)
+  v0:usize = const() {"value":0}
+  v1:usize = const() {"value":0}
+  jump scan(arena,work,count,v0,v1)
+block scan(scan_arena:mutbuf,scan_work:mutbuf,scan_count:usize,scan_i:usize,scan_live:usize)
+  v2:bool = compare.lt(scan_i,scan_count)
+  branch v2 marked(scan_arena,scan_work,scan_count,scan_i,scan_live) done(scan_live)
+block marked(marked_arena:mutbuf,marked_work:mutbuf,marked_count:usize,marked_i:usize,marked_live:usize)
+  v3:usize = const() {"value":8}
+  v4:usize = int.mul.wrap(marked_count,v3)
+  v5:usize = const() {"value":4}
+  v6:usize = int.mul.wrap(marked_i,v5)
+  v7:usize = int.add.wrap(v4,v6)
+  v8:usize = const() {"value":4}
+  v9:u64 = call(marked_work,v7,v8) {"function":"domain_json_lastwins_load"}
+  v10:usize = int.cast(v9) {"mode":"wrap"}
+  v11:usize = const() {"value":4294967295}
+  v12:bool = compare.eq(v10,v11)
+  v13:usize = const() {"value":1}
+  v14:usize = int.add.wrap(marked_i,v13)
+  branch v12 scan(marked_arena,marked_work,marked_count,v14,marked_live) parent(marked_arena,marked_work,marked_count,marked_i,marked_live)
+block parent(parent_arena:mutbuf,parent_work:mutbuf,parent_count:usize,parent_i:usize,parent_live:usize)
+  v15:usize = const() {"value":56}
+  v16:usize = int.mul.wrap(parent_i,v15)
+  v17:usize = const() {"value":64}
+  v18:usize = int.add.wrap(v16,v17)
+  v19:usize = const() {"value":8}
+  v20:usize = int.add.wrap(v18,v19)
+  v21:usize = const() {"value":8}
+  v22:u64 = call(parent_arena,v20,v21) {"function":"domain_json_lastwins_load"}
+  v23:u64 = const() {"value":18446744073709551615}
+  v24:bool = compare.eq(v22,v23)
+  v25:usize = int.cast(v22) {"mode":"wrap"}
+  branch v24 retain(parent_arena,parent_work,parent_count,parent_i,parent_live) ancestor(parent_arena,parent_work,parent_count,parent_i,parent_live,v25)
+block ancestor(ancestor_arena:mutbuf,ancestor_work:mutbuf,ancestor_count:usize,ancestor_i:usize,ancestor_live:usize,ancestor_parent:usize)
+  v26:usize = const() {"value":8}
+  v27:usize = int.mul.wrap(ancestor_count,v26)
+  v28:usize = const() {"value":4}
+  v29:usize = int.mul.wrap(ancestor_parent,v28)
+  v30:usize = int.add.wrap(v27,v29)
+  v31:usize = const() {"value":4}
+  v32:u64 = call(ancestor_work,v30,v31) {"function":"domain_json_lastwins_load"}
+  v33:usize = int.cast(v32) {"mode":"wrap"}
+  v34:usize = const() {"value":4294967295}
+  v35:bool = compare.eq(v33,v34)
+  branch v35 remove(ancestor_arena,ancestor_work,ancestor_count,ancestor_i,ancestor_live) retain(ancestor_arena,ancestor_work,ancestor_count,ancestor_i,ancestor_live)
+block remove(remove_arena:mutbuf,remove_work:mutbuf,remove_count:usize,remove_i:usize,remove_live:usize)
+  v36:usize = const() {"value":8}
+  v37:usize = int.mul.wrap(remove_count,v36)
+  v38:usize = const() {"value":4294967295}
+  v39:usize = const() {"value":4}
+  v40:usize = int.mul.wrap(remove_i,v39)
+  v41:usize = int.add.wrap(v37,v40)
+  v42:usize = const() {"value":4}
+  v43:u64 = int.cast(v38) {"mode":"wrap"}
+  _ = call(remove_work,v41,v42,v43) {"function":"domain_json_lastwins_store"}
+  v45:usize = const() {"value":1}
+  v46:usize = int.add.wrap(remove_i,v45)
+  jump scan(remove_arena,remove_work,remove_count,v46,remove_live)
+block retain(retain_arena:mutbuf,retain_work:mutbuf,retain_count:usize,retain_i:usize,retain_live:usize)
+  v47:usize = const() {"value":8}
+  v48:usize = int.mul.wrap(retain_count,v47)
+  v49:usize = const() {"value":4}
+  v50:usize = int.mul.wrap(retain_i,v49)
+  v51:usize = int.add.wrap(v48,v50)
+  v52:usize = const() {"value":4}
+  v53:u64 = int.cast(retain_live) {"mode":"wrap"}
+  _ = call(retain_work,v51,v52,v53) {"function":"domain_json_lastwins_store"}
+  v55:usize = const() {"value":1}
+  v56:usize = int.add.wrap(retain_i,v55)
+  v57:usize = const() {"value":1}
+  v58:usize = int.add.wrap(retain_live,v57)
+  jump scan(retain_arena,retain_work,retain_count,v56,v58)
+block done(done_live:usize)
+  ret(done_live)
+end
+
+fn domain_json_lastwins_records(arena:mutbuf,work:mutbuf,count:usize) -> () effects(read,write,trap) entry(entry)
+block entry(arena:mutbuf,work:mutbuf,count:usize)
+  v0:usize = const() {"value":0}
+  jump scan(arena,work,count,v0)
+block scan(scan_arena:mutbuf,scan_work:mutbuf,scan_count:usize,scan_i:usize)
+  v1:bool = compare.lt(scan_i,scan_count)
+  branch v1 mapping(scan_arena,scan_work,scan_count,scan_i) done()
+block mapping(mapping_arena:mutbuf,mapping_work:mutbuf,mapping_count:usize,mapping_i:usize)
+  v2:usize = const() {"value":8}
+  v3:usize = int.mul.wrap(mapping_count,v2)
+  v4:usize = const() {"value":4}
+  v5:usize = int.mul.wrap(mapping_i,v4)
+  v6:usize = int.add.wrap(v3,v5)
+  v7:usize = const() {"value":4}
+  v8:u64 = call(mapping_work,v6,v7) {"function":"domain_json_lastwins_load"}
+  v9:usize = int.cast(v8) {"mode":"wrap"}
+  v10:usize = const() {"value":4294967295}
+  v11:bool = compare.eq(v9,v10)
+  v12:usize = const() {"value":1}
+  v13:usize = int.add.wrap(mapping_i,v12)
+  branch v11 scan(mapping_arena,mapping_work,mapping_count,v13) capture(mapping_arena,mapping_work,mapping_count,mapping_i,v9)
+block capture(capture_arena:mutbuf,capture_work:mutbuf,capture_count:usize,capture_i:usize,capture_mapped:usize)
+  v14:usize = const() {"value":56}
+  v15:usize = int.mul.wrap(capture_i,v14)
+  v16:usize = const() {"value":64}
+  v17:usize = int.add.wrap(v15,v16)
+  v18:usize = const() {"value":8}
+  v19:u64 = call(capture_arena,v17,v18) {"function":"domain_json_lastwins_load"}
+  v20:usize = const() {"value":8}
+  v21:usize = int.add.wrap(v17,v20)
+  v22:usize = const() {"value":8}
+  v23:u64 = call(capture_arena,v21,v22) {"function":"domain_json_lastwins_load"}
+  v24:usize = const() {"value":24}
+  v25:usize = int.add.wrap(v17,v24)
+  v26:usize = const() {"value":8}
+  v27:u64 = call(capture_arena,v25,v26) {"function":"domain_json_lastwins_load"}
+  v28:usize = const() {"value":32}
+  v29:usize = int.add.wrap(v17,v28)
+  v30:usize = const() {"value":8}
+  v31:u64 = call(capture_arena,v29,v30) {"function":"domain_json_lastwins_load"}
+  v32:usize = const() {"value":40}
+  v33:usize = int.add.wrap(v17,v32)
+  v34:usize = const() {"value":8}
+  v35:u64 = call(capture_arena,v33,v34) {"function":"domain_json_lastwins_load"}
+  v36:usize = const() {"value":48}
+  v37:usize = int.add.wrap(v17,v36)
+  v38:usize = const() {"value":8}
+  v39:u64 = call(capture_arena,v37,v38) {"function":"domain_json_lastwins_load"}
+  v40:u64 = const() {"value":18446744073709551615}
+  v41:bool = compare.eq(v23,v40)
+  branch v41 write(capture_arena,capture_work,capture_count,capture_i,capture_mapped,v19,v23,v27,v31,v35,v39) parent_map(capture_arena,capture_work,capture_count,capture_i,capture_mapped,v19,v23,v27,v31,v35,v39)
+block parent_map(parent_map_arena:mutbuf,parent_map_work:mutbuf,parent_map_count:usize,parent_map_i:usize,parent_map_mapped:usize,parent_map_kind:u64,parent_map_parent:u64,parent_map_start:u64,parent_map_size:u64,parent_map_key:u64,parent_map_kn:u64)
+  v42:usize = const() {"value":8}
+  v43:usize = int.mul.wrap(parent_map_count,v42)
+  v44:usize = int.cast(parent_map_parent) {"mode":"wrap"}
+  v45:usize = const() {"value":4}
+  v46:usize = int.mul.wrap(v44,v45)
+  v47:usize = int.add.wrap(v43,v46)
+  v48:usize = const() {"value":4}
+  v49:u64 = call(parent_map_work,v47,v48) {"function":"domain_json_lastwins_load"}
+  v50:usize = int.cast(v49) {"mode":"wrap"}
+  v51:u64 = int.cast(v50) {"mode":"wrap"}
+  jump write(parent_map_arena,parent_map_work,parent_map_count,parent_map_i,parent_map_mapped,parent_map_kind,v51,parent_map_start,parent_map_size,parent_map_key,parent_map_kn)
+block write(write_arena:mutbuf,write_work:mutbuf,write_count:usize,write_i:usize,write_mapped:usize,write_kind:u64,write_parent:u64,write_start:u64,write_size:u64,write_key:u64,write_kn:u64)
+  v52:usize = const() {"value":56}
+  v53:usize = int.mul.wrap(write_mapped,v52)
+  v54:usize = const() {"value":64}
+  v55:usize = int.add.wrap(v53,v54)
+  v56:u64 = const() {"value":5}
+  v57:bool = compare.eq(write_kind,v56)
+  v58:u64 = const() {"value":6}
+  v59:bool = compare.eq(write_kind,v58)
+  v60:bool = bool.or(v57,v59)
+  v61:u64 = const() {"value":18446744073709551615}
+  v62:u64 = select(v60,v61,write_start)
+  v63:u64 = const() {"value":0}
+  v64:u64 = select(v60,v63,write_size)
+  v65:u64 = const() {"value":18446744073709551615}
+  v66:usize = const() {"value":0}
+  v67:usize = int.add.wrap(v55,v66)
+  v68:usize = const() {"value":8}
+  _ = call(write_arena,v67,v68,write_kind) {"function":"domain_json_lastwins_store"}
+  v70:usize = const() {"value":8}
+  v71:usize = int.add.wrap(v55,v70)
+  v72:usize = const() {"value":8}
+  _ = call(write_arena,v71,v72,write_parent) {"function":"domain_json_lastwins_store"}
+  v74:usize = const() {"value":16}
+  v75:usize = int.add.wrap(v55,v74)
+  v76:usize = const() {"value":8}
+  _ = call(write_arena,v75,v76,v65) {"function":"domain_json_lastwins_store"}
+  v78:usize = const() {"value":24}
+  v79:usize = int.add.wrap(v55,v78)
+  v80:usize = const() {"value":8}
+  _ = call(write_arena,v79,v80,v62) {"function":"domain_json_lastwins_store"}
+  v82:usize = const() {"value":32}
+  v83:usize = int.add.wrap(v55,v82)
+  v84:usize = const() {"value":8}
+  _ = call(write_arena,v83,v84,v64) {"function":"domain_json_lastwins_store"}
+  v86:usize = const() {"value":40}
+  v87:usize = int.add.wrap(v55,v86)
+  v88:usize = const() {"value":8}
+  _ = call(write_arena,v87,v88,write_key) {"function":"domain_json_lastwins_store"}
+  v90:usize = const() {"value":48}
+  v91:usize = int.add.wrap(v55,v90)
+  v92:usize = const() {"value":8}
+  _ = call(write_arena,v91,v92,write_kn) {"function":"domain_json_lastwins_store"}
+  v94:u64 = const() {"value":18446744073709551615}
+  v95:bool = compare.eq(write_parent,v94)
+  v96:usize = const() {"value":1}
+  v97:usize = int.add.wrap(write_i,v96)
+  v98:usize = int.cast(write_parent) {"mode":"wrap"}
+  branch v95 scan(write_arena,write_work,write_count,v97) link(write_arena,write_work,write_count,write_i,write_mapped,v98)
+block link(link_arena:mutbuf,link_work:mutbuf,link_count:usize,link_i:usize,link_mapped:usize,link_parent:usize)
+  v99:usize = const() {"value":12}
+  v100:usize = int.mul.wrap(link_count,v99)
+  v101:usize = const() {"value":4}
+  v102:usize = int.mul.wrap(link_parent,v101)
+  v103:usize = int.add.wrap(v100,v102)
+  v104:usize = const() {"value":4}
+  v105:u64 = call(link_work,v103,v104) {"function":"domain_json_lastwins_load"}
+  v106:usize = int.cast(v105) {"mode":"wrap"}
+  v107:usize = const() {"value":4294967295}
+  v108:bool = compare.eq(v106,v107)
+  branch v108 first(link_arena,link_work,link_count,link_i,link_mapped,link_parent) sibling(link_arena,link_work,link_count,link_i,link_mapped,link_parent,v106)
+block first(first_arena:mutbuf,first_work:mutbuf,first_count:usize,first_i:usize,first_mapped:usize,first_parent:usize)
+  v109:usize = const() {"value":56}
+  v110:usize = int.mul.wrap(first_parent,v109)
+  v111:usize = const() {"value":64}
+  v112:usize = int.add.wrap(v110,v111)
+  v113:usize = const() {"value":24}
+  v114:usize = int.add.wrap(v112,v113)
+  v115:usize = const() {"value":8}
+  v116:u64 = int.cast(first_mapped) {"mode":"wrap"}
+  _ = call(first_arena,v114,v115,v116) {"function":"domain_json_lastwins_store"}
+  jump linked(first_arena,first_work,first_count,first_i,first_mapped,first_parent)
+block sibling(sibling_arena:mutbuf,sibling_work:mutbuf,sibling_count:usize,sibling_i:usize,sibling_mapped:usize,sibling_parent:usize,sibling_last:usize)
+  v118:usize = const() {"value":56}
+  v119:usize = int.mul.wrap(sibling_last,v118)
+  v120:usize = const() {"value":64}
+  v121:usize = int.add.wrap(v119,v120)
+  v122:usize = const() {"value":16}
+  v123:usize = int.add.wrap(v121,v122)
+  v124:usize = const() {"value":8}
+  v125:u64 = int.cast(sibling_mapped) {"mode":"wrap"}
+  _ = call(sibling_arena,v123,v124,v125) {"function":"domain_json_lastwins_store"}
+  jump linked(sibling_arena,sibling_work,sibling_count,sibling_i,sibling_mapped,sibling_parent)
+block linked(linked_arena:mutbuf,linked_work:mutbuf,linked_count:usize,linked_i:usize,linked_mapped:usize,linked_parent:usize)
+  v127:usize = const() {"value":56}
+  v128:usize = int.mul.wrap(linked_parent,v127)
+  v129:usize = const() {"value":64}
+  v130:usize = int.add.wrap(v128,v129)
+  v131:usize = const() {"value":32}
+  v132:usize = int.add.wrap(v130,v131)
+  v133:usize = const() {"value":8}
+  v134:u64 = call(linked_arena,v132,v133) {"function":"domain_json_lastwins_load"}
+  v135:usize = const() {"value":56}
+  v136:usize = int.mul.wrap(linked_parent,v135)
+  v137:usize = const() {"value":64}
+  v138:usize = int.add.wrap(v136,v137)
+  v139:usize = const() {"value":32}
+  v140:usize = int.add.wrap(v138,v139)
+  v141:u64 = const() {"value":1}
+  v142:u64 = int.add.wrap(v134,v141)
+  v143:usize = const() {"value":8}
+  _ = call(linked_arena,v140,v143,v142) {"function":"domain_json_lastwins_store"}
+  v145:usize = const() {"value":12}
+  v146:usize = int.mul.wrap(linked_count,v145)
+  v147:usize = const() {"value":4}
+  v148:usize = int.mul.wrap(linked_parent,v147)
+  v149:usize = int.add.wrap(v146,v148)
+  v150:usize = const() {"value":4}
+  v151:u64 = int.cast(linked_mapped) {"mode":"wrap"}
+  _ = call(linked_work,v149,v150,v151) {"function":"domain_json_lastwins_store"}
+  v153:usize = const() {"value":1}
+  v154:usize = int.add.wrap(linked_i,v153)
+  jump scan(linked_arena,linked_work,linked_count,v154)
+block done()
+  ret()
+end
+
+fn domain_json_lastwins_pool(arena:mutbuf,live:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(arena:mutbuf,live:usize)
+  v0:usize = const() {"value":0}
+  v1:usize = const() {"value":56}
+  v2:usize = int.mul.wrap(live,v1)
+  v3:usize = const() {"value":64}
+  v4:usize = int.add.wrap(v2,v3)
+  jump scan(arena,live,v0,v4)
+block scan(scan_arena:mutbuf,scan_live:usize,scan_i:usize,scan_cursor:usize)
+  v5:bool = compare.lt(scan_i,scan_live)
+  branch v5 parent(scan_arena,scan_live,scan_i,scan_cursor) done(scan_cursor)
+block parent(parent_arena:mutbuf,parent_live:usize,parent_i:usize,parent_cursor:usize)
+  v6:usize = const() {"value":56}
+  v7:usize = int.mul.wrap(parent_i,v6)
+  v8:usize = const() {"value":64}
+  v9:usize = int.add.wrap(v7,v8)
+  v10:usize = const() {"value":8}
+  v11:usize = int.add.wrap(v9,v10)
+  v12:usize = const() {"value":8}
+  v13:u64 = call(parent_arena,v11,v12) {"function":"domain_json_lastwins_load"}
+  v14:u64 = const() {"value":18446744073709551615}
+  v15:bool = compare.eq(v13,v14)
+  v16:usize = int.cast(v13) {"mode":"wrap"}
+  branch v15 string(parent_arena,parent_live,parent_i,parent_cursor) object(parent_arena,parent_live,parent_i,parent_cursor,v16)
+block object(object_arena:mutbuf,object_live:usize,object_i:usize,object_cursor:usize,object_parent:usize)
+  v17:usize = const() {"value":56}
+  v18:usize = int.mul.wrap(object_parent,v17)
+  v19:usize = const() {"value":64}
+  v20:usize = int.add.wrap(v18,v19)
+  v21:usize = const() {"value":8}
+  v22:u64 = call(object_arena,v20,v21) {"function":"domain_json_lastwins_load"}
+  v23:u64 = const() {"value":6}
+  v24:bool = compare.eq(v22,v23)
+  branch v24 key(object_arena,object_live,object_i,object_cursor) string(object_arena,object_live,object_i,object_cursor)
+block key(key_arena:mutbuf,key_live:usize,key_i:usize,key_cursor:usize)
+  v25:usize = const() {"value":56}
+  v26:usize = int.mul.wrap(key_i,v25)
+  v27:usize = const() {"value":64}
+  v28:usize = int.add.wrap(v26,v27)
+  v29:usize = const() {"value":40}
+  v30:usize = int.add.wrap(v28,v29)
+  v31:usize = const() {"value":8}
+  v32:u64 = call(key_arena,v30,v31) {"function":"domain_json_lastwins_load"}
+  v33:usize = int.cast(v32) {"mode":"wrap"}
+  v34:usize = const() {"value":48}
+  v35:usize = int.add.wrap(v28,v34)
+  v36:usize = const() {"value":8}
+  v37:u64 = call(key_arena,v35,v36) {"function":"domain_json_lastwins_load"}
+  v38:usize = int.cast(v37) {"mode":"wrap"}
+  _ = call(key_arena,key_cursor,v33,v38) {"function":"domain_json_lastwins_copy_forward"}
+  v40:usize = const() {"value":40}
+  v41:usize = int.add.wrap(v28,v40)
+  v42:usize = const() {"value":8}
+  v43:u64 = int.cast(key_cursor) {"mode":"wrap"}
+  _ = call(key_arena,v41,v42,v43) {"function":"domain_json_lastwins_store"}
+  v45:usize = int.add.wrap(key_cursor,v38)
+  jump string(key_arena,key_live,key_i,v45)
+block string(string_arena:mutbuf,string_live:usize,string_i:usize,string_cursor:usize)
+  v46:usize = const() {"value":56}
+  v47:usize = int.mul.wrap(string_i,v46)
+  v48:usize = const() {"value":64}
+  v49:usize = int.add.wrap(v47,v48)
+  v50:usize = const() {"value":8}
+  v51:u64 = call(string_arena,v49,v50) {"function":"domain_json_lastwins_load"}
+  v52:u64 = const() {"value":4}
+  v53:bool = compare.eq(v51,v52)
+  v54:usize = const() {"value":1}
+  v55:usize = int.add.wrap(string_i,v54)
+  branch v53 value(string_arena,string_live,string_i,string_cursor) scan(string_arena,string_live,v55,string_cursor)
+block value(value_arena:mutbuf,value_live:usize,value_i:usize,value_cursor:usize)
+  v56:usize = const() {"value":56}
+  v57:usize = int.mul.wrap(value_i,v56)
+  v58:usize = const() {"value":64}
+  v59:usize = int.add.wrap(v57,v58)
+  v60:usize = const() {"value":24}
+  v61:usize = int.add.wrap(v59,v60)
+  v62:usize = const() {"value":8}
+  v63:u64 = call(value_arena,v61,v62) {"function":"domain_json_lastwins_load"}
+  v64:usize = int.cast(v63) {"mode":"wrap"}
+  v65:usize = const() {"value":32}
+  v66:usize = int.add.wrap(v59,v65)
+  v67:usize = const() {"value":8}
+  v68:u64 = call(value_arena,v66,v67) {"function":"domain_json_lastwins_load"}
+  v69:usize = int.cast(v68) {"mode":"wrap"}
+  _ = call(value_arena,value_cursor,v64,v69) {"function":"domain_json_lastwins_copy_forward"}
+  v71:usize = const() {"value":24}
+  v72:usize = int.add.wrap(v59,v71)
+  v73:usize = const() {"value":8}
+  v74:u64 = int.cast(value_cursor) {"mode":"wrap"}
+  _ = call(value_arena,v72,v73,v74) {"function":"domain_json_lastwins_store"}
+  v76:usize = const() {"value":1}
+  v77:usize = int.add.wrap(value_i,v76)
+  v78:usize = int.add.wrap(value_cursor,v69)
+  jump scan(value_arena,value_live,v77,v78)
+block done(done_cursor:usize)
+  ret(done_cursor)
+end
+
+fn domain_json_lastwins_compact(arena:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(arena:mutbuf,work:mutbuf)
+  v0:usize = const() {"value":8}
+  v1:usize = const() {"value":8}
+  v2:u64 = call(arena,v0,v1) {"function":"domain_json_lastwins_load"}
+  v3:usize = int.cast(v2) {"mode":"wrap"}
+  v4:usize = const() {"value":24}
+  v5:usize = const() {"value":8}
+  v6:u64 = call(arena,v4,v5) {"function":"domain_json_lastwins_load"}
+  v7:usize = int.cast(v6) {"mode":"wrap"}
+  _ = call(work,v3) {"function":"domain_json_lastwins_init"}
+  _ = call(arena,work,v3) {"function":"domain_json_lastwins_sort"}
+  _ = call(arena,work,v3) {"function":"domain_json_lastwins_mark"}
+  v11:usize = call(arena,work,v3) {"function":"domain_json_lastwins_map"}
+  _ = call(arena,work,v3) {"function":"domain_json_lastwins_records"}
+  v13:usize = call(arena,v11) {"function":"domain_json_lastwins_pool"}
+  _ = call(arena,v13,v7) {"function":"domain_json_lastwins_zero"}
+  v15:usize = const() {"value":56}
+  v16:usize = int.mul.wrap(v11,v15)
+  v17:usize = const() {"value":64}
+  v18:usize = int.add.wrap(v16,v17)
+  v19:usize = const() {"value":8}
+  v20:usize = const() {"value":8}
+  v21:u64 = int.cast(v11) {"mode":"wrap"}
+  _ = call(arena,v19,v20,v21) {"function":"domain_json_lastwins_store"}
+  v23:usize = const() {"value":16}
+  v24:usize = const() {"value":8}
+  v25:u64 = int.cast(v18) {"mode":"wrap"}
+  _ = call(arena,v23,v24,v25) {"function":"domain_json_lastwins_store"}
+  v27:usize = const() {"value":24}
+  v28:usize = const() {"value":8}
+  v29:u64 = int.cast(v13) {"mode":"wrap"}
+  _ = call(arena,v27,v28,v29) {"function":"domain_json_lastwins_store"}
+  v31:usize = const() {"value":32}
+  v32:usize = const() {"value":8}
+  v33:u64 = int.cast(v13) {"mode":"wrap"}
+  _ = call(arena,v31,v32,v33) {"function":"domain_json_lastwins_store"}
+  v35:u32 = int.cast(v13) {"mode":"wrap"}
+  ret(v35)
+end

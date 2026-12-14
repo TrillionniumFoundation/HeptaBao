@@ -26,5 +26,5 @@ its private storage before return. Actual final values and all-input validation
 are equivalent within this profile; the temporal allocation lifecycle differs.
 """
 from hia.tests.domain_json_support import ROOT,SOURCES as REJECT_SOURCES
-SOURCES=(*REJECT_SOURCES,ROOT/'hia/src/domain_json_lastwins_parser.hepta',ROOT/'hia/src/domain_json_lastwins.hepta')
+SOURCES=(*REJECT_SOURCES,ROOT/'hia/src/domain_json_lastwins_parser.hepta',ROOT/'hia/src/domain_json_lastwins_compact.hepta',ROOT/'hia/src/domain_json_lastwins.hepta')
 ENTRY='domain_json_lastwins_decode'

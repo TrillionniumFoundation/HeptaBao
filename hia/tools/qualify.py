@@ -70,6 +70,17 @@ def complete_success(result,selected):
             Counter(row['test'] for row in result.observations)==Counter(selected))
 
 
+def json_executable_profile(receipt):
+    """Describe the built artifact's admitted duplicate policy, never a default."""
+    policy=receipt.get('json_profile',{}).get('duplicate_key_policy')
+    profiles={'Reject':'raw-json-reject','LastWins':'raw-json-lastwins'}
+    if policy not in profiles:
+        raise ValueError('JSON executable receipt has no supported duplicate policy')
+    if receipt.get('claims',{}).get('last_wins_implemented') is not (policy=='LastWins'):
+        raise ValueError('JSON executable duplicate policy and implementation claim disagree')
+    return profiles[policy]
+
+
 def bind_worker_parent(parent):
     """On driver loss, terminate the worker's own process group."""
     if sys.platform!='linux' or parent<=0 or os.getpgrp()!=os.getpid():
@@ -130,7 +141,9 @@ def main(argv=None):
     def observed_cli_build(*a,**kw):
         return observe_executable(original_cli_build(*a,**kw),'domain-lifecycle-time')
     def observed_json_cli_build(*a,**kw):
-        return observe_executable(original_json_cli_build(*a,**kw),'raw-json-reject')
+        executable=original_json_cli_build(*a,**kw)
+        receipt=json.loads((executable.parent/'build.json').read_text())
+        return observe_executable(executable,json_executable_profile(receipt))
     NativeModule.__init__=observed_init;NativeModule.call_many=observed_calls
     cli_builder.build_cli=observed_cli_build
     json_cli_builder.build_json_cli=observed_json_cli_build

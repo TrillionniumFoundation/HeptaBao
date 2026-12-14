@@ -88,6 +88,12 @@ and its fixed `selfhost_exec` syscall transport. These are distinct artifact
 profiles; a shared-library allocation test does not certify the standalone
 filter or a future network transport.
 
+The bounded standalone LastWins entry uses three fixed syscall-transport
+buffers directly and shares parser/compaction helpers with the library. It
+closes the LastWins process-entrypoint gap without changing the compiler pin.
+The atomic library wrapper still allocates owners; its separate standalone
+owned-allocation prerequisite is not closed by the fixed-buffer process.
+
 An [actual allocation probe](evidence/policy-cli-owned-allocation-blocker/README.md)
 also establishes an open backend prerequisite: this pin rejects owned-buffer
 operations in `selfhost_exec` with diagnostic 64. A borrowed control executes,

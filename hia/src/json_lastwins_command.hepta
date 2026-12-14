@@ -1,0 +1,70 @@
+hia-asm.v1 hepta.hia.program.v8 heptabao_json_lastwins_command
+fn command(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  source_size:usize = buffer.len(source)
+  output_size:usize = buffer.len(output)
+  workspace_size:usize = buffer.len(workspace)
+  source_limit:usize = const() {"value":524288}
+  output_minimum:usize = const() {"value":983104}
+  workspace_minimum:usize = const() {"value":131072}
+  source_fits:bool = compare.le(source_size,source_limit)
+  output_fits:bool = compare.ge(output_size,output_minimum)
+  workspace_fits:bool = compare.ge(workspace_size,workspace_minimum)
+  buffers_fit:bool = bool.and(output_fits,workspace_fits)
+  admitted:bool = bool.and(source_fits,buffers_fit)
+  branch admitted parse(source,output,workspace) profile_before_write()
+block parse(parse_source:readbuf,parse_output:mutbuf,parse_workspace:mutbuf)
+  nodes_offset:u64 = const() {"value":48}
+  maximum_nodes:u64 = const() {"value":8192}
+  ignored_nodes:u64 = call(parse_workspace,nodes_offset,maximum_nodes) {"function":"domain_json_parser_14"}
+  depth_offset:u64 = const() {"value":56}
+  maximum_depth:u64 = const() {"value":32}
+  ignored_depth:u64 = call(parse_workspace,depth_offset,maximum_depth) {"function":"domain_json_parser_14"}
+  parsed:u32 = call(parse_source,parse_output,parse_workspace) {"function":"domain_json_lastwins_parse"}
+  error_floor:u32 = const() {"value":4294967292}
+  failed:bool = compare.ge(parsed,error_floor)
+  branch failed map_error(parse_output,parse_workspace,parsed) result_extent(parse_output,parse_workspace,parsed)
+block map_error(error_output:mutbuf,error_workspace:mutbuf,error_result:u32)
+  invalid:u32 = const() {"value":4294967295}
+  duplicate:u32 = const() {"value":4294967292}
+  bad_syntax:bool = compare.eq(error_result,invalid)
+  repeated_key:bool = compare.eq(error_result,duplicate)
+  invalid_input:bool = bool.or(bad_syntax,repeated_key)
+  profile:u32 = const() {"value":4294967294}
+  mapped:u32 = select(invalid_input,invalid,profile)
+  jump clear_failure(error_output,error_workspace,mapped)
+block result_extent(extent_output:mutbuf,extent_workspace:mutbuf,extent_result:u32)
+  minimum:u32 = const() {"value":120}
+  maximum:u32 = const() {"value":983104}
+  enough:bool = compare.ge(extent_result,minimum)
+  bounded:bool = compare.le(extent_result,maximum)
+  valid:bool = bool.and(enough,bounded)
+  branch valid compact(extent_output,extent_workspace) unexpected_result(extent_output,extent_workspace)
+block compact(compact_output:mutbuf,compact_workspace:mutbuf)
+  compacted:u32 = call(compact_output,compact_workspace) {"function":"domain_json_lastwins_compact"}
+  compact_minimum:u32 = const() {"value":120}
+  compact_maximum:u32 = const() {"value":983104}
+  compact_enough:bool = compare.ge(compacted,compact_minimum)
+  compact_bounded:bool = compare.le(compacted,compact_maximum)
+  compact_valid:bool = bool.and(compact_enough,compact_bounded)
+  branch compact_valid clear_success(compact_output,compact_workspace,compacted) unexpected_result(compact_output,compact_workspace)
+block unexpected_result(unexpected_output:mutbuf,unexpected_workspace:mutbuf)
+  rejected:u32 = const() {"value":4294967294}
+  jump clear_failure(unexpected_output,unexpected_workspace,rejected)
+block clear_success(success_output:mutbuf,success_workspace:mutbuf,success_result:u32)
+  zero:u8 = const() {"value":0}
+  _ = buffer.fill(success_workspace,zero)
+  used:usize = int.cast(success_result) {"mode":"wrap"}
+  output_length:usize = buffer.len(success_output)
+  tail_length:usize = int.sub.wrap(output_length,used)
+  _ = buffer.fill_range(success_output,used,tail_length,zero)
+  ret(success_result)
+block clear_failure(failure_output:mutbuf,failure_workspace:mutbuf,failure_result:u32)
+  cleared:u8 = const() {"value":0}
+  _ = buffer.fill(failure_output,cleared)
+  _ = buffer.fill(failure_workspace,cleared)
+  ret(failure_result)
+block profile_before_write()
+  capacity:u32 = const() {"value":4294967294}
+  ret(capacity)
+end
