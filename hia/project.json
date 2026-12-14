@@ -669,6 +669,7 @@
     },
     "service_core": {
       "sources": [
+        "hia/src/service_handle_command.hepta",
         "hia/src/domain.hepta",
         "hia/src/token.hepta",
         "hia/src/token_store.hepta",
@@ -688,7 +689,8 @@
         "service_core_handle",
         "service_core_resolve_unknown",
         "service_core_control_init",
-        "service_core_control_validate"
+        "service_core_control_validate",
+        "service_core_handle_command"
       ],
       "status": "bounded_native_service",
       "legacy_crate": "heptabao-service-core",
@@ -696,7 +698,8 @@
         "joint configuration above 1 MiB, control above 512 references and inherited component capacity bounds",
         "persistent/network/crypto/concurrency integration and primary server dispatch",
         "arbitrary external commit callbacks, concurrent intermediate-state visibility and Rust destructor timing",
-        "complete standalone handle and primary server migration; bounded resolve_unknown has a separate snapshot executable"
+        "complete standalone handle and primary server migration; bounded resolve_unknown has a separate snapshot executable",
+        "HHQ1/HHP1 command admits at most 1 MiB combined input/output; independent ABI capacities remain separate"
       ]
     },
     "server_consistency_decision": {

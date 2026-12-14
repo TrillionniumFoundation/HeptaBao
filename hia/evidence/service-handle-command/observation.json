@@ -1,0 +1,42 @@
+{
+  "schema": "heptabao.service-handle-command.observation.v1",
+  "source_baseline_commit": "25451a4a50eededeb6b0951384dadb5dbf7422f1",
+  "toolchain_commit": "29ce89eda8ecfaf914f458db23f361bee2314cf7",
+  "source_sha256": "9c56241b1a5c3ede08c1a3eb94b2bb6bb6c32ef8283b84afd67f1984e08b6434",
+  "witness_sha256": "4340d6c070a4b9e4ae65b01404ba8acce8ad5d1baa8e0fb116212268bcbdf9fb",
+  "tests_run": 32,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "framed_complete_state_comparisons": 1629,
+  "whole_framer_core_cases": 6,
+  "malformed_frames": 13,
+  "original_rust_differential_methods": 15,
+  "original_rust_unit_regressions": 14,
+  "independent_wire_review": {
+    "cases": 10,
+    "refusals_before_business_call_and_owner_allocation": 7,
+    "full_u64_clock_values_as_decimal_strings": [
+      "18446744073404131719",
+      "18446744073709551615"
+    ],
+    "core_and_native_equal": true
+  },
+  "source_unchanged": true,
+  "standalone_elf_built": false,
+  "production_entrypoint_migrated": false,
+  "whole_rewrite_complete": false,
+  "archive": {
+    "path": "observations.tar.gz",
+    "bytes": 169522,
+    "sha256": "1f59d5ff71ca600cc6d6aa4e24a900e3f6acb7cdf55d0be9066e323e6e848558",
+    "contains": "frozen witness/source, complete actual validation, original Rust identity, independent wire checks, first assertion failure and owner-origin diagnosis"
+  },
+  "first_failure": {
+    "preserved": true,
+    "reason": "An initial witness demanded every nested component metadata owner be zero; that exceeded the established ServiceCore erasure contract.",
+    "correction": "Record all owner origins; require all eight framer owners and every service_core_* owner to be zero before drop, balanced resources, and absence of the unique synthetic write secret in every observed dropped buffer."
+  },
+  "witness_v1_metadata_limit": "The archived v1 witness hardcodes replacement_combined_boundary_test_executed=true for narrow --test invocations. The complete 32-test run actually executed this boundary test; its true value is supported. Do not infer execution of that test from the field in a selected diagnostic run.",
+  "permanent_tests": "The current permanent suite additionally includes the ten independent wire cases in a fourth command-specific method, for 33 methods. A current qualification receipt must bind that suite to its actual candidate; these historical observations do not do so."
+}

@@ -174,3 +174,9 @@ The current selfhost module limits of 128 functions and 8,192 instructions
 remain unchanged. Natural typed object production/linking, explicit read
 reborrows at existing mutable-to-read-only calls, and execution of full handle
 through the resulting standalone artifact remain required observations.
+
+The [complete handle snapshot command](SERVICE_HANDLE_COMMAND_ABI.md) is also
+registered in the shared-native ServiceCore module. Its combined 1 MiB wire
+contract and complete returned-state comparisons are explicit. This framing
+integration does not close typed standalone module linking, the separate
+primary server, encrypted storage or network/HA integration.

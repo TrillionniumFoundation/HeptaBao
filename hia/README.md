@@ -1238,3 +1238,13 @@ passed [GitHub run 49308568089](https://github.com/TrillionniumFoundation/HeptaB
 5,149 checks passing. [Its receipt](evidence/ci-25451a4/observation.json)
 binds that exact commit/tree, full downloaded artifact and report hashes.
 Those historical results do not qualify a later source tree.
+
+## Complete handle snapshot command
+
+The ServiceCore shared-native module now also exports the
+[HHQ1/HHP1 handle command](SERVICE_HANDLE_COMMAND_ABI.md). HIA admits and copies
+the complete request/configuration/state packet, calls the original composed
+service, returns all mutable bytes and clears its eight private copies.
+The permanent suite exercises original native/Rust trajectories and full Core
+framing, ownership, capacity and u64-clock cases. Typed native module linking
+and a separately executed standalone handle artifact remain distinct gates.
