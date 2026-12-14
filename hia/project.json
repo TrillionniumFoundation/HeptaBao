@@ -572,6 +572,23 @@
         "general signed or NaN-payload software floating arithmetic outside the original parser reachable domain",
         "transport, authenticated ownership, persistence and production entrypoint integration"
       ]
+    },
+    "server_consistency_duration": {
+      "sources": [
+        "hia/src/server_acl.hepta",
+        "hia/src/server_duration_binary64.hepta",
+        "hia/src/server_consistency_duration.hepta"
+      ],
+      "exports": [
+        "server_consistency_duration_parse"
+      ],
+      "status": "native_kernel",
+      "legacy_crate": "heptabao-server",
+      "remaining": [
+        "listener configuration selection and original static error presentation",
+        "clock/deadline sampling, synchronization, consistency waiting and retry behavior",
+        "actual HTTP transport and production entrypoint integration"
+      ]
     }
   },
   "executables": {

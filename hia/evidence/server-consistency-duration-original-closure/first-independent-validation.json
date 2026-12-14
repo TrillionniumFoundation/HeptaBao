@@ -1,0 +1,3417 @@
+{
+  "schema": "heptabao.consistency-duration-independent-verification.v1",
+  "tests_run": 16,
+  "failures": 1,
+  "errors": 0,
+  "skips": 0,
+  "passed": false,
+  "seconds": 5.236136171999533,
+  "test_source_sha256": "af2b595baf3a3ad0807584538a5dafa4a48266024231dc386b45265df6ab7cf7",
+  "source_before": {
+    "hia/src/server_acl.hepta": "ad0e0f475b958312e7e5688de6a46eb79046a27d5ef8152006dbde9f48231482",
+    "hia/src/server_duration_binary64.hepta": "721f2d0d41dd11a2f4277f43f7d32f95acde49ed1dc3da7f27201b8b82b585df",
+    "hia/src/server_consistency_duration.hepta": "753cb3956179116989421fbf99ac7a70c307d6720f50f95fec4eb62af08e3ea1",
+    "crates/heptabao-server/src/http_consistency_duration.rs": "50a8e68082dafbf727b181625fe6aa44d59a60e8c13ce5a2d6f9b7ba6a6735a5",
+    "hia/tests/server_consistency_duration_provenance.json": "509752798ad0260a2466c4589a711422164d91b4e00a2c2b6f63db01f45e6db2",
+    "hia/tests/server_consistency_duration_rust_oracle.py": "b3326008d25f88ff4761effc8f02d0268e7b69046700bc3f97f4526d6e964e22",
+    "hia/src/server_duration.hepta": "f9ecd12c61d478ca8cb4b4a54c2280d2661fba48ef0b5da03caa12b789e7d58f"
+  },
+  "source_after": {
+    "hia/src/server_acl.hepta": "ad0e0f475b958312e7e5688de6a46eb79046a27d5ef8152006dbde9f48231482",
+    "hia/src/server_duration_binary64.hepta": "721f2d0d41dd11a2f4277f43f7d32f95acde49ed1dc3da7f27201b8b82b585df",
+    "hia/src/server_consistency_duration.hepta": "753cb3956179116989421fbf99ac7a70c307d6720f50f95fec4eb62af08e3ea1",
+    "crates/heptabao-server/src/http_consistency_duration.rs": "50a8e68082dafbf727b181625fe6aa44d59a60e8c13ce5a2d6f9b7ba6a6735a5",
+    "hia/tests/server_consistency_duration_provenance.json": "509752798ad0260a2466c4589a711422164d91b4e00a2c2b6f63db01f45e6db2",
+    "hia/tests/server_consistency_duration_rust_oracle.py": "b3326008d25f88ff4761effc8f02d0268e7b69046700bc3f97f4526d6e964e22",
+    "hia/src/server_duration.hepta": "f9ecd12c61d478ca8cb4b4a54c2280d2661fba48ef0b5da03caa12b789e7d58f"
+  },
+  "source_unchanged": true,
+  "actual_rust_identity": {
+    "source": "crates/heptabao-server/src/http_consistency_duration.rs",
+    "source_sha256": "50a8e68082dafbf727b181625fe6aa44d59a60e8c13ce5a2d6f9b7ba6a6735a5",
+    "complete_original_module_unchanged": true,
+    "original_business_functions_modified": false,
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "compiler_sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6",
+    "adapter_sha256": "a73c7ecfddb2104d4d7b1b65516b87add5d26d58e381c05875d883e5f5531a37",
+    "executable_sha256": "0c2ba5ed58528dfee97ca549a3348206a81db61bb32d3f9bce346268eb0c4048",
+    "listener_integration_claimed": false
+  },
+  "linked_core_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+  "native_compile_receipt": {
+    "schema": "hepta.hia.program.direct-native.v1",
+    "ok": true,
+    "status": "native_emitted_not_executed",
+    "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+    "target": "x86_64-unknown-linux-gnu",
+    "kind": "shared",
+    "output": "/tmp/heptabao-hia-native-ikrkd1vl/module.so",
+    "supported_core_schemas": [
+      "hepta.hia.program.v1",
+      "hepta.hia.program.v2",
+      "hepta.hia.program.v3",
+      "hepta.hia.program.v4",
+      "hepta.hia.program.v5",
+      "hepta.hia.program.v6",
+      "hepta.hia.program.v7",
+      "hepta.hia.program.v8"
+    ],
+    "supported_opcodes": [
+      "bit.and",
+      "bit.not",
+      "bit.or",
+      "bit.xor",
+      "bool.and",
+      "bool.not",
+      "bool.or",
+      "borrow.mut",
+      "borrow.read",
+      "buffer.copy",
+      "buffer.copy_range",
+      "buffer.fill",
+      "buffer.fill_range",
+      "buffer.len",
+      "buffer.load",
+      "buffer.move_within",
+      "buffer.new",
+      "buffer.store",
+      "buffer.swap",
+      "buffer.try_new",
+      "call",
+      "chain.empty",
+      "chain.head_mut",
+      "chain.head_read",
+      "chain.is_empty",
+      "chain.pop",
+      "chain.try_push",
+      "compare.eq",
+      "compare.ge",
+      "compare.gt",
+      "compare.le",
+      "compare.lt",
+      "compare.ne",
+      "const",
+      "int.add.checked",
+      "int.add.wrap",
+      "int.cast",
+      "int.div.checked",
+      "int.mul.checked",
+      "int.mul.wrap",
+      "int.neg.checked",
+      "int.rem.checked",
+      "int.shl.checked",
+      "int.shr.checked",
+      "int.sub.checked",
+      "int.sub.wrap",
+      "loan.end",
+      "owner.drop",
+      "owner.move",
+      "select"
+    ],
+    "input_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+    "core_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+    "implementation_sha256": "a6151e88e0565c556ae02b42b11a5447a30cf2f7613fe5e567924ddf34f8f862",
+    "machine_text_sha256": "fe6d2cb9a7e2e0ea33f1c46b1d455df560e21948e97d69907d5f58bf76f756be",
+    "object_sha256": "bd84e179490df67d5d8ae356b162df6519e3249da67d757c88ee7b2fe4458d41",
+    "artifact_sha256": "25f7f1c1f27bb880d10298f1e741583aa584839430d63e2e1101ce607f88a12c",
+    "artifact_bytes": 113856,
+    "machine_text_bytes": 100443,
+    "exports": [
+      "server_consistency_duration_parse",
+      "server_duration_binary64_divide",
+      "server_duration_binary64_exponent",
+      "server_duration_binary64_from_u64",
+      "server_duration_binary64_multiply",
+      "server_duration_binary64_pack",
+      "server_duration_binary64_significand",
+      "server_duration_binary64_to_u64"
+    ],
+    "binary_inventory": {
+      "schema": "hepta.elf-shared-abi.v1",
+      "format": "ELF64",
+      "machine": 62,
+      "kind": "ET_DYN",
+      "dynamic_exports": [
+        "server_consistency_duration_parse",
+        "server_duration_binary64_divide",
+        "server_duration_binary64_exponent",
+        "server_duration_binary64_from_u64",
+        "server_duration_binary64_multiply",
+        "server_duration_binary64_pack",
+        "server_duration_binary64_significand",
+        "server_duration_binary64_to_u64"
+      ],
+      "unresolved_imports": [
+        "abort",
+        "memset"
+      ],
+      "source_exports_rechecked": true,
+      "claims": {
+        "binary_abi_observed": true,
+        "native_execution_proven": false,
+        "whole_language_memory_safety_proven": false,
+        "backend_refinement_proven": false
+      }
+    },
+    "build_host": {
+      "system": "Linux",
+      "machine": "x86_64",
+      "byteorder": "little",
+      "pointer_bits": 64,
+      "long_bits": 64,
+      "size_t_bits": 64
+    },
+    "toolchain": {
+      "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+      "sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+      "version": "GNU ld (GNU Binutils for Debian) 2.44",
+      "default_target": "elf_x86_64 (explicit emulation)",
+      "mode": "gnu-ld",
+      "role": "link_generated_object_only"
+    },
+    "flags": [
+      "-m",
+      "elf_x86_64",
+      "-shared",
+      "-z",
+      "defs",
+      "-z",
+      "noexecstack",
+      "-z",
+      "relro",
+      "-z",
+      "now",
+      "--build-id=none",
+      "--hash-style=both"
+    ],
+    "function_frames": {
+      "server_acl_load": 352,
+      "server_acl_store": 320,
+      "server_acl_utf8": 1504,
+      "server_acl_validate_range": 1840,
+      "server_acl_validate_path": 224,
+      "server_acl_segment_end": 240,
+      "server_acl_compare": 544,
+      "server_acl_match_range": 1456,
+      "server_acl_first_wildcard": 304,
+      "server_acl_terminal_star": 224,
+      "server_acl_plus_count": 432,
+      "server_acl_priority_range": 672,
+      "server_acl_path_matches": 448,
+      "server_acl_priority": 432,
+      "server_acl_validate_table": 928,
+      "server_acl_select": 800,
+      "server_acl_union": 672,
+      "server_acl_capability_bit": 1040,
+      "server_acl_evaluate": 720,
+      "server_acl_inspect_rules": 1120,
+      "server_duration_binary64_pack": 640,
+      "server_duration_binary64_from_u64": 448,
+      "server_duration_binary64_significand": 240,
+      "server_duration_binary64_exponent": 288,
+      "server_duration_binary64_multiply": 768,
+      "server_duration_binary64_divide": 880,
+      "server_duration_binary64_to_u64": 432,
+      "server_consistency_duration_put": 336,
+      "server_consistency_duration_get": 336,
+      "server_consistency_duration_fraction": 1072,
+      "server_consistency_duration_unit": 1248,
+      "server_consistency_duration_evaluate": 4192,
+      "server_consistency_duration_parse": 1328
+    },
+    "machine_plan_sha256": null,
+    "foreign_buffer_exports": [
+      [
+        "server_consistency_duration_parse",
+        1048576
+      ]
+    ],
+    "implicit_profitability_optimizer_used": false,
+    "parent_death_guarded_linker": false,
+    "external_abi": "SysV AMD64 scalar C functions plus explicit synchronous borrowed-byte pointer/length entrypoints",
+    "runtime_assumptions": [
+      "Linux x86-64 LP64 runtime and ordinary C scalar ABI",
+      "calloc/malloc return null or fresh nonaliasing allocations; calloc initializes every byte",
+      "free releases a live allocation; libc memory functions implement their standard byte semantics",
+      "abort terminates execution; traps do not promise cleanup",
+      "linker, loader, libc and host hardware are trusted; native execution has no VM step/heap/call quotas",
+      "foreign caller supplies live, correctly sized allocations for the synchronous call",
+      "mutable foreign ranges are exclusive and read-only ranges are not concurrently mutated",
+      "numeric guards do not prove allocation provenance or pointer liveness"
+    ],
+    "claims": {
+      "standalone_core_reverified": true,
+      "direct_machine_code": true,
+      "llvm_ir_used": false,
+      "llvm_codegen_used": false,
+      "assembler_used": false,
+      "source_ast_required": false,
+      "rust_reference_required": false,
+      "rust_codegen_used": false,
+      "c_codegen_used": false,
+      "fallback_used": false,
+      "external_linker_used": true,
+      "native_execution_qualified": false,
+      "backend_refinement_proved": false,
+      "whole_language_soundness_proved": false,
+      "self_hosted": false,
+      "foreign_buffer_entrypoints_exposed": true
+    }
+  },
+  "native_sources": [
+    {
+      "path": "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/src/server_acl.hepta",
+      "sha256": "ad0e0f475b958312e7e5688de6a46eb79046a27d5ef8152006dbde9f48231482",
+      "bytes": 54767
+    },
+    {
+      "path": "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/src/server_duration_binary64.hepta",
+      "sha256": "721f2d0d41dd11a2f4277f43f7d32f95acde49ed1dc3da7f27201b8b82b585df",
+      "bytes": 13685
+    },
+    {
+      "path": "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/src/server_consistency_duration.hepta",
+      "sha256": "753cb3956179116989421fbf99ac7a70c307d6720f50f95fec4eb62af08e3ea1",
+      "bytes": 22721
+    }
+  ],
+  "seeded_cases": {
+    "grammar": 4096,
+    "bytes": 2048
+  },
+  "native_rust_comparisons": 6992,
+  "native_batches": [
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.02030077299787081,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.0003936710018024314,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.00041074600085266866,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.00031520199991064146,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.0002784270000120159,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 90,
+      "seconds": 0.00029601999995065853,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 90,
+      "seconds": 0.00020500800019362941,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.00020429800133570097,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.00025289200129918754,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.00025631400058045983,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 96,
+      "seconds": 0.0003218809979443904,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 100,
+      "seconds": 0.0002109039996867068,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.00027588499870034866,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 97,
+      "seconds": 0.0002893349992518779,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 97,
+      "seconds": 0.00036982799792895094,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 93,
+      "seconds": 0.0003232569979445543,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 95,
+      "seconds": 0.0002653500014275778,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 95,
+      "seconds": 0.00029979300234117545,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 95,
+      "seconds": 0.000304812998365378,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 90,
+      "seconds": 0.0003088630001002457,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 93,
+      "seconds": 0.000647941000352148,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.012728039000649005,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 101,
+      "seconds": 0.002126388000760926,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 90,
+      "seconds": 0.0007367639991571195,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.002837310999893816,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 93,
+      "seconds": 0.004266389001713833,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.0007784879999235272,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 89,
+      "seconds": 0.00032891299997572787,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 90,
+      "seconds": 0.0002666430009412579,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 90,
+      "seconds": 0.00023856500047259033,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.0002491449995432049,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 90,
+      "seconds": 0.0005288360007398296,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 90,
+      "seconds": 0.00023152100038714707,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 90,
+      "seconds": 0.00020749000032083131,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 93,
+      "seconds": 0.0026760079999803565,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 93,
+      "seconds": 0.0002864319976652041,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 96,
+      "seconds": 0.00020071199833182618,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.000316328998451354,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.00019296000027679838,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 101,
+      "seconds": 0.0003420909997657873,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 101,
+      "seconds": 0.0002798169989546295,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 103,
+      "seconds": 0.0002760460010904353,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 98,
+      "seconds": 0.00018872299915528856,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 95,
+      "seconds": 0.0004802410003321711,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.00025012900005094707,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 90,
+      "seconds": 0.00021452399960253388,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 106,
+      "seconds": 0.00033483500010333955,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 101,
+      "seconds": 0.0002526140015106648,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 97,
+      "seconds": 0.00034825799957616255,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 94,
+      "seconds": 0.0003304570018372033,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 101,
+      "seconds": 0.0003448919997026678,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 104,
+      "seconds": 0.0004159219970460981,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 100,
+      "seconds": 0.00028215199927217327,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 110,
+      "seconds": 0.00034631900052772835,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 110,
+      "seconds": 0.00021160200049052946,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 107,
+      "seconds": 0.00020474700068007223,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 107,
+      "seconds": 0.0003087309996772092,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 104,
+      "seconds": 0.0017140989984909538,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 104,
+      "seconds": 0.0002666549989953637,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 110,
+      "seconds": 0.0004022879984404426,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 110,
+      "seconds": 0.00028051200206391513,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 96,
+      "seconds": 0.00032147300225915387,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 96,
+      "seconds": 0.0003412510013731662,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 2097155,
+      "seconds": 0.11893887100086431,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 2097154,
+      "seconds": 0.0821762250016036,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 2097158,
+      "seconds": 0.0697341970007983,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 2097153,
+      "seconds": 0.07642111500172177,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 1048632,
+      "seconds": 0.042953952000971185,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 1048632,
+      "seconds": 0.03885006199925556,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 1048632,
+      "seconds": 0.03821100600180216,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 3145728,
+      "seconds": 0.13260263199845213,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 1286,
+      "seconds": 0.0027007949975086376,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 1284,
+      "seconds": 0.0004948599998897407,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 1288,
+      "seconds": 0.0003445550028118305,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 1283,
+      "seconds": 0.0007922869990579784,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 115,
+      "seconds": 0.0004343880027590785,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 116,
+      "seconds": 0.0003777589990932029,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 115,
+      "seconds": 0.00026446500123711303,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 122,
+      "seconds": 0.0003790039991145022,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.0007296479998331051,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 122,
+      "seconds": 0.00025209000159520656,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.0003838859993265942,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 123,
+      "seconds": 0.0002792289997159969,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.00026054100089822896,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 123,
+      "seconds": 0.0002032289994531311,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.00029203899975982495,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 122,
+      "seconds": 0.0002806510019581765,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.00033874499786179513,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 122,
+      "seconds": 0.0002594109973870218,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.00025256399749196135,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 124,
+      "seconds": 0.0002574760001152754,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 93,
+      "seconds": 0.00045735500316368416,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 124,
+      "seconds": 0.0002860489985323511,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 93,
+      "seconds": 0.0002443940029479563,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 124,
+      "seconds": 0.0007251039969560225,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 93,
+      "seconds": 0.00045589799992740154,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 123,
+      "seconds": 0.00040843799797585234,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.0004694479976024013,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 125,
+      "seconds": 0.000297030001092935,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 94,
+      "seconds": 0.0003365199991094414,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 125,
+      "seconds": 0.0004590780008584261,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 94,
+      "seconds": 0.00030922299993108027,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 125,
+      "seconds": 0.00032609799745841883,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 94,
+      "seconds": 0.00020507200315478258,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 124,
+      "seconds": 0.00023093500203685835,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 93,
+      "seconds": 0.00034326199966017157,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 124,
+      "seconds": 0.0003623019983933773,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 93,
+      "seconds": 0.0008528549988113809,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 125,
+      "seconds": 0.00034939900069730356,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 94,
+      "seconds": 0.0003578790019673761,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.00024935699912020937,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.000253948997851694,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.00023113000133889727,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.0001895809982670471,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.0003072709987463895,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.0002877789993362967,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 93,
+      "seconds": 0.001472306001232937,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 93,
+      "seconds": 0.00020476099962252192,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 1,
+      "seconds": 0.00029282499963301234,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 2,
+      "seconds": 0.00021359599850256927,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 3,
+      "seconds": 0.00026928199804387987,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 4,
+      "seconds": 0.00022988899945630692,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 5,
+      "seconds": 0.0002008159972319845,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 6,
+      "seconds": 0.00026900400189333595,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 7,
+      "seconds": 0.00021648400070262142,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 8,
+      "seconds": 0.0001857169991126284,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 9,
+      "seconds": 0.00020802799917873926,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 10,
+      "seconds": 0.000229124998440966,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 16,
+      "seconds": 0.0007285470019269269,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 17,
+      "seconds": 0.00022451800032285973,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 40,
+      "seconds": 0.00025859599918476306,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 56,
+      "seconds": 0.00019140799849992618,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 59,
+      "seconds": 0.0003929390004486777,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 58,
+      "seconds": 0.00020592199871316552,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 60,
+      "seconds": 0.0003509330017550383,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 59,
+      "seconds": 0.0001993670011870563,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 57,
+      "seconds": 0.0002709319996938575,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 60,
+      "seconds": 0.000265417002083268,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 59,
+      "seconds": 0.00026490500022191554,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 61,
+      "seconds": 0.00030394699933822267,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 60,
+      "seconds": 0.00026799499755725265,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 58,
+      "seconds": 0.0002920929982792586,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 74,
+      "seconds": 0.00023163700097939,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 73,
+      "seconds": 0.00016918100300244987,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 75,
+      "seconds": 0.00022462999913841486,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 74,
+      "seconds": 0.0027096440026070923,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 72,
+      "seconds": 0.00023805700038792565,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 108,
+      "seconds": 0.0002270540026074741,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 107,
+      "seconds": 0.0002508590005163569,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 109,
+      "seconds": 0.00019954600065830164,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 108,
+      "seconds": 0.0002785099968605209,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 106,
+      "seconds": 0.00023228600184665993,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 60,
+      "seconds": 0.0003002279991051182,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 59,
+      "seconds": 0.00020939399837516248,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 61,
+      "seconds": 0.000438038998254342,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 60,
+      "seconds": 0.000375311999960104,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 58,
+      "seconds": 0.0004144410013395827,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 61,
+      "seconds": 0.0002844619993993547,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 60,
+      "seconds": 0.00023769399922457524,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 62,
+      "seconds": 0.00028425100026652217,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 61,
+      "seconds": 0.0004021460008516442,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 59,
+      "seconds": 0.0003608879997045733,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 75,
+      "seconds": 0.0002883260021917522,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 74,
+      "seconds": 0.0003103929993812926,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 76,
+      "seconds": 0.0002935430020443164,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 75,
+      "seconds": 0.0004617669983417727,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 73,
+      "seconds": 0.000733623997803079,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 109,
+      "seconds": 0.0003622760013968218,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 108,
+      "seconds": 0.0004033639997942373,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 110,
+      "seconds": 0.0006669180002063513,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 109,
+      "seconds": 0.0003287860017735511,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 107,
+      "seconds": 0.00029693000033148564,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 66,
+      "seconds": 0.0002482819982105866,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 65,
+      "seconds": 0.00017851500160759315,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 67,
+      "seconds": 0.00021007200120948255,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 66,
+      "seconds": 0.00031430599847226404,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 64,
+      "seconds": 0.0004932150004606228,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 67,
+      "seconds": 0.0002635339988046326,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 66,
+      "seconds": 0.0002988380001625046,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 68,
+      "seconds": 0.00037659100053133443,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 67,
+      "seconds": 0.00029572900166385807,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 65,
+      "seconds": 0.00016816299830679782,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 81,
+      "seconds": 0.0002527350006857887,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 80,
+      "seconds": 0.00039038300019456074,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 82,
+      "seconds": 0.00036663300124928355,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 81,
+      "seconds": 0.0007385719982266892,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 79,
+      "seconds": 0.0002958270015369635,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 115,
+      "seconds": 0.0002439679992676247,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 114,
+      "seconds": 0.0002930549999291543,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 116,
+      "seconds": 0.00035989399839309044,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 115,
+      "seconds": 0.0003174759985995479,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 113,
+      "seconds": 0.00034849499934352934,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 75,
+      "seconds": 0.00033397600054740906,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 74,
+      "seconds": 0.000368062002962688,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 76,
+      "seconds": 0.00034791199868777767,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 75,
+      "seconds": 0.0003063360018131789,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 73,
+      "seconds": 0.00032280999948852696,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 76,
+      "seconds": 0.00030175200299709104,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 75,
+      "seconds": 0.0002942769970104564,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 77,
+      "seconds": 0.0004228120014886372,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 76,
+      "seconds": 0.00028711800041492097,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 74,
+      "seconds": 0.0002813300015986897,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 90,
+      "seconds": 0.0005490820003615227,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 89,
+      "seconds": 0.00032030199872679077,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.0002974519993586,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 90,
+      "seconds": 0.0002631600000313483,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 88,
+      "seconds": 0.0003934979977202602,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 124,
+      "seconds": 0.0003313429988338612,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 123,
+      "seconds": 0.00027195599977858365,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 125,
+      "seconds": 0.0004370120004750788,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 124,
+      "seconds": 0.0003062430005229544,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 122,
+      "seconds": 0.0002573349993326701,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 148,
+      "seconds": 0.00045877099910285324,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 147,
+      "seconds": 0.00019583800167310983,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 149,
+      "seconds": 0.0005392210005084053,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 148,
+      "seconds": 0.00048325899842893705,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 146,
+      "seconds": 0.0002172940003219992,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 149,
+      "seconds": 0.00033233099748031236,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 148,
+      "seconds": 0.00022207000074558891,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 150,
+      "seconds": 0.0003106760013906751,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 149,
+      "seconds": 0.00025817600180744193,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 147,
+      "seconds": 0.00015845099915168248,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 163,
+      "seconds": 0.00021880900021642447,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 162,
+      "seconds": 0.00029929499942227267,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 164,
+      "seconds": 0.0002509660007490311,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 163,
+      "seconds": 0.0002681190017028712,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 161,
+      "seconds": 0.0005237190016487148,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 197,
+      "seconds": 0.000261871002294356,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 196,
+      "seconds": 0.000876833000802435,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 198,
+      "seconds": 0.00032781199843157083,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 197,
+      "seconds": 0.0008717849996173754,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 195,
+      "seconds": 0.000588459999562474,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 215,
+      "seconds": 0.0017799480010580737,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 216,
+      "seconds": 0.0003409349992580246,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 215,
+      "seconds": 0.0005168219977349509,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 216,
+      "seconds": 0.0002931200033344794,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 216,
+      "seconds": 0.0006138499993539881,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 216,
+      "seconds": 0.0006935340024938341,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 215,
+      "seconds": 0.00038617699829046614,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 216,
+      "seconds": 0.00038948200017330237,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 216,
+      "seconds": 0.0004406420011946466,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 217,
+      "seconds": 0.0006263539980864152,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 217,
+      "seconds": 0.000225117000809405,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 217,
+      "seconds": 0.00028099699920858257,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 217,
+      "seconds": 0.0003159850020892918,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 217,
+      "seconds": 0.00022883400015416555,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 217,
+      "seconds": 0.00016496399985044263,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 16,
+      "bytes": 1925,
+      "seconds": 0.0007965660006448161,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 256,
+      "bytes": 46003,
+      "seconds": 0.017148054001154378,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 256,
+      "bytes": 47319,
+      "seconds": 0.013937333002104424,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 256,
+      "bytes": 46156,
+      "seconds": 0.011582469000131823,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 256,
+      "bytes": 45985,
+      "seconds": 0.010486526000022423,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 256,
+      "bytes": 47135,
+      "seconds": 0.012850505001551937,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 256,
+      "bytes": 45640,
+      "seconds": 0.010568008001428097,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 256,
+      "bytes": 45605,
+      "seconds": 0.011753783001040574,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 256,
+      "bytes": 45959,
+      "seconds": 0.013506915001926245,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 256,
+      "bytes": 29591,
+      "seconds": 0.011609134999162052,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 256,
+      "bytes": 29344,
+      "seconds": 0.01112236700282665,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 256,
+      "bytes": 30363,
+      "seconds": 0.013688945000467356,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 256,
+      "bytes": 29900,
+      "seconds": 0.010872266000660602,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 256,
+      "bytes": 29283,
+      "seconds": 0.0161051969989785,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 256,
+      "bytes": 29706,
+      "seconds": 0.012677163998887409,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 256,
+      "bytes": 29326,
+      "seconds": 0.011897614000190515,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 256,
+      "bytes": 29068,
+      "seconds": 0.010538677001022734,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 256,
+      "bytes": 29585,
+      "seconds": 0.012719578000542242,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 256,
+      "bytes": 28943,
+      "seconds": 0.013992465999763226,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 256,
+      "bytes": 28678,
+      "seconds": 0.013676615999429487,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 256,
+      "bytes": 29309,
+      "seconds": 0.011348674997861963,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 256,
+      "bytes": 29716,
+      "seconds": 0.012990287999855354,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 256,
+      "bytes": 28860,
+      "seconds": 0.010272602998156799,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 256,
+      "bytes": 29974,
+      "seconds": 0.011107029000413604,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 256,
+      "bytes": 28493,
+      "seconds": 0.019932332001189934,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.0008024649978324305,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.000698425999871688,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.00039975200343178585,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.0011959269977523945,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.0002146379993064329,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.00018552600158727728,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.0013942869991296902,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.00040793799780658446,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.00033819999953266233,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 93,
+      "seconds": 0.00021323699911590666,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 93,
+      "seconds": 0.00022159000218380243,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 94,
+      "seconds": 0.0003185200002917554,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 94,
+      "seconds": 0.0007663279975531623,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 94,
+      "seconds": 0.0003381810020073317,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 94,
+      "seconds": 0.00021815400032210164,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.00021585100330412388,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.0003813639996224083,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.00033179199817823246,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 256,
+      "bytes": 23040,
+      "seconds": 0.017916002001584275,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 256,
+      "bytes": 22784,
+      "seconds": 0.008351994001714047,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 108,
+      "seconds": 0.0004374050004116725,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 115,
+      "seconds": 0.00023772100030328147,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 108,
+      "seconds": 0.00018732000171439722,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 115,
+      "seconds": 0.00020376400061650202,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 110,
+      "seconds": 0.0003280419987277128,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 109,
+      "seconds": 0.00023222299932967871,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 93,
+      "seconds": 0.00028124399977969006,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 93,
+      "seconds": 0.0001885230012703687,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 94,
+      "seconds": 0.00025623699912102893,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 93,
+      "seconds": 0.00019768799757002853,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.00021931700030108914,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.00018848400213755667,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 95,
+      "seconds": 0.0002428070001769811,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 96,
+      "seconds": 0.00022670700127491727,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 117,
+      "seconds": 0.0003930020029656589,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.00028863899933639914,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.0002081380007439293,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 113,
+      "seconds": 0.0002491120030754246,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 114,
+      "seconds": 0.00025587500203982927,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 104,
+      "seconds": 0.0003224800020689145,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 102,
+      "seconds": 0.0003838779994111974,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 216,
+      "seconds": 0.0003443490022618789,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 217,
+      "seconds": 0.0002741149983194191,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 217,
+      "seconds": 0.00022097300097811967,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 109,
+      "seconds": 0.0002265030016133096,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.0002671170004759915,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 89,
+      "seconds": 0.00022412799808080308,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 90,
+      "seconds": 0.0003205050015822053,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 90,
+      "seconds": 0.00023187300030258484,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.0002182829994126223,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.00021200500123086385,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 93,
+      "seconds": 0.0001902209987747483,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.00023696900098002516,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 94,
+      "seconds": 0.00018792199989547953,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 88,
+      "seconds": 0.00028717600071104243,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 89,
+      "seconds": 0.0001785200001904741,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 89,
+      "seconds": 0.0005924350007262547,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 90,
+      "seconds": 0.00021484500030055642,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.0019358560020918958,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 90,
+      "seconds": 0.00022528800036525354,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.0004059189996041823,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 89,
+      "seconds": 0.0003171139978803694,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 90,
+      "seconds": 0.00026555599833955057,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 90,
+      "seconds": 0.0003177760008838959,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 90,
+      "seconds": 0.0002906749978137668,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 90,
+      "seconds": 0.0003584829973988235,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 90,
+      "seconds": 0.0002753369990387,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 90,
+      "seconds": 0.00021530199956032448,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 90,
+      "seconds": 0.00021562800247920677,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 90,
+      "seconds": 0.0003201220024493523,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.00023111600239644758,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 91,
+      "seconds": 0.00022522500148625113,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 93,
+      "seconds": 0.0002527980032027699,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.0002201429997512605,
+      "timeout_seconds": 5.0
+    },
+    {
+      "cases": 1,
+      "bytes": 92,
+      "seconds": 0.00016451600095024332,
+      "timeout_seconds": 5.0
+    }
+  ],
+  "native_timeout_seconds": 5,
+  "suite_outer_timeout_seconds": 180,
+  "core_observations": [
+    {
+      "raw_hex": "",
+      "extents": [
+        0,
+        24,
+        97
+      ],
+      "code": 1,
+      "observation": {
+        "schema": "hepta.hia.program-execution.v1",
+        "status": "returned",
+        "program_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "function": "server_consistency_duration_parse",
+        "input_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "steps": 74,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        },
+        "word_bits": 64,
+        "source_used": false,
+        "claims": {
+          "finite_core_execution": true,
+          "whole_language_soundness_proved": false,
+          "backend_refinement_proved": false
+        },
+        "values": [
+          1
+        ],
+        "result": 1
+      }
+    },
+    {
+      "raw_hex": "30",
+      "extents": [
+        1,
+        24,
+        97
+      ],
+      "code": 0,
+      "observation": {
+        "schema": "hepta.hia.program-execution.v1",
+        "status": "returned",
+        "program_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "function": "server_consistency_duration_parse",
+        "input_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "steps": 467,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        },
+        "word_bits": 64,
+        "source_used": false,
+        "claims": {
+          "finite_core_execution": true,
+          "whole_language_soundness_proved": false,
+          "backend_refinement_proved": false
+        },
+        "values": [
+          0
+        ],
+        "result": 0
+      }
+    },
+    {
+      "raw_hex": "2b30",
+      "extents": [
+        2,
+        24,
+        97
+      ],
+      "code": 0,
+      "observation": {
+        "schema": "hepta.hia.program-execution.v1",
+        "status": "returned",
+        "program_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "function": "server_consistency_duration_parse",
+        "input_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "steps": 475,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        },
+        "word_bits": 64,
+        "source_used": false,
+        "claims": {
+          "finite_core_execution": true,
+          "whole_language_soundness_proved": false,
+          "backend_refinement_proved": false
+        },
+        "values": [
+          0
+        ],
+        "result": 0
+      }
+    },
+    {
+      "raw_hex": "2e32397573",
+      "extents": [
+        5,
+        24,
+        97
+      ],
+      "code": 0,
+      "observation": {
+        "schema": "hepta.hia.program-execution.v1",
+        "status": "returned",
+        "program_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "function": "server_consistency_duration_parse",
+        "input_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "steps": 2903,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        },
+        "word_bits": 64,
+        "source_used": false,
+        "claims": {
+          "finite_core_execution": true,
+          "whole_language_soundness_proved": false,
+          "backend_refinement_proved": false
+        },
+        "values": [
+          0
+        ],
+        "result": 0
+      }
+    },
+    {
+      "raw_hex": "2e73",
+      "extents": [
+        2,
+        24,
+        97
+      ],
+      "code": 1,
+      "observation": {
+        "schema": "hepta.hia.program-execution.v1",
+        "status": "returned",
+        "program_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "function": "server_consistency_duration_parse",
+        "input_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "steps": 168,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        },
+        "word_bits": 64,
+        "source_used": false,
+        "claims": {
+          "finite_core_execution": true,
+          "whole_language_soundness_proved": false,
+          "backend_refinement_proved": false
+        },
+        "values": [
+          1
+        ],
+        "result": 1
+      }
+    },
+    {
+      "raw_hex": "363073316e73",
+      "extents": [
+        6,
+        24,
+        97
+      ],
+      "code": 2,
+      "observation": {
+        "schema": "hepta.hia.program-execution.v1",
+        "status": "returned",
+        "program_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "function": "server_consistency_duration_parse",
+        "input_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "steps": 3885,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        },
+        "word_bits": 64,
+        "source_used": false,
+        "claims": {
+          "finite_core_execution": true,
+          "whole_language_soundness_proved": false,
+          "backend_refinement_proved": false
+        },
+        "values": [
+          2
+        ],
+        "result": 2
+      }
+    },
+    {
+      "raw_hex": "313834343637343430373337303935353136313678",
+      "extents": [
+        21,
+        24,
+        97
+      ],
+      "code": 2,
+      "observation": {
+        "schema": "hepta.hia.program-execution.v1",
+        "status": "returned",
+        "program_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "function": "server_consistency_duration_parse",
+        "input_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "steps": 818,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        },
+        "word_bits": 64,
+        "source_used": false,
+        "claims": {
+          "finite_core_execution": true,
+          "whole_language_soundness_proved": false,
+          "backend_refinement_proved": false
+        },
+        "values": [
+          2
+        ],
+        "result": 2
+      }
+    },
+    {
+      "raw_hex": "35392e39393939393939393939393939393939393939393939393973",
+      "extents": [
+        28,
+        24,
+        97
+      ],
+      "code": 0,
+      "observation": {
+        "schema": "hepta.hia.program-execution.v1",
+        "status": "returned",
+        "program_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "function": "server_consistency_duration_parse",
+        "input_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "steps": 6829,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        },
+        "word_bits": 64,
+        "source_used": false,
+        "claims": {
+          "finite_core_execution": true,
+          "whole_language_soundness_proved": false,
+          "backend_refinement_proved": false
+        },
+        "values": [
+          0
+        ],
+        "result": 0
+      }
+    },
+    {
+      "raw_hex": "2e3030303030313932323333373230333638353437373538303968",
+      "extents": [
+        27,
+        24,
+        97
+      ],
+      "code": 0,
+      "observation": {
+        "schema": "hepta.hia.program-execution.v1",
+        "status": "returned",
+        "program_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "function": "server_consistency_duration_parse",
+        "input_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "steps": 7935,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        },
+        "word_bits": 64,
+        "source_used": false,
+        "claims": {
+          "finite_core_execution": true,
+          "whole_language_soundness_proved": false,
+          "backend_refinement_proved": false
+        },
+        "values": [
+          0
+        ],
+        "result": 0
+      }
+    },
+    {
+      "raw_hex": "302e303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303173",
+      "extents": [
+        128,
+        24,
+        97
+      ],
+      "code": 0,
+      "observation": {
+        "schema": "hepta.hia.program-execution.v1",
+        "status": "returned",
+        "program_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "function": "server_consistency_duration_parse",
+        "input_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "steps": 27118,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        },
+        "word_bits": 64,
+        "source_used": false,
+        "claims": {
+          "finite_core_execution": true,
+          "whole_language_soundness_proved": false,
+          "backend_refinement_proved": false
+        },
+        "values": [
+          0
+        ],
+        "result": 0
+      }
+    },
+    {
+      "raw_hex": "31c2b573",
+      "extents": [
+        4,
+        24,
+        97
+      ],
+      "code": 0,
+      "observation": {
+        "schema": "hepta.hia.program-execution.v1",
+        "status": "returned",
+        "program_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "function": "server_consistency_duration_parse",
+        "input_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "steps": 2369,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        },
+        "word_bits": 64,
+        "source_used": false,
+        "claims": {
+          "finite_core_execution": true,
+          "whole_language_soundness_proved": false,
+          "backend_refinement_proved": false
+        },
+        "values": [
+          0
+        ],
+        "result": 0
+      }
+    },
+    {
+      "raw_hex": "31cebc73",
+      "extents": [
+        4,
+        24,
+        97
+      ],
+      "code": 0,
+      "observation": {
+        "schema": "hepta.hia.program-execution.v1",
+        "status": "returned",
+        "program_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "function": "server_consistency_duration_parse",
+        "input_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "steps": 2369,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        },
+        "word_bits": 64,
+        "source_used": false,
+        "claims": {
+          "finite_core_execution": true,
+          "whole_language_soundness_proved": false,
+          "backend_refinement_proved": false
+        },
+        "values": [
+          0
+        ],
+        "result": 0
+      }
+    },
+    {
+      "raw_hex": "ff",
+      "extents": [
+        1,
+        24,
+        97
+      ],
+      "code": 257,
+      "observation": {
+        "schema": "hepta.hia.program-execution.v1",
+        "status": "returned",
+        "program_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "function": "server_consistency_duration_parse",
+        "input_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "steps": 141,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        },
+        "word_bits": 64,
+        "source_used": false,
+        "claims": {
+          "finite_core_execution": true,
+          "whole_language_soundness_proved": false,
+          "backend_refinement_proved": false
+        },
+        "values": [
+          257
+        ],
+        "result": 257
+      }
+    },
+    {
+      "raw_hex": "ff",
+      "extents": [
+        1,
+        7,
+        0
+      ],
+      "code": 260,
+      "observation": {
+        "schema": "hepta.hia.program-execution.v1",
+        "status": "returned",
+        "program_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "function": "server_consistency_duration_parse",
+        "input_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "steps": 9,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        },
+        "word_bits": 64,
+        "source_used": false,
+        "claims": {
+          "finite_core_execution": true,
+          "whole_language_soundness_proved": false,
+          "backend_refinement_proved": false
+        },
+        "values": [
+          260
+        ],
+        "result": 260
+      }
+    },
+    {
+      "raw_hex": "ff",
+      "extents": [
+        1,
+        8,
+        47
+      ],
+      "code": 256,
+      "observation": {
+        "schema": "hepta.hia.program-execution.v1",
+        "status": "returned",
+        "program_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "function": "server_consistency_duration_parse",
+        "input_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "steps": 14,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        },
+        "word_bits": 64,
+        "source_used": false,
+        "claims": {
+          "finite_core_execution": true,
+          "whole_language_soundness_proved": false,
+          "backend_refinement_proved": false
+        },
+        "values": [
+          256
+        ],
+        "result": 256
+      }
+    },
+    {
+      "raw_hex": "316e73",
+      "extents": [
+        3,
+        8,
+        48
+      ],
+      "code": 0,
+      "observation": {
+        "schema": "hepta.hia.program-execution.v1",
+        "status": "returned",
+        "program_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "function": "server_consistency_duration_parse",
+        "input_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "steps": 2222,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        },
+        "word_bits": 64,
+        "source_used": false,
+        "claims": {
+          "finite_core_execution": true,
+          "whole_language_soundness_proved": false,
+          "backend_refinement_proved": false
+        },
+        "values": [
+          0
+        ],
+        "result": 0
+      }
+    }
+  ],
+  "core_over_extent_observations": [
+    {
+      "extents": [
+        1048577,
+        24,
+        64
+      ],
+      "code": 258,
+      "native_execution": false,
+      "observation": {
+        "schema": "hepta.hia.program-execution.v1",
+        "status": "returned",
+        "program_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "function": "server_consistency_duration_parse",
+        "input_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "steps": 21,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        },
+        "word_bits": 64,
+        "source_used": false,
+        "claims": {
+          "finite_core_execution": true,
+          "whole_language_soundness_proved": false,
+          "backend_refinement_proved": false
+        },
+        "values": [
+          258
+        ],
+        "result": 258
+      }
+    },
+    {
+      "extents": [
+        1048577,
+        24,
+        64
+      ],
+      "code": 258,
+      "native_execution": false,
+      "observation": {
+        "schema": "hepta.hia.program-execution.v1",
+        "status": "returned",
+        "program_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "function": "server_consistency_duration_parse",
+        "input_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "steps": 21,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        },
+        "word_bits": 64,
+        "source_used": false,
+        "claims": {
+          "finite_core_execution": true,
+          "whole_language_soundness_proved": false,
+          "backend_refinement_proved": false
+        },
+        "values": [
+          258
+        ],
+        "result": 258
+      }
+    },
+    {
+      "extents": [
+        3,
+        1048577,
+        48
+      ],
+      "code": 258,
+      "native_execution": false,
+      "observation": {
+        "schema": "hepta.hia.program-execution.v1",
+        "status": "returned",
+        "program_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "function": "server_consistency_duration_parse",
+        "input_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "steps": 26,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        },
+        "word_bits": 64,
+        "source_used": false,
+        "claims": {
+          "finite_core_execution": true,
+          "whole_language_soundness_proved": false,
+          "backend_refinement_proved": false
+        },
+        "values": [
+          258
+        ],
+        "result": 258
+      }
+    },
+    {
+      "extents": [
+        3,
+        8,
+        1048577
+      ],
+      "code": 258,
+      "native_execution": false,
+      "observation": {
+        "schema": "hepta.hia.program-execution.v1",
+        "status": "returned",
+        "program_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "function": "server_consistency_duration_parse",
+        "input_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "steps": 31,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        },
+        "word_bits": 64,
+        "source_used": false,
+        "claims": {
+          "finite_core_execution": true,
+          "whole_language_soundness_proved": false,
+          "backend_refinement_proved": false
+        },
+        "values": [
+          258
+        ],
+        "result": 258
+      }
+    },
+    {
+      "extents": [
+        1048577,
+        7,
+        0
+      ],
+      "code": 260,
+      "native_execution": false,
+      "observation": {
+        "schema": "hepta.hia.program-execution.v1",
+        "status": "returned",
+        "program_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "function": "server_consistency_duration_parse",
+        "input_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "steps": 9,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        },
+        "word_bits": 64,
+        "source_used": false,
+        "claims": {
+          "finite_core_execution": true,
+          "whole_language_soundness_proved": false,
+          "backend_refinement_proved": false
+        },
+        "values": [
+          260
+        ],
+        "result": 260
+      }
+    },
+    {
+      "extents": [
+        1048577,
+        8,
+        47
+      ],
+      "code": 256,
+      "native_execution": false,
+      "observation": {
+        "schema": "hepta.hia.program-execution.v1",
+        "status": "returned",
+        "program_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "function": "server_consistency_duration_parse",
+        "input_sha256": "8ab1a30da997c00530412eb229f6947d30ce103b726ad0e577cdd4141e78ec9e",
+        "steps": 14,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        },
+        "word_bits": 64,
+        "source_used": false,
+        "claims": {
+          "finite_core_execution": true,
+          "whole_language_soundness_proved": false,
+          "backend_refinement_proved": false
+        },
+        "values": [
+          256
+        ],
+        "result": 256
+      }
+    }
+  ],
+  "native_transport_rejections": 6,
+  "original_business_source_modified": false,
+  "listener_integration_claimed": false,
+  "failures_detail": [
+    {
+      "test": "test_ieee_rounding_is_observable_at_nanosecond_and_listener_boundaries (hia.tests.test_server_consistency_duration.ServerConsistencyDurationTests.test_ieee_rounding_is_observable_at_nanosecond_and_listener_boundaries)",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/97f6fa5501d1/HeptaBao/hia/tests/test_server_consistency_duration.py\", line 272, in test_ieee_rounding_is_observable_at_nanosecond_and_listener_boundaries\n    self.check(raw,nanos=nanos)\n  File \"/workspace/scratch/97f6fa5501d1/HeptaBao/hia/tests/test_server_consistency_duration.py\", line 155, in check\n    self.assertEqual(struct.unpack_from('<Q',result[1])[0],nanos)\nAssertionError: 59999999999 != 60000000000\n"
+    }
+  ],
+  "errors_detail": []
+}

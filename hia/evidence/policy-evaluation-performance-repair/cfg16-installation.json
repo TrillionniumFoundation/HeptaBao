@@ -1,0 +1,11 @@
+{
+  "source_is_identical_to_validated_isolated_candidate": true,
+  "frozen_sha256": {
+    "hia/src/server_policy_evaluation.hepta": "934e0e3cb95ba30b90a4dfe61802eb9fff848c903ccff220f0d82b088b78e5e3",
+    "hia/tests/server_policy_evaluation_index_support.py": "d6ccd1d3aabb5f704c318a0124928bed7a1d01c507d9e48ff94a82d0d19bb08f",
+    "hia/tests/test_server_policy_evaluation_index.py": "6713ebd5d5070f9979efa46e62c82d4beff7e38b57f92ba944d8a2318742b6b8"
+  },
+  "validation": "/workspace/scratch/97f6fa5501d1/policy-evaluation-index-repair/cfg16-validation/validation.json",
+  "static_full_linked_parameter_audit": "/workspace/scratch/97f6fa5501d1/policy-evaluation-index-repair/cfg-parameters-after.json",
+  "first_indexed_candidate_preserved": "/workspace/scratch/97f6fa5501d1/policy-evaluation-index-repair/indexed-freeze-source-verification.json"
+}

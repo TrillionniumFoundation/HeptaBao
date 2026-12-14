@@ -1,0 +1,12 @@
+{
+  "schema": "heptabao.independent-test-expectation-correction.v1",
+  "original_run": "first-independent-tests.log",
+  "original_report": "first-independent-validation.json",
+  "observed_failure": "AssertionError: 59999999999 != 60000000000",
+  "raw": "0.999999999999999999999999m",
+  "actual_rust_and_hia_agreed_before_handwritten_assertion": true,
+  "actual_nanoseconds": 59999999999,
+  "incorrect_handwritten_expected_nanoseconds": 60000000000,
+  "business_source_modified": false,
+  "correction": "Expect original minute IEEE result MAX_NANOS-1; adding 1ns reaches budget successfully, adding 2ns exceeds budget."
+}

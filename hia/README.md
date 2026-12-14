@@ -949,3 +949,50 @@ comparisons. Full 65,536-byte inputs and the 524,317-byte largest exercised
 error payload execute within the unchanged five-second call bound. These are
 finite comparisons, with token-field integration and production dispatch still
 open.
+
+## Native listener consistency-duration parsing
+
+`server_consistency_duration_parse` implements the complete original listener
+duration parser. Its grammar is distinct from token duration: only optional
+plus, the literal zero special case and explicit time-unit segments are
+accepted. The original 128-byte rule and 60-second budget remain business
+checks. Full u64 overflow, per-segment error order, both microsecond spellings
+and the original binary64 fractional results are retained. Four reused helpers
+are bound to their complete earlier HIA bodies with only declared function and
+call-name changes.
+
+The three-buffer entry accepts UTF-8 input, output of at least eight bytes and
+workspace of at least 48 bytes, each no larger than 1 MiB. Success writes one
+little endian u64 nanosecond value and preserves the output tail. Both original
+errors preserve all output. Every admitted normal return clears the entire
+workspace; admission errors preserve both mutable buffers. Inputs above the
+original 128-byte limit still receive the original invalid-duration result,
+after UTF-8 admission. No dynamic HIA allocation occurs.
+
+An independent review compiles the complete unchanged original Rust module.
+Sixteen tests include 7,248 real Rust/native comparisons, 16 Core/native/original
+observations and six explicitly separate Core-only over-extent checks. Exact
+1 MiB buffers execute natively under the unchanged five-second call bound.
+The first independent run's incorrect hand-written near-one-minute expectation
+and its raw failure remain in the evidence folder; the original Rust and HIA
+agreed, and only that test expectation was corrected. Listener configuration,
+clock/deadline capture, consistency waiting and transport integration remain
+open.
+
+## Policy evaluation maximum-profile repair
+
+A complete candidate run exposed a five-second timeout in the existing joint
+maximum snapshot, rule and Identity-binding fixture. The fix builds a private
+offset index after complete Identity-map admission and uses binary lookup of
+the original sorted keys. Complete template-function source bindings preserve
+parsing, rendering decisions and first-error order. The 1,032-byte private
+index is cleared and released on every normal business return.
+
+The final five-source graph also retains the native compiler's fixed limit of
+16 parameters per function or block. Immutable render flags are recomputed
+inside the rendering block instead of carried around the rule loop. The
+original fixture and deadlines were not changed. Author and independent
+measurements of that fixture were about 1.140 and 0.720 seconds respectively;
+these measurements do not replace full candidate qualification or establish a
+general timing guarantee. Failed and repaired observations are retained in
+`evidence/policy-evaluation-performance-repair/`.

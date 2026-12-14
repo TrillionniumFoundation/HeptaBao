@@ -1545,8 +1545,94 @@ block error(error_code:u32)
   v39:u32 = bit.or(error_code,v38)
   ret(v39)
 end
-fn server_policy_evaluation_render(entry_s:readbuf,entry_at:usize,entry_n:usize,entry_values:readbuf,entry_flags:u32,entry_out:mutbuf,entry_parts:mutbuf,entry_scratch:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
-block entry(entry_s:readbuf,entry_at:usize,entry_n:usize,entry_values:readbuf,entry_flags:u32,entry_out:mutbuf,entry_parts:mutbuf,entry_scratch:mutbuf)
+fn server_policy_evaluation_values_index_build(entry_values:readbuf,entry_index:mutbuf) -> () effects(read,write,trap) entry(entry)
+block entry(entry_values:readbuf,entry_index:mutbuf)
+  v1:usize = const() {"value":4}
+  v2:usize = const() {"value":4}
+  v3:u64 = call(entry_values,v1,v2) {"function":"server_acl_load"}
+  v4:usize = int.cast(v3) {"mode":"wrap"}
+  v5:usize = const() {"value":0}
+  v6:usize = const() {"value":8}
+  v7:u64 = int.cast(v4) {"mode":"wrap"}
+  _ = call(entry_index,v5,v6,v7) {"function":"server_acl_store"}
+  v9:usize = const() {"value":0}
+  v10:usize = const() {"value":16}
+  jump loop(entry_values,entry_index,v4,v9,v10)
+block loop(loop_values:readbuf,loop_index:mutbuf,loop_count:usize,loop_i:usize,loop_at:usize)
+  v11:bool = compare.lt(loop_i,loop_count)
+  branch v11 row(loop_values,loop_index,loop_count,loop_i,loop_at) done()
+block row(row_values:readbuf,row_index:mutbuf,row_count:usize,row_i:usize,row_at:usize)
+  v12:usize = const() {"value":8}
+  v13:usize = int.mul.wrap(row_i,v12)
+  v14:usize = const() {"value":8}
+  v15:usize = int.add.wrap(v13,v14)
+  v16:usize = const() {"value":8}
+  v17:u64 = int.cast(row_at) {"mode":"wrap"}
+  _ = call(row_index,v15,v16,v17) {"function":"server_acl_store"}
+  v19:usize = const() {"value":4}
+  v20:u64 = call(row_values,row_at,v19) {"function":"server_acl_load"}
+  v21:usize = int.cast(v20) {"mode":"wrap"}
+  v22:usize = const() {"value":4}
+  v23:usize = int.add.wrap(row_at,v22)
+  v24:usize = const() {"value":4}
+  v25:u64 = call(row_values,v23,v24) {"function":"server_acl_load"}
+  v26:usize = int.cast(v25) {"mode":"wrap"}
+  v27:usize = const() {"value":1}
+  v28:usize = int.add.wrap(row_i,v27)
+  v29:usize = int.add.wrap(row_at,v21)
+  v30:usize = int.add.wrap(v29,v26)
+  v31:usize = const() {"value":8}
+  v32:usize = int.add.wrap(v30,v31)
+  jump loop(row_values,row_index,row_count,v28,v32)
+block done()
+  ret()
+end
+fn server_policy_evaluation_values_lookup_indexed(entry_values:readbuf,entry_path:readbuf,entry_selector:usize,entry_length:usize,entry_index:readbuf) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_values:readbuf,entry_path:readbuf,entry_selector:usize,entry_length:usize,entry_index:readbuf)
+  v1:usize = const() {"value":0}
+  v2:usize = const() {"value":0}
+  v3:usize = const() {"value":8}
+  v4:u64 = call(entry_index,v2,v3) {"function":"server_acl_load"}
+  v5:usize = int.cast(v4) {"mode":"wrap"}
+  jump loop(entry_values,entry_path,entry_selector,entry_length,entry_index,v1,v5)
+block loop(loop_values:readbuf,loop_path:readbuf,loop_selector:usize,loop_length:usize,loop_index:readbuf,loop_low:usize,loop_high:usize)
+  v6:bool = compare.lt(loop_low,loop_high)
+  branch v6 middle(loop_values,loop_path,loop_selector,loop_length,loop_index,loop_low,loop_high) none()
+block middle(middle_values:readbuf,middle_path:readbuf,middle_selector:usize,middle_length:usize,middle_index:readbuf,middle_low:usize,middle_high:usize)
+  v7:usize = int.sub.wrap(middle_high,middle_low)
+  v8:usize = const() {"value":1}
+  v9:usize = int.shr.checked(v7,v8)
+  v10:usize = int.add.wrap(middle_low,v9)
+  v11:usize = const() {"value":8}
+  v12:usize = int.mul.wrap(v10,v11)
+  v13:usize = const() {"value":8}
+  v14:usize = int.add.wrap(v12,v13)
+  v15:usize = const() {"value":8}
+  v16:u64 = call(middle_index,v14,v15) {"function":"server_acl_load"}
+  v17:usize = int.cast(v16) {"mode":"wrap"}
+  v18:usize = const() {"value":4}
+  v19:u64 = call(middle_values,v17,v18) {"function":"server_acl_load"}
+  v20:usize = int.cast(v19) {"mode":"wrap"}
+  v21:usize = const() {"value":8}
+  v22:usize = int.add.wrap(v17,v21)
+  v23:u32 = call(middle_path,middle_selector,middle_length,middle_values,v22,v20) {"function":"server_acl_compare"}
+  v24:u32 = const() {"value":0}
+  v25:bool = compare.eq(v23,v24)
+  branch v25 found(v17) advance(middle_values,middle_path,middle_selector,middle_length,middle_index,middle_low,middle_high,v10,v23)
+block advance(advance_values:readbuf,advance_path:readbuf,advance_selector:usize,advance_length:usize,advance_index:readbuf,advance_low:usize,advance_high:usize,advance_middle:usize,advance_order:u32)
+  v26:u32 = const() {"value":1}
+  v27:bool = compare.eq(advance_order,v26)
+  v28:usize = const() {"value":1}
+  v29:usize = int.add.wrap(advance_middle,v28)
+  branch v27 loop(advance_values,advance_path,advance_selector,advance_length,advance_index,advance_low,advance_middle) loop(advance_values,advance_path,advance_selector,advance_length,advance_index,v29,advance_high)
+block found(found_at:usize)
+  ret(found_at)
+block none()
+  v30:usize = const() {"value":0}
+  ret(v30)
+end
+fn server_policy_evaluation_render(entry_s:readbuf,entry_at:usize,entry_n:usize,entry_values:readbuf,entry_flags:u32,entry_out:mutbuf,entry_parts:mutbuf,entry_scratch:mutbuf,entry_values_index:readbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_at:usize,entry_n:usize,entry_values:readbuf,entry_flags:u32,entry_out:mutbuf,entry_parts:mutbuf,entry_scratch:mutbuf,entry_values_index:readbuf)
   v1:buffer = buffer.new(entry_n)
   v2:mutbuf = borrow.mut(v1)
   v3:usize = const() {"value":0}
@@ -1560,15 +1646,15 @@ block entry(entry_s:readbuf,entry_at:usize,entry_n:usize,entry_values:readbuf,en
   v11:bool = compare.lt(v7,entry_n)
   v12:bool = compare.lt(v10,entry_n)
   v13:bool = bool.or(v11,v12)
-  branch v13 template(v1,v2,entry_n,entry_values,entry_flags,entry_out,entry_parts,entry_scratch) plain(v1,v2,entry_n,entry_out)
+  branch v13 template(v1,v2,entry_n,entry_values,entry_flags,entry_out,entry_parts,entry_scratch,entry_values_index) plain(v1,v2,entry_n,entry_out)
 block plain(plain_owner:buffer,plain_path:mutbuf,plain_n:usize,plain_out:mutbuf)
   v14:usize = const() {"value":0}
   v15:usize = const() {"value":0}
   _ = call(plain_path,plain_out,v14,v15,plain_n) {"function":"server_policy_evaluation_copy"}
   v17:u32 = int.cast(plain_n) {"mode":"wrap"}
   jump done(plain_owner,plain_path,v17)
-block template(template_owner:buffer,template_path:mutbuf,template_n:usize,template_values:readbuf,template_flags:u32,template_out:mutbuf,template_parts:mutbuf,template_scratch:mutbuf)
-  v18:u32 = call(template_path,template_values,template_flags,template_parts,template_scratch,template_out) {"function":"server_policy_template_render_apply"}
+block template(template_owner:buffer,template_path:mutbuf,template_n:usize,template_values:readbuf,template_flags:u32,template_out:mutbuf,template_parts:mutbuf,template_scratch:mutbuf,template_values_index:readbuf)
+  v18:u32 = call(template_path,template_values,template_flags,template_parts,template_scratch,template_out,template_values_index) {"function":"server_policy_evaluation_render_apply_indexed"}
   jump done(template_owner,template_path,v18)
 block done(done_owner:buffer,done_path:mutbuf,done_code:u32)
   _ = loan.end(done_path)
@@ -1923,12 +2009,12 @@ block unrestricted()
   v75:u32 = const() {"value":1}
   ret(v75)
 end
-fn server_policy_evaluation_policy(entry_s:readbuf,entry_p:usize,entry_q:readbuf,entry_values:readbuf,entry_state:mutbuf,entry_tq:mutbuf,entry_to:mutbuf,entry_rendered:mutbuf,entry_parts:mutbuf,entry_scratch:mutbuf,entry_path:readbuf,entry_fallback:u32) -> (u32) effects(alloc,read,write,trap) entry(entry)
-block entry(entry_s:readbuf,entry_p:usize,entry_q:readbuf,entry_values:readbuf,entry_state:mutbuf,entry_tq:mutbuf,entry_to:mutbuf,entry_rendered:mutbuf,entry_parts:mutbuf,entry_scratch:mutbuf,entry_path:readbuf,entry_fallback:u32)
+fn server_policy_evaluation_policy(entry_s:readbuf,entry_p:usize,entry_q:readbuf,entry_values:readbuf,entry_state:mutbuf,entry_tq:mutbuf,entry_to:mutbuf,entry_rendered:mutbuf,entry_parts:mutbuf,entry_scratch:mutbuf,entry_path:readbuf,entry_fallback:u32,entry_values_index:readbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_p:usize,entry_q:readbuf,entry_values:readbuf,entry_state:mutbuf,entry_tq:mutbuf,entry_to:mutbuf,entry_rendered:mutbuf,entry_parts:mutbuf,entry_scratch:mutbuf,entry_path:readbuf,entry_fallback:u32,entry_values_index:readbuf)
   v1:u32 = const() {"value":1}
   v2:bool = compare.eq(entry_fallback,v1)
-  branch v2 rules_start(entry_s,entry_p,entry_q,entry_values,entry_state,entry_tq,entry_to,entry_rendered,entry_parts,entry_scratch,entry_path,entry_fallback) policy_live(entry_s,entry_p,entry_q,entry_values,entry_state,entry_tq,entry_to,entry_rendered,entry_parts,entry_scratch,entry_path,entry_fallback)
-block policy_live(policy_live_s:readbuf,policy_live_p:usize,policy_live_q:readbuf,policy_live_values:readbuf,policy_live_state:mutbuf,policy_live_tq:mutbuf,policy_live_to:mutbuf,policy_live_rendered:mutbuf,policy_live_parts:mutbuf,policy_live_scratch:mutbuf,policy_live_path:readbuf,policy_live_fallback:u32)
+  branch v2 rules_start(entry_s,entry_p,entry_q,entry_values,entry_state,entry_tq,entry_to,entry_rendered,entry_parts,entry_scratch,entry_path,entry_fallback,entry_values_index) policy_live(entry_s,entry_p,entry_q,entry_values,entry_state,entry_tq,entry_to,entry_rendered,entry_parts,entry_scratch,entry_path,entry_fallback,entry_values_index)
+block policy_live(policy_live_s:readbuf,policy_live_p:usize,policy_live_q:readbuf,policy_live_values:readbuf,policy_live_state:mutbuf,policy_live_tq:mutbuf,policy_live_to:mutbuf,policy_live_rendered:mutbuf,policy_live_parts:mutbuf,policy_live_scratch:mutbuf,policy_live_path:readbuf,policy_live_fallback:u32,policy_live_values_index:readbuf)
   v3:usize = const() {"value":12}
   v4:usize = int.add.wrap(policy_live_p,v3)
   v5:u8 = buffer.load(policy_live_s,v4)
@@ -1952,70 +2038,70 @@ block policy_live(policy_live_s:readbuf,policy_live_p:usize,policy_live_q:readbu
   v23:u32 = call(policy_live_q,policy_live_s,v7,v14,v21,v22,policy_live_tq,policy_live_to) {"function":"server_policy_evaluation_live"}
   v24:u32 = const() {"value":1}
   v25:bool = compare.eq(v23,v24)
-  branch v25 rules_start(policy_live_s,policy_live_p,policy_live_q,policy_live_values,policy_live_state,policy_live_tq,policy_live_to,policy_live_rendered,policy_live_parts,policy_live_scratch,policy_live_path,policy_live_fallback) live_other(v23)
-block rules_start(rules_start_s:readbuf,rules_start_p:usize,rules_start_q:readbuf,rules_start_values:readbuf,rules_start_state:mutbuf,rules_start_tq:mutbuf,rules_start_to:mutbuf,rules_start_rendered:mutbuf,rules_start_parts:mutbuf,rules_start_scratch:mutbuf,rules_start_path:readbuf,rules_start_fallback:u32)
-  v26:usize = const() {"value":12}
+  branch v25 rules_start(policy_live_s,policy_live_p,policy_live_q,policy_live_values,policy_live_state,policy_live_tq,policy_live_to,policy_live_rendered,policy_live_parts,policy_live_scratch,policy_live_path,policy_live_fallback,policy_live_values_index) live_other(v23)
+block rules_start(rules_start_s:readbuf,rules_start_p:usize,rules_start_q:readbuf,rules_start_values:readbuf,rules_start_state:mutbuf,rules_start_tq:mutbuf,rules_start_to:mutbuf,rules_start_rendered:mutbuf,rules_start_parts:mutbuf,rules_start_scratch:mutbuf,rules_start_path:readbuf,rules_start_fallback:u32,rules_start_values_index:readbuf)
+  v26:usize = const() {"value":32}
   v27:usize = int.add.wrap(rules_start_p,v26)
-  v28:u8 = buffer.load(rules_start_s,v27)
-  v29:u8 = const() {"value":1}
-  v30:u8 = bit.and(v28,v29)
-  v31:u8 = const() {"value":0}
-  v32:bool = compare.ne(v30,v31)
-  v33:u32 = const() {"value":4}
-  v34:u8 = const() {"value":6}
-  v35:u8 = bit.and(v28,v34)
-  v36:u32 = int.cast(v35) {"mode":"wrap"}
-  v37:u32 = const() {"value":1}
-  v38:u32 = int.shr.checked(v36,v37)
-  v39:u32 = bit.or(v33,v38)
-  v40:u32 = const() {"value":1}
-  v41:u32 = select(v32,v39,v40)
-  v42:usize = const() {"value":32}
-  v43:usize = int.add.wrap(rules_start_p,v42)
-  v44:usize = const() {"value":4}
-  v45:usize = int.add.wrap(rules_start_p,v44)
-  v46:usize = const() {"value":2}
-  v47:u64 = call(rules_start_s,v45,v46) {"function":"server_acl_load"}
-  v48:usize = int.cast(v47) {"mode":"wrap"}
-  v49:usize = const() {"value":6}
-  v50:usize = int.add.wrap(rules_start_p,v49)
-  v51:usize = const() {"value":2}
-  v52:u64 = call(rules_start_s,v50,v51) {"function":"server_acl_load"}
-  v53:usize = int.cast(v52) {"mode":"wrap"}
-  v54:usize = int.add.wrap(v48,v53)
-  v55:usize = int.add.wrap(v43,v54)
-  v56:usize = const() {"value":0}
-  jump rule(rules_start_s,rules_start_p,rules_start_q,rules_start_values,rules_start_state,rules_start_tq,rules_start_to,rules_start_rendered,rules_start_parts,rules_start_scratch,rules_start_path,rules_start_fallback,v56,v55,v41)
-block rule(rule_s:readbuf,rule_p:usize,rule_q:readbuf,rule_values:readbuf,rule_state:mutbuf,rule_tq:mutbuf,rule_to:mutbuf,rule_rendered:mutbuf,rule_parts:mutbuf,rule_scratch:mutbuf,rule_path:readbuf,rule_fallback:u32,rule_i:usize,rule_row:usize,rule_flags:u32)
-  v57:usize = const() {"value":8}
-  v58:usize = int.add.wrap(rule_p,v57)
-  v59:usize = const() {"value":4}
-  v60:u64 = call(rule_s,v58,v59) {"function":"server_acl_load"}
-  v61:usize = int.cast(v60) {"mode":"wrap"}
-  v62:bool = compare.lt(rule_i,v61)
-  branch v62 rule_admit(rule_s,rule_p,rule_q,rule_values,rule_state,rule_tq,rule_to,rule_rendered,rule_parts,rule_scratch,rule_path,rule_fallback,rule_i,rule_row,rule_flags) ok()
-block rule_admit(rule_admit_s:readbuf,rule_admit_p:usize,rule_admit_q:readbuf,rule_admit_values:readbuf,rule_admit_state:mutbuf,rule_admit_tq:mutbuf,rule_admit_to:mutbuf,rule_admit_rendered:mutbuf,rule_admit_parts:mutbuf,rule_admit_scratch:mutbuf,rule_admit_path:readbuf,rule_admit_fallback:u32,rule_admit_i:usize,rule_admit_row:usize,rule_admit_flags:u32)
-  v63:u32 = const() {"value":1}
-  v64:bool = compare.eq(rule_admit_fallback,v63)
-  branch v64 render(rule_admit_s,rule_admit_p,rule_admit_q,rule_admit_values,rule_admit_state,rule_admit_tq,rule_admit_to,rule_admit_rendered,rule_admit_parts,rule_admit_scratch,rule_admit_path,rule_admit_fallback,rule_admit_i,rule_admit_row,rule_admit_flags) rule_live(rule_admit_s,rule_admit_p,rule_admit_q,rule_admit_values,rule_admit_state,rule_admit_tq,rule_admit_to,rule_admit_rendered,rule_admit_parts,rule_admit_scratch,rule_admit_path,rule_admit_fallback,rule_admit_i,rule_admit_row,rule_admit_flags)
-block rule_live(rule_live_s:readbuf,rule_live_p:usize,rule_live_q:readbuf,rule_live_values:readbuf,rule_live_state:mutbuf,rule_live_tq:mutbuf,rule_live_to:mutbuf,rule_live_rendered:mutbuf,rule_live_parts:mutbuf,rule_live_scratch:mutbuf,rule_live_path:readbuf,rule_live_fallback:u32,rule_live_i:usize,rule_live_row:usize,rule_live_flags:u32)
-  v65:usize = const() {"value":32}
-  v66:usize = int.add.wrap(rule_live_row,v65)
-  v67:usize = const() {"value":12}
-  v68:usize = int.add.wrap(rule_live_row,v67)
-  v69:u8 = buffer.load(rule_live_s,v68)
-  v70:u32 = int.cast(v69) {"mode":"wrap"}
-  v71:u32 = const() {"value":0}
-  v72:u8 = const() {"value":12}
-  v73:u32 = call(rule_live_q,rule_live_s,v66,v70,v71,v72,rule_live_tq,rule_live_to) {"function":"server_policy_evaluation_live"}
-  v74:u32 = const() {"value":1}
-  v75:bool = compare.eq(v73,v74)
-  branch v75 render(rule_live_s,rule_live_p,rule_live_q,rule_live_values,rule_live_state,rule_live_tq,rule_live_to,rule_live_rendered,rule_live_parts,rule_live_scratch,rule_live_path,rule_live_fallback,rule_live_i,rule_live_row,rule_live_flags) rule_other(rule_live_s,rule_live_p,rule_live_q,rule_live_values,rule_live_state,rule_live_tq,rule_live_to,rule_live_rendered,rule_live_parts,rule_live_scratch,rule_live_path,rule_live_fallback,rule_live_i,rule_live_row,rule_live_flags,v73)
-block rule_other(rule_other_s:readbuf,rule_other_p:usize,rule_other_q:readbuf,rule_other_values:readbuf,rule_other_state:mutbuf,rule_other_tq:mutbuf,rule_other_to:mutbuf,rule_other_rendered:mutbuf,rule_other_parts:mutbuf,rule_other_scratch:mutbuf,rule_other_path:readbuf,rule_other_fallback:u32,rule_other_i:usize,rule_other_row:usize,rule_other_flags:u32,rule_other_live:u32)
-  v76:u32 = const() {"value":0}
-  v77:bool = compare.eq(rule_other_live,v76)
-  branch v77 next(rule_other_s,rule_other_p,rule_other_q,rule_other_values,rule_other_state,rule_other_tq,rule_other_to,rule_other_rendered,rule_other_parts,rule_other_scratch,rule_other_path,rule_other_fallback,rule_other_i,rule_other_row,rule_other_flags) live_other(rule_other_live)
-block render(render_s:readbuf,render_p:usize,render_q:readbuf,render_values:readbuf,render_state:mutbuf,render_tq:mutbuf,render_to:mutbuf,render_rendered:mutbuf,render_parts:mutbuf,render_scratch:mutbuf,render_path:readbuf,render_fallback:u32,render_i:usize,render_row:usize,render_flags:u32)
+  v28:usize = const() {"value":4}
+  v29:usize = int.add.wrap(rules_start_p,v28)
+  v30:usize = const() {"value":2}
+  v31:u64 = call(rules_start_s,v29,v30) {"function":"server_acl_load"}
+  v32:usize = int.cast(v31) {"mode":"wrap"}
+  v33:usize = const() {"value":6}
+  v34:usize = int.add.wrap(rules_start_p,v33)
+  v35:usize = const() {"value":2}
+  v36:u64 = call(rules_start_s,v34,v35) {"function":"server_acl_load"}
+  v37:usize = int.cast(v36) {"mode":"wrap"}
+  v38:usize = int.add.wrap(v32,v37)
+  v39:usize = int.add.wrap(v27,v38)
+  v40:usize = const() {"value":0}
+  jump rule(rules_start_s,rules_start_p,rules_start_q,rules_start_values,rules_start_state,rules_start_tq,rules_start_to,rules_start_rendered,rules_start_parts,rules_start_scratch,rules_start_path,rules_start_fallback,rules_start_values_index,v40,v39)
+block rule(rule_s:readbuf,rule_p:usize,rule_q:readbuf,rule_values:readbuf,rule_state:mutbuf,rule_tq:mutbuf,rule_to:mutbuf,rule_rendered:mutbuf,rule_parts:mutbuf,rule_scratch:mutbuf,rule_path:readbuf,rule_fallback:u32,rule_values_index:readbuf,rule_i:usize,rule_row:usize)
+  v41:usize = const() {"value":8}
+  v42:usize = int.add.wrap(rule_p,v41)
+  v43:usize = const() {"value":4}
+  v44:u64 = call(rule_s,v42,v43) {"function":"server_acl_load"}
+  v45:usize = int.cast(v44) {"mode":"wrap"}
+  v46:bool = compare.lt(rule_i,v45)
+  branch v46 rule_admit(rule_s,rule_p,rule_q,rule_values,rule_state,rule_tq,rule_to,rule_rendered,rule_parts,rule_scratch,rule_path,rule_fallback,rule_values_index,rule_i,rule_row) ok()
+block rule_admit(rule_admit_s:readbuf,rule_admit_p:usize,rule_admit_q:readbuf,rule_admit_values:readbuf,rule_admit_state:mutbuf,rule_admit_tq:mutbuf,rule_admit_to:mutbuf,rule_admit_rendered:mutbuf,rule_admit_parts:mutbuf,rule_admit_scratch:mutbuf,rule_admit_path:readbuf,rule_admit_fallback:u32,rule_admit_values_index:readbuf,rule_admit_i:usize,rule_admit_row:usize)
+  v47:u32 = const() {"value":1}
+  v48:bool = compare.eq(rule_admit_fallback,v47)
+  branch v48 render(rule_admit_s,rule_admit_p,rule_admit_q,rule_admit_values,rule_admit_state,rule_admit_tq,rule_admit_to,rule_admit_rendered,rule_admit_parts,rule_admit_scratch,rule_admit_path,rule_admit_fallback,rule_admit_values_index,rule_admit_i,rule_admit_row) rule_live(rule_admit_s,rule_admit_p,rule_admit_q,rule_admit_values,rule_admit_state,rule_admit_tq,rule_admit_to,rule_admit_rendered,rule_admit_parts,rule_admit_scratch,rule_admit_path,rule_admit_fallback,rule_admit_values_index,rule_admit_i,rule_admit_row)
+block rule_live(rule_live_s:readbuf,rule_live_p:usize,rule_live_q:readbuf,rule_live_values:readbuf,rule_live_state:mutbuf,rule_live_tq:mutbuf,rule_live_to:mutbuf,rule_live_rendered:mutbuf,rule_live_parts:mutbuf,rule_live_scratch:mutbuf,rule_live_path:readbuf,rule_live_fallback:u32,rule_live_values_index:readbuf,rule_live_i:usize,rule_live_row:usize)
+  v49:usize = const() {"value":32}
+  v50:usize = int.add.wrap(rule_live_row,v49)
+  v51:usize = const() {"value":12}
+  v52:usize = int.add.wrap(rule_live_row,v51)
+  v53:u8 = buffer.load(rule_live_s,v52)
+  v54:u32 = int.cast(v53) {"mode":"wrap"}
+  v55:u32 = const() {"value":0}
+  v56:u8 = const() {"value":12}
+  v57:u32 = call(rule_live_q,rule_live_s,v50,v54,v55,v56,rule_live_tq,rule_live_to) {"function":"server_policy_evaluation_live"}
+  v58:u32 = const() {"value":1}
+  v59:bool = compare.eq(v57,v58)
+  branch v59 render(rule_live_s,rule_live_p,rule_live_q,rule_live_values,rule_live_state,rule_live_tq,rule_live_to,rule_live_rendered,rule_live_parts,rule_live_scratch,rule_live_path,rule_live_fallback,rule_live_values_index,rule_live_i,rule_live_row) rule_other(rule_live_s,rule_live_p,rule_live_q,rule_live_values,rule_live_state,rule_live_tq,rule_live_to,rule_live_rendered,rule_live_parts,rule_live_scratch,rule_live_path,rule_live_fallback,rule_live_values_index,rule_live_i,rule_live_row,v57)
+block rule_other(rule_other_s:readbuf,rule_other_p:usize,rule_other_q:readbuf,rule_other_values:readbuf,rule_other_state:mutbuf,rule_other_tq:mutbuf,rule_other_to:mutbuf,rule_other_rendered:mutbuf,rule_other_parts:mutbuf,rule_other_scratch:mutbuf,rule_other_path:readbuf,rule_other_fallback:u32,rule_other_values_index:readbuf,rule_other_i:usize,rule_other_row:usize,rule_other_live:u32)
+  v60:u32 = const() {"value":0}
+  v61:bool = compare.eq(rule_other_live,v60)
+  branch v61 next(rule_other_s,rule_other_p,rule_other_q,rule_other_values,rule_other_state,rule_other_tq,rule_other_to,rule_other_rendered,rule_other_parts,rule_other_scratch,rule_other_path,rule_other_fallback,rule_other_values_index,rule_other_i,rule_other_row) live_other(rule_other_live)
+block render(render_s:readbuf,render_p:usize,render_q:readbuf,render_values:readbuf,render_state:mutbuf,render_tq:mutbuf,render_to:mutbuf,render_rendered:mutbuf,render_parts:mutbuf,render_scratch:mutbuf,render_path:readbuf,render_fallback:u32,render_values_index:readbuf,render_i:usize,render_row:usize)
+  v62:usize = const() {"value":12}
+  v63:usize = int.add.wrap(render_p,v62)
+  v64:u8 = buffer.load(render_s,v63)
+  v65:u8 = const() {"value":1}
+  v66:u8 = bit.and(v64,v65)
+  v67:u8 = const() {"value":0}
+  v68:bool = compare.ne(v66,v67)
+  v69:u32 = const() {"value":4}
+  v70:u8 = const() {"value":6}
+  v71:u8 = bit.and(v64,v70)
+  v72:u32 = int.cast(v71) {"mode":"wrap"}
+  v73:u32 = const() {"value":1}
+  v74:u32 = int.shr.checked(v72,v73)
+  v75:u32 = bit.or(v69,v74)
+  v76:u32 = const() {"value":1}
+  v77:u32 = select(v68,v75,v76)
   v78:usize = const() {"value":48}
   v79:usize = int.add.wrap(render_row,v78)
   v80:usize = const() {"value":4}
@@ -2023,15 +2109,15 @@ block render(render_s:readbuf,render_p:usize,render_q:readbuf,render_values:read
   v82:usize = const() {"value":4}
   v83:u64 = call(render_s,v81,v82) {"function":"server_acl_load"}
   v84:usize = int.cast(v83) {"mode":"wrap"}
-  v85:u32 = call(render_s,v79,v84,render_values,render_flags,render_rendered,render_parts,render_scratch) {"function":"server_policy_evaluation_render"}
+  v85:u32 = call(render_s,v79,v84,render_values,v77,render_rendered,render_parts,render_scratch,render_values_index) {"function":"server_policy_evaluation_render"}
   v86:u32 = const() {"value":1073741824}
   v87:bool = compare.eq(v85,v86)
-  branch v87 next(render_s,render_p,render_q,render_values,render_state,render_tq,render_to,render_rendered,render_parts,render_scratch,render_path,render_fallback,render_i,render_row,render_flags) render_result(render_s,render_p,render_q,render_values,render_state,render_tq,render_to,render_rendered,render_parts,render_scratch,render_path,render_fallback,render_i,render_row,render_flags,v85)
-block render_result(render_result_s:readbuf,render_result_p:usize,render_result_q:readbuf,render_result_values:readbuf,render_result_state:mutbuf,render_result_tq:mutbuf,render_result_to:mutbuf,render_result_rendered:mutbuf,render_result_parts:mutbuf,render_result_scratch:mutbuf,render_result_path:readbuf,render_result_fallback:u32,render_result_i:usize,render_result_row:usize,render_result_flags:u32,render_result_code:u32)
+  branch v87 next(render_s,render_p,render_q,render_values,render_state,render_tq,render_to,render_rendered,render_parts,render_scratch,render_path,render_fallback,render_values_index,render_i,render_row) render_result(render_s,render_p,render_q,render_values,render_state,render_tq,render_to,render_rendered,render_parts,render_scratch,render_path,render_fallback,render_values_index,render_i,render_row,v85)
+block render_result(render_result_s:readbuf,render_result_p:usize,render_result_q:readbuf,render_result_values:readbuf,render_result_state:mutbuf,render_result_tq:mutbuf,render_result_to:mutbuf,render_result_rendered:mutbuf,render_result_parts:mutbuf,render_result_scratch:mutbuf,render_result_path:readbuf,render_result_fallback:u32,render_result_values_index:readbuf,render_result_i:usize,render_result_row:usize,render_result_code:u32)
   v88:u32 = const() {"value":1073741824}
   v89:bool = compare.lt(render_result_code,v88)
-  branch v89 consider(render_result_s,render_result_p,render_result_q,render_result_values,render_result_state,render_result_tq,render_result_to,render_result_rendered,render_result_parts,render_result_scratch,render_result_path,render_result_fallback,render_result_i,render_result_row,render_result_flags,render_result_code) result(render_result_code)
-block consider(consider_s:readbuf,consider_p:usize,consider_q:readbuf,consider_values:readbuf,consider_state:mutbuf,consider_tq:mutbuf,consider_to:mutbuf,consider_rendered:mutbuf,consider_parts:mutbuf,consider_scratch:mutbuf,consider_path:readbuf,consider_fallback:u32,consider_i:usize,consider_row:usize,consider_flags:u32,consider_rn:u32)
+  branch v89 consider(render_result_s,render_result_p,render_result_q,render_result_values,render_result_state,render_result_tq,render_result_to,render_result_rendered,render_result_parts,render_result_scratch,render_result_path,render_result_fallback,render_result_values_index,render_result_i,render_result_row,render_result_code) result(render_result_code)
+block consider(consider_s:readbuf,consider_p:usize,consider_q:readbuf,consider_values:readbuf,consider_state:mutbuf,consider_tq:mutbuf,consider_to:mutbuf,consider_rendered:mutbuf,consider_parts:mutbuf,consider_scratch:mutbuf,consider_path:readbuf,consider_fallback:u32,consider_values_index:readbuf,consider_i:usize,consider_row:usize,consider_rn:u32)
   v90:usize = int.cast(consider_rn) {"mode":"wrap"}
   v91:usize = const() {"value":8}
   v92:usize = int.add.wrap(consider_row,v91)
@@ -2051,15 +2137,15 @@ block consider(consider_s:readbuf,consider_p:usize,consider_q:readbuf,consider_v
   v106:usize = const() {"value":8}
   v107:u8 = buffer.load(consider_q,v106)
   _ = call(consider_state,consider_rendered,v90,v95,v100,v105,consider_path,v107) {"function":"server_policy_evaluation_consider"}
-  jump next(consider_s,consider_p,consider_q,consider_values,consider_state,consider_tq,consider_to,consider_rendered,consider_parts,consider_scratch,consider_path,consider_fallback,consider_i,consider_row,consider_flags)
-block next(next_s:readbuf,next_p:usize,next_q:readbuf,next_values:readbuf,next_state:mutbuf,next_tq:mutbuf,next_to:mutbuf,next_rendered:mutbuf,next_parts:mutbuf,next_scratch:mutbuf,next_path:readbuf,next_fallback:u32,next_i:usize,next_row:usize,next_flags:u32)
+  jump next(consider_s,consider_p,consider_q,consider_values,consider_state,consider_tq,consider_to,consider_rendered,consider_parts,consider_scratch,consider_path,consider_fallback,consider_values_index,consider_i,consider_row)
+block next(next_s:readbuf,next_p:usize,next_q:readbuf,next_values:readbuf,next_state:mutbuf,next_tq:mutbuf,next_to:mutbuf,next_rendered:mutbuf,next_parts:mutbuf,next_scratch:mutbuf,next_path:readbuf,next_fallback:u32,next_values_index:readbuf,next_i:usize,next_row:usize)
   v109:usize = const() {"value":1}
   v110:usize = int.add.wrap(next_i,v109)
   v111:usize = const() {"value":4}
   v112:u64 = call(next_s,next_row,v111) {"function":"server_acl_load"}
   v113:usize = int.cast(v112) {"mode":"wrap"}
   v114:usize = int.add.wrap(next_row,v113)
-  jump rule(next_s,next_p,next_q,next_values,next_state,next_tq,next_to,next_rendered,next_parts,next_scratch,next_path,next_fallback,v110,v114,next_flags)
+  jump rule(next_s,next_p,next_q,next_values,next_state,next_tq,next_to,next_rendered,next_parts,next_scratch,next_path,next_fallback,next_values_index,v110,v114)
 block live_other(live_other_live:u32)
   v115:u32 = const() {"value":2147483647}
   v116:u32 = bit.and(live_other_live,v115)
@@ -2070,8 +2156,8 @@ block ok()
 block result(result_code:u32)
   ret(result_code)
 end
-fn server_policy_evaluation_run(entry_s:readbuf,entry_q:readbuf,entry_values:readbuf,entry_state:mutbuf,entry_tq:mutbuf,entry_to:mutbuf,entry_rendered:mutbuf,entry_parts:mutbuf,entry_scratch:mutbuf,entry_default:readbuf,entry_path:readbuf,entry_cap:readbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
-block entry(entry_s:readbuf,entry_q:readbuf,entry_values:readbuf,entry_state:mutbuf,entry_tq:mutbuf,entry_to:mutbuf,entry_rendered:mutbuf,entry_parts:mutbuf,entry_scratch:mutbuf,entry_default:readbuf,entry_path:readbuf,entry_cap:readbuf)
+fn server_policy_evaluation_run(entry_s:readbuf,entry_q:readbuf,entry_values:readbuf,entry_state:mutbuf,entry_tq:mutbuf,entry_to:mutbuf,entry_rendered:mutbuf,entry_parts:mutbuf,entry_scratch:mutbuf,entry_default:readbuf,entry_path:readbuf,entry_cap:readbuf,entry_values_index:readbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_q:readbuf,entry_values:readbuf,entry_state:mutbuf,entry_tq:mutbuf,entry_to:mutbuf,entry_rendered:mutbuf,entry_parts:mutbuf,entry_scratch:mutbuf,entry_default:readbuf,entry_path:readbuf,entry_cap:readbuf,entry_values_index:readbuf)
   v1:usize = const() {"value":12}
   v2:usize = const() {"value":2}
   v3:u64 = call(entry_q,v1,v2) {"function":"server_acl_load"}
@@ -2089,8 +2175,8 @@ block entry(entry_s:readbuf,entry_q:readbuf,entry_values:readbuf,entry_state:mut
   v15:usize = const() {"value":48}
   v16:usize = int.add.wrap(v14,v15)
   v17:usize = const() {"value":0}
-  jump loop(entry_s,entry_q,entry_values,entry_state,entry_tq,entry_to,entry_rendered,entry_parts,entry_scratch,entry_default,entry_path,entry_cap,v17,v16)
-block loop(loop_s:readbuf,loop_q:readbuf,loop_values:readbuf,loop_state:mutbuf,loop_tq:mutbuf,loop_to:mutbuf,loop_rendered:mutbuf,loop_parts:mutbuf,loop_scratch:mutbuf,loop_default:readbuf,loop_path:readbuf,loop_cap:readbuf,loop_i:usize,loop_at:usize)
+  jump loop(entry_s,entry_q,entry_values,entry_state,entry_tq,entry_to,entry_rendered,entry_parts,entry_scratch,entry_default,entry_path,entry_cap,entry_values_index,v17,v16)
+block loop(loop_s:readbuf,loop_q:readbuf,loop_values:readbuf,loop_state:mutbuf,loop_tq:mutbuf,loop_to:mutbuf,loop_rendered:mutbuf,loop_parts:mutbuf,loop_scratch:mutbuf,loop_default:readbuf,loop_path:readbuf,loop_cap:readbuf,loop_values_index:readbuf,loop_i:usize,loop_at:usize)
   v18:usize = const() {"value":18}
   v19:usize = const() {"value":2}
   v20:u64 = call(loop_q,v18,v19) {"function":"server_acl_load"}
@@ -2101,8 +2187,8 @@ block loop(loop_s:readbuf,loop_q:readbuf,loop_values:readbuf,loop_state:mutbuf,l
   v25:usize = int.cast(v24) {"mode":"wrap"}
   v26:usize = int.add.wrap(v21,v25)
   v27:bool = compare.lt(loop_i,v26)
-  branch v27 lookup(loop_s,loop_q,loop_values,loop_state,loop_tq,loop_to,loop_rendered,loop_parts,loop_scratch,loop_default,loop_path,loop_cap,loop_i,loop_at) done(loop_state,loop_q,loop_cap)
-block lookup(lookup_s:readbuf,lookup_q:readbuf,lookup_values:readbuf,lookup_state:mutbuf,lookup_tq:mutbuf,lookup_to:mutbuf,lookup_rendered:mutbuf,lookup_parts:mutbuf,lookup_scratch:mutbuf,lookup_default:readbuf,lookup_path:readbuf,lookup_cap:readbuf,lookup_i:usize,lookup_at:usize)
+  branch v27 lookup(loop_s,loop_q,loop_values,loop_state,loop_tq,loop_to,loop_rendered,loop_parts,loop_scratch,loop_default,loop_path,loop_cap,loop_values_index,loop_i,loop_at) done(loop_state,loop_q,loop_cap)
+block lookup(lookup_s:readbuf,lookup_q:readbuf,lookup_values:readbuf,lookup_state:mutbuf,lookup_tq:mutbuf,lookup_to:mutbuf,lookup_rendered:mutbuf,lookup_parts:mutbuf,lookup_scratch:mutbuf,lookup_default:readbuf,lookup_path:readbuf,lookup_cap:readbuf,lookup_values_index:readbuf,lookup_i:usize,lookup_at:usize)
   v28:usize = const() {"value":2}
   v29:u64 = call(lookup_q,lookup_at,v28) {"function":"server_acl_load"}
   v30:usize = int.cast(v29) {"mode":"wrap"}
@@ -2111,21 +2197,21 @@ block lookup(lookup_s:readbuf,lookup_q:readbuf,lookup_values:readbuf,lookup_stat
   v33:usize = call(lookup_s,lookup_q,v32,v30) {"function":"server_policy_evaluation_lookup"}
   v34:usize = const() {"value":0}
   v35:bool = compare.ne(v33,v34)
-  branch v35 explicit(lookup_s,lookup_q,lookup_values,lookup_state,lookup_tq,lookup_to,lookup_rendered,lookup_parts,lookup_scratch,lookup_default,lookup_path,lookup_cap,lookup_i,lookup_at,v33) missing(lookup_s,lookup_q,lookup_values,lookup_state,lookup_tq,lookup_to,lookup_rendered,lookup_parts,lookup_scratch,lookup_default,lookup_path,lookup_cap,lookup_i,lookup_at)
-block explicit(explicit_s:readbuf,explicit_q:readbuf,explicit_values:readbuf,explicit_state:mutbuf,explicit_tq:mutbuf,explicit_to:mutbuf,explicit_rendered:mutbuf,explicit_parts:mutbuf,explicit_scratch:mutbuf,explicit_default:readbuf,explicit_path:readbuf,explicit_cap:readbuf,explicit_i:usize,explicit_at:usize,explicit_p:usize)
+  branch v35 explicit(lookup_s,lookup_q,lookup_values,lookup_state,lookup_tq,lookup_to,lookup_rendered,lookup_parts,lookup_scratch,lookup_default,lookup_path,lookup_cap,lookup_values_index,lookup_i,lookup_at,v33) missing(lookup_s,lookup_q,lookup_values,lookup_state,lookup_tq,lookup_to,lookup_rendered,lookup_parts,lookup_scratch,lookup_default,lookup_path,lookup_cap,lookup_values_index,lookup_i,lookup_at)
+block explicit(explicit_s:readbuf,explicit_q:readbuf,explicit_values:readbuf,explicit_state:mutbuf,explicit_tq:mutbuf,explicit_to:mutbuf,explicit_rendered:mutbuf,explicit_parts:mutbuf,explicit_scratch:mutbuf,explicit_default:readbuf,explicit_path:readbuf,explicit_cap:readbuf,explicit_values_index:readbuf,explicit_i:usize,explicit_at:usize,explicit_p:usize)
   v36:u32 = const() {"value":0}
-  v37:u32 = call(explicit_s,explicit_p,explicit_q,explicit_values,explicit_state,explicit_tq,explicit_to,explicit_rendered,explicit_parts,explicit_scratch,explicit_path,v36) {"function":"server_policy_evaluation_policy"}
+  v37:u32 = call(explicit_s,explicit_p,explicit_q,explicit_values,explicit_state,explicit_tq,explicit_to,explicit_rendered,explicit_parts,explicit_scratch,explicit_path,v36,explicit_values_index) {"function":"server_policy_evaluation_policy"}
   v38:u32 = const() {"value":0}
   v39:bool = compare.eq(v37,v38)
-  branch v39 next(explicit_s,explicit_q,explicit_values,explicit_state,explicit_tq,explicit_to,explicit_rendered,explicit_parts,explicit_scratch,explicit_default,explicit_path,explicit_cap,explicit_i,explicit_at) result(v37)
-block missing(missing_s:readbuf,missing_q:readbuf,missing_values:readbuf,missing_state:mutbuf,missing_tq:mutbuf,missing_to:mutbuf,missing_rendered:mutbuf,missing_parts:mutbuf,missing_scratch:mutbuf,missing_default:readbuf,missing_path:readbuf,missing_cap:readbuf,missing_i:usize,missing_at:usize)
+  branch v39 next(explicit_s,explicit_q,explicit_values,explicit_state,explicit_tq,explicit_to,explicit_rendered,explicit_parts,explicit_scratch,explicit_default,explicit_path,explicit_cap,explicit_values_index,explicit_i,explicit_at) result(v37)
+block missing(missing_s:readbuf,missing_q:readbuf,missing_values:readbuf,missing_state:mutbuf,missing_tq:mutbuf,missing_to:mutbuf,missing_rendered:mutbuf,missing_parts:mutbuf,missing_scratch:mutbuf,missing_default:readbuf,missing_path:readbuf,missing_cap:readbuf,missing_values_index:readbuf,missing_i:usize,missing_at:usize)
   v40:usize = const() {"value":2}
   v41:u64 = call(missing_q,missing_at,v40) {"function":"server_acl_load"}
   v42:usize = int.cast(v41) {"mode":"wrap"}
   v43:usize = const() {"value":7}
   v44:bool = compare.eq(v42,v43)
-  branch v44 default_name(missing_s,missing_q,missing_values,missing_state,missing_tq,missing_to,missing_rendered,missing_parts,missing_scratch,missing_default,missing_path,missing_cap,missing_i,missing_at) next(missing_s,missing_q,missing_values,missing_state,missing_tq,missing_to,missing_rendered,missing_parts,missing_scratch,missing_default,missing_path,missing_cap,missing_i,missing_at)
-block default_name(default_name_s:readbuf,default_name_q:readbuf,default_name_values:readbuf,default_name_state:mutbuf,default_name_tq:mutbuf,default_name_to:mutbuf,default_name_rendered:mutbuf,default_name_parts:mutbuf,default_name_scratch:mutbuf,default_name_default:readbuf,default_name_path:readbuf,default_name_cap:readbuf,default_name_i:usize,default_name_at:usize)
+  branch v44 default_name(missing_s,missing_q,missing_values,missing_state,missing_tq,missing_to,missing_rendered,missing_parts,missing_scratch,missing_default,missing_path,missing_cap,missing_values_index,missing_i,missing_at) next(missing_s,missing_q,missing_values,missing_state,missing_tq,missing_to,missing_rendered,missing_parts,missing_scratch,missing_default,missing_path,missing_cap,missing_values_index,missing_i,missing_at)
+block default_name(default_name_s:readbuf,default_name_q:readbuf,default_name_values:readbuf,default_name_state:mutbuf,default_name_tq:mutbuf,default_name_to:mutbuf,default_name_rendered:mutbuf,default_name_parts:mutbuf,default_name_scratch:mutbuf,default_name_default:readbuf,default_name_path:readbuf,default_name_cap:readbuf,default_name_values_index:readbuf,default_name_i:usize,default_name_at:usize)
   v45:usize = const() {"value":2}
   v46:usize = int.add.wrap(default_name_at,v45)
   v47:usize = const() {"value":7}
@@ -2133,15 +2219,15 @@ block default_name(default_name_s:readbuf,default_name_q:readbuf,default_name_va
   v49:u64 = int.cast(v48) {"mode":"wrap"}
   v50:u64 = const() {"value":32770348699510116}
   v51:bool = compare.eq(v49,v50)
-  branch v51 fallback(default_name_s,default_name_q,default_name_values,default_name_state,default_name_tq,default_name_to,default_name_rendered,default_name_parts,default_name_scratch,default_name_default,default_name_path,default_name_cap,default_name_i,default_name_at) next(default_name_s,default_name_q,default_name_values,default_name_state,default_name_tq,default_name_to,default_name_rendered,default_name_parts,default_name_scratch,default_name_default,default_name_path,default_name_cap,default_name_i,default_name_at)
-block fallback(fallback_s:readbuf,fallback_q:readbuf,fallback_values:readbuf,fallback_state:mutbuf,fallback_tq:mutbuf,fallback_to:mutbuf,fallback_rendered:mutbuf,fallback_parts:mutbuf,fallback_scratch:mutbuf,fallback_default:readbuf,fallback_path:readbuf,fallback_cap:readbuf,fallback_i:usize,fallback_at:usize)
+  branch v51 fallback(default_name_s,default_name_q,default_name_values,default_name_state,default_name_tq,default_name_to,default_name_rendered,default_name_parts,default_name_scratch,default_name_default,default_name_path,default_name_cap,default_name_values_index,default_name_i,default_name_at) next(default_name_s,default_name_q,default_name_values,default_name_state,default_name_tq,default_name_to,default_name_rendered,default_name_parts,default_name_scratch,default_name_default,default_name_path,default_name_cap,default_name_values_index,default_name_i,default_name_at)
+block fallback(fallback_s:readbuf,fallback_q:readbuf,fallback_values:readbuf,fallback_state:mutbuf,fallback_tq:mutbuf,fallback_to:mutbuf,fallback_rendered:mutbuf,fallback_parts:mutbuf,fallback_scratch:mutbuf,fallback_default:readbuf,fallback_path:readbuf,fallback_cap:readbuf,fallback_values_index:readbuf,fallback_i:usize,fallback_at:usize)
   v52:usize = const() {"value":16}
   v53:u32 = const() {"value":1}
-  v54:u32 = call(fallback_default,v52,fallback_q,fallback_values,fallback_state,fallback_tq,fallback_to,fallback_rendered,fallback_parts,fallback_scratch,fallback_path,v53) {"function":"server_policy_evaluation_policy"}
+  v54:u32 = call(fallback_default,v52,fallback_q,fallback_values,fallback_state,fallback_tq,fallback_to,fallback_rendered,fallback_parts,fallback_scratch,fallback_path,v53,fallback_values_index) {"function":"server_policy_evaluation_policy"}
   v55:u32 = const() {"value":0}
   v56:bool = compare.eq(v54,v55)
-  branch v56 next(fallback_s,fallback_q,fallback_values,fallback_state,fallback_tq,fallback_to,fallback_rendered,fallback_parts,fallback_scratch,fallback_default,fallback_path,fallback_cap,fallback_i,fallback_at) result(v54)
-block next(next_s:readbuf,next_q:readbuf,next_values:readbuf,next_state:mutbuf,next_tq:mutbuf,next_to:mutbuf,next_rendered:mutbuf,next_parts:mutbuf,next_scratch:mutbuf,next_default:readbuf,next_path:readbuf,next_cap:readbuf,next_i:usize,next_at:usize)
+  branch v56 next(fallback_s,fallback_q,fallback_values,fallback_state,fallback_tq,fallback_to,fallback_rendered,fallback_parts,fallback_scratch,fallback_default,fallback_path,fallback_cap,fallback_values_index,fallback_i,fallback_at) result(v54)
+block next(next_s:readbuf,next_q:readbuf,next_values:readbuf,next_state:mutbuf,next_tq:mutbuf,next_to:mutbuf,next_rendered:mutbuf,next_parts:mutbuf,next_scratch:mutbuf,next_default:readbuf,next_path:readbuf,next_cap:readbuf,next_values_index:readbuf,next_i:usize,next_at:usize)
   v57:usize = const() {"value":1}
   v58:usize = int.add.wrap(next_i,v57)
   v59:usize = const() {"value":2}
@@ -2150,7 +2236,7 @@ block next(next_s:readbuf,next_q:readbuf,next_values:readbuf,next_state:mutbuf,n
   v62:u64 = call(next_q,next_at,v61) {"function":"server_acl_load"}
   v63:usize = int.cast(v62) {"mode":"wrap"}
   v64:usize = int.add.wrap(v60,v63)
-  jump loop(next_s,next_q,next_values,next_state,next_tq,next_to,next_rendered,next_parts,next_scratch,next_default,next_path,next_cap,v58,v64)
+  jump loop(next_s,next_q,next_values,next_state,next_tq,next_to,next_rendered,next_parts,next_scratch,next_default,next_path,next_cap,next_values_index,v58,v64)
 block done(done_state:mutbuf,done_q:readbuf,done_cap:readbuf)
   v65:u32 = call(done_state,done_q,done_cap) {"function":"server_policy_evaluation_allowed"}
   ret(v65)
@@ -2217,43 +2303,50 @@ block prepare(prepare_s:readbuf,prepare_q:readbuf,prepare_values:readbuf,prepare
   v48:mutbuf = borrow.mut(v47)
   v49:u8 = const() {"value":0}
   _ = buffer.fill(v48,v49)
-  v51:u32 = call(v48) {"function":"server_policy_evaluation_default"}
-  v52:usize = const() {"value":12}
-  v53:usize = const() {"value":2}
-  v54:u64 = call(prepare_q,v52,v53) {"function":"server_acl_load"}
-  v55:usize = int.cast(v54) {"mode":"wrap"}
-  v56:usize = const() {"value":48}
-  v57:usize = int.add.wrap(v55,v56)
-  v58:usize = const() {"value":14}
+  v51:usize = const() {"value":1032}
+  v52:buffer = buffer.new(v51)
+  v53:mutbuf = borrow.mut(v52)
+  v54:u8 = const() {"value":0}
+  _ = buffer.fill(v53,v54)
+  v56:u32 = call(v48) {"function":"server_policy_evaluation_default"}
+  _ = call(prepare_values,v53) {"function":"server_policy_evaluation_values_index_build"}
+  v58:usize = const() {"value":12}
   v59:usize = const() {"value":2}
   v60:u64 = call(prepare_q,v58,v59) {"function":"server_acl_load"}
   v61:usize = int.cast(v60) {"mode":"wrap"}
-  v62:usize = const() {"value":12}
-  v63:usize = const() {"value":2}
-  v64:u64 = call(prepare_q,v62,v63) {"function":"server_acl_load"}
-  v65:usize = int.cast(v64) {"mode":"wrap"}
-  v66:usize = const() {"value":14}
-  v67:usize = const() {"value":2}
-  v68:u64 = call(prepare_q,v66,v67) {"function":"server_acl_load"}
-  v69:usize = int.cast(v68) {"mode":"wrap"}
-  v70:usize = int.add.wrap(v65,v69)
-  v71:usize = const() {"value":48}
-  v72:usize = int.add.wrap(v70,v71)
-  v73:usize = const() {"value":16}
-  v74:usize = const() {"value":2}
-  v75:u64 = call(prepare_q,v73,v74) {"function":"server_acl_load"}
-  v76:usize = int.cast(v75) {"mode":"wrap"}
-  v77:buffer = buffer.new(v61)
-  v78:mutbuf = borrow.mut(v77)
-  v79:usize = const() {"value":0}
-  _ = call(prepare_q,v78,v57,v79,v61) {"function":"server_policy_evaluation_copy"}
-  v81:buffer = buffer.new(v76)
-  v82:mutbuf = borrow.mut(v81)
-  v83:usize = const() {"value":0}
-  _ = call(prepare_q,v82,v72,v83,v76) {"function":"server_policy_evaluation_copy"}
-  v85:u32 = call(prepare_s,prepare_q,prepare_values,v18,v23,v28,v33,v38,v43,v48,v78,v82) {"function":"server_policy_evaluation_run"}
-  _ = loan.end(v82)
-  _ = loan.end(v78)
+  v62:usize = const() {"value":48}
+  v63:usize = int.add.wrap(v61,v62)
+  v64:usize = const() {"value":14}
+  v65:usize = const() {"value":2}
+  v66:u64 = call(prepare_q,v64,v65) {"function":"server_acl_load"}
+  v67:usize = int.cast(v66) {"mode":"wrap"}
+  v68:usize = const() {"value":12}
+  v69:usize = const() {"value":2}
+  v70:u64 = call(prepare_q,v68,v69) {"function":"server_acl_load"}
+  v71:usize = int.cast(v70) {"mode":"wrap"}
+  v72:usize = const() {"value":14}
+  v73:usize = const() {"value":2}
+  v74:u64 = call(prepare_q,v72,v73) {"function":"server_acl_load"}
+  v75:usize = int.cast(v74) {"mode":"wrap"}
+  v76:usize = int.add.wrap(v71,v75)
+  v77:usize = const() {"value":48}
+  v78:usize = int.add.wrap(v76,v77)
+  v79:usize = const() {"value":16}
+  v80:usize = const() {"value":2}
+  v81:u64 = call(prepare_q,v79,v80) {"function":"server_acl_load"}
+  v82:usize = int.cast(v81) {"mode":"wrap"}
+  v83:buffer = buffer.new(v67)
+  v84:mutbuf = borrow.mut(v83)
+  v85:usize = const() {"value":0}
+  _ = call(prepare_q,v84,v63,v85,v67) {"function":"server_policy_evaluation_copy"}
+  v87:buffer = buffer.new(v82)
+  v88:mutbuf = borrow.mut(v87)
+  v89:usize = const() {"value":0}
+  _ = call(prepare_q,v88,v78,v89,v82) {"function":"server_policy_evaluation_copy"}
+  v91:u32 = call(prepare_s,prepare_q,prepare_values,v18,v23,v28,v33,v38,v43,v48,v84,v88,v53) {"function":"server_policy_evaluation_run"}
+  _ = loan.end(v88)
+  _ = loan.end(v84)
+  _ = loan.end(v53)
   _ = loan.end(v48)
   _ = loan.end(v43)
   _ = loan.end(v38)
@@ -2261,40 +2354,193 @@ block prepare(prepare_s:readbuf,prepare_q:readbuf,prepare_values:readbuf,prepare
   _ = loan.end(v28)
   _ = loan.end(v23)
   _ = loan.end(v18)
-  v95:u32 = call(v81,v85) {"function":"server_policy_evaluation_drop"}
-  v96:u32 = call(v77,v95) {"function":"server_policy_evaluation_drop"}
-  v97:u32 = call(v47,v96) {"function":"server_policy_evaluation_drop"}
-  v98:u32 = call(v42,v97) {"function":"server_policy_evaluation_drop"}
-  v99:u32 = call(v37,v98) {"function":"server_policy_evaluation_drop"}
-  v100:u32 = call(v32,v99) {"function":"server_policy_evaluation_drop"}
-  v101:u32 = call(v27,v100) {"function":"server_policy_evaluation_drop"}
-  v102:u32 = call(v22,v101) {"function":"server_policy_evaluation_drop"}
-  v103:u32 = call(v17,v102) {"function":"server_policy_evaluation_drop"}
-  v104:u32 = const() {"value":1}
-  v105:bool = compare.le(v103,v104)
-  branch v105 commit(prepare_out,prepare_q,v103) result(v103)
+  v102:u32 = call(v87,v91) {"function":"server_policy_evaluation_drop"}
+  v103:u32 = call(v83,v102) {"function":"server_policy_evaluation_drop"}
+  v104:u32 = call(v52,v103) {"function":"server_policy_evaluation_drop"}
+  v105:u32 = call(v47,v104) {"function":"server_policy_evaluation_drop"}
+  v106:u32 = call(v42,v105) {"function":"server_policy_evaluation_drop"}
+  v107:u32 = call(v37,v106) {"function":"server_policy_evaluation_drop"}
+  v108:u32 = call(v32,v107) {"function":"server_policy_evaluation_drop"}
+  v109:u32 = call(v27,v108) {"function":"server_policy_evaluation_drop"}
+  v110:u32 = call(v22,v109) {"function":"server_policy_evaluation_drop"}
+  v111:u32 = call(v17,v110) {"function":"server_policy_evaluation_drop"}
+  v112:u32 = const() {"value":1}
+  v113:bool = compare.le(v111,v112)
+  branch v113 commit(prepare_out,prepare_q,v111) result(v111)
 block commit(commit_out:mutbuf,commit_q:readbuf,commit_allowed:u32)
-  v106:usize = const() {"value":0}
-  v107:u64 = const() {"value":3544385890787086408}
-  v108:usize = const() {"value":8}
-  v109:u64 = int.cast(v107) {"mode":"wrap"}
-  _ = call(commit_out,v106,v108,v109) {"function":"server_acl_store"}
-  v111:usize = const() {"value":8}
-  v112:usize = const() {"value":8}
-  v113:u8 = buffer.load(commit_q,v112)
-  v114:usize = int.cast(v113) {"mode":"wrap"}
-  v115:usize = const() {"value":4}
-  v116:u64 = int.cast(v114) {"mode":"wrap"}
-  _ = call(commit_out,v111,v115,v116) {"function":"server_acl_store"}
-  v118:usize = const() {"value":12}
-  v119:usize = const() {"value":4}
-  v120:u64 = int.cast(commit_allowed) {"mode":"wrap"}
-  _ = call(commit_out,v118,v119,v120) {"function":"server_acl_store"}
-  v122:u32 = const() {"value":0}
-  ret(v122)
+  v114:usize = const() {"value":0}
+  v115:u64 = const() {"value":3544385890787086408}
+  v116:usize = const() {"value":8}
+  v117:u64 = int.cast(v115) {"mode":"wrap"}
+  _ = call(commit_out,v114,v116,v117) {"function":"server_acl_store"}
+  v119:usize = const() {"value":8}
+  v120:usize = const() {"value":8}
+  v121:u8 = buffer.load(commit_q,v120)
+  v122:usize = int.cast(v121) {"mode":"wrap"}
+  v123:usize = const() {"value":4}
+  v124:u64 = int.cast(v122) {"mode":"wrap"}
+  _ = call(commit_out,v119,v123,v124) {"function":"server_acl_store"}
+  v126:usize = const() {"value":12}
+  v127:usize = const() {"value":4}
+  v128:u64 = int.cast(commit_allowed) {"mode":"wrap"}
+  _ = call(commit_out,v126,v127,v128) {"function":"server_acl_store"}
+  v130:u32 = const() {"value":0}
+  ret(v130)
 block result(result_code:u32)
   ret(result_code)
 block small()
-  v123:u32 = const() {"value":260}
-  ret(v123)
+  v131:u32 = const() {"value":260}
+  ret(v131)
+end
+fn server_policy_evaluation_render_parts_indexed(path:readbuf,values:readbuf,parts:readbuf,flags:u32,scratch:mutbuf,entry_values_index:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(path:readbuf,values:readbuf,parts:readbuf,flags:u32,scratch:mutbuf,entry_values_index:readbuf)
+  v_1:usize = const() {"value":0}
+  v_2:usize = const() {"value":0}
+  jump scan(path,values,parts,flags,scratch,v_1,v_2,entry_values_index)
+block scan(scan_path:readbuf,scan_values:readbuf,scan_parts:readbuf,scan_flags:u32,scan_scratch:mutbuf,scan_i:usize,scan_used:usize,scan_values_index:readbuf)
+  v_3:usize = const() {"value":0}
+  v_4:usize = call(scan_parts,v_3) {"function":"server_policy_template_read32"}
+  v_5:bool = compare.lt(scan_i,v_4)
+  branch v_5 row(scan_path,scan_values,scan_parts,scan_flags,scan_scratch,scan_i,scan_used,scan_values_index) braces(scan_scratch,scan_used,scan_values_index)
+block row(row_path:readbuf,row_values:readbuf,row_parts:readbuf,row_flags:u32,row_scratch:mutbuf,row_i:usize,row_used:usize,row_values_index:readbuf)
+  v_6:usize = const() {"value":16}
+  v_7:usize = const() {"value":12}
+  v_8:usize = int.mul.wrap(row_i,v_7)
+  v_9:usize = int.add.wrap(v_6,v_8)
+  v_10:usize = call(row_parts,v_9) {"function":"server_policy_template_read32"}
+  v_11:usize = const() {"value":4}
+  v_12:usize = int.add.wrap(v_9,v_11)
+  v_13:usize = call(row_parts,v_12) {"function":"server_policy_template_read32"}
+  v_14:usize = const() {"value":8}
+  v_15:usize = int.add.wrap(v_9,v_14)
+  v_16:usize = call(row_parts,v_15) {"function":"server_policy_template_read32"}
+  v_17:usize = const() {"value":0}
+  v_18:bool = compare.eq(v_10,v_17)
+  v_19:bool = const() {"value":false}
+  branch v_18 append(row_path,row_values,row_parts,row_flags,row_scratch,row_i,row_used,v_19,v_13,v_16,row_values_index) lookup(row_path,row_values,row_parts,row_flags,row_scratch,row_i,row_used,v_13,v_16,row_values_index)
+block lookup(lookup_path:readbuf,lookup_values:readbuf,lookup_parts:readbuf,lookup_flags:u32,lookup_scratch:mutbuf,lookup_i:usize,lookup_used:usize,lookup_selector:usize,lookup_n:usize,lookup_values_index:readbuf)
+  v_20:usize = call(lookup_values,lookup_path,lookup_selector,lookup_n,lookup_values_index) {"function":"server_policy_evaluation_values_lookup_indexed"}
+  v_21:usize = const() {"value":0}
+  v_22:bool = compare.eq(v_20,v_21)
+  branch v_22 none(lookup_values_index) present(lookup_path,lookup_values,lookup_parts,lookup_flags,lookup_scratch,lookup_i,lookup_used,v_20,lookup_values_index)
+block present(present_path:readbuf,present_values:readbuf,present_parts:readbuf,present_flags:u32,present_scratch:mutbuf,present_i:usize,present_used:usize,present_row:usize,present_values_index:readbuf)
+  v_23:usize = call(present_values,present_row) {"function":"server_policy_template_read32"}
+  v_24:usize = const() {"value":4}
+  v_25:usize = int.add.wrap(present_row,v_24)
+  v_26:usize = call(present_values,v_25) {"function":"server_policy_template_read32"}
+  v_27:usize = const() {"value":8}
+  v_28:usize = int.add.wrap(present_row,v_27)
+  v_29:usize = int.add.wrap(v_28,v_23)
+  v_30:u32 = const() {"value":4}
+  v_31:u32 = bit.and(present_flags,v_30)
+  v_32:u32 = const() {"value":0}
+  v_33:bool = compare.ne(v_31,v_32)
+  v_34:usize = const() {"value":0}
+  v_35:bool = compare.eq(v_26,v_34)
+  v_36:bool = bool.and(v_33,v_35)
+  branch v_36 none(present_values_index) wildcards(present_path,present_values,present_parts,present_flags,present_scratch,present_i,present_used,v_29,v_26,present_values_index)
+block wildcards(wildcards_path:readbuf,wildcards_values:readbuf,wildcards_parts:readbuf,wildcards_flags:u32,wildcards_scratch:mutbuf,wildcards_i:usize,wildcards_used:usize,wildcards_start:usize,wildcards_n:usize,wildcards_values_index:readbuf)
+  v_37:u32 = const() {"value":2}
+  v_38:u32 = bit.and(wildcards_flags,v_37)
+  v_39:u32 = const() {"value":0}
+  v_40:bool = compare.ne(v_38,v_39)
+  v_41:u8 = const() {"value":42}
+  v_42:bool = call(wildcards_values,wildcards_start,wildcards_n,v_41) {"function":"server_policy_template_contains"}
+  v_43:u8 = const() {"value":43}
+  v_44:bool = call(wildcards_values,wildcards_start,wildcards_n,v_43) {"function":"server_policy_template_contains"}
+  v_45:bool = bool.or(v_42,v_44)
+  v_46:bool = bool.not(v_40)
+  v_47:bool = bool.and(v_46,v_45)
+  branch v_47 wildcard(wildcards_values_index) slashes(wildcards_path,wildcards_values,wildcards_parts,wildcards_flags,wildcards_scratch,wildcards_i,wildcards_used,wildcards_start,wildcards_n,wildcards_values_index)
+block slashes(slashes_path:readbuf,slashes_values:readbuf,slashes_parts:readbuf,slashes_flags:u32,slashes_scratch:mutbuf,slashes_i:usize,slashes_used:usize,slashes_start:usize,slashes_n:usize,slashes_values_index:readbuf)
+  v_48:u32 = const() {"value":1}
+  v_49:u32 = bit.and(slashes_flags,v_48)
+  v_50:u32 = const() {"value":0}
+  v_51:bool = compare.ne(v_49,v_50)
+  v_52:u8 = const() {"value":47}
+  v_53:bool = call(slashes_values,slashes_start,slashes_n,v_52) {"function":"server_policy_template_contains"}
+  v_54:bool = bool.not(v_51)
+  v_55:bool = bool.and(v_54,v_53)
+  v_56:bool = const() {"value":true}
+  branch v_55 slash(slashes_values_index) append(slashes_path,slashes_values,slashes_parts,slashes_flags,slashes_scratch,slashes_i,slashes_used,v_56,slashes_start,slashes_n,slashes_values_index)
+block append(append_path:readbuf,append_values:readbuf,append_parts:readbuf,append_flags:u32,append_scratch:mutbuf,append_i:usize,append_used:usize,append_from_values:bool,append_start:usize,append_n:usize,append_values_index:readbuf)
+  v_57:usize = const() {"value":2048}
+  v_58:usize = int.sub.wrap(v_57,append_used)
+  v_59:bool = compare.le(append_n,v_58)
+  branch v_59 write(append_path,append_values,append_parts,append_flags,append_scratch,append_i,append_used,append_from_values,append_start,append_n,append_values_index) denied(append_values_index)
+block write(write_path:readbuf,write_values:readbuf,write_parts:readbuf,write_flags:u32,write_scratch:mutbuf,write_i:usize,write_used:usize,write_from_values:bool,write_start:usize,write_n:usize,write_values_index:readbuf)
+  branch write_from_values write_values(write_path,write_values,write_parts,write_flags,write_scratch,write_i,write_used,write_start,write_n,write_values_index) write_path(write_path,write_values,write_parts,write_flags,write_scratch,write_i,write_used,write_start,write_n,write_values_index)
+block write_values(write_values_path:readbuf,write_values_values:readbuf,write_values_parts:readbuf,write_values_flags:u32,write_values_scratch:mutbuf,write_values_i:usize,write_values_used:usize,write_values_start:usize,write_values_n:usize,write_values_values_index:readbuf)
+  _ = call(write_values_values,write_values_start,write_values_n,write_values_scratch,write_values_used) {"function":"server_policy_template_copy"}
+  v_61:usize = const() {"value":1}
+  v_62:usize = int.add.wrap(write_values_i,v_61)
+  v_63:usize = int.add.wrap(write_values_used,write_values_n)
+  jump scan(write_values_path,write_values_values,write_values_parts,write_values_flags,write_values_scratch,v_62,v_63,write_values_values_index)
+block write_path(write_path_path:readbuf,write_path_values:readbuf,write_path_parts:readbuf,write_path_flags:u32,write_path_scratch:mutbuf,write_path_i:usize,write_path_used:usize,write_path_start:usize,write_path_n:usize,write_path_values_index:readbuf)
+  _ = call(write_path_path,write_path_start,write_path_n,write_path_scratch,write_path_used) {"function":"server_policy_template_copy"}
+  v_65:usize = const() {"value":1}
+  v_66:usize = int.add.wrap(write_path_i,v_65)
+  v_67:usize = int.add.wrap(write_path_used,write_path_n)
+  jump scan(write_path_path,write_path_values,write_path_parts,write_path_flags,write_path_scratch,v_66,v_67,write_path_values_index)
+block braces(braces_scratch:mutbuf,braces_used:usize,braces_values_index:readbuf)
+  v_68:usize = const() {"value":0}
+  v_69:u8 = const() {"value":125}
+  v_70:usize = call(braces_scratch,v_68,braces_used,v_69) {"function":"server_policy_template_find_pair"}
+  v_71:bool = compare.lt(v_70,braces_used)
+  branch v_71 denied(braces_values_index) path(braces_scratch,braces_used,braces_values_index)
+block path(path_scratch:mutbuf,path_used:usize,path_values_index:readbuf)
+  v_72:usize = const() {"value":0}
+  v_73:bool = const() {"value":true}
+  v_74:u32 = call(path_scratch,v_72,path_used,v_73) {"function":"server_acl_validate_range"}
+  v_75:u32 = const() {"value":0}
+  v_76:bool = compare.eq(v_74,v_75)
+  branch v_76 done(path_used,path_values_index) denied(path_values_index)
+block done(done_length:usize,done_values_index:readbuf)
+  v_77:u32 = int.cast(done_length) {"mode":"wrap"}
+  ret(v_77)
+block none(none_values_index:readbuf)
+  v_78:u32 = const() {"value":1073741824}
+  ret(v_78)
+block wildcard(wildcard_values_index:readbuf)
+  v_79:u32 = const() {"value":2147483657}
+  ret(v_79)
+block slash(slash_values_index:readbuf)
+  v_80:u32 = const() {"value":2147483658}
+  ret(v_80)
+block denied(denied_values_index:readbuf)
+  v_81:u32 = const() {"value":2147483656}
+  ret(v_81)
+end
+fn server_policy_evaluation_render_apply_indexed(path:readbuf,values:readbuf,flags:u32,parts:mutbuf,scratch:mutbuf,output:mutbuf,entry_values_index:readbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(path:readbuf,values:readbuf,flags:u32,parts:mutbuf,scratch:mutbuf,output:mutbuf,entry_values_index:readbuf)
+  v_1:u32 = call(path,parts) {"function":"server_policy_template_parts"}
+  v_2:u32 = const() {"value":0}
+  v_3:bool = compare.eq(v_1,v_2)
+  branch v_3 render(path,values,flags,parts,scratch,output,entry_values_index) denied(entry_values_index)
+block render(render_path:readbuf,render_values:readbuf,render_flags:u32,render_parts:mutbuf,render_scratch:mutbuf,render_output:mutbuf,render_values_index:readbuf)
+  v_4:u32 = call(render_path,render_values,render_parts,render_flags,render_scratch,render_values_index) {"function":"server_policy_evaluation_render_parts_indexed"}
+  v_5:u32 = const() {"value":3221225472}
+  v_6:u32 = bit.and(v_4,v_5)
+  v_7:u32 = const() {"value":0}
+  v_8:bool = compare.ne(v_6,v_7)
+  branch v_8 result(v_4,render_values_index) room(render_scratch,render_output,v_4,render_values_index)
+block room(room_scratch:mutbuf,room_output:mutbuf,room_result:u32,room_values_index:readbuf)
+  v_9:usize = buffer.len(room_output)
+  v_10:usize = int.cast(room_result) {"mode":"wrap"}
+  v_11:bool = compare.ge(v_9,v_10)
+  branch v_11 copy(room_scratch,room_output,room_result,room_values_index) small(room_values_index)
+block copy(copy_scratch:mutbuf,copy_output:mutbuf,copy_result:u32,copy_values_index:readbuf)
+  v_12:usize = const() {"value":0}
+  v_13:usize = int.cast(copy_result) {"mode":"wrap"}
+  v_14:usize = const() {"value":0}
+  _ = call(copy_scratch,v_12,v_13,copy_output,v_14) {"function":"server_policy_template_copy"}
+  ret(copy_result)
+block result(result_result:u32,result_values_index:readbuf)
+  ret(result_result)
+block denied(denied_values_index:readbuf)
+  v_16:u32 = const() {"value":2147483656}
+  ret(v_16)
+block small(small_values_index:readbuf)
+  v_17:u32 = const() {"value":2147483908}
+  ret(v_17)
 end

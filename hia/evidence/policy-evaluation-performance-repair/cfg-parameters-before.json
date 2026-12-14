@@ -1,0 +1,64 @@
+{
+  "maximum": 17,
+  "over_limit": [
+    {
+      "source": "server_policy_evaluation",
+      "function": "server_policy_evaluation_policy",
+      "declaration": "block rule_other",
+      "parameters": 17
+    },
+    {
+      "source": "server_policy_evaluation",
+      "function": "server_policy_evaluation_policy",
+      "declaration": "block render_result",
+      "parameters": 17
+    },
+    {
+      "source": "server_policy_evaluation",
+      "function": "server_policy_evaluation_policy",
+      "declaration": "block consider",
+      "parameters": 17
+    }
+  ],
+  "at_limit": [
+    {
+      "source": "server_policy_evaluation",
+      "function": "server_policy_evaluation_policy",
+      "declaration": "block rule",
+      "parameters": 16
+    },
+    {
+      "source": "server_policy_evaluation",
+      "function": "server_policy_evaluation_policy",
+      "declaration": "block rule_admit",
+      "parameters": 16
+    },
+    {
+      "source": "server_policy_evaluation",
+      "function": "server_policy_evaluation_policy",
+      "declaration": "block rule_live",
+      "parameters": 16
+    },
+    {
+      "source": "server_policy_evaluation",
+      "function": "server_policy_evaluation_policy",
+      "declaration": "block render",
+      "parameters": 16
+    },
+    {
+      "source": "server_policy_evaluation",
+      "function": "server_policy_evaluation_policy",
+      "declaration": "block next",
+      "parameters": 16
+    },
+    {
+      "source": "server_policy_evaluation",
+      "function": "server_policy_evaluation_run",
+      "declaration": "block explicit",
+      "parameters": 16
+    }
+  ],
+  "functions": 109,
+  "blocks": 865,
+  "source_sha256": "9e99f184f9b1104db09e809dd9502584e80ad61d5a5433645685dbb58483c843"
+}

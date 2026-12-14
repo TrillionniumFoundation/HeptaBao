@@ -1,0 +1,39 @@
+{
+  "schema": "heptabao.consistency-duration-helper-provenance.v1",
+  "source": "hia/src/server_duration.hepta",
+  "source_sha256": "f9ecd12c61d478ca8cb4b4a54c2280d2661fba48ef0b5da03caa12b789e7d58f",
+  "mapping": {
+    "server_duration_put": "server_consistency_duration_put",
+    "server_duration_get": "server_consistency_duration_get",
+    "server_duration_fraction": "server_consistency_duration_fraction",
+    "server_duration_unit": "server_consistency_duration_unit"
+  },
+  "functions": [
+    {
+      "original_function": "server_duration_put",
+      "copied_function": "server_consistency_duration_put",
+      "original_function_sha256": "ea7f70d55966ba8b4dd1798868bb96d935443e6d9b5a3fba12012f86920490f1",
+      "copied_function_sha256": "93cafaee65daf1b83d57b0ac6d67bb067144f8d7dec10de1a2a53175a84c58e3"
+    },
+    {
+      "original_function": "server_duration_get",
+      "copied_function": "server_consistency_duration_get",
+      "original_function_sha256": "8bf1b531765601fb4c7756b73677f9964591e8de24e0eeb498640a33ebb6eb7e",
+      "copied_function_sha256": "98111cb4fc7a0c841a55e78c6bea73013991b39f437309c1264fa3d396136993"
+    },
+    {
+      "original_function": "server_duration_fraction",
+      "copied_function": "server_consistency_duration_fraction",
+      "original_function_sha256": "c8704b331a98f6cad49b8135df268ee80794020af68fd813d240725ddb2a7fc4",
+      "copied_function_sha256": "34a8d0884cd6402fd697fa6a6f43a4391eaf91f7bec96c2af5f2c186788d3456"
+    },
+    {
+      "original_function": "server_duration_unit",
+      "copied_function": "server_consistency_duration_unit",
+      "original_function_sha256": "92b78cd3918191fe62af442173c1f95055387eab996cf0d661212efbbee0bc8b",
+      "copied_function_sha256": "93be59182bd7fdd3b53df25bef1154a5c82b997901cdb47aea887b542b1faa11"
+    }
+  ],
+  "generated_sha256": "753cb3956179116989421fbf99ac7a70c307d6720f50f95fec4eb62af08e3ea1",
+  "changes": "function declarations and exactly matching call targets only"
+}
