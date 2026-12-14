@@ -1,0 +1,115 @@
+{
+  "application_base_commit": "9f121d29fff5da4ef9b78a59932772494c927c39",
+  "application_base_tree": "595fea1fced9f450a0faf486d9cf36411dbbaed1",
+  "budgets_unchanged": {
+    "cold_worker_seconds": 3,
+    "fresh_cold_seconds": 180,
+    "runtime_exchange_seconds": 5,
+    "workflow_minutes": 15
+  },
+  "fault_classes": {
+    "injected_hia_phase_cases": 116,
+    "real_kernel": [
+      "private child RLIMIT_FSIZE partial write",
+      "stdin directory EISDIR",
+      "closed stdout EPIPE after commit",
+      "private child RLIMIT_AS ENOMEM"
+    ],
+    "syscall_injection": [
+      "fsync EIO/EINTR",
+      "ftruncate EIO/EINTR including equal length",
+      "write EINTR/zero/EIO",
+      "discovered post-write metadata syscall EIO"
+    ]
+  },
+  "injected_phase_matrix": {
+    "all_buffers_compared_byte_for_byte": true,
+    "cases": 116,
+    "compiled_policy_source_sha256": "a97c57b107302c4cab2f7515f9648d3682cf9698f8a4cbe8bce3715d284b3c65",
+    "core_step_budget": 8000000,
+    "functions_retained": 38,
+    "job_id": "1a275d1384d-10ced-1a9f3",
+    "phase_source_sha256": "325682b4018a6d345dcda4d3c0e2a322a73772f6669dc19034dd45c4fe711aad",
+    "policy_image_sha256": "1c6d685c9ee82cf6b70d1c7b7699f73a97e43b1240183ba70f78d92e0f27a649",
+    "policy_source_sha256": "402d6bbc2fdb31ce8d9118ef6a80260225b71d36871695746ae5ab093e8e7c3c",
+    "real_kernel_faults_claimed": false,
+    "report_bytes": 146324,
+    "report_path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/durable-snapshot-dev/policy-core-first.json",
+    "report_sha256": "d1f577f8391a8a6f8898d981eaf477fc051580b3db5f9462b673842e6109e9ac",
+    "status": "PASS"
+  },
+  "native_elf": {
+    "bytes": 78886,
+    "sha256": "5ff65fda9ef8b0ca03ec2bdd712241055da7fa75410321718ec92a462345c76a"
+  },
+  "original_rust": {
+    "appended_bridge_bytes": 216,
+    "cargo_lock_sha256": "25ca249c868aece0f70eadbb99f6e689509c9164e860aeb9cce4de8dec88e48e",
+    "compiled_backend_bytes": 43533,
+    "compiled_backend_sha256": "d78f9085246fd8226a31a7d803e94f9bb6ca180631d0d89812b669c772d087aa",
+    "executable_sha256": "056e26de4477aa742f343974c0bac0c6b2a7d7251fafae5b4399fedcff55fa87",
+    "first_dev_build_seconds_rounded": 63,
+    "first_test_profile_build_seconds": 40.6,
+    "manifest": {
+      "bytes": 244888,
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/durable-snapshot-dev/oracle-identity.json",
+      "sha256": "f0054224898378c6de73e438e0710456e067d920653ef3c1f69aa88fe1ad567b"
+    },
+    "official_archives_verified": 41,
+    "original_backend_sha256": "5b76115a11625e18142ebbc2a04ca4c21d88f2c73735b354cb8c5e35eda29f87",
+    "original_backend_tests": 3,
+    "original_source_count": 1254,
+    "original_tests_seconds": 0.01,
+    "version": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+    "version_gate_bypassed": false,
+    "warm_dev_build_seconds": 0.05
+  },
+  "permanent_wrapper": {
+    "ast_validated": true,
+    "empty_partial_observation_serializable": true,
+    "pending": "exact integrated candidate mandatory 24-method gate",
+    "runtime_matrix_executed_for_wrapper": false,
+    "unittest_discovery": 24
+  },
+  "preserved_failures": [
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/durable-snapshot-dev/oracle-build-first.log",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/durable-snapshot-dev/oracle-build-second.log",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/durable-snapshot-dev/oracle-build-third.log",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/durable-snapshot-dev/oracle-adapter-fourth.log"
+  ],
+  "real_session_matrix": {
+    "elapsed_seconds": 1.3875454748049378,
+    "errors": 0,
+    "failures": 0,
+    "job_id": "1a275cca152-10ced-1a9af",
+    "paired_counter_definition": "JournalTests.compare increments once after both complete responses are equal; independent from the raw event array",
+    "paired_response_comparisons": 318,
+    "raw_session_events": 952,
+    "regular_file_bytes_compared_when_readable_regular": true,
+    "report": {
+      "bytes": 395430,
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/durable-snapshot-dev/validation-first/verification.json",
+      "sha256": "cfb74952e07c6419050503f78f205ac36e7e7828d903a3962ef7b5473c6f02a1"
+    },
+    "skips": 0,
+    "status": "PASS",
+    "tests": 23
+  },
+  "schema": "heptabao.journal.native-session-observation.v1",
+  "scope_boundaries": [
+    "native constructor stale-temp cleanup is not implemented",
+    "payloads are caller-sealed opaque bytes; no barrier authentication",
+    "truncate is physical, not service authorization",
+    "ledger/replay and generation/CURRENT remain separate",
+    "no generic HIA linear FD type",
+    "no production server activation"
+  ],
+  "successor_vendor_builder": {
+    "actual_empty_home_proof": "v5 fresh production preparation pending; v4 fresh dev build and 3 original tests passed but its final blanket registry-directory assertion failed on Cargo CACHEDIR.TAG",
+    "locked_registry_packages": 387,
+    "source_version": "v5",
+    "v4_preserved_failure_elapsed_seconds": 126.30822822079062,
+    "v4_preserved_failure_job": "1a275f74031-10ced-1ab7e",
+    "v5_fix": "allowlisted Cargo housekeeping filenames with regular-file identities; exact CACHEDIR.TAG only inside registry; no index, archive, source or git cache and no unknown entries"
+  }
+}

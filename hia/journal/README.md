@@ -17,7 +17,7 @@ process or dynamic loader.
 After preparing the pinned complete-source cold compiler:
 
 ```sh
-python hia/journal/build_durable_journal_cli.py --output /absolute/new/output
+python3 -B -m hia.journal.build_durable_journal_cli --output /absolute/new/output
 /absolute/new/output/heptabao-journal /absolute/journal/root
 ```
 
@@ -44,12 +44,31 @@ compare-and-swap policy.
 
 ## Qualification and remaining scope
 
-Core verification, actual HIA compilation and HIA ELF construction have passed.
+The component qualification produced a 78,886-byte static executable with SHA256
+`5ff65fda9ef8b0ca03ec2bdd712241055da7fa75410321718ec92a462345c76a`.
 An independent decoder checked all 342 transport instructions, operands, labels,
-the actual policy call, embedded policy bytes and ELF permissions. The capacity
-precheck now uses a HIA dry layout. Its native refusal cases and the complete
-real-file/Rust differential matrix remain under qualification; this publication
-does not assert that those pending suites passed.
+the actual policy call, embedded policy bytes and ELF permissions. Twenty refusal
+packets preserved complete output and workspace bytes, and three successful
+packets reproduced the exact ELF. The capacity precheck uses a HIA dry layout.
+
+The real session harness passed 23 methods against the complete original Rust
+crate with its append-only private-read observation bridge. A separate injected
+phase matrix compared 116 cases through Core and native code; its injected
+observations are not claims of physical disk failures. Real kernel resource-limit,
+closed-pipe and directory-input cases are recorded separately from strace-injected
+syscall faults. Source-bound component receipts are under
+`hia/evidence/durable-journal-native-session/`.
+
+The permanent application suite adds 24 journal methods, three transport
+methods and three oracle artifact admission methods. CI first builds the original journal oracle with pinned Rust 1.98.0,
+checks the three original backend regressions, and publishes a portable receipt
+without rewriting the original producer identity. The consuming job checks the
+manifest digest supplied by the prerequisite job, the exact checkout commit/tree,
+the complete original Rust source map, and all products before executing them.
+Both jobs retain a 15-minute limit; the existing 180-second cold and module limits
+and five-second executable exchanges remain unchanged. The full candidate suite
+and its exact GitHub artifacts still require their own passing results; the
+component receipts do not substitute for that qualification.
 
 The sources contain 38 policy and 16 encoder functions. This is a fixed platform
 descriptor owner, not a compiler-proven general linear descriptor capability.

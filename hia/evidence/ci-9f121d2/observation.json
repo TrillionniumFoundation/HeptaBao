@@ -1,0 +1,115 @@
+{
+  "schema": "heptabao.source-bound-ci-observation.v1",
+  "qualified_application": "9f121d29fff5da4ef9b78a59932772494c927c39",
+  "qualified_tree": "595fea1fced9f450a0faf486d9cf36411dbbaed1",
+  "full_zip_verified": true,
+  "run_id": 49342923571,
+  "job_id": 151842880993,
+  "artifact_id": 16790195228,
+  "zip_sha256": "c137fe54652f8608292349fb7e19dca027ff0353fc7597040b3cf069a52b8ac4",
+  "zip_bytes": 104112388,
+  "tests": 951,
+  "shared_native_calls": 446173,
+  "compiler_checks": 5149,
+  "cold_seconds": 138.289672968,
+  "post_cold_component_tests": 30,
+  "reports": {
+    "bootstrap/bootstrap.json": {
+      "bytes": 2883,
+      "sha256": "f34e5e4e59989833793c49d95afcfc9274bab97dcfa72d169885c49d1b049fa5"
+    },
+    "bootstrap/cold.json": {
+      "bytes": 136066,
+      "sha256": "a0d9092d9e1159a0b61e2eab255fa64adee7dc4b1f2df4177dfad18c329e0cdb"
+    },
+    "bootstrap/nested-qualification.json": {
+      "bytes": 34185035,
+      "sha256": "92fe795b41bc16a099c16d504e7a423d9dc6b3507cbd86658f503d5c50961e21"
+    },
+    "cli/build.json": {
+      "bytes": 5756,
+      "sha256": "a164ad5d9e49a6c15fa159f8858ec41697f0ca9a5fab3e8ddde566fa98dbfeb9"
+    },
+    "handle-cli/build.json": {
+      "bytes": 519378,
+      "sha256": "baff4ea8285f54bf1601a5f3e856573761fcb9a97cf2e47d86686109a17058d5"
+    },
+    "inventory.json": {
+      "bytes": 54159,
+      "sha256": "a17bb4583a7d11a5af380029b196af4e0f17e970729766541e63b055086f7281"
+    },
+    "json-cli-lastwins/build.json": {
+      "bytes": 7781,
+      "sha256": "079a1654d6dac5aad717aacc2e683310cdd919badec53c1f1a26aa8168aabd5e"
+    },
+    "json-cli/build.json": {
+      "bytes": 6061,
+      "sha256": "21ca4f55558152390f264f86c888173fad2f12a9a9e883e60d54480c41147321"
+    },
+    "native/build.json": {
+      "bytes": 379967,
+      "sha256": "98af1617e59b8761414f4f670782f4a7c7f71da7da3110f9f10e1e4c35804642"
+    },
+    "qualification.json": {
+      "bytes": 3104720,
+      "sha256": "325d1e9984bcb62459b7da06331dbcde574d497afe62ef62eea583c7f1ce263b"
+    },
+    "recovery-cli/build.json": {
+      "bytes": 69455,
+      "sha256": "06ba85269c4d73840b91b3b3f20acbbff701433bab7e810cd9eca5915e4c570e"
+    },
+    "typed-module-qualification/qualification.json": {
+      "bytes": 278158,
+      "sha256": "1b2e115c6f8b10e59ee490d77f63d9b8a9236063111da98e3cf46b42631409d4"
+    },
+    "typed-module-qualification/test-summary.json": {
+      "bytes": 135114,
+      "sha256": "ee975d10eefbeb5fc9c3d4e0f008f6eaadf6ca3a32ce1a7df8484576c4b515a8"
+    }
+  },
+  "handle_elf": {
+    "bytes": 626688,
+    "dynamic_loader": false,
+    "elf_type": "ET_EXEC",
+    "entry": 4194536,
+    "interpreter": null,
+    "libc": false,
+    "machine": "EM_X86_64",
+    "program_headers": [
+      "PT_LOAD_RX",
+      "PT_LOAD_RW",
+      "PT_GNU_STACK_RW"
+    ],
+    "sha256": "259e4b1f8074aa012fa2fa03473a61939c014062f8fe1ee05f3f93c3fdfa762f"
+  },
+  "entry_execution_counts": {
+    "service_core_handle": {
+      "backend": "handle ELF",
+      "count": 1631
+    },
+    "service_core_handle_command": {
+      "backend": "handle ELF with fixed stdio output",
+      "count": 39
+    },
+    "service_core_resolve_unknown": {
+      "backend": "recovery ELF",
+      "count": 263
+    }
+  },
+  "main_push": {
+    "run_id": 49352070373,
+    "job_id": 151875755264,
+    "result": "SUCCESS",
+    "tests": 951,
+    "shared_native_calls": 446173,
+    "artifact_id": 16792129466,
+    "zip_bytes": 104127647,
+    "zip_sha256": "1cde87110c09016c87748b2eff589708195904acb43756c49c0f645fbfb599e2",
+    "verification": "complete job log and artifact metadata; second ZIP not independently downloaded"
+  },
+  "scope": {
+    "whole_rewrite_complete": false,
+    "production_entrypoint_migrated": false,
+    "qualifies_later_candidates": false
+  }
+}

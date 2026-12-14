@@ -20,6 +20,7 @@ from . import build_cli as cli_builder
 from . import build_json_cli as json_cli_builder
 from . import build_service_recovery_cli as recovery_cli_builder
 from . import build_service_handle_cli as handle_cli_builder
+from hia.journal import build_durable_journal_cli as journal_cli_builder
 from .toolchain import HEPTA_COMMIT, REPOSITORY_ROOT, verify_toolchain
 
 
@@ -31,7 +32,7 @@ def _sources():
     root=REPOSITORY_ROOT
     if any(p.suffix in {'.pyc','.pyo'} for p in (root/'hia').rglob('*') if p.is_file()):
         raise ValueError('Qualification refuses preexisting project bytecode; use a clean source checkout')
-    paths=[p for p in (root/'hia').rglob('*') if p.is_file() and p.suffix in {'.hepta','.py','.json','.c','.h'}]
+    paths=[p for p in (root/'hia').rglob('*') if p.is_file() and p.suffix in {'.hepta','.py','.json','.c','.h','.rs','.S'}]
     paths.extend(root/name for name in ('Cargo.toml','Cargo.lock'))
     paths.extend((root/'crates').rglob('*.rs'))
     paths.extend((root/'crates').rglob('Cargo.toml'))
@@ -122,6 +123,7 @@ def main(argv=None):
     original_json_cli_build=json_cli_builder.build_json_cli
     original_recovery_cli_build=recovery_cli_builder.build_service_recovery_cli
     original_handle_cli_build=handle_cli_builder.build_service_handle_cli
+    original_journal_cli_build=journal_cli_builder.build
     def observed_init(self,*a,**kw):
         original_init(self,*a,**kw)
         images.append({'sources':self.sources,'core_sha256':self.program.sha256,
@@ -161,11 +163,26 @@ def main(argv=None):
         observation['executable_profile']='service-core-handle'
         standalone_images.append(observation)
         return executable
+    def observed_journal_cli_build(*a,**kw):
+        executable=original_journal_cli_build(*a,**kw)
+        receipt=json.loads((executable.parent/'build.json').read_text())
+        observation={key:receipt[key] for key in (
+            'application_inputs','original_core_sha256','policy_core_sha256',
+            'transport_core_sha256','original_functions_retained','policy_compile',
+            'transport_compile','native_pack','authoring','policy_image_sha256',
+            'transport_image_sha256','layout','executable','executable_sha256',
+            'compiler_sha256','cold_report_sha256','claims')}
+        observation['complete_cold_source_manifest_sha256']=hashlib.sha256(
+            json.dumps(receipt['complete_cold_sources'],sort_keys=True,separators=(',',':')).encode()).hexdigest()
+        observation['executable_profile']='journal-session'
+        standalone_images.append(observation)
+        return executable
     NativeModule.__init__=observed_init;NativeModule.call_many=observed_calls
     cli_builder.build_cli=observed_cli_build
     json_cli_builder.build_json_cli=observed_json_cli_build
     recovery_cli_builder.build_service_recovery_cli=observed_recovery_cli_build
     handle_cli_builder.build_service_handle_cli=observed_handle_cli_build
+    journal_cli_builder.build=observed_journal_cli_build
     started=datetime.now(timezone.utc).isoformat();clock=time.monotonic()
     try:
         suite=unittest.defaultTestLoader.discover(str(REPOSITORY_ROOT/'hia/tests'),pattern=args.test_file or 'test_*.py')
@@ -177,12 +194,14 @@ def main(argv=None):
         json_cli_builder.build_json_cli=original_json_cli_build
         recovery_cli_builder.build_service_recovery_cli=original_recovery_cli_build
         handle_cli_builder.build_service_handle_cli=original_handle_cli_build
+        journal_cli_builder.build=original_journal_cli_build
     standalone_execution=[]
-    target=(REPOSITORY_ROOT/'hia/tests/test_service_handle_cli.py').resolve()
+    targets={(REPOSITORY_ROOT/'hia/tests'/name).resolve() for name in (
+        'test_service_handle_cli.py','test_durable_journal_cli.py','test_journal_transport.py')}
     for name in sorted({identity.rsplit('.',2)[0] for identity in selected_ids}):
         module=sys.modules.get(name)
         filename=getattr(module,'__file__',None)
-        if filename is not None and Path(filename).resolve()==target:
+        if filename is not None and Path(filename).resolve() in targets:
             observation=module.qualification_observation()
             observation['selected_test_ids']=[identity for identity in selected_ids
                                               if identity.rsplit('.',2)[0]==name]

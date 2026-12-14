@@ -24,6 +24,7 @@ on:
       - 'crates/heptabao-plugin-host/**'
       - 'crates/heptabao-kms-contracts/**'
       - 'crates/heptabao-durable-service/**'
+      - 'crates/heptabao-filesystem-guard/**'
       - 'crates/heptabao-server/**'
       - '.github/workflows/hia-native-kernels.yml'
   pull_request:
@@ -48,6 +49,7 @@ on:
       - 'crates/heptabao-plugin-host/**'
       - 'crates/heptabao-kms-contracts/**'
       - 'crates/heptabao-durable-service/**'
+      - 'crates/heptabao-filesystem-guard/**'
       - 'crates/heptabao-server/**'
       - '.github/workflows/hia-native-kernels.yml'
   workflow_dispatch:
@@ -60,7 +62,49 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  journal-original-rust:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    outputs:
+      manifest_sha256: ${{ steps.prepare.outputs.manifest_sha256 }}
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.13'
+      - name: Compile source-bound original journal oracle
+        id: prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          export TMPDIR="$RUNNER_TEMP"
+          rustup toolchain install 1.98.0 --profile minimal
+          heptabao_journal_rustc="$(rustup which --toolchain 1.98.0 rustc)"
+          python3 -B -m hia.tools.prepare_journal_oracle \
+            --rustc "$heptabao_journal_rustc" \
+            --work "$RUNNER_TEMP/heptabao-journal-original-work" \
+            --output "$RUNNER_TEMP/heptabao-journal-rust"
+      - name: Preserve source-bound original journal oracle
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: heptabao-journal-rust-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/heptabao-journal-rust/
+          if-no-files-found: error
+          retention-days: 14
   native-and-original-rust:
+    needs: journal-original-rust
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      HEPTABAO_JOURNAL_MANIFEST_SHA256: ${{ needs.journal-original-rust.outputs.manifest_sha256 }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -82,6 +126,15 @@ jobs:
           printf 'TMPDIR=%s\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
           python3 -B -m hia.tools.toolchain fetch --path "$RUNNER_TEMP/heptabao-hia-toolchain"
           rustup toolchain install 1.95.0 --profile minimal
+          rustup toolchain install 1.98.0 --profile minimal
+          heptabao_journal_rustc="$(rustup which --toolchain 1.98.0 rustc)"
+          printf 'HEPTABAO_JOURNAL_RUSTC=%s\n' "$heptabao_journal_rustc" >> "$GITHUB_ENV"
+          printf 'HEPTABAO_JOURNAL_RUST_ORACLE=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/journal-oracle/durable-journal-rust-oracle" >> "$GITHUB_ENV"
+          printf 'HEPTABAO_JOURNAL_RUST_ORACLE_IDENTITY=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/journal-oracle/portable-manifest.json" >> "$GITHUB_ENV"
+          if ! command -v strace >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install --no-install-recommends -y strace
+          fi
           heptabao_oracle_rustc="$(rustup which --toolchain 1.95.0 rustc)"
           [[ "$("$heptabao_oracle_rustc" --version)" == 'rustc 1.95.0 '* ]]
           printf 'HEPTABAO_HIA_TOOLCHAIN=%s\n' "$RUNNER_TEMP/heptabao-hia-toolchain" >> "$GITHUB_ENV"
@@ -124,6 +177,11 @@ jobs:
             --compiler "$RUNNER_TEMP/heptabao-hia-reports/bootstrap/compiler.bin" \
             --cold-report "$RUNNER_TEMP/heptabao-hia-reports/bootstrap/cold.json" \
             --output "$RUNNER_TEMP/heptabao-hia-reports/typed-module-qualification"
+      - name: Download this run's source-bound journal oracle
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: heptabao-journal-rust-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/heptabao-hia-reports/journal-oracle
       - name: Execute HIA machine code and original Rust differential cases
         shell: bash
         run: |
@@ -141,6 +199,7 @@ jobs:
           python3 -B -m hia.tools.build_json_cli --duplicate-policy LastWins --output "$RUNNER_TEMP/heptabao-hia-reports/json-cli-lastwins"
           python3 -B -m hia.tools.build_service_recovery_cli --output "$RUNNER_TEMP/heptabao-hia-reports/recovery-cli"
           python3 -B -m hia.tools.build_service_handle_cli --output "$RUNNER_TEMP/heptabao-hia-reports/handle-cli"
+          python3 -B -m hia.journal.build_durable_journal_cli --output "$RUNNER_TEMP/heptabao-hia-reports/journal-cli"
           python3 -B -m hia.tools.inventory --output "$RUNNER_TEMP/heptabao-hia-reports/inventory.json"
           git diff --exit-code
       - name: Preserve exact native results and source bindings

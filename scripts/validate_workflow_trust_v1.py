@@ -105,6 +105,7 @@ PINNED_ACTIONS = frozenset({
     "actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
     "actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a",
     "actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+    "actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0",
 })
 SHA_EXPRESSIONS = frozenset("".join(value.split()) for value in (
     "${{ github.sha }}",

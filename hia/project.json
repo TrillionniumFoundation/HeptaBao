@@ -894,6 +894,34 @@
         "encrypted persistent state, durable transactions, network and provider transport",
         "pre-unmap zeroization observation in actual ELF and whole-crate retirement"
       ]
+    },
+    "journal_session": {
+      "sources": [
+        "hia/journal/durable_journal_policy.hepta",
+        "hia/journal/durable_journal_transport.hepta"
+      ],
+      "target": "linux-x86_64",
+      "build": "python3 -B -m hia.journal.build_durable_journal_cli --output OUTPUT",
+      "runtime": "standalone HIA ELF",
+      "production_service": false,
+      "input": "persistent HJQ1 requests and captured append payloads under one directory owner",
+      "output": "HJR1 statuses and actual physical journal bytes",
+      "journal_maximum_bytes": 67108864,
+      "persistent_process": true,
+      "methods": [
+        "append_journal",
+        "truncate_journal",
+        "read_artifact(JOURNAL_LEAF)",
+        "close"
+      ],
+      "native_transport": "HIA instruction encoder and label resolver; fixed Linux x86-64 syscall owner",
+      "general_linear_fd_ownership": false,
+      "remaining": [
+        "constructor stale temporary-file cleanup",
+        "encrypted snapshot/journal/ledger codecs and complete recovery",
+        "generation bundles, CURRENT/CAS and HA",
+        "primary service integration, network/TLS and external providers"
+      ]
     }
   }
 }

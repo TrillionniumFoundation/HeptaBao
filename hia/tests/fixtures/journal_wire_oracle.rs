@@ -1,0 +1,111 @@
+//! Test-only wire bridge. Every journal mutation calls the original Rust backend.
+//! No original business method is copied, substituted, or weakened here.
+use heptabao_durable_service::{BackendError, DurableBackend, FileBackend};
+use std::io::{self, Read, Write};
+
+const MAXIMUM: u64 = 64 * 1024 * 1024;
+const MALFORMED: u32 = 0x80030001;
+
+fn status(error: BackendError) -> u32 {
+    match error {
+        BackendError::InvalidRoot => 1,
+        BackendError::RootNotEmpty => 2,
+        BackendError::MissingArtifact => 3,
+        BackendError::Corrupt => 4,
+        BackendError::Io => 5,
+        BackendError::Unavailable => 6,
+        BackendError::Unsupported => 7,
+        BackendError::WriterLocked => 8,
+        BackendError::StaleWriter => 9,
+        BackendError::Capacity => 10,
+        BackendError::OutcomeUnknown => 11,
+    }
+}
+
+fn reply(output: &mut impl Write, code: u32, length: u64, body: &[u8]) -> io::Result<()> {
+    output.write_all(b"HJR1")?;
+    output.write_all(&code.to_le_bytes())?;
+    output.write_all(&length.to_le_bytes())?;
+    output.write_all(body)?;
+    output.flush()
+}
+
+fn u64_at(bytes: &[u8], offset: usize) -> u64 {
+    u64::from_le_bytes(bytes[offset..offset + 8].try_into().unwrap())
+}
+
+fn session() -> io::Result<i32> {
+    let args = std::env::args_os().collect::<Vec<_>>();
+    if args.len() != 2 {
+        return Ok(64);
+    }
+    let mut input = io::stdin().lock();
+    let mut output = io::stdout().lock();
+    let mut backend = match FileBackend::open(&args[1]) {
+        Ok(value) => value,
+        Err(error) => {
+            reply(&mut output, status(error), 0, &[])?;
+            return Ok(0);
+        }
+    };
+    reply(&mut output, 0, 0, &[])?;
+    loop {
+        let mut header = [0u8; 32];
+        match input.read(&mut header[..1]) {
+            Ok(0) => return Ok(0),
+            Ok(1) => {},
+            Ok(_) => unreachable!(),
+            Err(error) if error.kind() == io::ErrorKind::Interrupted => continue,
+            Err(error) => return Err(error),
+        }
+        if input.read_exact(&mut header[1..]).is_err() {
+            reply(&mut output, MALFORMED, 0, &[])?;
+            return Ok(64);
+        }
+        let op = u32::from_le_bytes(header[4..8].try_into().unwrap());
+        let expected = u64_at(&header, 8);
+        let target = u64_at(&header, 16);
+        let length = u64_at(&header, 24);
+        let valid = &header[..4] == b"HJQ1" && (1..=4).contains(&op)
+            && (op != 1 || target == 0)
+            && (op == 1 || length == 0)
+            && (op < 3 || (expected == 0 && target == 0));
+        if !valid {
+            reply(&mut output, MALFORMED, 0, &[])?;
+            return Ok(64);
+        }
+        if length > MAXIMUM {
+            reply(&mut output, status(BackendError::Capacity), 0, &[])?;
+            return Ok(0);
+        }
+        let mut payload = vec![0u8; length as usize];
+        if input.read_exact(&mut payload).is_err() {
+            reply(&mut output, MALFORMED, 0, &[])?;
+            return Ok(64);
+        }
+        match op {
+            1 => match backend.append_journal(expected as usize, &payload) {
+                Ok(next) => reply(&mut output, 0, next as u64, &[])?,
+                Err(error) => reply(&mut output, status(error), 0, &[])?,
+            },
+            2 => match backend.truncate_journal(expected as usize, target as usize) {
+                Ok(()) => reply(&mut output, 0, target, &[])?,
+                Err(error) => reply(&mut output, status(error), 0, &[])?,
+            },
+            3 => match backend.journal_oracle_read() {
+                Ok(journal) => reply(&mut output, 0, journal.len() as u64, &journal)?,
+                Err(error) => reply(&mut output, status(error), 0, &[])?,
+            },
+            4 => {
+                let result = backend.close();
+                reply(&mut output, result.err().map(status).unwrap_or(0), 0, &[])?;
+                return Ok(0);
+            },
+            _ => unreachable!(),
+        }
+    }
+}
+
+fn main() {
+    std::process::exit(session().unwrap_or(74));
+}

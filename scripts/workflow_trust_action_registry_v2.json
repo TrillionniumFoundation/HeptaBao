@@ -6,6 +6,12 @@
       "merge-multiple": false,
       "path": "${{ runner.temp }}/v1.3.1-arbitration/receipts",
       "pattern": "v1.3.1-*-technical-receipt-${{ github.run_id }}-${{ github.run_attempt }}"
+    },
+    {
+      "file": "hia-native-kernels.yml",
+      "location": "workflow.jobs.native-and-original-rust.steps[3]",
+      "name": "heptabao-journal-rust-${{ github.run_id }}-${{ github.run_attempt }}",
+      "path": "${{ runner.temp }}/heptabao-hia-reports/journal-oracle"
     }
   ],
   "schema": "heptabao.workflow-trust-action-registry.v2",
@@ -152,8 +158,13 @@
     },
     {
       "file": "hia-native-kernels.yml",
-      "location": "workflow.jobs.native-and-original-rust.steps[5]",
+      "location": "workflow.jobs.native-and-original-rust.steps[6]",
       "path": "${{ runner.temp }}/heptabao-hia-reports/"
+    },
+    {
+      "file": "hia-native-kernels.yml",
+      "location": "workflow.jobs.journal-original-rust.steps[3]",
+      "path": "${{ runner.temp }}/heptabao-journal-rust/"
     }
   ]
 }

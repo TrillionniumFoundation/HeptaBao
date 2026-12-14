@@ -19,6 +19,12 @@ CHECKOUT_ACTION = "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
 SETUP_PYTHON_ACTION = "actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97"
 UPLOAD_ARTIFACT_ACTION = "actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a"
 DOWNLOAD_ARTIFACT_ACTION = "actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
+JOURNAL_DOWNLOAD_ARTIFACT_ACTION = "actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0"
+JOURNAL_WORKFLOW = "hia-native-kernels.yml"
+JOURNAL_DOWNLOAD_LOCATION = "workflow.jobs.native-and-original-rust.steps[3]"
+JOURNAL_MANIFEST_LOCATION = "workflow.jobs.native-and-original-rust.env.HEPTABAO_JOURNAL_MANIFEST_SHA256"
+JOURNAL_MANIFEST_EXPRESSION = "${{ needs.journal-original-rust.outputs.manifest_sha256 }}"
+JOURNAL_PRODUCER_OUTPUT = {"manifest_sha256": "${{ steps.prepare.outputs.manifest_sha256 }}"}
 EXPRESSION_RE = re.compile(r"\$\{\{(.*?)}}", re.S)
 ENV_NAME_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 SAFE_FRAGMENT_RE = re.compile(r"[A-Za-z0-9_./:+-]*")
@@ -64,8 +70,12 @@ def _load_registry() -> tuple[dict[tuple[str, str], str], dict[tuple[str, str], 
         key = (entry["file"], entry["location"])
         if key in downloads:
             raise base.PolicyError("duplicate download registry entry")
-        downloads[key] = {name: entry[name] for name in ("pattern", "path", "merge-multiple")}
-    if len(uploads) != 29 or len(downloads) != 1:
+        fields = (("name", "path") if key == (JOURNAL_WORKFLOW, JOURNAL_DOWNLOAD_LOCATION)
+                  else ("pattern", "path", "merge-multiple"))
+        if set(entry) != {"file", "location", *fields}:
+            raise base.PolicyError("download registry entry outside closed schema")
+        downloads[key] = {name: entry[name] for name in fields}
+    if len(uploads) != 30 or len(downloads) != 2:
         raise base.PolicyError("workflow action registry cardinality mismatch")
     return uploads, downloads
 
@@ -156,6 +166,8 @@ def _check_env(
     location: str,
     observer_exception: ObserverException,
     effective_env: dict[str, str],
+    *,
+    filename: str | None = None,
 ) -> None:
     for name, value in mapping.items():
         target = f"{location}.{name}"
@@ -166,6 +178,12 @@ def _check_env(
             if not observer_exception(target, value):
                 raise base.PolicyError(f"{target}: credential-bearing key outside frozen observer")
         if EXPRESSION_RE.search(value):
+            # This is one journal manifest digest, not a general dependency-output grant.
+            if (filename == JOURNAL_WORKFLOW and target == JOURNAL_MANIFEST_LOCATION
+                    and value == JOURNAL_MANIFEST_EXPRESSION):
+                if job.get("needs") not in ("journal-original-rust", ["journal-original-rust"]):
+                    raise base.PolicyError(f"{target}: exact journal prerequisite required")
+                continue
             _check_template(value, job, target, observer_exception, effective_env)
 
 
@@ -262,13 +280,36 @@ def _download(
     options: dict[str, Any], filename: str, location: str, job: dict[str, Any],
     observer_exception: ObserverException, env: dict[str, str],
 ) -> None:
-    if APPROVED_DOWNLOAD_OPTIONS.get((filename, location)) != options:
+    if (set(options) != {"pattern", "path", "merge-multiple"}
+            or APPROVED_DOWNLOAD_OPTIONS.get((filename, location)) != options):
         raise base.PolicyError(f"{location}: download-artifact invocation outside closed schema")
     for match in EXPRESSION_RE.finditer(str(options["pattern"])):
         _check_expression(match.group(1), job, f"{location}.with.pattern", observer_exception, env)
     check_upload_path(str(options["path"]), job, f"{location}.with.path", observer_exception, env)
     if options.get("merge-multiple") is not False:
         raise base.PolicyError(f"{location}: artifact merging is forbidden")
+
+
+def _download_journal(
+    options: dict[str, Any], filename: str, location: str, job: dict[str, Any],
+    observer_exception: ObserverException, env: dict[str, str], workflow: dict[str, Any],
+) -> None:
+    if (filename, location) != (JOURNAL_WORKFLOW, JOURNAL_DOWNLOAD_LOCATION):
+        raise base.PolicyError(f"{location}: journal download outside reviewed invocation")
+    if (set(options) != {"name", "path"}
+            or APPROVED_DOWNLOAD_OPTIONS.get((filename, location)) != options):
+        raise base.PolicyError(f"{location}: journal download input outside closed schema")
+    if (job.get("needs") not in ("journal-original-rust", ["journal-original-rust"])
+            or job.get("if") is not None
+            or env.get("HEPTABAO_JOURNAL_MANIFEST_SHA256") != JOURNAL_MANIFEST_EXPRESSION):
+        raise base.PolicyError(f"{location}: successful prerequisite and bound manifest digest required")
+    producer = workflow["jobs"].get("journal-original-rust", {})
+    steps = producer.get("steps", [])
+    if (producer.get("outputs") != JOURNAL_PRODUCER_OUTPUT or len(steps) <= 2
+            or steps[2].get("id") != "prepare" or "run" not in steps[2]):
+        raise base.PolicyError(f"{location}: exact journal manifest producer binding required")
+    _check_template(options["name"], job, f"{location}.with.name", observer_exception, env)
+    check_upload_path(options["path"], job, f"{location}.with.path", observer_exception, env)
 
 
 def validate_extra(text: str, filename: str = "workflow.yml") -> None:
@@ -284,21 +325,21 @@ def validate_extra(text: str, filename: str = "workflow.yml") -> None:
     root_env = workflow.get("env", {})
     if not isinstance(root_env, dict):
         raise base.PolicyError("workflow.env: explicit mapping required")
-    _check_env(root_env, {}, "workflow.env", observer_exception, dict(root_env))
+    _check_env(root_env, {}, "workflow.env", observer_exception, dict(root_env), filename=filename)
     for job_name, job in workflow["jobs"].items():
         location = f"workflow.jobs.{job_name}"
         job_env = job.get("env", {})
         if not isinstance(job_env, dict):
             raise base.PolicyError(f"{location}.env: explicit mapping required")
         effective_job_env = {**root_env, **job_env}
-        _check_env(job_env, job, f"{location}.env", observer_exception, effective_job_env)
+        _check_env(job_env, job, f"{location}.env", observer_exception, effective_job_env, filename=filename)
         for index, step in enumerate(job["steps"]):
             step_location = f"{location}.steps[{index}]"
             step_env = step.get("env", {})
             if not isinstance(step_env, dict):
                 raise base.PolicyError(f"{step_location}.env: mapping required")
             env = {**effective_job_env, **step_env}
-            _check_env(step_env, job, f"{step_location}.env", observer_exception, env)
+            _check_env(step_env, job, f"{step_location}.env", observer_exception, env, filename=filename)
             if "run" in step:
                 _check_env_sinks(step["run"], env, step_location)
                 continue
@@ -312,3 +353,5 @@ def validate_extra(text: str, filename: str = "workflow.yml") -> None:
                 _upload(options, filename, step_location, job, observer_exception, env)
             elif uses == DOWNLOAD_ARTIFACT_ACTION:
                 _download(options, filename, step_location, job, observer_exception, env)
+            elif uses == JOURNAL_DOWNLOAD_ARTIFACT_ACTION:
+                _download_journal(options, filename, step_location, job, observer_exception, env, workflow)

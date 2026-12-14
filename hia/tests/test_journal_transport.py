@@ -1,0 +1,143 @@
+"""Permanent checks of the HIA journal encoder and its emitted transport.
+
+The ordinary journal builder admits the selected compiler's complete cold
+contract. Objdump only decodes the resulting bytes; it does not produce them.
+The 23 packet calls use a private observation copy of the native child with
+the original ABI and limits, adding whole-workspace identity observations.
+These are packer observations, separate from journal-session and shared calls.
+"""
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+
+from hia.journal.build_durable_journal_cli import build
+from hia.tests import journal_transport_native_support as native
+from hia.tests import journal_transport_review as review
+
+REPO = Path(__file__).resolve().parents[2]
+JOURNAL = REPO / 'hia' / 'journal'
+ORACLE = REPO / 'hia' / 'tests' / 'fixtures' / 'journal_transport_oracle.S'
+TRANSPORT_EXECUTION_OBSERVATIONS = []
+TRANSPORT_BUILD_OBSERVATION = {}
+TRANSPORT_DISASSEMBLY_OBSERVATIONS = []
+
+
+class JournalTransportTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        temporary = tempfile.TemporaryDirectory(prefix='heptabao-journal-transport-test-')
+        cls.addClassCleanup(temporary.cleanup)
+        cls.work = Path(temporary.name)
+        compiler = os.environ.get('HEPTABAO_HIA_COMPILER')
+        cold = os.environ.get('HEPTABAO_HIA_COLD_REPORT')
+        if not compiler or not cold:
+            raise RuntimeError('Journal transport tests require the selected compiler and complete cold report')
+        cls.executable = build(cls.work / 'build', toolchain=os.environ.get('HEPTABAO_HIA_TOOLCHAIN'),
+            compiler=compiler, cold_report=cold, repo=REPO, policy_root=JOURNAL)
+        cls.build_root = cls.executable.parent
+        cls.build_raw = (cls.build_root / 'build.json').read_bytes()
+        cls.build_report = json.loads(cls.build_raw)
+        cls.build_sha256 = sha256(cls.build_raw).hexdigest()
+        cls.pins = {Path(path): Path(path).read_bytes()
+                    for path in cls.build_report['application_inputs']}
+        cls.pins.update({path: path.read_bytes() for path in (
+            ORACLE, Path(__file__).resolve(), Path(native.__file__).resolve(),
+            Path(review.__file__).resolve(),
+            Path(native.__file__).with_name('journal_transport_observer_child.py'))})
+        cls.pins.update({cls.build_root / name: (cls.build_root / name).read_bytes()
+                        for name in ('build.json', 'transport.image.bin', 'policy.image.bin', 'heptabao-journal')})
+        TRANSPORT_EXECUTION_OBSERVATIONS.clear()
+        TRANSPORT_DISASSEMBLY_OBSERVATIONS.clear()
+        TRANSPORT_BUILD_OBSERVATION.clear()
+        TRANSPORT_BUILD_OBSERVATION.update(
+            build=cls.build_report, build_sha256=cls.build_sha256,
+            scope='Ordinary matching-cold journal build; its native_pack is separate from the 23 test calls',
+            test_native_calls_expected=23, native_session_executions=0)
+
+    def tearDown(self):
+        for path, raw in self.pins.items():
+            self.assertEqual(path.read_bytes(), raw, 'Bound journal source or image changed: ' + str(path))
+
+    def test_disassembly_matches_all_symbolic_instructions_and_targets(self):
+        program_path = JOURNAL / 'durable_journal_transport_program.py'
+        program, values = review.load_program(self.pins[program_path])
+        rows = review.check_program(program, values, self.pins[ORACLE])
+        objdump = Path(shutil.which('objdump') or '/usr/bin/objdump').resolve()
+        objdump_raw = objdump.read_bytes()
+        image = self.pins[self.executable]
+        policy = self.pins[self.build_root / 'policy.image.bin']
+        result = review.verify_image(self.executable, image, policy, rows, objdump, require_long_branches=True)
+        review.build_custody(self.build_raw, image, policy, program_path.name,
+                             sha256(self.pins[program_path]).hexdigest())
+        self.assertEqual(objdump.read_bytes(), objdump_raw, 'Diagnostic decoder changed')
+        self.assertEqual(result['instruction_count'], 342)
+        self.assertEqual(len(result['labels']), 47)
+        self.assertEqual(len(rows), 389)
+        self.assertTrue(result['all_instructions_and_targets_match'])
+        self.assertTrue(result['all_policy_bytes_match'])
+        self.assertTrue(result['padding_zero'])
+        self.assertTrue(result['no_dynamic_or_wx'])
+        raw = (json.dumps(result, sort_keys=True, indent=2) + '\n').encode()
+        (self.work / 'transport-disassembly.json').write_bytes(raw)
+        TRANSPORT_DISASSEMBLY_OBSERVATIONS.append({
+            'backend': 'independent-objdump-diagnostic', 'executable_executed': False,
+            'assembler_or_linker_used': False, 'encoder_imported_by_verifier': False,
+            'image_sha256': sha256(image).hexdigest(), 'policy_sha256': sha256(policy).hexdigest(),
+            'program_sha256': sha256(self.pins[program_path]).hexdigest(),
+            'assembly_oracle_sha256': sha256(self.pins[ORACLE]).hexdigest(),
+            'decoder_sha256': sha256(objdump_raw).hexdigest(), 'build_sha256': self.build_sha256,
+            'instruction_count': result['instruction_count'], 'label_count': len(result['labels']),
+            'reference_count': len(result['references']), 'all_instructions_and_targets_match': True,
+            'policy_bytes_equal': True, 'padding_zero': True, 'no_dynamic_or_wx': True,
+            'full_disassembly_report_sha256': sha256(raw).hexdigest()})
+
+    def test_malformed_and_capacity_refusals_preserve_full_output_and_workspace(self):
+        report = native.observe_group(self.build_root, self.work / 'rejections', self.build_sha256,
+                                      'rejections', TRANSPORT_EXECUTION_OBSERVATIONS)
+        self.assertEqual(report['native_calls'], 20)
+        self.assertEqual(report['malformed_refusals'], 9)
+        self.assertEqual(report['capacity_refusals'], 11)
+        self.assertEqual(report['successful_exact_elf_emissions'], 0)
+
+    def test_successful_packets_emit_exact_elf_and_preserve_tails(self):
+        report = native.observe_group(self.build_root, self.work / 'success', self.build_sha256,
+                                      'success', TRANSPORT_EXECUTION_OBSERVATIONS)
+        self.assertEqual(report['native_calls'], 3)
+        self.assertEqual(report['malformed_refusals'], 0)
+        self.assertEqual(report['capacity_refusals'], 0)
+        self.assertEqual(report['successful_exact_elf_emissions'], 3)
+
+
+def qualification_observation():
+    """Snapshot available evidence; the outer qualifier owns the suite result."""
+    records = TRANSPORT_EXECUTION_OBSERVATIONS
+    returned = sum(row.get('native_call_returned') is True for row in records)
+    groups = {group: sum(row.get('group') == group for row in records)
+              for group in ('rejections', 'success')}
+    result = {
+        'schema': 'heptabao.hia.journal-transport-execution.v1',
+        'profile': 'durable-journal-transport',
+        'build_observation': TRANSPORT_BUILD_OBSERVATION,
+        'entry_execution_counts': {
+            'durable_journal_transport_pack': {
+                'backend': 'cold-compiled-flat-x86-64', 'count': returned}},
+        'declared_test_case_counts': {'rejections': 20, 'success': 3, 'total': 23},
+        'observed_test_case_counts': {**groups, 'total': len(records)},
+        'packer_observations': records,
+        'disassembly_observations': TRANSPORT_DISASSEMBLY_OBSERVATIONS,
+        'scope': {
+            'test_native_calls': 'Actual packer entry returns, separate from shared NativeModule counters',
+            'build_native_pack': 'Separate ordinary-builder receipt; not included in the 23 test cases',
+            'disassembly': 'Diagnostic only; no execution count',
+            'journal_session_executed': False,
+            'partial_observations_preserved': True,
+            'suite_pass_claimed_by_this_snapshot': False}}
+    return json.loads(json.dumps(result, sort_keys=True))
+
+
+if __name__ == '__main__':
+    unittest.main()
