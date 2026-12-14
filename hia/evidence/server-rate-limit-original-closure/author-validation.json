@@ -1,0 +1,163 @@
+{
+  "schema": "heptabao-rate-limit-validation.v1",
+  "passed": true,
+  "tests_run": 18,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "seconds": 14.927233542000977,
+  "module_deadline_seconds": 180,
+  "native_call_deadline_seconds": 5.0,
+  "source_sha256_before": {
+    "hia/src/server_rate_limit.hepta": "1c12af9e9e6986a61f0fd7afc3cc4a239fe0bf19264ab1fcfdebdaf26627d612",
+    "hia/tests/server_rate_limit_rust_oracle.py": "0a3aab57a67bb0cecf0e3c7e4df69190c6e65ac59c33028d430f4b40c7f75807",
+    "hia/tests/test_server_rate_limit.py": "0e8efac80a8571ab9217de300f85e44a199d14ed02b304301619d70d44d5e77d",
+    "hia/tests/test_server_rate_limit_rust_differential.py": "7b87d474a9bb7ce9abd1d4ac4d7d4b3c356c8a6fb95a613eed4b1befafd5250d"
+  },
+  "source_sha256_after": {
+    "hia/src/server_rate_limit.hepta": "1c12af9e9e6986a61f0fd7afc3cc4a239fe0bf19264ab1fcfdebdaf26627d612",
+    "hia/tests/server_rate_limit_rust_oracle.py": "0a3aab57a67bb0cecf0e3c7e4df69190c6e65ac59c33028d430f4b40c7f75807",
+    "hia/tests/test_server_rate_limit.py": "0e8efac80a8571ab9217de300f85e44a199d14ed02b304301619d70d44d5e77d",
+    "hia/tests/test_server_rate_limit_rust_differential.py": "7b87d474a9bb7ce9abd1d4ac4d7d4b3c356c8a6fb95a613eed4b1befafd5250d"
+  },
+  "sources_unchanged": true,
+  "oracle": {
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "source_sha256": "7995e9925454ca8c2880ae3ac7e377448cb893d2d1ea087218f23a7260847f50",
+    "business_excerpt_sha256": "61466a1fe3e34a5e288571641b5ca3e16411efc925853e6e5a0c17d106d184cb",
+    "defaults_excerpt_sha256": "7dcd0e504ff63014a2dcc9ba0d45d0c15984d7e2f2babe0d1771a0d9fc28cf1e",
+    "original_business_methods_modified": false,
+    "real_std_btreemap_ipaddr_u128": true,
+    "instant_sampling_included": false,
+    "listener_integration_included": false,
+    "executable_sha256": "e37dc2f48510315955be7bd68e76ab14141aaa75aa13a0417d88f3f01b374e74"
+  },
+  "core_sha256": "f24d2e37360577cfacc1b07b02bb5441f0a50d9ae91401d115dd4e3b157763e0",
+  "differential_core_sha256": "f24d2e37360577cfacc1b07b02bb5441f0a50d9ae91401d115dd4e3b157763e0",
+  "native_artifact_sha256": "9238870eec63f32ce4739c755d2c34653e5d66a585ca1ebff08ce80dd32f195a",
+  "hia_git_pin": "dafd797f12c3175241d5977166a243db51b2cea7",
+  "max_native_call_seconds": 0.36611008500040043,
+  "timed_native_unit_calls": 68,
+  "max_native_32_case_batch_seconds": 0.07362422100050026,
+  "corpus": {
+    "constructor": 1024,
+    "u128_refill": 2048,
+    "collection": 2048,
+    "admission": 1024
+  },
+  "total_differential_cases": 6144,
+  "core_vm_cases": 4,
+  "core_resource_expectation": {
+    "allocations": 0,
+    "frees": 0,
+    "live_owners": 0,
+    "live_local_loans": 0
+  },
+  "constructor_domain": {
+    "rate_min": 1,
+    "rate_max": 100000,
+    "burst_min": 1,
+    "burst_max": 1000000,
+    "max_entries_min": 64,
+    "max_entries_max": 65536
+  },
+  "page_bytes": 1048576,
+  "pages": 4,
+  "default_constructor": [
+    200,
+    400,
+    4096
+  ],
+  "preserved": [
+    "complete_u128_now_tokens_and_last",
+    "u128_saturating_sub_mul_add",
+    "real_IpAddr_variant_and_address_order",
+    "full_65536_state",
+    "all_three_page_boundaries_in_insertion_and_collection",
+    "full_unused_tail_admission",
+    "GC_only_new_peer_at_or_over_full",
+    "partial_GC_mutation_when_still_full",
+    "backwards_last_update",
+    "denied_refill_last_update",
+    "all_mutable_bytes_atomic_on_errors"
+  ],
+  "excluded": [
+    "Instant_sampling",
+    "Mutex_concurrency",
+    "HTTP_listener_integration"
+  ],
+  "test_timings": [
+    {
+      "test": "hia.tests.test_server_rate_limit.ServerRateLimitTests.test_backwards_clock_replaces_last_even_on_denial",
+      "seconds": 0.04130238100151473
+    },
+    {
+      "test": "hia.tests.test_server_rate_limit.ServerRateLimitTests.test_burst_refill_and_denial_state_matches_original_example",
+      "seconds": 0.017278896000789246
+    },
+    {
+      "test": "hia.tests.test_server_rate_limit.ServerRateLimitTests.test_core_vm_full_output_and_state_and_resource_accounting",
+      "seconds": 0.5858566259994404
+    },
+    {
+      "test": "hia.tests.test_server_rate_limit.ServerRateLimitTests.test_default_4096_complete_table_insertion_and_existing_update",
+      "seconds": 0.07046278999951028
+    },
+    {
+      "test": "hia.tests.test_server_rate_limit.ServerRateLimitTests.test_full_65536_constructor_and_insertion_across_every_page",
+      "seconds": 0.7508121720002237
+    },
+    {
+      "test": "hia.tests.test_server_rate_limit.ServerRateLimitTests.test_full_table_stable_gc_across_pages_and_still_full_denial",
+      "seconds": 1.0224861629994848
+    },
+    {
+      "test": "hia.tests.test_server_rate_limit.ServerRateLimitTests.test_full_tail_and_cross_page_sorted_admission_before_mutation",
+      "seconds": 1.3146759549999842
+    },
+    {
+      "test": "hia.tests.test_server_rate_limit.ServerRateLimitTests.test_full_u128_saturation_and_limb_carries",
+      "seconds": 0.02746774700062815
+    },
+    {
+      "test": "hia.tests.test_server_rate_limit.ServerRateLimitTests.test_idle_collection_only_absent_at_full_and_exact_threshold",
+      "seconds": 0.014230766000764561
+    },
+    {
+      "test": "hia.tests.test_server_rate_limit.ServerRateLimitTests.test_original_constructor_defaults_and_complete_domain",
+      "seconds": 0.4875030919993151
+    },
+    {
+      "test": "hia.tests.test_server_rate_limit.ServerRateLimitTests.test_original_constructor_errors_and_capacity_atomicity",
+      "seconds": 0.04516007299935154
+    },
+    {
+      "test": "hia.tests.test_server_rate_limit.ServerRateLimitTests.test_partial_collection_still_full_commits_real_mutation",
+      "seconds": 0.0030941859986342024
+    },
+    {
+      "test": "hia.tests.test_server_rate_limit.ServerRateLimitTests.test_real_ipaddr_sorting_and_v4_mapped_v6_identity",
+      "seconds": 0.02606180400107405
+    },
+    {
+      "test": "hia.tests.test_server_rate_limit.ServerRateLimitTests.test_wire_reserved_policy_peer_and_output_admission",
+      "seconds": 0.02321465200111561
+    },
+    {
+      "test": "hia.tests.test_server_rate_limit_rust_differential.ServerRateLimitRustDifferentialTests.test_seeded_canonical_admission_mutations",
+      "seconds": 0.953064508999887
+    },
+    {
+      "test": "hia.tests.test_server_rate_limit_rust_differential.ServerRateLimitRustDifferentialTests.test_seeded_collection_and_overfull_typed_snapshots",
+      "seconds": 3.2460962570003176
+    },
+    {
+      "test": "hia.tests.test_server_rate_limit_rust_differential.ServerRateLimitRustDifferentialTests.test_seeded_full_u128_refill_and_last_updates",
+      "seconds": 1.5116166719999455
+    },
+    {
+      "test": "hia.tests.test_server_rate_limit_rust_differential.ServerRateLimitRustDifferentialTests.test_seeded_original_constructor_domain_and_capacity",
+      "seconds": 1.0744129160011653
+    }
+  ]
+}

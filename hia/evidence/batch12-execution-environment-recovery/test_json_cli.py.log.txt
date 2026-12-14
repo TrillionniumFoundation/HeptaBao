@@ -1,0 +1,33 @@
+test_actual_elf_works_under_fixed_syscall_allowlist (test_json_cli.StandaloneJsonCliTests.test_actual_elf_works_under_fixed_syscall_allowlist) ... ok
+test_all_json_kinds_unicode_and_lexemes_match_original_rust_and_shared_hia (test_json_cli.StandaloneJsonCliTests.test_all_json_kinds_unicode_and_lexemes_match_original_rust_and_shared_hia) ... ok
+test_application_payload_is_never_decoded_by_python (test_json_cli.StandaloneJsonCliTests.test_application_payload_is_never_decoded_by_python) ... ok
+test_copied_elf_needs_no_neighbor_files_or_runtime (test_json_cli.StandaloneJsonCliTests.test_copied_elf_needs_no_neighbor_files_or_runtime) ... ok
+test_core_fixed_buffers_are_cleared_on_every_parsing_return_class (test_json_cli.StandaloneJsonCliTests.test_core_fixed_buffers_are_cleared_on_every_parsing_return_class) ... ok
+test_entry_profile_checks_precede_parsing_and_leave_both_buffers_untouched (test_json_cli.StandaloneJsonCliTests.test_entry_profile_checks_precede_parsing_and_leave_both_buffers_untouched) ... ok
+test_fixed_program_has_no_dynamic_owner_operations (test_json_cli.StandaloneJsonCliTests.test_fixed_program_has_no_dynamic_owner_operations) ... ok
+test_full_transport_buffer_tails_are_cleared (test_json_cli.StandaloneJsonCliTests.test_full_transport_buffer_tails_are_cleared) ... ok
+test_invalid_syntax_unicode_and_decoded_duplicates_write_nothing (test_json_cli.StandaloneJsonCliTests.test_invalid_syntax_unicode_and_decoded_duplicates_write_nothing) ... ok
+test_linked_source_identity_mismatch_rejects_before_compilation (test_json_cli.StandaloneJsonCliTests.test_linked_source_identity_mismatch_rejects_before_compilation) ... ok
+test_missing_admission_and_existing_destination_do_not_publish (test_json_cli.StandaloneJsonCliTests.test_missing_admission_and_existing_destination_do_not_publish) ... ok
+test_new_bounded_profile_refusals_are_not_original_grammar_failures (test_json_cli.StandaloneJsonCliTests.test_new_bounded_profile_refusals_are_not_original_grammar_failures) ... ok
+test_parser_binding_rejects_static_nonrename_change_before_compilation (test_json_cli.StandaloneJsonCliTests.test_parser_binding_rejects_static_nonrename_change_before_compilation) ... ok
+test_profile_maxima_run_under_original_five_second_deadline (test_json_cli.StandaloneJsonCliTests.test_profile_maxima_run_under_original_five_second_deadline) ... ok
+test_static_elf_actual_compile_receipt_and_source_custody (test_json_cli.StandaloneJsonCliTests.test_static_elf_actual_compile_receipt_and_source_custody) ... ok
+test_unexpected_arguments_write_nothing (test_json_cli.StandaloneJsonCliTests.test_unexpected_arguments_write_nothing) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 10.001s
+
+OK
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/qualify.py", line 170, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/qualify.py", line 166, in main
+    args.output.write_text(json.dumps(report,sort_keys=True,indent=2)+'\n')
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1048, in write_text
+    return f.write(data)
+           ^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device

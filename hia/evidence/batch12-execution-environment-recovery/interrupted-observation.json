@@ -1,0 +1,39 @@
+{
+  "schema": "heptabao.interrupted-qualification-observation.v1",
+  "candidate": "463fd72aacdc1f86fdf32a2ff52de4b7929f4369",
+  "tree": "35a765aa2318e34de12da32ff125ef693a9a74be",
+  "qualification_counted_as_pass": false,
+  "observed_tail": [
+    {
+      "module": "test_builder_identity.py",
+      "result": "PASS",
+      "tests": 7
+    },
+    {
+      "module": "test_cli.py",
+      "state": "running",
+      "expected_tests": 27
+    },
+    {
+      "module": "test_cli.py",
+      "result": "WORKER_ERROR",
+      "tests": 0
+    },
+    {
+      "module": "test_domain.py",
+      "state": "running",
+      "expected_tests": 11
+    }
+  ],
+  "execution_transport": "disconnected; recovery timed out after 45s; environment then resumed with task tmpfs directory absent",
+  "raw_worker_log_recovered": false,
+  "worker_failure_cause": "unknown; raw worker log disappeared before inspection",
+  "candidate_was_published_to_main": false,
+  "git_objects_recovered_from_remote_candidate": true,
+  "source_tree_matches_pre_interrupt": true,
+  "other_known_lost_transient_outputs": [
+    "completed per-module log archives relocated to task tmpfs",
+    "47,810,452-byte initial cold-failure archive relocated to task tmpfs"
+  ],
+  "retained_evidence": "previous committed qualification and failure summaries in GitHub; original pinned compiler/dependencies and workspace sources remain"
+}

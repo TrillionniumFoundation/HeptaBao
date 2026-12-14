@@ -1,0 +1,22 @@
+test_bad_argument_does_not_start_or_poison_a_valid_call (test_native_bridge.NativeBridgeTests.test_bad_argument_does_not_start_or_poison_a_valid_call) ... ok
+test_direct_machine_receipt_and_independent_vm_agree (test_native_bridge.NativeBridgeTests.test_direct_machine_receipt_and_independent_vm_agree) ... ok
+test_independent_batch_snapshots_do_not_alias (test_native_bridge.NativeBridgeTests.test_independent_batch_snapshots_do_not_alias) ... ok
+test_native_bounds_trap_terminates_and_poisoned_child_is_not_retried (test_native_bridge.NativeBridgeTests.test_native_bounds_trap_terminates_and_poisoned_child_is_not_retried) ... ok
+test_native_nontermination_hits_deadline_and_child_is_reaped (test_native_bridge.NativeBridgeTests.test_native_nontermination_hits_deadline_and_child_is_reaped) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.240s
+
+OK
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/qualify.py", line 170, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/qualify.py", line 166, in main
+    args.output.write_text(json.dumps(report,sort_keys=True,indent=2)+'\n')
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1048, in write_text
+    return f.write(data)
+           ^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device

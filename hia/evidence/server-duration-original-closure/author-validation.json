@@ -1,0 +1,293 @@
+{
+  "schema": "heptabao.server-duration.author-validation.v1",
+  "files": {
+    "hia/src/server_duration_binary64.hepta": {
+      "bytes": 13685,
+      "sha256": "721f2d0d41dd11a2f4277f43f7d32f95acde49ed1dc3da7f27201b8b82b585df"
+    },
+    "hia/src/server_duration_quote.hepta": {
+      "bytes": 292302,
+      "sha256": "b27187ea3c41c30fdb21b72a9614664b57b8b0a3c430159e9ad8f3badbe5c374"
+    },
+    "hia/src/server_duration.hepta": {
+      "bytes": 60281,
+      "sha256": "f9ecd12c61d478ca8cb4b4a54c2280d2661fba48ef0b5da03caa12b789e7d58f"
+    },
+    "hia/tests/server_duration_rust_oracle.py": {
+      "bytes": 10729,
+      "sha256": "9579a9c6653ffbfa47f6de66876e5438ba9fa0138ee29faeb53b47f8680050ea"
+    },
+    "hia/tests/test_server_duration.py": {
+      "bytes": 22429,
+      "sha256": "7ca85bfd4e34575fa908537643e7e1a85864ae553fdcc035a5196d8791abd7ec"
+    }
+  },
+  "linked_core_sha256": "8b489d6cb4c50064ed3015e7b21e74b28476bbe61f670b47c0ac153f719d1d5f",
+  "oracle": {
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "compiler_sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6",
+    "source_sha256": {
+      "duration": "363fda7d5ead7605018048f5ea79d0b963009312b862f6ac4f40ceab7bff5fa5",
+      "go_print": "19417674e24ce75b23d42dfe46ffbc5f7929c5c8ae7dded2147de683f614fb8e",
+      "policies": "8623d4314dd9df51827275d502d926adca8fe5c25843296aac97a30ddd27a363"
+    },
+    "fraction_block_sha256": "9aed0dd3877b59b9e6553b803d8086e7224f47008ac13bfc27b6a34404ed8c4b",
+    "alias_sha256": "b538f751db6ed24f9fe0e2eab5cc9c523e13249929716cf94dabecaf07077671",
+    "compiled_source_sha256": {
+      "token_duration.rs": "dbc0687696c9d58f65d969466f2a0db1af18b98e4f47d155d35cbe3f4ca04f9e",
+      "go_print.rs": "19417674e24ce75b23d42dfe46ffbc5f7929c5c8ae7dded2147de683f614fb8e",
+      "token_policies.rs": "b538f751db6ed24f9fe0e2eab5cc9c523e13249929716cf94dabecaf07077671",
+      "fraction.rs": "e5c6852e6f0d965743054e63849a0790077a6e9575a7856359b1abd053cc9307",
+      "main.rs": "b9127290d8282dd772ff4a625e6a7d9afdbfd39126fda0a64cf0ca332677a153"
+    },
+    "executable_sha256": "843f31b83bba994a0f0a11f2d56d6b1aef8a84cde453b990746dfd2ff15f7019",
+    "complete_duration_module_prefix_unchanged": true,
+    "complete_go_print_module_unchanged": true,
+    "fraction_arithmetic_block_unchanged": true,
+    "original_business_functions_modified": false,
+    "all_original_error_strings_observed": true,
+    "service_integration_included": false
+  },
+  "observed_completed_test_command": "HEPTABAO_RUSTC=/workspace/scratch/97f6fa5501d1/rust-oracle-toolchain/bin/rustc python -B -m unittest hia.tests.test_server_duration -v",
+  "observed_completed_test_result": {
+    "tests": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed_seconds": 12.005,
+    "exit_code": 0,
+    "seeded_duration_cases": 4096,
+    "seeded_fraction_bit_records": 2048,
+    "seeded_binary64_operations": 4096,
+    "core_vm_cases": 14,
+    "go_nonprint_ranges": 742,
+    "unicode_scalar_edges": 2647,
+    "source": "captured completed exec session 74460 stdout/stderr"
+  },
+  "native_timeout_seconds": 5.0,
+  "receipt_probes": [
+    {
+      "function": "fraction_probe",
+      "input_bytes": 23,
+      "input_sha256": "a3ad45bf50721f5c60cdf70dd9e69ec9f8d40b6f796b522556fd9552f7404842",
+      "status": 0,
+      "trace_u64": [
+        999999999999999999,
+        4876203697187506176,
+        4472406533629990549,
+        4741671816366391297,
+        1000000000,
+        4876203697187506176
+      ],
+      "elapsed_seconds": 0.03658771099981095
+    },
+    {
+      "function": "fraction_probe",
+      "input_bytes": 310,
+      "input_sha256": "c633b5fe06aaa137d27095ebed3b4e91a6b7860d072e51479fcf3da9852e799d",
+      "status": 0,
+      "trace_u64": [
+        1,
+        9218868437227405312,
+        0,
+        0,
+        0,
+        4607182418800017408
+      ],
+      "elapsed_seconds": 0.0005439680007839343
+    },
+    {
+      "function": "parse",
+      "input_bytes": 65536,
+      "input_sha256": "10944e9b23e6bd96cd1bdda8f0645a008d13be000bc2514330d6fcebcc1c2214",
+      "status": 0,
+      "payload_bytes": 8,
+      "output_sha256": "69ac39d14d61ac8a6c94c1d26ae1588eadc96335a0eea73813f6670c22c3665b",
+      "workspace_zero": true,
+      "elapsed_seconds": 0.08416432900048676
+    },
+    {
+      "function": "parse",
+      "input_bytes": 65536,
+      "input_sha256": "ed60145614602089dcf18d33e842769be263e62358fbaf37d9e8bb3dafa3845b",
+      "status": 6,
+      "payload_bytes": 524317,
+      "output_sha256": "dd4113332bdcb1dad23c256c9162e1cf4d270c2838115a8c694aa9738b12ea4c",
+      "workspace_zero": true,
+      "elapsed_seconds": 0.05401904499922239
+    }
+  ],
+  "binary64_initial_probe": {
+    "schema": "heptabao.duration.binary64.probe.v1",
+    "cases": 8870,
+    "all_equal": true,
+    "source_sha256": "721f2d0d41dd11a2f4277f43f7d32f95acde49ed1dc3da7f27201b8b82b585df",
+    "linked_core_sha256": "bd7baf3f90706fb47c5778d905f9fc29d5a13f6a2848f9f4c25068f8320afa9e",
+    "rust_probe_sha256": "accfe253f9a8e8dda70f378fff75a1f98e40f378e447f67c06fae2c0158f7b3f",
+    "compiler": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "executable_sha256": "e6eb9fd8be75599367e925e5cae1bf4a195e9e89f875fbd44cf21915a1f8cc6f",
+    "native_timeout_seconds": 5.0,
+    "core": [
+      {
+        "name": "from_u64",
+        "arguments": [
+          18446744073709551615
+        ],
+        "result": 4895412794951729152,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        }
+      },
+      {
+        "name": "multiply",
+        "arguments": [
+          1,
+          4602678819172646912
+        ],
+        "result": 0,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        }
+      },
+      {
+        "name": "divide",
+        "arguments": [
+          4607182418800017408,
+          4621819117588971520
+        ],
+        "result": 4591870180066957722,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        }
+      },
+      {
+        "name": "multiply",
+        "arguments": [
+          9218868437227405311,
+          4621819117588971520
+        ],
+        "result": 9218868437227405312,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        }
+      },
+      {
+        "name": "to_u64",
+        "arguments": [
+          4895412794951729152
+        ],
+        "result": 18446744073709551615,
+        "resources": {
+          "allocations": 0,
+          "frees": 0,
+          "allocation_attempts": 0,
+          "owners_created": 0,
+          "owners_dropped": 0,
+          "live_owners": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "loans_started": 0,
+          "loans_ended": 0,
+          "live_local_loans": 0,
+          "chains_created": 0,
+          "chains_consumed": 0,
+          "live_chains": 0,
+          "chain_nodes_created": 0,
+          "chain_nodes_dropped": 0,
+          "live_chain_nodes": 0
+        }
+      }
+    ],
+    "scope": "positive finite/zero/infinity multiply and divide excluding NaN-result forms; full u64 conversion and Rust saturating float-to-u64 on arbitrary bit patterns"
+  },
+  "go_table_provenance": {
+    "source": "crates/heptabao-server/src/auth_token_go_print.rs",
+    "source_sha256": "19417674e24ce75b23d42dfe46ffbc5f7929c5c8ae7dded2147de683f614fb8e",
+    "range_count": 742,
+    "range_sha256": "61fb2ae46b7eff7f96dccb854acc2f6286c13b75ed895ecf2630fdccbc5dbf25",
+    "quote_sha256": "b27187ea3c41c30fdb21b72a9614664b57b8b0a3c430159e9ad8f3badbe5c374",
+    "duration_sha256": "f9ecd12c61d478ca8cb4b4a54c2280d2661fba48ef0b5da03caa12b789e7d58f",
+    "table": "exact original NON_PRINT inclusive ranges; no host Unicode classification"
+  },
+  "generator_files": {
+    "/workspace/scratch/97f6fa5501d1/server-duration-work/generate_binary64.py": "f4a452484c0ca183cddee03df9c68302aee869ffacd114b6701f717d9241ba95",
+    "/workspace/scratch/97f6fa5501d1/server-duration-work/generate_duration.py": "4e804597fb430d5a58ebe34e5fb424570d2b7bbfcb34fe9fc0898fff39e9c5d6",
+    "/workspace/scratch/97f6fa5501d1/server-duration-work/parser.source": "23861244d571a900592e77c124833bd863f6d36275e637782440f20f14b5cefa",
+    "/workspace/scratch/97f6fa5501d1/server-duration-work/quote.source": "0979e10aa47de7e929ffa0e9e17ca0aef2f1a41227931e26c1bfdf79da37cc46"
+  },
+  "limits": {
+    "raw_bytes": 65536,
+    "output_max_bytes": 1048576,
+    "workspace_min_bytes": 64,
+    "workspace_max_bytes": 1048576,
+    "response_bound_bytes": 524416,
+    "original_parse_duration_complete_within_profile": true,
+    "general_signed_binary64_or_nan_payload_arithmetic": false,
+    "hardware_f64_opcode": false,
+    "server_integration": false
+  }
+}

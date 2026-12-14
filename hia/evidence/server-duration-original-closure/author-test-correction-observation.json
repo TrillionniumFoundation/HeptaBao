@@ -1,0 +1,26 @@
+{
+  "schema": "heptabao.author-test-correction-observation.v1",
+  "evidence_kind": "author-reported observation from retained conversation tool output; not a recovered raw log",
+  "raw_process_log_available": false,
+  "reported_exec_session": 66268,
+  "reported_chunk": "c64712",
+  "reported_initial_summary": {
+    "tests": 17,
+    "seconds": 9.096,
+    "failures": 1
+  },
+  "test": "test_admission_priority_and_clear_workspace_on_post_parse_capacity_error",
+  "assertion": "self.assertEqual(observed[0],260 if size<required else 6)",
+  "observed_failure": "AssertionError: 2 != 6",
+  "initial_input_hex": "31756e737570706f72746564",
+  "original_behavior": "final d selects days parsing before time grammar; resulting days syntax status is 2",
+  "prior_differential_check": "author reports native and actual Rust bytes already matched before the handwritten expectation failed",
+  "test_correction": "change diagnostic-capacity fixture to b\"1unknown\"; additionally use exactly 65536-byte valid segmented input for the maximum valid profile fixture",
+  "business_hia_changed_for_this_correction": false,
+  "source_sha256": {
+    "server_duration.hepta": "f9ecd12c61d478ca8cb4b4a54c2280d2661fba48ef0b5da03caa12b789e7d58f",
+    "server_duration_binary64.hepta": "721f2d0d41dd11a2f4277f43f7d32f95acde49ed1dc3da7f27201b8b82b585df",
+    "server_duration_quote.hepta": "b27187ea3c41c30fdb21b72a9614664b57b8b0a3c430159e9ad8f3badbe5c374"
+  },
+  "independent_review": "separately checks b\"1unsupported\" against real Rust, among 551 observations"
+}

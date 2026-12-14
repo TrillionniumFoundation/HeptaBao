@@ -1,0 +1,32 @@
+test_arrays_never_deduplicate_identical_values_or_empty_keys_in_other_objects (test_domain_json_lastwins.DomainJsonLastWinsNativeTests.test_arrays_never_deduplicate_identical_values_or_empty_keys_in_other_objects) ... ok
+test_combined_maximum_input_and_all_duplicate_input_nodes_compact_under_original_deadline (test_domain_json_lastwins.DomainJsonLastWinsNativeTests.test_combined_maximum_input_and_all_duplicate_input_nodes_compact_under_original_deadline) ... ok
+test_complete_core_native_outputs_and_full_private_zeroing_before_each_actual_drop (test_domain_json_lastwins.DomainJsonLastWinsNativeTests.test_complete_core_native_outputs_and_full_private_zeroing_before_each_actual_drop) ... ok
+test_decoded_unicode_duplicate_identity_and_exact_object_scope (test_domain_json_lastwins.DomainJsonLastWinsNativeTests.test_decoded_unicode_duplicate_identity_and_exact_object_scope) ... ok
+test_every_duplicate_value_counts_towards_input_node_budget (test_domain_json_lastwins.DomainJsonLastWinsNativeTests.test_every_duplicate_value_counts_towards_input_node_budget) ... ok
+test_exact_cloned_functions_only_redirect_recorded_calls_and_preserve_reject (test_domain_json_lastwins.DomainJsonLastWinsNativeTests.test_exact_cloned_functions_only_redirect_recorded_calls_and_preserve_reject) ... ok
+test_invalid_early_and_late_replacements_are_always_rejected (test_domain_json_lastwins.DomainJsonLastWinsNativeTests.test_invalid_early_and_late_replacements_are_always_rejected) ... ok
+test_last_occurrence_source_order_and_exact_numeric_offsets_are_retained (test_domain_json_lastwins.DomainJsonLastWinsNativeTests.test_last_occurrence_source_order_and_exact_numeric_offsets_are_retained) ... ok
+test_last_value_wins_across_all_value_kinds (test_domain_json_lastwins.DomainJsonLastWinsNativeTests.test_last_value_wins_across_all_value_kinds) ... ok
+test_maximum_unique_long_common_prefix_keys_and_empty_array_values_keep_all_nodes (test_domain_json_lastwins.DomainJsonLastWinsNativeTests.test_maximum_unique_long_common_prefix_keys_and_empty_array_values_keep_all_nodes) ... ok
+test_normal_failure_paths_preserve_output_and_classification (test_domain_json_lastwins.DomainJsonLastWinsNativeTests.test_normal_failure_paths_preserve_output_and_classification) ... ok
+test_output_capacity_depends_only_on_compact_retained_tree (test_domain_json_lastwins.DomainJsonLastWinsNativeTests.test_output_capacity_depends_only_on_compact_retained_tree) ... ok
+test_overwritten_descendants_count_and_depth_is_not_laundered_by_replacement (test_domain_json_lastwins.DomainJsonLastWinsNativeTests.test_overwritten_descendants_count_and_depth_is_not_laundered_by_replacement) ... ok
+test_reject_is_unchanged_and_no_duplicate_arenas_match_byte_for_byte (test_domain_json_lastwins.DomainJsonLastWinsNativeTests.test_reject_is_unchanged_and_no_duplicate_arenas_match_byte_for_byte) ... ok
+test_removed_ancestor_removes_every_old_descendant_and_rebuilds_links (test_domain_json_lastwins.DomainJsonLastWinsNativeTests.test_removed_ancestor_removes_every_old_descendant_and_rebuilds_links) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 13.317s
+
+OK
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/qualify.py", line 170, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/qualify.py", line 166, in main
+    args.output.write_text(json.dumps(report,sort_keys=True,indent=2)+'\n')
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1048, in write_text
+    return f.write(data)
+           ^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device

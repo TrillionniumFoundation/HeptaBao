@@ -54,7 +54,9 @@ native kernel libraries, not a replacement HTTP server or deployment package.
 | Primary-server parameter and wrapping constraints | Actual selected-pattern constraint merging, typed deep/value matching, required/allowed/denied parameters and TTL bounds | JSON parsing and serialized-size admission, principal exemptions and authorization integration |
 | Primary-server time | Nanosecond timestamp/duration arithmetic, coarse/precise authority distinctions, policy/rule expiry and service/batch validity predicates | Clock sampling, policy parsing, lease-record admission and authentication integration |
 | Primary-server HTTP helpers | Actual query/logical-path decoding, URI escape checks, media matching and JSON ingress body budgets | Request framing, headers, JSON, authentication, sockets/TLS and production dispatch |
-| Primary-server scalar parsing | Complete signed i64 radix/underscore grammar and present wrapping-header TTL semantics | Full fractional duration parser, token fields, absent-header handling and HTTP integration |
+| Primary-server rate limiter | Complete original constructor and explicit-time token bucket transitions, full u128 and 65,536-entry capacity | Clock sampling, synchronized ownership, listener and response integration |
+| Primary-server scalar parsing | Complete signed i64 radix/underscore grammar and present wrapping-header TTL semantics | Token fields, absent-header handling and HTTP integration |
+| Primary-server duration parsing | Complete original duration parser, software binary64 operations and exact diagnostic bytes | Inputs above the bounded profile, token field selection and service integration |
 | Plugin SDK paths | All five actual SDK metadata/path functions with radix precedence, login wildcard matching and LIST/SCAN normalization | Metadata parsing, principal admission and current server SDK routing |
 | Plugin descriptor and registry | Descriptor constructors/getters and all six registry methods with real IDs, command, protocol, checksum, status and generation | Capacity above 512 records or 1 MiB, generic result payload ownership and persistent server integration |
 | Plugin manifest and environment | Actual limits/sandbox/manifest constructors, kind-operation admission and complete 64-entry secret-environment insert/iteration | Executable verification, plugin process custody, provider transport, caller-copy lifecycle and server integration |
@@ -856,6 +858,94 @@ type/implementations, bad helper and wrapping parser. It checks every original
 HTTP error field. Nineteen required tests include 4,096 seeded signed cases,
 2,048 wrapping cases, the complete ASCII lexical class, full numeric/profile
 boundaries and 14 Core/native/original observations. Independent review adds
-78 Rust-oracle byte-ABI cases and seven Core/native cases. Full fractional
-duration semantics, token field handling, header presence/framing and service
-dispatch remain open.
+78 Rust-oracle byte-ABI cases and seven Core/native cases. The complete
+fractional duration parser is implemented separately below. Token field
+handling, header presence/framing and service dispatch remain open.
+
+## Native primary-server rate limiting
+
+`server_rate_limit_apply` implements the original HTTP `RateLimiter::new` and
+`allow_at` methods. The full constructor domain is retained: rates from 1 to
+100,000, bursts from 1 to 1,000,000 and maximum entries from 64 to 65,536. The
+actual defaults remain 200/400/4096. Four mutable pages of at most 1 MiB each
+hold all 65,536 records without changing the native bridge's per-buffer limit.
+
+Each call preserves complete unsigned 128-bit time and token fields. Paired
+64-bit values and 32-bit multiplication limbs implement the original saturating
+subtraction, multiplication and addition before the burst clamp and debit.
+IPv4 and IPv6 retain their exact network bytes, Rust ordering and distinct
+variants, including IPv4-mapped IPv6. Admission checks all records, ordering,
+reserved bytes, page lengths and the entire unused tail before changing state.
+
+The original mutation order matters. An existing peer never causes idle
+collection. An absent peer causes collection only when the map is full; the
+strict retention threshold is elapsed time below 60 seconds. Collection that
+leaves the map full returns false while retaining the deletions. An insufficient
+token result still updates refill and last time; a backward observation also
+replaces the previous time. These are successful business results with state
+changes. Wire, policy and output-admission errors preserve every mutable byte.
+
+The seven-buffer ABI carries a 64-byte request, 64-byte state header, four
+record pages and an output buffer. Status zero writes exactly 16 output bytes
+and preserves the output tail. The header projects constructor-valid policy;
+records retain full u128 values. A projected count may exceed the configured
+maximum within physical capacity, allowing the original partial-collection
+branch to be tested. `started: Instant` is not projected because `allow_at`
+does not read it; this interface never fabricates a clock sample.
+
+Eighteen tests include 6,144 original-Rust differential cases, complete
+65,536-record insertion and collection across all page boundaries, and four
+Core/native/resource checks. The oracle compiles the unchanged constants,
+structs, full original implementation and default functions with real Rust
+`BTreeMap`, `IpAddr` and u128 arithmetic. Independent review adds 91 complete
+Rust-oracle observations and five Core comparisons, including full tables and
+cross-page holes. All five Core cases allocate no owners and retain no loans.
+The unchanged five-second native bound covered the measured cases. Clock
+sampling, synchronization, listener behavior and production integration remain
+open; the original in-memory limiter has no persistence API to retire here.
+
+## Complete native duration parser and original floating results
+
+`server_duration_parse` ports the complete original token-duration parser,
+including empty input, signed integral seconds, days, all segment units,
+fractional nanoseconds, signed i64 limits and exact error text. The two original
+Unicode microsecond spellings remain distinct accepted byte sequences. Days
+parsing retains its priority over the segment grammar. Both its Go Unicode
+quote and the time parser's byte quote retain their original behavior, including
+the latter's unescaped DEL byte. The Go print table is copied from the actual
+742 original ranges, independently of the Python or host Unicode database.
+
+The fixed HIA pin has no floating scalar opcode. Seven application helpers
+therefore implement the original nonnegative binary64 operations using exact
+significands and integer limbs. They preserve 106-bit multiplication, division,
+guard/round/sticky bits, nearest-ties-even, subnormal values, positive infinity
+and Rust's saturating conversion to u64. This is a software implementation of
+the original floating operations, with rounding after each operation. It does
+not claim general signed or NaN-payload arithmetic equivalence.
+
+This distinction is observable: the original fraction
+`0.999999999999999999999999s` evaluates to 1,000,000,000 nanoseconds after
+binary64 rounding. Long runs of fractional leading zeroes can make the original
+scale infinite; HIA retains that path and its resulting zero contribution.
+The separate `server_duration_fraction_probe` diagnostic returns the actual
+significant value, scale/ratio/product bit patterns, nanoseconds and converted
+significant bits, so each original floating step can be compared directly.
+
+The parser accepts at most 65,536 UTF-8 input bytes, 24 bytes to 1 MiB of output,
+and 64 bytes to 1 MiB of caller workspace. Success and original business errors
+write `HBDUR001`, a status and payload length, followed by the signed i64 result
+or the exact original error text. Unused output bytes remain unchanged. Added
+admission errors preserve output; early admission also preserves workspace.
+After parsing begins, every normal return clears the complete workspace,
+including a late output-capacity error. HIA performs no dynamic allocation.
+
+Seventeen tests include 4,096 complete parser cases, 2,048 fraction bit-pattern
+cases, 4,096 binary64 comparisons and 2,647 valid Unicode table boundary points.
+Fourteen Core/native/original observations check results and resource state.
+The oracle compiles the complete unchanged duration and Go-print modules and
+original alias; the fraction observer compiles the exact original arithmetic
+block. Independent review adds 551 original-Rust observations and seven Core
+comparisons. Full 65,536-byte inputs and the 524,317-byte largest exercised
+error payload execute within the unchanged five-second call bound. These are
+finite comparisons, with token-field integration and production dispatch still
+open.

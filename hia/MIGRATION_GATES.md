@@ -36,7 +36,9 @@ The registry also contains ports of actual primary-runtime owners:
 | Server auth_acl_wrapping.rs | Original TTL bound merge and checks | Principal exemptions and actual request flow |
 | Server auth_token_precision.rs / auth_policy_expiration.rs | Nanosecond arithmetic, authority distinction and validity predicates | Clock capture, parser/write admission and authenticated record selection |
 | Server http.rs | Five original target/query/media/body-budget helpers | Full framing, JSON, transport and server entrypoint |
-| Server token-duration / HTTP scalar parsers | Complete signed integer and present wrapping-header TTL helpers | Full fractional duration handling, token fields, header absence/framing and service integration |
+| Server http.rs RateLimiter | Complete constructor and explicit-time allow_at transitions with full u128 and 65,536 entries | Instant sampling, synchronization, listener and service integration |
+| Server token-duration / HTTP scalar parsers | Complete signed integer and present wrapping-header TTL helpers | Token fields, header absence/framing and service integration |
+| Server auth_token_duration.rs | Complete duration parser, original binary64 steps and exact error formatting | Capacity above 65,536 bytes, token-field/API selection and production integration |
 | Plugin contracts lib.rs / sdk_paths.rs | Descriptor/registry methods and complete SDK path rules | Persistent registry, generic payload ownership and SDK authorization |
 | Plugin host lib.rs | Manifest, limits, sandbox, kind-operation sets and secret environment | Executable verification, process custody, provider calls and cleanup |
 | Durable-service / server snapshot / Transit helpers | Original framed SHA256, recovery reference, snapshot sums and selected HMAC-SHA256 tag/verify | Full APIs, other algorithms, providers/key custody, machine timing and encrypted durability |

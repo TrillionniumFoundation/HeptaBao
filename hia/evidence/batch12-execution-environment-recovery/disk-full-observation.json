@@ -1,0 +1,174 @@
+{
+  "source_commit": "463fd72aacdc1f86fdf32a2ff52de4b7929f4369",
+  "source_tree": "35a765aa2318e34de12da32ff125ef693a9a74be",
+  "result": "FAIL",
+  "tests_run": 437,
+  "errors": 18,
+  "report_sha256": "7dd881a4bd8d11fc8e2e0336f73ba0d6af4625e6c9b6a4d674d3b3582625ed29",
+  "failures": [
+    {
+      "module": "test_domain_json_lastwins.py",
+      "result": "WORKER_ERROR",
+      "returncode": 1,
+      "log_bytes": 3911,
+      "log_sha256": "38b96d74a60ea6f2888ed6739c0fe25d51d1ff53cf070b8ca4923b3e383b47e1",
+      "missing_or_incomplete_report": true,
+      "explicit_ENOSPC_in_log": true
+    },
+    {
+      "module": "test_domain_json_lastwins_rust_differential.py",
+      "result": "WORKER_ERROR",
+      "returncode": 120,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "missing_or_incomplete_report": true,
+      "explicit_ENOSPC_in_log": false
+    },
+    {
+      "module": "test_domain_json_rust_differential.py",
+      "result": "WORKER_ERROR",
+      "returncode": 120,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "missing_or_incomplete_report": true,
+      "explicit_ENOSPC_in_log": false
+    },
+    {
+      "module": "test_domain_memory.py",
+      "result": "WORKER_ERROR",
+      "returncode": 120,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "missing_or_incomplete_report": true,
+      "explicit_ENOSPC_in_log": false
+    },
+    {
+      "module": "test_identity.py",
+      "result": "WORKER_ERROR",
+      "returncode": 120,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "missing_or_incomplete_report": true,
+      "explicit_ENOSPC_in_log": false
+    },
+    {
+      "module": "test_identity_rust_differential.py",
+      "result": "WORKER_ERROR",
+      "returncode": 120,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "missing_or_incomplete_report": true,
+      "explicit_ENOSPC_in_log": false
+    },
+    {
+      "module": "test_json_cli.py",
+      "result": "WORKER_ERROR",
+      "returncode": 1,
+      "log_bytes": 3490,
+      "log_sha256": "22b783407ee598fb696ceecad048107771ac1ca6e11a0b4ececdfb1568fbb3fb",
+      "missing_or_incomplete_report": true,
+      "explicit_ENOSPC_in_log": true
+    },
+    {
+      "module": "test_kms_contracts.py",
+      "result": "WORKER_ERROR",
+      "returncode": 120,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "missing_or_incomplete_report": true,
+      "explicit_ENOSPC_in_log": false
+    },
+    {
+      "module": "test_kv.py",
+      "result": "WORKER_ERROR",
+      "returncode": 120,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "missing_or_incomplete_report": true,
+      "explicit_ENOSPC_in_log": false
+    },
+    {
+      "module": "test_lease.py",
+      "result": "WORKER_ERROR",
+      "returncode": 120,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "missing_or_incomplete_report": true,
+      "explicit_ENOSPC_in_log": false
+    },
+    {
+      "module": "test_lease_store.py",
+      "result": "WORKER_ERROR",
+      "returncode": 120,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "missing_or_incomplete_report": true,
+      "explicit_ENOSPC_in_log": false
+    },
+    {
+      "module": "test_lease_store_rust_differential.py",
+      "result": "WORKER_ERROR",
+      "returncode": 120,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "missing_or_incomplete_report": true,
+      "explicit_ENOSPC_in_log": false
+    },
+    {
+      "module": "test_mount.py",
+      "result": "WORKER_ERROR",
+      "returncode": 120,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "missing_or_incomplete_report": true,
+      "explicit_ENOSPC_in_log": false
+    },
+    {
+      "module": "test_mount_rust_differential.py",
+      "result": "WORKER_ERROR",
+      "returncode": 120,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "missing_or_incomplete_report": true,
+      "explicit_ENOSPC_in_log": false
+    },
+    {
+      "module": "test_mount_store.py",
+      "result": "WORKER_ERROR",
+      "returncode": 120,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "missing_or_incomplete_report": true,
+      "explicit_ENOSPC_in_log": false
+    },
+    {
+      "module": "test_mount_store_rust_differential.py",
+      "result": "WORKER_ERROR",
+      "returncode": 120,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "missing_or_incomplete_report": true,
+      "explicit_ENOSPC_in_log": false
+    },
+    {
+      "module": "test_namespace.py",
+      "result": "WORKER_ERROR",
+      "returncode": 120,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "missing_or_incomplete_report": true,
+      "explicit_ENOSPC_in_log": false
+    },
+    {
+      "module": "test_native_bridge.py",
+      "result": "WORKER_ERROR",
+      "returncode": 1,
+      "log_bytes": 1640,
+      "log_sha256": "9a7ca4abb461fae241768661540f223d741d2f48a0b54489d23f40cd95ec3070",
+      "missing_or_incomplete_report": true,
+      "explicit_ENOSPC_in_log": true
+    }
+  ],
+  "qualification_source_or_deadlines_changed": false,
+  "replacement_output_custody": "same source commit, complete suite; tmpfs runtime outputs copied byte-for-byte into preallocated persistent 32MiB capsule; no successful report synthesis"
+}

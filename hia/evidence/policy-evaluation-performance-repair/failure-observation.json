@@ -1,0 +1,16 @@
+{
+  "source_commit": "463fd72aacdc1f86fdf32a2ff52de4b7929f4369",
+  "source_tree": "35a765aa2318e34de12da32ff125ef693a9a74be",
+  "qualification_sha256": "bc8aea44a247542fac0f37d50d663f2ca258a5afe2c570c46efb3f0ada3d417f",
+  "complete_tests_executed": 638,
+  "errors": 11,
+  "first_error_test": "test_joint_snapshot_identity_and_collection_limits_with_five_second_bound",
+  "first_error": "Native invocation exceeded its wall deadline",
+  "later_errors": "Native module is closed after terminal deadline error",
+  "original_native_deadline_seconds": 5,
+  "native_deadline_changed": false,
+  "original_module_deadline_seconds": 180,
+  "scope": "1MiB snapshot, 128 policies, 1024 rules, 128 bindings in 16384 bytes, 31 directives per rule",
+  "outcome": "candidate remains unpublished; optimize actual native path and requalify a new exact candidate",
+  "persistent_raw_evidence_capsule": "/workspace/scratch/97f6fa5501d1/heptabao-hia-batch12-reserved-evidence.bin"
+}

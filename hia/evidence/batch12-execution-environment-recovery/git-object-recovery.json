@@ -1,0 +1,23 @@
+{
+  "cause": "execution environment restarted and task tmpfs disappeared",
+  "candidate": "463fd72aacdc1f86fdf32a2ff52de4b7929f4369",
+  "remote_recovery_files": [
+    {
+      "path": "pack/pack-4147bc09ec3b6662677d5e6af82ecc8c12f626cf.idx",
+      "sha256": "4812218f0134e57e9a52dc515c8f7bf63f44eaffc16b80942caef2fbde8e7e4e",
+      "bytes": 2532804
+    },
+    {
+      "path": "pack/pack-4147bc09ec3b6662677d5e6af82ecc8c12f626cf.rev",
+      "sha256": "1703d043fb8d62fe04d680e3c9e69cc7bcf96d397a67328a38c0fb564c569af0",
+      "bytes": 361728
+    },
+    {
+      "path": "pack/pack-4147bc09ec3b6662677d5e6af82ecc8c12f626cf.pack",
+      "sha256": "272395f4100c7b5bbfc4305e8165a03bc74823acc3954d5e3b4ae0d231082d8b",
+      "bytes": 166890234
+    }
+  ],
+  "lost_temporary_local_commit": "42cba8bda843c9e9fd8f0638794faf2d5975c39e",
+  "reviewed_tree": "35a765aa2318e34de12da32ff125ef693a9a74be"
+}

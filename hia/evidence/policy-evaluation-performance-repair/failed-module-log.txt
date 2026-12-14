@@ -1,0 +1,263 @@
+test_complete_template_parse_precedes_missing_value (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_complete_template_parse_precedes_missing_value) ... ok
+test_core_vm_private_owners_released_on_success_and_error (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_core_vm_private_owners_released_on_success_and_error) ... ok
+test_declared_collection_capacities (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_declared_collection_capacities) ... ok
+test_empty_state_unknown_names_and_empty_sets (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_empty_state_unknown_names_and_empty_sets) ... ok
+test_full_snapshot_and_request_admission_and_atomic_capacity (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_full_snapshot_and_request_admission_and_atomic_capacity) ... ok
+test_identity_policy_order_and_duplicate_membership (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_identity_policy_order_and_duplicate_membership) ... ok
+test_joint_snapshot_identity_and_collection_limits_with_five_second_bound (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_joint_snapshot_identity_and_collection_limits_with_five_second_bound) ... ERROR
+test_literal_fast_path_and_65535_profile_boundary (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_literal_fast_path_and_65535_profile_boundary) ... ERROR
+test_namespace_lookup_and_actual_name_bytes (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_namespace_lookup_and_actual_name_bytes) ... ERROR
+test_policy_before_rule_clock_and_rendering (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_policy_before_rule_clock_and_rendering) ... ERROR
+test_real_default_compiler_exact_native_bytes_and_source_binding (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_real_default_compiler_exact_native_bytes_and_source_binding) ... ERROR
+test_real_missing_default_fallback_and_explicit_shadow (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_real_missing_default_fallback_and_explicit_shadow) ... ERROR
+test_rule_expiry_inclusive_nanoseconds_and_nonmatching_error (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_rule_expiry_inclusive_nanoseconds_and_nonmatching_error) ... ERROR
+test_specificity_union_deny_and_unknown_capability (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_specificity_union_deny_and_unknown_capability) ... ERROR
+test_template_missing_empty_and_policy_options (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_template_missing_empty_and_policy_options) ... ERROR
+test_wrapping_bounds_merge_nonzero_minima_and_priority (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_wrapping_bounds_merge_nonzero_minima_and_priority) ... ERROR
+test_wrapping_none_explicit_zero_and_no_match (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_wrapping_none_explicit_zero_and_no_match) ... ERROR
+
+======================================================================
+ERROR: test_joint_snapshot_identity_and_collection_limits_with_five_second_bound (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_joint_snapshot_identity_and_collection_limits_with_five_second_bound)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tests/test_server_policy_evaluation.py", line 318, in test_joint_snapshot_identity_and_collection_limits_with_five_second_bound
+    self.invoke(state,q,values(bindings),allowed=True,capacity=16)
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tests/test_server_policy_evaluation.py", line 144, in invoke
+    result=self.native.call('server_policy_evaluation_apply',args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 313, in call
+    return self.call_many([{"function": function, "arguments": arguments}], timeout=timeout)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/qualify.py", line 116, in observed_calls
+    try:out=original_calls(self,cases,**kw)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 300, in call_many
+    response = self._exchange(payload, float(budget))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 230, in _exchange
+    raise NativeExecutionError("Native invocation exceeded its wall deadline", status="budget_exceeded")
+hia.tools.native.NativeExecutionError: Native invocation exceeded its wall deadline
+
+======================================================================
+ERROR: test_literal_fast_path_and_65535_profile_boundary (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_literal_fast_path_and_65535_profile_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tests/test_server_policy_evaluation.py", line 286, in test_literal_fast_path_and_65535_profile_boundary
+    self.invoke(state,request(),status=status,allowed=False if status==0 else None)
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tests/test_server_policy_evaluation.py", line 144, in invoke
+    result=self.native.call('server_policy_evaluation_apply',args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 313, in call
+    return self.call_many([{"function": function, "arguments": arguments}], timeout=timeout)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/qualify.py", line 116, in observed_calls
+    try:out=original_calls(self,cases,**kw)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 300, in call_many
+    response = self._exchange(payload, float(budget))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 207, in _exchange
+    raise NativeExecutionError("Native module is closed")
+hia.tools.native.NativeExecutionError: Native module is closed
+
+======================================================================
+ERROR: test_namespace_lookup_and_actual_name_bytes (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_namespace_lookup_and_actual_name_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tests/test_server_policy_evaluation.py", line 180, in test_namespace_lookup_and_actual_name_bytes
+    self.invoke(state,request(namespace=namespace,policies=(name,)),allowed=wanted)
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tests/test_server_policy_evaluation.py", line 144, in invoke
+    result=self.native.call('server_policy_evaluation_apply',args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 313, in call
+    return self.call_many([{"function": function, "arguments": arguments}], timeout=timeout)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/qualify.py", line 116, in observed_calls
+    try:out=original_calls(self,cases,**kw)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 300, in call_many
+    response = self._exchange(payload, float(budget))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 207, in _exchange
+    raise NativeExecutionError("Native module is closed")
+hia.tools.native.NativeExecutionError: Native module is closed
+
+======================================================================
+ERROR: test_policy_before_rule_clock_and_rendering (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_policy_before_rule_clock_and_rendering)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tests/test_server_policy_evaluation.py", line 207, in test_policy_before_rule_clock_and_rendering
+    self.invoke(state,request(op,kind=0,now=(9,0)),binding,status=5)
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tests/test_server_policy_evaluation.py", line 144, in invoke
+    result=self.native.call('server_policy_evaluation_apply',args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 313, in call
+    return self.call_many([{"function": function, "arguments": arguments}], timeout=timeout)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/qualify.py", line 116, in observed_calls
+    try:out=original_calls(self,cases,**kw)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 300, in call_many
+    response = self._exchange(payload, float(budget))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 207, in _exchange
+    raise NativeExecutionError("Native module is closed")
+hia.tools.native.NativeExecutionError: Native module is closed
+
+======================================================================
+ERROR: test_real_default_compiler_exact_native_bytes_and_source_binding (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_real_default_compiler_exact_native_bytes_and_source_binding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tests/test_server_policy_evaluation.py", line 159, in test_real_default_compiler_exact_native_bytes_and_source_binding
+    result=self.native.call('server_policy_evaluation_default',[bytearray([0xa5])*(len(wire)+19)])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 313, in call
+    return self.call_many([{"function": function, "arguments": arguments}], timeout=timeout)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/qualify.py", line 116, in observed_calls
+    try:out=original_calls(self,cases,**kw)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 300, in call_many
+    response = self._exchange(payload, float(budget))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 207, in _exchange
+    raise NativeExecutionError("Native module is closed")
+hia.tools.native.NativeExecutionError: Native module is closed
+
+======================================================================
+ERROR: test_real_missing_default_fallback_and_explicit_shadow (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_real_missing_default_fallback_and_explicit_shadow)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tests/test_server_policy_evaluation.py", line 242, in test_real_missing_default_fallback_and_explicit_shadow
+    self.invoke(snapshot(),request(path=path,capability=cap,policies=(name,)),allowed=True)
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tests/test_server_policy_evaluation.py", line 144, in invoke
+    result=self.native.call('server_policy_evaluation_apply',args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 313, in call
+    return self.call_many([{"function": function, "arguments": arguments}], timeout=timeout)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/qualify.py", line 116, in observed_calls
+    try:out=original_calls(self,cases,**kw)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 300, in call_many
+    response = self._exchange(payload, float(budget))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 207, in _exchange
+    raise NativeExecutionError("Native module is closed")
+hia.tools.native.NativeExecutionError: Native module is closed
+
+======================================================================
+ERROR: test_rule_expiry_inclusive_nanoseconds_and_nonmatching_error (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_rule_expiry_inclusive_nanoseconds_and_nonmatching_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tests/test_server_policy_evaluation.py", line 217, in test_rule_expiry_inclusive_nanoseconds_and_nonmatching_error
+    self.invoke(state,request(kind=1,now=now),bindings,status=status,allowed=status==0)
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tests/test_server_policy_evaluation.py", line 144, in invoke
+    result=self.native.call('server_policy_evaluation_apply',args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 313, in call
+    return self.call_many([{"function": function, "arguments": arguments}], timeout=timeout)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/qualify.py", line 116, in observed_calls
+    try:out=original_calls(self,cases,**kw)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 300, in call_many
+    response = self._exchange(payload, float(budget))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 207, in _exchange
+    raise NativeExecutionError("Native module is closed")
+hia.tools.native.NativeExecutionError: Native module is closed
+
+======================================================================
+ERROR: test_specificity_union_deny_and_unknown_capability (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_specificity_union_deny_and_unknown_capability)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tests/test_server_policy_evaluation.py", line 187, in test_specificity_union_deny_and_unknown_capability
+    self.invoke(state,request(capability=cap,policies=('a','b')),allowed=True)
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tests/test_server_policy_evaluation.py", line 144, in invoke
+    result=self.native.call('server_policy_evaluation_apply',args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 313, in call
+    return self.call_many([{"function": function, "arguments": arguments}], timeout=timeout)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/qualify.py", line 116, in observed_calls
+    try:out=original_calls(self,cases,**kw)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 300, in call_many
+    response = self._exchange(payload, float(budget))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 207, in _exchange
+    raise NativeExecutionError("Native module is closed")
+hia.tools.native.NativeExecutionError: Native module is closed
+
+======================================================================
+ERROR: test_template_missing_empty_and_policy_options (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_template_missing_empty_and_policy_options)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tests/test_server_policy_evaluation.py", line 223, in test_template_missing_empty_and_policy_options
+    self.invoke(state,request(),allowed=True)
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tests/test_server_policy_evaluation.py", line 144, in invoke
+    result=self.native.call('server_policy_evaluation_apply',args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 313, in call
+    return self.call_many([{"function": function, "arguments": arguments}], timeout=timeout)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/qualify.py", line 116, in observed_calls
+    try:out=original_calls(self,cases,**kw)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 300, in call_many
+    response = self._exchange(payload, float(budget))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 207, in _exchange
+    raise NativeExecutionError("Native module is closed")
+hia.tools.native.NativeExecutionError: Native module is closed
+
+======================================================================
+ERROR: test_wrapping_bounds_merge_nonzero_minima_and_priority (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_wrapping_bounds_merge_nonzero_minima_and_priority)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tests/test_server_policy_evaluation.py", line 257, in test_wrapping_bounds_merge_nonzero_minima_and_priority
+    self.invoke(state,request(2,policies=('a','b'),ttl=ttl),allowed=allowed)
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tests/test_server_policy_evaluation.py", line 144, in invoke
+    result=self.native.call('server_policy_evaluation_apply',args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 313, in call
+    return self.call_many([{"function": function, "arguments": arguments}], timeout=timeout)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/qualify.py", line 116, in observed_calls
+    try:out=original_calls(self,cases,**kw)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 300, in call_many
+    response = self._exchange(payload, float(budget))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 207, in _exchange
+    raise NativeExecutionError("Native module is closed")
+hia.tools.native.NativeExecutionError: Native module is closed
+
+======================================================================
+ERROR: test_wrapping_none_explicit_zero_and_no_match (test_server_policy_evaluation.ServerPolicyEvaluationTests.test_wrapping_none_explicit_zero_and_no_match)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tests/test_server_policy_evaluation.py", line 263, in test_wrapping_none_explicit_zero_and_no_match
+    self.invoke(state,request(2),allowed=False)
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tests/test_server_policy_evaluation.py", line 144, in invoke
+    result=self.native.call('server_policy_evaluation_apply',args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 313, in call
+    return self.call_many([{"function": function, "arguments": arguments}], timeout=timeout)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/qualify.py", line 116, in observed_calls
+    try:out=original_calls(self,cases,**kw)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 300, in call_many
+    response = self._exchange(payload, float(budget))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/heptabao-97f6fa5501d1-recovery/batch12-replay/hia/tools/native.py", line 207, in _exchange
+    raise NativeExecutionError("Native module is closed")
+hia.tools.native.NativeExecutionError: Native module is closed
+
+----------------------------------------------------------------------
+Ran 17 tests in 18.445s
+
+FAILED (errors=11)
+{"result": "FAIL", "tests": 17, "native_calls_returned": 34, "report": "/tmp/heptabao-97f6fa5501d1-recovery/batch12-reserved-run/qualification.modules/test_server_policy_evaluation.py.json"}
