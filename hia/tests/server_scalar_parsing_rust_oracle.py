@@ -124,7 +124,7 @@ class ServerScalarParsingRustOracle:
         if selected is None:
             raise RuntimeError("Set HEPTABAO_RUSTC; actual original Rust execution is required")
         self.rustc = Path(selected).resolve()
-        self.temporary = tempfile.TemporaryDirectory(prefix="heptabao-scalar-rust-", dir="/tmp")
+        self.temporary = tempfile.TemporaryDirectory(prefix="heptabao-scalar-rust-")
         self.work = Path(self.temporary.name)
         try:
             captured = {name: path.read_bytes() for name, path in ORIGINALS.items()}

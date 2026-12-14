@@ -166,7 +166,7 @@ class ServerPolicyTemplateRustOracle:
             raise RuntimeError('Set HEPTABAO_RUSTC and HEPTABAO_PLUGIN_MANIFEST_DEPS for actual template/zeroize execution')
         self.rustc=Path(selected).resolve()
         deps,receipt=verified_dependencies(selected_deps,self.rustc)
-        self.temporary=tempfile.TemporaryDirectory(prefix='heptabao-template-rust-',dir='/tmp')
+        self.temporary=tempfile.TemporaryDirectory(prefix='heptabao-template-rust-')
         work=Path(self.temporary.name)
         try:
             original=ORIGINAL.read_bytes();auth=AUTH_SOURCE.read_bytes()

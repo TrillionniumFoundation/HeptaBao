@@ -232,7 +232,7 @@ class ServerHttpConstantBindingTests(unittest.TestCase):
         for begin, end in oracle_module.EXCERPTS:
             start = original.index(begin)
             functions.append(sha256(original[start:original.index(end, start)]).hexdigest())
-        with tempfile.TemporaryDirectory(prefix="heptabao-http-constant-control-", dir="/tmp") as directory:
+        with tempfile.TemporaryDirectory(prefix="heptabao-http-constant-control-") as directory:
             fixture = Path(directory) / "http.rs"
             fixture.write_bytes(changed)
             with mock.patch.object(oracle_module, "ORIGINAL", fixture), ServerHttpRustOracle() as rust:
@@ -250,7 +250,7 @@ class ServerHttpConstantBindingTests(unittest.TestCase):
     def test_missing_ambiguous_or_unsupported_constants_fail_before_compilation(self):
         original = ORIGINAL.read_bytes()
         constants = constant_declarations(original)
-        with tempfile.TemporaryDirectory(prefix="heptabao-http-constant-control-", dir="/tmp") as directory:
+        with tempfile.TemporaryDirectory(prefix="heptabao-http-constant-control-") as directory:
             fixture = Path(directory) / "http.rs"
             with mock.patch.object(oracle_module, "ORIGINAL", fixture), mock.patch.object(
                     oracle_module.subprocess, "run", side_effect=AssertionError("compiler must not run")) as compiler:

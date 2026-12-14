@@ -387,7 +387,7 @@ class ServerPolicyEvaluationRustOracle:
         deps, receipt = verified_dependencies(dependency_path, self.rustc)
         json_deps, json_receipt = json_dependencies(os.environ['HEPTABAO_CONSTRAINTS_RUST_DEPS'], self.rustc)
         zero_deps, zero_receipt = zeroize_dependencies(os.environ['HEPTABAO_PLUGIN_MANIFEST_DEPS'], self.rustc)
-        self.temporary = tempfile.TemporaryDirectory(prefix='heptabao-evaluation-rust-', dir='/tmp')
+        self.temporary = tempfile.TemporaryDirectory(prefix='heptabao-evaluation-rust-')
         work = Path(self.temporary.name)
         try:
             auth, identities = source_closure(work)

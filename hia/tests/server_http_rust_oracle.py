@@ -172,7 +172,7 @@ class ServerHttpRustOracle:
         if selected is None:
             raise RuntimeError("Set HEPTABAO_RUSTC; actual primary HTTP Rust comparison is required")
         self.rustc=Path(selected).resolve()
-        self.temporary=tempfile.TemporaryDirectory(prefix="heptabao-server-http-rust-", dir="/tmp")
+        self.temporary=tempfile.TemporaryDirectory(prefix="heptabao-server-http-rust-")
         work=Path(self.temporary.name)
         try:
             original=ORIGINAL.read_bytes()

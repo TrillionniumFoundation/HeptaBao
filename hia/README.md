@@ -1097,3 +1097,31 @@ measurements of that fixture were about 1.140 and 0.720 seconds respectively;
 these measurements do not replace full candidate qualification or establish a
 general timing guarantee. Failed and repaired observations are retained in
 `evidence/policy-evaluation-performance-repair/`.
+
+## Native consistency request-header state
+
+The three `server_consistency_headers` entries implement complete original
+`RawHeaders::default`, `push` and `finish` behavior. A canonical snapshot stores
+the actual index and two possible policy strings; finish returns cluster/value
+bytes, index presence, policy presence, await-state and fallback. Admission
+checks the entire snapshot and unused tail before a decision. Original and
+wire errors preserve every external mutable byte. Successful finish writes
+only its used result prefix and preserves the output tail.
+
+The original 12 KiB index limit, exact header names, policy cardinality and
+first-error order remain. The base64 decoder retains required padding and
+allowed nonzero trailing bits. Known JSON fields use the original strict
+string rules; unknown fields retain the actual IgnoredAny rules and iterative
+deep-container handling. No new depth-32 or depth-128 limit was introduced.
+Duplicate fields, ASCII case matching, null behavior and the actual serde_json
+arbitrary-precision Number visitor are compared against the original crates.
+
+Native tests include 3,072 deterministic original-Rust cases and Core resource
+observations for cleared private owners. The original 5-second native and
+180-second worker limits remain. CI builds the real locked base64 and serde
+closure from checksum-verified official archives and records its identity.
+
+Snapshots are 32 bytes to 1 MiB. This covers the current HTTP reader's 16 KiB
+header domain, while the original standalone policy-string API is unbounded.
+The profile does not replace HTTP framing, Headers::decide, waiting, response
+metadata production, caller-buffer Drop ownership or the production service.

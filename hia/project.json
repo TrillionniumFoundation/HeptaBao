@@ -647,6 +647,25 @@
         "capacity above 512 rows or 1 MiB including metadata; independent of the original configured retained-request capacity",
         "ServiceCore composition, persistent custody and primary server request-ledger migration"
       ]
+    },
+    "server_consistency_headers": {
+      "sources": [
+        "hia/src/server_acl.hepta",
+        "hia/src/server_consistency_headers.hepta"
+      ],
+      "exports": [
+        "server_consistency_headers_default",
+        "server_consistency_headers_push",
+        "server_consistency_headers_finish"
+      ],
+      "status": "bounded_native_store",
+      "legacy_crate": "heptabao-server",
+      "remaining": [
+        "standalone policy string/state capacity above the explicit 1 MiB snapshot profile",
+        "Headers::decide, listener settings and authoritative replication observations",
+        "response index production, HTTP framing/body I/O, waiting and production transport",
+        "foreign caller-buffer ownership and original consuming Rust Drop equivalence"
+      ]
     }
   },
   "executables": {

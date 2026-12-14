@@ -63,6 +63,8 @@ jobs:
   native-and-original-rust:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      TMPDIR: ${{ runner.temp }}
     steps:
       - name: Checkout exact candidate
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -108,6 +110,13 @@ jobs:
             --output "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/integrity" \
             --fetch
           printf 'HEPTABAO_INTEGRITY_RUST_DEPS=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/integrity" >> "$GITHUB_ENV"
+          python3 -B -m hia.tests.server_consistency_headers_dependencies \
+            --rustc "$heptabao_oracle_rustc" \
+            --json-deps "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/constraints" \
+            --sources "$RUNNER_TEMP/heptabao-hia-oracle-sources/consistency-headers" \
+            --output "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/consistency-headers" \
+            --fetch
+          printf 'HEPTABAO_CONSISTENCY_HEADERS_DEPS=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/consistency-headers" >> "$GITHUB_ENV"
           HEPTABAO_HIA_TOOLCHAIN="$RUNNER_TEMP/heptabao-hia-toolchain" python3 -B -m hia.tools.bootstrap_cli --output "$RUNNER_TEMP/heptabao-hia-reports/bootstrap"
           printf 'HEPTABAO_HIA_COMPILER=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/bootstrap/compiler.bin" >> "$GITHUB_ENV"
           printf 'HEPTABAO_HIA_COLD_REPORT=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/bootstrap/cold.json" >> "$GITHUB_ENV"

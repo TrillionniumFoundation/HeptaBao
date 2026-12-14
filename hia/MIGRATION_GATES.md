@@ -40,6 +40,7 @@ The registry also contains ports of actual primary-runtime owners:
 | Server token-duration / HTTP scalar parsers | Complete signed integer and present wrapping-header TTL helpers | Token fields, header absence/framing and service integration |
 | Server auth_token_duration.rs | Complete duration parser, original binary64 steps and exact error formatting | Capacity above 65,536 bytes, token-field/API selection and production integration |
 | Server http_consistency_duration.rs | Complete listener-duration grammar, original 128-byte rule and 60-second budget | Listener configuration, clock/deadline capture, consistency waiting and production transport |
+| Server http_consistency.rs RawHeaders | Complete default/push/finish, original base64 and IndexValue serde visitor | Headers::decide, authoritative observations, response index creation, waiting, HTTP framing and production listener |
 | Plugin contracts lib.rs / sdk_paths.rs | Descriptor/registry methods and complete SDK path rules | Persistent registry, generic payload ownership and SDK authorization |
 | Plugin host lib.rs | Manifest, limits, sandbox, kind-operation sets and secret environment | Executable verification, process custody, provider calls and cleanup |
 | Durable-service / server snapshot / Transit helpers | Original framed SHA256, recovery reference, snapshot sums and selected HMAC-SHA256 tag/verify | Full APIs, other algorithms, providers/key custody, machine timing and encrypted durability |

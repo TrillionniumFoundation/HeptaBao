@@ -105,7 +105,7 @@ class ServerAuthAdmissionRustOracle:
         if selected is None:
             raise RuntimeError('Set HEPTABAO_RUSTC; original auth.rs execution is required')
         self.rustc = Path(selected).resolve()
-        self.temporary = tempfile.TemporaryDirectory(prefix='heptabao-auth-admission-rust-', dir='/tmp')
+        self.temporary = tempfile.TemporaryDirectory(prefix='heptabao-auth-admission-rust-')
         work = Path(self.temporary.name)
         try:
             source = ORIGINAL.read_bytes()
