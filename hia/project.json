@@ -159,8 +159,8 @@
     },
     "kv": {
       "sources": [
-        "hia/src/domain.hepta",
-        "hia/src/kv.hepta"
+        "hia/src/kv.hepta",
+        "hia/src/domain.hepta"
       ],
       "exports": [
         "kv_init",

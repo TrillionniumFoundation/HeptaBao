@@ -1,0 +1,25 @@
+{
+  "schema": "heptabao.build-test-order-observation.v1",
+  "source": "06c3677b179dcc94612bbb01c23b8c9b0af20f4b",
+  "qualification_result": "PASS",
+  "exact_core_binding_initial_result": "FAIL",
+  "remaining_modules": [
+    {
+      "module": "kv",
+      "build_sources": [
+        "hia/src/domain.hepta",
+        "hia/src/kv.hepta"
+      ],
+      "test_source_orders": [
+        [
+          "hia/src/kv.hepta",
+          "hia/src/domain.hepta"
+        ]
+      ],
+      "build_core": "2e5842af001d8a9f2c0b02af81e163bf156984b4eb6fee47d15d19fe066f4f7f",
+      "test_cores": [
+        "dd0b544cb491aaf1fce9e00c7fd2d3ef29f2f33637bfe5ac5da7ba14a95314ef"
+      ]
+    }
+  ]
+}
