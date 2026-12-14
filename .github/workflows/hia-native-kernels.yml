@@ -74,14 +74,12 @@ jobs:
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
         with:
           python-version: '3.13'
-      - name: Select runner temporary storage
-        shell: bash
-        run: |
-          printf 'TMPDIR=%s\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - name: Prepare exact compiler and independent Rust oracle
         shell: bash
         run: |
           set -euo pipefail
+          export TMPDIR="$RUNNER_TEMP"
+          printf 'TMPDIR=%s\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
           python3 -B -m hia.tools.toolchain fetch --path "$RUNNER_TEMP/heptabao-hia-toolchain"
           rustup toolchain install 1.95.0 --profile minimal
           heptabao_oracle_rustc="$(rustup which --toolchain 1.95.0 rustc)"
