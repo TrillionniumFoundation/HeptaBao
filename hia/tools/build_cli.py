@@ -1,0 +1,179 @@
+"""Build the source-bound standalone Linux x86-64 HeptaBao kernel filter.
+
+An admitted, source-matched HIA compiler emits the complete ELF using its
+existing selfhost_exec transport. Python verifies inputs and owns build files;
+the delivered binary needs no Python, Rust, libc, linker, or dynamic loader.
+It is a bounded domain/lease command filter, not the HeptaBao network server.
+
+The process accepts no arguments. One stdin request is HBAOCMD1 followed by
+little-endian u32 operation, A length, B length, reserved zero, then A and B.
+Operations 1/2 validate an identifier/path in A (B must be empty); operations
+3/4 compute path-prefix matching/relative offset using A and B. Operation 5
+accepts the lease module's exact 32-byte request and 32-byte lifecycle record.
+The response is HBAORES1 followed by little-endian u32 core status and payload
+length, then the payload (empty for domain, updated 32-byte record for lease).
+Domain/lease errors are core statuses, with successful transport exit zero.
+Invalid envelopes, oversized input and I/O errors exit 2/3/4 respectively;
+unexpected arguments exit 64. Invalid envelopes produce no response. The
+existing upstream transport owns stdin/stdout syscalls and a 1 MiB input cap.
+"""
+from __future__ import annotations
+
+import argparse
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import platform
+import tempfile
+
+from hia.tools.native import _load_sources
+from hia.tools.toolchain import HEPTA_COMMIT, REPOSITORY_ROOT, load_toolchain, verify_toolchain
+
+SOURCES = tuple(REPOSITORY_ROOT / "hia" / "src" / name
+                for name in ("command.hepta", "domain.hepta", "lease.hepta"))
+REQUEST_MAGIC = b"HBAOCMD1"
+RESPONSE_MAGIC = b"HBAORES1"
+INPUT_LIMIT = 1 << 20
+
+
+def _check_lease_admission(command_source, lease_source):
+    """Keep the embedded borrowed-region admission byte-bound to its owner.
+
+    The outer command proves both payloads are exactly 32 bytes, then copies
+    them into the syscall transport's larger buffers. Only the two descriptor
+    length checks become >=32. All field checks and business calls stay exact.
+    The source files are never modified by this build-time consistency check.
+    """
+    start = lease_source.index("fn transition(")
+    end = lease_source.index("fn issue_record(")
+    expected = lease_source[start:end]
+    expected = expected.replace("fn transition(", "fn command_lease_transition(", 1)
+    for name in ("request_len_1", "record_len_2"):
+        before = f"compare.eq({name},record_size_3)"
+        if expected.count(before) != 1:
+            raise ValueError("Lease admission source changed; review the command adapter")
+        expected = expected.replace(before, f"compare.ge({name},record_size_3)", 1)
+    actual = command_source[command_source.index("fn command_lease_transition("):]
+    if actual != expected:
+        raise ValueError("Command lease admission no longer matches the original HIA transition")
+
+
+def build_cli(output, *, compiler=None, cold_report=None, toolchain=None, sources=None):
+    """Produce one new output directory after complete native compilation."""
+    if platform.system() != "Linux" or platform.machine().lower() not in {"x86_64", "amd64"}:
+        raise ValueError("The standalone kernel filter requires Linux x86-64")
+    root = load_toolchain(toolchain)
+    compiler = compiler or os.environ.get("HEPTABAO_HIA_COMPILER")
+    cold_report = cold_report or os.environ.get("HEPTABAO_HIA_COLD_REPORT")
+    if compiler is None or cold_report is None:
+        raise ValueError("An explicit HIA compiler and matching complete cold report are required; "
+                         "set HEPTABAO_HIA_COMPILER and HEPTABAO_HIA_COLD_REPORT or pass both paths")
+    compiler, cold_report = Path(compiler).resolve(), Path(cold_report).resolve()
+    destination = Path(output).resolve()
+    if destination.exists():
+        raise FileExistsError("CLI output directory already exists; no files were replaced")
+    selected = tuple(Path(source).resolve() for source in (SOURCES if sources is None else sources))
+    if len(selected) != 3:
+        raise ValueError("CLI build requires command, domain and lease sources in that order")
+    raw_sources = {path: path.read_bytes() for path in selected}
+    _check_lease_admission(raw_sources[selected[0]].decode(), raw_sources[selected[2]].decode())
+    compiler_bytes, cold_bytes = compiler.read_bytes(), cold_report.read_bytes()
+    from hepta.hia_agent_assembly import render_assembly
+    from hepta.hia_program import verify_program
+    from tools.build_hia_json_preflight import admit_cold_build, current_sources
+    from tools.qualify_hia_selfhost import compile_stage
+    from tools.qualify_hia_selfhost_cli import inspect_executable
+    admitted = admit_cold_build(compiler_bytes, cold_bytes)
+    checked, identities = _load_sources(selected)
+    document = checked.as_dict()
+    first = document["functions"][0]
+    if (first["name"] != "command" or [p["type"] for p in first["params"]] != ["readbuf", "mutbuf", "mutbuf"]
+            or first["returns"] != ["u32"] or "exports" in document):
+        raise ValueError("CLI source does not provide the fixed three-buffer command entry")
+    document["module"] = "selfhost_exec"
+    linked = verify_program(document)
+    assembly = render_assembly(linked).encode()
+    with tempfile.TemporaryDirectory(prefix="heptabao-hia-cli-build-") as temporary:
+        work = Path(temporary)
+        captured_compiler = work / "compiler.image.bin"
+        captured_compiler.write_bytes(compiler_bytes)
+        image, receipt = compile_stage(work, "heptabao-command", captured_compiler, assembly,
+                                       output_extension=".elf")
+        executable_bytes = image.read_bytes()
+        inspection = inspect_executable(executable_bytes)
+        # Compilation runs the captured HIA compiler, never a seed fallback.
+        if (compiler.read_bytes() != compiler_bytes or cold_report.read_bytes() != cold_bytes
+                or any(path.read_bytes() != before for path, before in raw_sources.items())
+                or current_sources() != admitted):
+            raise ValueError("Native CLI build inputs changed before publication")
+        verify_toolchain(root)
+        report = {
+            "schema": "heptabao.hia.kernel-cli-build.v1",
+            "status": "NATIVE_KERNEL_CLI_BUILT",
+            "toolchain_commit": HEPTA_COMMIT,
+            "compiler_sha256": sha256(compiler_bytes).hexdigest(),
+            "cold_report_sha256": sha256(cold_bytes).hexdigest(),
+            "cold_source_manifest_sha256": sha256(json.dumps(admitted, sort_keys=True,
+                                                              separators=(",", ":")).encode()).hexdigest(),
+            "application_sources": identities,
+            "linked_core_sha256": linked.sha256,
+            "linked_assembly_sha256": sha256(assembly).hexdigest(),
+            "executable": inspection,
+            "native_compile_receipt": receipt,
+            "transport": {"owner": "Hepta selfhost_exec",
+                          "source": "tools/hia_selfhost_cli.py",
+                          "source_sha256": admitted["tools/hia_selfhost_cli.py"],
+                          "input_limit": INPUT_LIMIT, "output_limit": INPUT_LIMIT,
+                          "workspace_bytes": INPUT_LIMIT,
+                          "exit_codes": {"success": 0, "invalid_envelope": 2, "capacity": 3,
+                                         "io_or_mmap_failure": 4, "unexpected_argument": 64},
+                          "sigpipe": "inherited; a closed output pipe may terminate with SIGPIPE"},
+            "commands": {"1": "id_validate", "2": "path_validate", "3": "path_matches_prefix",
+                         "4": "path_relative_offset", "5": "single_record_lease_transition"},
+            "request": "HBAOCMD1 + little-endian u32(op,a_bytes,b_bytes,0) + a + b",
+            "response": "HBAORES1 + little-endian u32(core_status,payload_bytes) + payload",
+            "claims": {"application_dispatch_and_validation_in_hia": True,
+                       "native_hia_compiler_executed": True, "hosted_build_and_file_custody": True,
+                       "runtime_python_required": False, "runtime_rust_required": False,
+                       "runtime_libc_required": False, "external_linker_used": False,
+                       "fallback_used": False, "network_service_implemented": False,
+                       "persistent_store_implemented": False, "full_heptabao_rewrite_complete": False},
+        }
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.mkdir(mode=0o700)
+        created = []
+        try:
+            for name, data, mode in (
+                ("heptabao-kernel", executable_bytes, 0o500),
+                ("program.hepta", assembly, 0o400),
+                ("build.json", (json.dumps(report, indent=2, sort_keys=True) + "\n").encode(), 0o400),
+            ):
+                path = destination / name
+                with path.open("xb") as stream:
+                    created.append(path)
+                    stream.write(data)
+                path.chmod(mode)
+                if path.read_bytes() != data:
+                    raise ValueError("Native CLI publication readback differs")
+        except BaseException:
+            for path in reversed(created):
+                path.unlink()
+            destination.rmdir()
+            raise
+    return destination / "heptabao-kernel"
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--compiler", type=Path)
+    parser.add_argument("--cold-report", type=Path)
+    parser.add_argument("--toolchain", type=Path)
+    args = parser.parse_args(argv)
+    print(build_cli(args.output, compiler=args.compiler, cold_report=args.cold_report, toolchain=args.toolchain))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

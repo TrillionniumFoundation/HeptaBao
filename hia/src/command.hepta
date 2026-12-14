@@ -1,0 +1,260 @@
+hia-asm.v1 hepta.hia.program.v8 heptabao_command
+fn command(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  source_size:usize = buffer.len(source)
+  output_size:usize = buffer.len(output)
+  workspace_size:usize = buffer.len(workspace)
+  header_min:usize = const() {"value":24}
+  output_min:usize = const() {"value":48}
+  workspace_min:usize = const() {"value":32}
+  input_fits:bool = compare.ge(source_size,header_min)
+  output_fits:bool = compare.ge(output_size,output_min)
+  workspace_fits:bool = compare.ge(workspace_size,workspace_min)
+  capacity_ok:bool = bool.and(output_fits,workspace_fits)
+  branch capacity_ok input_check(source,output,workspace,source_size,input_fits) no_space()
+block input_check(check_source:readbuf,check_output:mutbuf,check_workspace:mutbuf,check_size:usize,check_enough:bool)
+  branch check_enough header(check_source,check_output,check_workspace,check_size) invalid()
+block header(header_source:readbuf,header_output:mutbuf,header_workspace:mutbuf,header_size:usize)
+  zero:usize = const() {"value":0}
+  eight:usize = const() {"value":8}
+  sixteen:usize = const() {"value":16}
+  magic:u64 = call(header_source,zero) {"function":"read_request_u64"}
+  expected:u64 = const() {"value":3550047357762617928}
+  magic_ok:bool = compare.eq(magic,expected)
+  first:u64 = call(header_source,eight) {"function":"read_request_u64"}
+  second:u64 = call(header_source,sixteen) {"function":"read_request_u64"}
+  shift:u64 = const() {"value":32}
+  operation:u32 = int.cast(first) {"mode":"wrap"}
+  a64:u64 = int.shr.checked(first,shift)
+  a_length:usize = int.cast(a64) {"mode":"wrap"}
+  b32:u32 = int.cast(second) {"mode":"wrap"}
+  b_length:usize = int.cast(b32) {"mode":"wrap"}
+  reserved:u64 = int.shr.checked(second,shift)
+  z64:u64 = const() {"value":0}
+  reserved_ok:bool = compare.eq(reserved,z64)
+  start:usize = const() {"value":24}
+  middle:usize = int.add.wrap(start,a_length)
+  total:usize = int.add.wrap(middle,b_length)
+  size_ok:bool = compare.eq(total,header_size)
+  metadata_ok:bool = bool.and(magic_ok,reserved_ok)
+  complete:bool = bool.and(metadata_ok,size_ok)
+  branch complete choose_id(header_source,header_output,header_workspace,operation,a_length,b_length,middle) invalid()
+block choose_id(id_source:readbuf,id_output:mutbuf,id_workspace:mutbuf,id_operation:u32,id_alen:usize,id_blen:usize,id_bstart:usize)
+  id_code:u32 = const() {"value":1}
+  is_id:bool = compare.eq(id_operation,id_code)
+  branch is_id id_one(id_source,id_output,id_alen,id_blen) choose_path(id_source,id_output,id_workspace,id_operation,id_alen,id_blen,id_bstart)
+block id_one(one_source:readbuf,one_output:mutbuf,one_alen:usize,one_blen:usize)
+  one_zero:usize = const() {"value":0}
+  one_single:bool = compare.eq(one_blen,one_zero)
+  branch one_single id_run(one_source,one_output,one_alen) invalid()
+block id_run(run_source:readbuf,run_output:mutbuf,run_length:usize)
+  run_start:usize = const() {"value":24}
+  id_status:u32 = call(run_source,run_start,run_length) {"function":"id_range_validate"}
+  id_payload:u32 = const() {"value":0}
+  id_size:u32 = call(run_output,id_status,id_payload) {"function":"command_reply"}
+  ret(id_size)
+block choose_path(path_source:readbuf,path_output:mutbuf,path_workspace:mutbuf,path_operation:u32,path_alen:usize,path_blen:usize,path_bstart:usize)
+  path_code:u32 = const() {"value":2}
+  is_path:bool = compare.eq(path_operation,path_code)
+  branch is_path path_one(path_source,path_output,path_alen,path_blen) choose_prefix(path_source,path_output,path_workspace,path_operation,path_alen,path_blen,path_bstart)
+block path_one(single_source:readbuf,single_output:mutbuf,single_alen:usize,single_blen:usize)
+  single_zero:usize = const() {"value":0}
+  single_only:bool = compare.eq(single_blen,single_zero)
+  branch single_only path_run(single_source,single_output,single_alen) invalid()
+block path_run(validate_source:readbuf,validate_output:mutbuf,validate_length:usize)
+  validate_start:usize = const() {"value":24}
+  path_status:u32 = call(validate_source,validate_start,validate_length) {"function":"path_range_validate"}
+  path_payload:u32 = const() {"value":0}
+  path_size:u32 = call(validate_output,path_status,path_payload) {"function":"command_reply"}
+  ret(path_size)
+block choose_prefix(prefix_source:readbuf,prefix_output:mutbuf,prefix_workspace:mutbuf,prefix_operation:u32,prefix_alen:usize,prefix_blen:usize,prefix_bstart:usize)
+  prefix_code:u32 = const() {"value":3}
+  is_prefix:bool = compare.eq(prefix_operation,prefix_code)
+  branch is_prefix prefix_run(prefix_source,prefix_output,prefix_alen,prefix_blen,prefix_bstart) choose_relative(prefix_source,prefix_output,prefix_workspace,prefix_operation,prefix_alen,prefix_blen,prefix_bstart)
+block prefix_run(match_source:readbuf,match_output:mutbuf,match_alen:usize,match_blen:usize,match_bstart:usize)
+  match_start:usize = const() {"value":24}
+  match_status:u32 = call(match_source,match_start,match_alen,match_source,match_bstart,match_blen) {"function":"path_range_matches_prefix"}
+  match_payload:u32 = const() {"value":0}
+  match_size:u32 = call(match_output,match_status,match_payload) {"function":"command_reply"}
+  ret(match_size)
+block choose_relative(relative_source:readbuf,relative_output:mutbuf,relative_workspace:mutbuf,relative_operation:u32,relative_alen:usize,relative_blen:usize,relative_bstart:usize)
+  relative_code:u32 = const() {"value":4}
+  is_relative:bool = compare.eq(relative_operation,relative_code)
+  branch is_relative relative_run(relative_source,relative_output,relative_alen,relative_blen,relative_bstart) choose_lease(relative_source,relative_output,relative_workspace,relative_operation,relative_alen,relative_blen,relative_bstart)
+block relative_run(offset_source:readbuf,offset_output:mutbuf,offset_alen:usize,offset_blen:usize,offset_bstart:usize)
+  offset_start:usize = const() {"value":24}
+  offset_status:u32 = call(offset_source,offset_start,offset_alen,offset_source,offset_bstart,offset_blen) {"function":"path_range_relative_offset"}
+  offset_payload:u32 = const() {"value":0}
+  offset_size:u32 = call(offset_output,offset_status,offset_payload) {"function":"command_reply"}
+  ret(offset_size)
+block choose_lease(lease_source:readbuf,lease_output:mutbuf,lease_workspace:mutbuf,lease_operation:u32,lease_alen:usize,lease_blen:usize,lease_bstart:usize)
+  lease_code:u32 = const() {"value":5}
+  is_lease:bool = compare.eq(lease_operation,lease_code)
+  lease_record:usize = const() {"value":32}
+  lease_a_ok:bool = compare.eq(lease_alen,lease_record)
+  lease_b_ok:bool = compare.eq(lease_blen,lease_record)
+  lease_lengths:bool = bool.and(lease_a_ok,lease_b_ok)
+  lease_valid:bool = bool.and(is_lease,lease_lengths)
+  branch lease_valid lease_run(lease_source,lease_output,lease_workspace,lease_bstart) invalid()
+block lease_run(apply_source:readbuf,apply_output:mutbuf,apply_workspace:mutbuf,apply_bstart:usize)
+  apply_zero:usize = const() {"value":0}
+  apply_start:usize = const() {"value":24}
+  apply_count:usize = const() {"value":32}
+  _ = buffer.copy_range(apply_output,apply_source,apply_zero,apply_start,apply_count)
+  _ = buffer.copy_range(apply_workspace,apply_source,apply_zero,apply_bstart,apply_count)
+  apply_request:readbuf = borrow.read(apply_output)
+  apply_status:u32 = call(apply_request,apply_workspace) {"function":"command_lease_transition"}
+  _ = loan.end(apply_request)
+  apply_record:readbuf = borrow.read(apply_workspace)
+  apply_destination:usize = const() {"value":16}
+  _ = buffer.copy_range(apply_output,apply_record,apply_destination,apply_zero,apply_count)
+  _ = loan.end(apply_record)
+  apply_payload:u32 = const() {"value":32}
+  apply_size:u32 = call(apply_output,apply_status,apply_payload) {"function":"command_reply"}
+  ret(apply_size)
+block invalid()
+  invalid_result:u32 = const() {"value":4294967295}
+  ret(invalid_result)
+block no_space()
+  no_space_result:u32 = const() {"value":4294967294}
+  ret(no_space_result)
+end
+fn command_reply(output:mutbuf,status:u32,payload:u32) -> (u32) effects(write,trap) entry(entry)
+block entry(output:mutbuf,status:u32,payload:u32)
+  zero:usize = const() {"value":0}
+  eight:usize = const() {"value":8}
+  magic:u64 = const() {"value":3554260750744765000}
+  status64:u64 = int.cast(status) {"mode":"wrap"}
+  payload64:u64 = int.cast(payload) {"mode":"wrap"}
+  shift:u64 = const() {"value":32}
+  high:u64 = int.shl.checked(payload64,shift)
+  info:u64 = bit.or(status64,high)
+  _ = call(output,zero,magic) {"function":"write_record_u64"}
+  _ = call(output,eight,info) {"function":"write_record_u64"}
+  header:u32 = const() {"value":16}
+  size:u32 = int.add.wrap(header,payload)
+  ret(size)
+end
+fn command_lease_transition(request:readbuf,record:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(request:readbuf,record:mutbuf)
+  request_len_1:usize = buffer.len(request)
+  record_len_2:usize = buffer.len(record)
+  record_size_3:usize = const() {"value":32}
+  condition_4:bool = compare.ge(request_len_1,record_size_3)
+  condition_5:bool = compare.ge(record_len_2,record_size_3)
+  condition_6:bool = bool.and(condition_4,condition_5)
+  branch condition_6 wire(request,record) invalid_wire()
+block wire(wire_request:readbuf,wire_record:mutbuf)
+  offset_7:usize = const() {"value":0}
+  field_8:u64 = call(wire_request,offset_7) {"function":"read_request_u64"}
+  constant_9:u64 = const() {"value":16}
+  request_reserved_10:u64 = int.shr.checked(field_8,constant_9)
+  constant_11:u64 = const() {"value":0}
+  condition_12:bool = compare.eq(request_reserved_10,constant_11)
+  offset_13:usize = const() {"value":0}
+  byte_14:u8 = buffer.load(wire_request,offset_13)
+  offset_15:usize = const() {"value":1}
+  byte_16:u8 = buffer.load(wire_request,offset_15)
+  constant_17:u8 = const() {"value":1}
+  condition_18:bool = compare.ge(byte_14,constant_17)
+  constant_19:u8 = const() {"value":5}
+  condition_20:bool = compare.le(byte_14,constant_19)
+  constant_21:u8 = const() {"value":1}
+  condition_22:bool = compare.le(byte_16,constant_21)
+  condition_23:bool = bool.and(condition_18,condition_20)
+  condition_24:bool = bool.and(condition_23,condition_22)
+  condition_25:bool = bool.and(condition_12,condition_24)
+  branch condition_25 record_wire(wire_request,wire_record) invalid_wire()
+block record_wire(record_wire_request:readbuf,record_wire_record:mutbuf)
+  offset_26:usize = const() {"value":0}
+  field_27:u64 = call(record_wire_record,offset_26) {"function":"read_record_u64"}
+  constant_28:u64 = const() {"value":24}
+  record_reserved_29:u64 = int.shr.checked(field_27,constant_28)
+  constant_30:u64 = const() {"value":0}
+  condition_31:bool = compare.eq(record_reserved_29,constant_30)
+  offset_32:usize = const() {"value":0}
+  byte_33:u8 = buffer.load(record_wire_record,offset_32)
+  offset_34:usize = const() {"value":1}
+  byte_35:u8 = buffer.load(record_wire_record,offset_34)
+  offset_36:usize = const() {"value":2}
+  byte_37:u8 = buffer.load(record_wire_record,offset_36)
+  constant_38:u8 = const() {"value":1}
+  condition_39:bool = compare.le(byte_33,constant_38)
+  constant_40:u8 = const() {"value":2}
+  condition_41:bool = compare.le(byte_35,constant_40)
+  constant_42:u8 = const() {"value":1}
+  condition_43:bool = compare.le(byte_37,constant_42)
+  condition_44:bool = bool.and(condition_41,condition_43)
+  condition_45:bool = bool.and(condition_39,condition_44)
+  condition_46:bool = bool.and(condition_31,condition_45)
+  branch condition_46 presence(record_wire_request,record_wire_record) invalid_wire()
+block presence(presence_request:readbuf,presence_record:mutbuf)
+  offset_47:usize = const() {"value":0}
+  byte_48:u8 = buffer.load(presence_record,offset_47)
+  constant_49:u8 = const() {"value":0}
+  condition_50:bool = compare.eq(byte_48,constant_49)
+  branch condition_50 empty_record(presence_request,presence_record) existing_record(presence_request,presence_record)
+block empty_record(empty_record_request:readbuf,empty_record_record:mutbuf)
+  offset_51:usize = const() {"value":0}
+  field_52:u64 = call(empty_record_record,offset_51) {"function":"read_record_u64"}
+  offset_53:usize = const() {"value":8}
+  field_54:u64 = call(empty_record_record,offset_53) {"function":"read_record_u64"}
+  empty_aggregate_55:u64 = bit.or(field_52,field_54)
+  offset_56:usize = const() {"value":16}
+  field_57:u64 = call(empty_record_record,offset_56) {"function":"read_record_u64"}
+  empty_aggregate_58:u64 = bit.or(empty_aggregate_55,field_57)
+  offset_59:usize = const() {"value":24}
+  field_60:u64 = call(empty_record_record,offset_59) {"function":"read_record_u64"}
+  empty_aggregate_61:u64 = bit.or(empty_aggregate_58,field_60)
+  constant_62:u64 = const() {"value":0}
+  condition_63:bool = compare.eq(empty_aggregate_61,constant_62)
+  branch condition_63 dispatch(empty_record_request,empty_record_record) invalid_wire()
+block existing_record(existing_record_request:readbuf,existing_record_record:mutbuf)
+  offset_64:usize = const() {"value":24}
+  field_65:u64 = call(existing_record_record,offset_64) {"function":"read_record_u64"}
+  constant_66:u64 = const() {"value":0}
+  condition_67:bool = compare.ne(field_65,constant_66)
+  branch condition_67 dispatch(existing_record_request,existing_record_record) invalid_wire()
+block dispatch(dispatch_request:readbuf,dispatch_record:mutbuf)
+  offset_68:usize = const() {"value":0}
+  byte_69:u8 = buffer.load(dispatch_request,offset_68)
+  constant_70:u8 = const() {"value":1}
+  condition_71:bool = compare.eq(byte_69,constant_70)
+  branch condition_71 issue(dispatch_request,dispatch_record) choose_validate(dispatch_request,dispatch_record)
+block choose_validate(choose_validate_request:readbuf,choose_validate_record:mutbuf)
+  offset_72:usize = const() {"value":0}
+  byte_73:u8 = buffer.load(choose_validate_request,offset_72)
+  constant_74:u8 = const() {"value":2}
+  condition_75:bool = compare.eq(byte_73,constant_74)
+  branch condition_75 validate(choose_validate_request,choose_validate_record) choose_renew(choose_validate_request,choose_validate_record)
+block choose_renew(choose_renew_request:readbuf,choose_renew_record:mutbuf)
+  offset_76:usize = const() {"value":0}
+  byte_77:u8 = buffer.load(choose_renew_request,offset_76)
+  constant_78:u8 = const() {"value":3}
+  condition_79:bool = compare.eq(byte_77,constant_78)
+  branch condition_79 renew(choose_renew_request,choose_renew_record) choose_bounded(choose_renew_request,choose_renew_record)
+block choose_bounded(choose_bounded_request:readbuf,choose_bounded_record:mutbuf)
+  offset_80:usize = const() {"value":0}
+  byte_81:u8 = buffer.load(choose_bounded_request,offset_80)
+  constant_82:u8 = const() {"value":4}
+  condition_83:bool = compare.eq(byte_81,constant_82)
+  branch condition_83 renew_bounded(choose_bounded_request,choose_bounded_record) revoke(choose_bounded_request,choose_bounded_record)
+block issue(issue_request:readbuf,issue_record:mutbuf)
+  result_84:u32 = call(issue_request,issue_record) {"function":"issue_record"}
+  ret(result_84)
+block validate(validate_request:readbuf,validate_record:mutbuf)
+  result_85:u32 = call(validate_request,validate_record) {"function":"validate_record"}
+  ret(result_85)
+block renew(renew_request:readbuf,renew_record:mutbuf)
+  result_86:u32 = call(renew_request,renew_record) {"function":"renew_record"}
+  ret(result_86)
+block renew_bounded(renew_bounded_request:readbuf,renew_bounded_record:mutbuf)
+  result_87:u32 = call(renew_bounded_request,renew_bounded_record) {"function":"renew_bounded_record"}
+  ret(result_87)
+block revoke(revoke_request:readbuf,revoke_record:mutbuf)
+  result_88:u32 = call(revoke_request,revoke_record) {"function":"revoke_record"}
+  ret(result_88)
+block invalid_wire()
+  status_89:u32 = const() {"value":7}
+  ret(status_89)
+end

@@ -11,6 +11,7 @@ on:
       - 'crates/heptabao-token/**'
       - 'crates/heptabao-mount-router/**'
       - 'crates/heptabao-retention/**'
+      - 'crates/heptabao-protocol/**'
       - '.github/workflows/hia-native-kernels.yml'
   pull_request:
     paths:
@@ -21,6 +22,7 @@ on:
       - 'crates/heptabao-token/**'
       - 'crates/heptabao-mount-router/**'
       - 'crates/heptabao-retention/**'
+      - 'crates/heptabao-protocol/**'
       - '.github/workflows/hia-native-kernels.yml'
   workflow_dispatch:
 
@@ -54,6 +56,9 @@ jobs:
           rustup toolchain install 1.95.0 --profile minimal
           printf 'HEPTABAO_HIA_TOOLCHAIN=%s\n' "$RUNNER_TEMP/heptabao-hia-toolchain" >> "$GITHUB_ENV"
           printf 'HEPTABAO_RUSTC=%s\n' "$(rustup which --toolchain 1.95.0 rustc)" >> "$GITHUB_ENV"
+          HEPTABAO_HIA_TOOLCHAIN="$RUNNER_TEMP/heptabao-hia-toolchain" python3 -B -m hia.tools.bootstrap_cli --output "$RUNNER_TEMP/heptabao-hia-reports/bootstrap"
+          printf 'HEPTABAO_HIA_COMPILER=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/bootstrap/compiler.bin" >> "$GITHUB_ENV"
+          printf 'HEPTABAO_HIA_COLD_REPORT=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/bootstrap/cold.json" >> "$GITHUB_ENV"
       - name: Execute HIA machine code and original Rust differential cases
         shell: bash
         run: |
@@ -64,6 +69,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B -m hia.tools.build --out "$RUNNER_TEMP/heptabao-hia-reports/native"
+          python3 -B -m hia.tools.build_cli --output "$RUNNER_TEMP/heptabao-hia-reports/cli"
           python3 -B -m hia.tools.inventory --output "$RUNNER_TEMP/heptabao-hia-reports/inventory.json"
           git diff --exit-code
       - name: Preserve exact native results and source bindings

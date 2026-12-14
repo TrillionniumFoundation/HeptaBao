@@ -110,6 +110,44 @@
         "physical backup generation and custody",
         "scheduler, persistence and service integration"
       ]
+    },
+    "protocol": {
+      "sources": [
+        "hia/src/protocol.hepta"
+      ],
+      "exports": [
+        "target_validate",
+        "target_canonicalize",
+        "target_matches_canonical",
+        "method_parse",
+        "method_render",
+        "classify_operation",
+        "operation_flags"
+      ],
+      "status": "native_kernel",
+      "legacy_crate": "heptabao-protocol",
+      "remaining": [
+        "HTTP framing and headers",
+        "request deadlines and secret ownership/Drop",
+        "server integration"
+      ]
+    }
+  },
+  "executables": {
+    "kernel_filter": {
+      "sources": [
+        "hia/src/command.hepta",
+        "hia/src/domain.hepta",
+        "hia/src/lease.hepta"
+      ],
+      "target": "linux-x86_64",
+      "build": "python3 -B -m hia.tools.build_cli --output OUTPUT",
+      "runtime": "standalone HIA ELF",
+      "production_service": false,
+      "commands": [
+        "domain values",
+        "single-record lease lifecycle"
+      ]
     }
   }
 }

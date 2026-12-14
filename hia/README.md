@@ -41,6 +41,7 @@ native kernel libraries, not a replacement HTTP server or deployment package.
 | Token | Issue/validate/renew/revoke with exact revocation ticks and read-only expiration checks | Token ID store, metadata, entity revocation, service integration |
 | Mount | Namespace-scoped longest-prefix routing, complete snapshot validation and route metadata | Store mutations, service integration |
 | Retention | Full policy checks, saturating prune count and begin/seal/verify/fail backup coordinator with actual digest/receipt bytes | Physical backups, persistence, scheduler and service integration |
+| Protocol | Canonical target bytes, complete query validation/sorting, canonical comparison, methods and operation classification | HTTP framing, headers, deadlines, secret Drop and server integration |
 | Lease | Issue, validate, legacy renew, bounded renew, revoke; full unsigned arithmetic, expiration and generation semantics | ID-indexed store, owner/scope metadata, prefix revocation, service integration |
 
 `hia/project.json` names the supported build entrypoints. Helper symbols are
@@ -135,7 +136,7 @@ For a source-bound report of every discovered test and every completed native
 bridge call, run:
 
 ```sh
-HEPTABAO_RUSTC=/path/to/rustc python3 -B -m hia.tools.qualify --output ../heptabao-hia-qualification.json
+HEPTABAO_RUSTC=/path/to/rustc HEPTABAO_HIA_COMPILER=/path/to/qualified/compiler.bin HEPTABAO_HIA_COLD_REPORT=/path/to/complete/cold.json python3 -B -m hia.tools.qualify --output ../heptabao-hia-qualification.json
 ```
 
 A passing qualification requires executed tests, zero failures/errors/skips,
@@ -148,3 +149,54 @@ Retention handles all 32 digest bytes and preserves failure-side mutations: a
 verify mismatch changes the state to Failed while preserving the receipt;
 only successful seal increments generation. These are backup coordination
 semantics and do not claim that a real backup was generated or restored.
+
+## Standalone HIA executable
+
+`command.hepta` is a real application entrypoint compiled by the admitted HIA
+selfhost compiler into a static Linux x86-64 ELF. It accepts one bounded binary
+request on stdin and returns one binary response on stdout. Its domain and
+single-record lease operations execute without Python, Rust, libc or a dynamic
+loader in the application process. Build custody and qualification still use
+Python. This command filter is a migration entrypoint; the network service,
+persistent storage and the main server remain outstanding.
+
+A fresh pinned compiler replay and application build use:
+
+```sh
+python3 -B -m hia.tools.toolchain fetch
+python3 -B -m hia.tools.bootstrap_cli --output ../heptabao-cli-bootstrap
+export HEPTABAO_HIA_COMPILER="$(realpath ../heptabao-cli-bootstrap/compiler.bin)"
+export HEPTABAO_HIA_COLD_REPORT="$(realpath ../heptabao-cli-bootstrap/cold.json)"
+python3 -B -m hia.tools.build_cli --output ../heptabao-kernel
+HEPTABAO_RUSTC=/path/to/rustc python3 -B -m hia.tools.qualify --output ../heptabao-qualification.json
+```
+
+The upstream complete cold replay includes B1/B2/B3, modified-source generations
+and all qualification families under its fixed 180-second owner budget. A local
+fresh replay exceeded that budget after 16 of 38 phases and did not publish a
+compiler. Separately, an existing same-pin full cold qualification with 5,049
+passing nested checks was admitted and used for actual CLI execution. These are
+different observations. Explicit `--reuse-compiler` and `--reuse-cold-report`
+options on `bootstrap_cli` validate retained complete evidence and record
+`qualification_mode=reused-complete-cold`. CI calls fresh replay; failure cannot
+silently select a prebuilt compiler or a subset report.
+
+The packet ABI is `HBAOCMD1` followed by four little-endian u32 fields
+`operation, A length, B length, reserved=0`, then A and B. Operations 1 and 2
+validate ID/path in A and require empty B; operations 3 and 4 compute prefix
+match/relative offset using A and B; operation 5 accepts a 32-byte lease request
+and 32-byte record. The response is `HBAORES1`, u32 business status, u32 payload
+length and payload. Lease responses include the full updated record. Envelope,
+capacity and I/O failures use process exit codes 2, 3 and 4; unexpected arguments
+use 64. The upstream syscall transport caps input/output/workspace at 1 MiB.
+
+Required CLI tests execute the actual copied ELF with empty PATH and apply an
+additional seccomp restriction allowing only its fixed read/write/mmap/exit
+transport plus execve. A native extra-syscall negative control must be killed;
+unavailable confinement fails qualification. Optional ptrace diagnostics are
+separate and are never counted as passed or silently skipped required tests.
+
+Protocol adds 14,336 original-Rust value comparisons, and mount routing adds
+3,072 original-Rust snapshot/output comparisons. Protocol differential extraction
+retains exact original value functions and excludes secret-memory Drop and HTTP
+framing. Complete memory ownership and HTTP integration remain separate gates.

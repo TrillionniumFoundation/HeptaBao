@@ -15,6 +15,7 @@ workspace members with their own tests and module guides.
 
 | Directory | Role | Languages and retained dependencies |
 | --- | --- | --- |
+| [`hia/`](../hia/README.md) | Native HIA migration sources, bounded value kernels and standalone command filter | `.hepta` assembly compiled to x86-64; Python owns build/test custody and Rust supplies independent migration observations. The network server and complete workspace have not been replaced. |
 | [`crates/`](../crates/) | Server, persistence, HA, cryptographic custody, personal vault, native browser host, agent renderer and contract models | Rust; the plugin-host subtree also contains Go protocol bridges and genuine SDK test fixtures. |
 | [`clients/python/`](../clients/python/README.md) | Installable HTTPS client, CLI, managed-secret agent, proxy, SSH helper and OIDC callback client | Python; console entry points are declared in [`pyproject.toml`](../clients/python/pyproject.toml). These are user-facing programs, not copied server code. |
 | [`clients/chromium/`](../clients/chromium/) | Chromium extension UI, service worker and page-filling integration with the Rust native host | JavaScript, HTML and CSS, selected by the extension's [`manifest.json`](../clients/chromium/manifest.json). |
