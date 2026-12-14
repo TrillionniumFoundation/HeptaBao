@@ -242,7 +242,7 @@ def generate(policy_generator, program_path):
                 pos = f.call('mov_imm', 'usize', out, pos, c(int(width == 64)), c(reg(dest)), c(value, 'u64'))
             elif op == 'alu_imm':
                 instruction, width, dest, value = args
-                group = {'add': 0, 'sub': 5, 'cmp': 7}[instruction]
+                group = {'add': 0, 'or': 1, 'sub': 5, 'cmp': 7}[instruction]
                 pos = f.call('rr', 'usize', out, pos, c(0x81, 'u8'), c(int(width == 64)), c(group), c(reg(dest)))
                 pos = f.call('imm32', 'usize', out, pos, c(value, 'u32'))
             elif op == 'inc':

@@ -917,11 +917,22 @@
       "native_transport": "HIA instruction encoder and label resolver; fixed Linux x86-64 syscall owner",
       "general_linear_fd_ownership": false,
       "remaining": [
-        "create_new root creation and empty-directory inventory",
+        "initialize_empty artifact publication",
         "encrypted snapshot/journal/ledger codecs and complete recovery",
         "generation bundles, CURRENT/CAS and HA",
         "primary service integration, network/TLS and external providers"
-      ]
+      ],
+      "constructors": [
+        "open",
+        "create_new"
+      ],
+      "creation_profile": {
+        "parent_paths": "original Rust 1.98 Path parent and ancestor order",
+        "directory_enumeration": "original rustix 1.1.6 descriptor-relative iterator; stop at first non-dot byte name",
+        "reserved_temporary_names": 36,
+        "artifacts_published_by_constructor": false,
+        "private_dirent_admission": "Each visited record must contain a nonempty NUL-terminated name within its declared length; unvisited tails after the first entry are not inspected."
+      }
     }
   }
 }

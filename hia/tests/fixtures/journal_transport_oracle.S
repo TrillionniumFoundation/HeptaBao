@@ -1,11 +1,10 @@
-/* TEMPORARY PLATFORM TRANSPORT PROTOTYPE, not a qualified HIA FD backend.
- * HIA owns phases, guard decisions, method admission and error conversion.
- * This adapter owns actual descriptors for the whole session and reports
- * raw Linux results. No libc, dynamic loader, Python, or child process.
+/* Reconstructed from the retained v2 ELF and exact 79b533f baseline.
+ * This file is an independent review/behavior oracle, never production input.
+ * Text provenance is new; no claim of recovering the lost original text hash.
  */
 .intel_syntax noprefix
+.global _start
 .text
-.global _start, policy_hole
 .equ COMPONENT,131072
 .equ REQUEST,262144
 .equ REPLY,262176
@@ -20,10 +19,50 @@
 .equ IO_LENGTH,128
 .equ EXIT_STATUS,136
 .equ STAT,256
+.equ MODE,160
+.equ CREATE_CURSOR,168
+.equ CREATE_MISSING,176
+.equ ENUM_REQUEST,184
+.equ ENUM_LEN,192
+.equ ENUM_POS,200
+.equ ENUM_STATUS,208
+
 _start:
  mov rbx,rsp
+ xor r12d,r12d
  cmp QWORD PTR [rbx],2
+ je root_argument
+ cmp QWORD PTR [rbx],3
  jne usage
+ mov rdx,[rbx+24]
+ cmp BYTE PTR [rdx],45
+ jne usage
+ cmp BYTE PTR [rdx+1],45
+ jne usage
+ cmp BYTE PTR [rdx+2],99
+ jne usage
+ cmp BYTE PTR [rdx+3],114
+ jne usage
+ cmp BYTE PTR [rdx+4],101
+ jne usage
+ cmp BYTE PTR [rdx+5],97
+ jne usage
+ cmp BYTE PTR [rdx+6],116
+ jne usage
+ cmp BYTE PTR [rdx+7],101
+ jne usage
+ cmp BYTE PTR [rdx+8],45
+ jne usage
+ cmp BYTE PTR [rdx+9],110
+ jne usage
+ cmp BYTE PTR [rdx+10],101
+ jne usage
+ cmp BYTE PTR [rdx+11],119
+ jne usage
+ cmp BYTE PTR [rdx+12],0
+ jne usage
+ mov r12d,1
+root_argument:
  mov rsi,[rbx+16]
  xor ecx,ecx
 root_length:
@@ -37,30 +76,33 @@ root_length_done:
  mov r8,rcx
  mov r9,rsi
  xor edi,edi
- mov esi,MAPSIZE
+ mov esi,270336
  mov edx,3
- mov r10d,0x22
+ mov r10d,34
  push r8
  push r9
+ push r12
  mov r8,-1
  xor r9d,r9d
  mov eax,9
  syscall
+ pop r12
  pop r9
  pop r8
  cmp rax,-4095
  jae transport_exit
  mov rbp,rax
- mov [rbp+CFG],r9
- mov [rbp+CFG+8],r8
+ mov [rbp+267264],r9
+ mov [rbp+267272],r8
+ mov [rbp+266400],r12
+ mov QWORD PTR [rbp+267304],-1
  mov r14,-1
  mov r15,-1
  xor r12d,r12d
  xor r13d,r13d
- /* Receipt EPIPE is an I/O exit, never permission to replay a write. */
- mov QWORD PTR [rbp+WORK+560],1
+ mov QWORD PTR [rbp+266800],1
  mov edi,13
- lea rsi,[rbp+WORK+560]
+ lea rsi,[rbp+266800]
  xor edx,edx
  mov r10d,8
  mov eax,13
@@ -68,11 +110,11 @@ root_length_done:
  test rax,rax
  js fatal_transport
 dispatch:
- mov rdi,[rbp+CFG]
- mov rsi,[rbp+CFG+8]
+ mov rdi,[rbp+267264]
+ mov rsi,[rbp+267272]
  mov rdx,rbp
- mov ecx,OUTPUT_BYTES
- lea r8,[rbp+WORK]
+ mov ecx,262208
+ lea r8,[rbp+266240]
  mov r9d,1024
  .byte 0xe8
 policy_hole: .long 0
@@ -116,14 +158,26 @@ policy_hole: .long 0
  je unlink_temp
  cmp eax,20
  je sync_root
+ cmp eax,21
+ je mkdir_candidate
+ cmp eax,22
+ je stat_candidate
+ cmp eax,23
+ je enum_flags
+ cmp eax,24
+ je open_enum
+ cmp eax,25
+ je read_enum
+ cmp eax,26
+ je close_enum
  jmp internal_error
 observe:
- mov [rbp+WORK+RESULT],rax
+ mov [rbp+266336],rax
  jmp dispatch
 lstat_root:
  mov rdi,-100
  mov rsi,rbp
- lea rdx,[rbp+WORK+STAT]
+ lea rdx,[rbp+266496]
  mov r10d,256
  mov eax,262
  syscall
@@ -131,7 +185,7 @@ lstat_root:
 stat_root:
  mov rdi,-100
  mov rsi,rbp
- lea rdx,[rbp+WORK+STAT]
+ lea rdx,[rbp+266496]
  xor r10d,r10d
  mov eax,262
  syscall
@@ -139,7 +193,7 @@ stat_root:
 open_slash:
  mov rdi,-100
  lea rsi,[rip+slash]
- mov edx,0xb0000
+ mov edx,720896
  xor r10d,r10d
  mov eax,257
  syscall
@@ -149,24 +203,23 @@ open_slash:
  jmp observe
 open_component:
  mov rdi,r14
- lea rsi,[rbp+COMPONENT]
- mov edx,0xb0000
+ lea rsi,[rbp+131072]
+ mov edx,720896
  xor r10d,r10d
  mov eax,257
  syscall
  test rax,rax
  js observe
- mov [rbp+CFG+16],rax
+ mov [rbp+267280],rax
  mov rdi,r14
  mov eax,3
  syscall
- /* Original File Drop ignores close errors; retain the successful open. */
- mov r14,[rbp+CFG+16]
+ mov r14,[rbp+267280]
  mov rax,r14
  jmp observe
 fstat_root:
  mov rdi,r14
- lea rsi,[rbp+WORK+STAT]
+ lea rsi,[rbp+266496]
  mov eax,5
  syscall
  jmp observe
@@ -177,24 +230,73 @@ lock_root:
  syscall
  jmp observe
 sleep_retry:
- mov QWORD PTR [rbp+WORK+512],0
- mov QWORD PTR [rbp+WORK+520],2000000
+ mov QWORD PTR [rbp+266752],0
+ mov QWORD PTR [rbp+266760],2000000
 sleep_next:
- lea rdi,[rbp+WORK+512]
- lea rsi,[rbp+WORK+528]
+ lea rdi,[rbp+266752]
+ lea rsi,[rbp+266768]
  mov eax,35
  syscall
  cmp rax,-4
  jne observe
- mov rax,[rbp+WORK+528]
- mov [rbp+WORK+512],rax
- mov rax,[rbp+WORK+536]
- mov [rbp+WORK+520],rax
+ mov rax,[rbp+266768]
+ mov [rbp+266752],rax
+ mov rax,[rbp+266776]
+ mov [rbp+266760],rax
  jmp sleep_next
-/* Report unlinkat and fsync exactly once; HIA owns their error/retry policy. */
+mkdir_candidate:
+ lea rdi,[rbp+131072]
+ mov esi,511
+ mov eax,83
+ syscall
+ jmp observe
+stat_candidate:
+ mov rdi,-100
+ lea rsi,[rbp+131072]
+ lea rdx,[rbp+266496]
+ xor r10d,r10d
+ mov eax,262
+ syscall
+ jmp observe
+enum_flags:
+ mov rdi,r14
+ mov esi,3
+ xor edx,edx
+ mov eax,72
+ syscall
+ jmp observe
+open_enum:
+ cmp QWORD PTR [rbp+267304],-1
+ jne internal_error
+ mov rdi,r14
+ lea rsi,[rip+dot]
+ mov rdx,[rbp+266344]
+ or rdx,524288
+ xor r10d,r10d
+ mov eax,257
+ syscall
+ test rax,rax
+ js observe
+ mov [rbp+267304],rax
+ jmp observe
+read_enum:
+ mov rdx,[rbp+266424]
+ cmp rdx,131072
+ ja internal_error
+ mov rdi,[rbp+267304]
+ lea rsi,[rbp+131072]
+ mov eax,217
+ syscall
+ jmp observe
+close_enum:
+ mov rdi,[rbp+267304]
+ mov QWORD PTR [rbp+267304],-1
+ mov eax,3
+ syscall
+ jmp observe
 unlink_temp:
  mov rdi,r14
- lea rsi,[rbp+COMPONENT]
+ lea rsi,[rbp+131072]
  xor edx,edx
  mov eax,263
  syscall
@@ -206,8 +308,8 @@ sync_root:
  jmp observe
 open_journal:
  mov rdi,r14
- lea rsi,[rbp+LEAF]
- mov rdx,[rbp+WORK+FLAGS]
+ lea rsi,[rbp+262192]
+ mov rdx,[rbp+266344]
  mov r10d,384
  mov eax,257
  syscall
@@ -217,35 +319,35 @@ open_journal:
  jmp observe
 fstat_journal:
  mov rdi,r15
- lea rsi,[rbp+WORK+STAT]
+ lea rsi,[rbp+266496]
  mov eax,5
  syscall
  jmp observe
 read_request:
  xor edi,edi
- lea rsi,[rbp+REQUEST]
+ lea rsi,[rbp+262144]
  mov edx,32
  call read_exact
  test rax,rax
  jns observe
  test r8,r8
- jz fatal_transport
+ je fatal_transport
  jmp observe
 read_payload:
- mov rsi,[rbp+WORK+32]
+ mov rsi,[rbp+266272]
  call ensure_payload
  test rax,rax
  js fatal_transport
  xor edi,edi
  mov rsi,r12
- mov rdx,[rbp+WORK+32]
+ mov rdx,[rbp+266272]
  call read_exact
  jmp observe
 write_journal:
- mov rax,[rbp+WORK+40]
+ mov rax,[rbp+266280]
  cmp rax,r13
  ja internal_error
- mov rdx,[rbp+WORK+IO_LENGTH]
+ mov rdx,[rbp+266368]
  mov rsi,r13
  sub rsi,rax
  cmp rdx,rsi
@@ -265,10 +367,10 @@ read_journal:
  call ensure_payload
  test rax,rax
  js fatal_transport
- mov rax,[rbp+WORK+40]
+ mov rax,[rbp+266280]
  cmp rax,r13
  ja internal_error
- mov rdx,[rbp+WORK+IO_LENGTH]
+ mov rdx,[rbp+266368]
  mov rsi,r13
  sub rsi,rax
  cmp rdx,rsi
@@ -280,11 +382,18 @@ read_journal:
  jmp observe
 truncate_journal:
  mov rdi,r15
- mov rsi,[rbp+WORK+48]
+ mov rsi,[rbp+266288]
  mov eax,77
  syscall
  jmp observe
 release_root:
+ mov rdi,[rbp+267304]
+ test rdi,rdi
+ js release_root_only
+ mov QWORD PTR [rbp+267304],-1
+ mov eax,3
+ syscall
+release_root_only:
  xor eax,eax
  test r14,r14
  js observe
@@ -301,35 +410,34 @@ emit_response:
  syscall
  mov r15,-1
 emit_header:
- cmp QWORD PTR [rbp+WORK+REPLYLEN],16
+ cmp QWORD PTR [rbp+266352],16
  jb internal_error
- lea rsi,[rbp+REPLY]
+ lea rsi,[rbp+262176]
  mov edx,16
  call write_stdout
  test rax,rax
  js observe
- mov rdx,[rbp+WORK+REPLYLEN]
+ mov rdx,[rbp+266352]
  sub rdx,16
  cmp rdx,r13
  ja internal_error
  test rdx,rdx
- jz observe
+ je observe
  mov rsi,r12
  call write_stdout
  jmp observe
-/* Complete request capture precedes every possible journal mutation. */
 read_exact:
  xor r8d,r8d
 read_exact_next:
  test rdx,rdx
- jz read_exact_done
+ je read_exact_done
  xor eax,eax
  syscall
  cmp rax,-4
  je read_exact_next
  test rax,rax
  js read_exact_return
- jz read_exact_done
+ je read_exact_done
  add r8,rax
  add rsi,rax
  sub rdx,rax
@@ -342,14 +450,14 @@ write_stdout:
  mov edi,1
 write_stdout_next:
  test rdx,rdx
- jz write_stdout_done
+ je write_stdout_done
  mov eax,1
  syscall
  cmp rax,-4
  je write_stdout_next
  test rax,rax
  js write_stdout_return
- jz write_stdout_zero
+ je write_stdout_zero
  add rsi,rax
  sub rdx,rax
  jmp write_stdout_next
@@ -360,40 +468,46 @@ write_stdout_return:
 write_stdout_zero:
  mov rax,-5
  ret
-/* Adapter-owned anonymous transport storage is not a HIA FD capability. */
 ensure_payload:
  cmp rsi,r13
  jbe payload_ready
- mov [rbp+CFG+24],rsi
+ mov [rbp+267288],rsi
  xor edi,edi
  mov edx,3
- mov r10d,0x22
+ mov r10d,34
  mov r8,-1
  xor r9d,r9d
  mov eax,9
  syscall
  cmp rax,-4095
  jae payload_return
- mov [rbp+CFG+32],rax
+ mov [rbp+267296],rax
  test r12,r12
- jz payload_replace
+ je payload_replace
  mov rdi,r12
  mov rsi,r13
  mov eax,11
  syscall
 payload_replace:
- mov r12,[rbp+CFG+32]
- mov r13,[rbp+CFG+24]
+ mov r12,[rbp+267296]
+ mov r13,[rbp+267288]
 payload_ready:
  xor eax,eax
 payload_return:
  ret
 internal_error:
- mov QWORD PTR [rbp+WORK+EXIT_STATUS],70
+ mov QWORD PTR [rbp+266376],70
  jmp finish
 fatal_transport:
- mov QWORD PTR [rbp+WORK+EXIT_STATUS],74
+ mov QWORD PTR [rbp+266376],74
 finish:
+ mov rdi,[rbp+267304]
+ test rdi,rdi
+ js finish_file
+ mov QWORD PTR [rbp+267304],-1
+ mov eax,3
+ syscall
+finish_file:
  test r15,r15
  js finish_root
  mov rdi,r15
@@ -407,15 +521,15 @@ finish_root:
  syscall
 finish_capture:
  test r12,r12
- jz finish_mapping
+ je finish_mapping
  mov rdi,r12
  mov rsi,r13
  mov eax,11
  syscall
 finish_mapping:
- mov rbx,[rbp+WORK+EXIT_STATUS]
+ mov rbx,[rbp+266376]
  mov rdi,rbp
- mov esi,MAPSIZE
+ mov esi,270336
  mov eax,11
  syscall
  mov rdi,rbx
@@ -431,3 +545,5 @@ transport_exit:
  syscall
 slash:
  .byte 47,0
+dot:
+ .byte 46,0

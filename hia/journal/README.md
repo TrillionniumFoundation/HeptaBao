@@ -13,6 +13,39 @@ file or assembled code template and invokes no assembler, object copier or linke
 Python orchestrates the build; the executable needs no Python, Rust, libc, child
 process or dynamic loader.
 
+## Current create_new component
+
+The exact `--create-new` argument selects bounded original FileBackend::create_new.
+HIA preserves literal Rust Path parent ordering, mkdir mode 0777 subject to umask,
+created parents on failure, the writer fence and all 36 cleanup names. Missing
+`a/.` returns original Io=5 without creating `a`. Enumeration uses a separate
+descriptor and the original first-non-dot decision; no inventory or per-entry
+metadata check is added. Getdents EINTR retries, ENOENT ends iteration, and scan
+close precedes acknowledgement. Successful construction creates no artifacts.
+
+The component has 67 policy and 20 encoder functions; 44 preceding policy functions
+remain byte-identical. Its 151208-byte ELF has SHA256
+`fb572a38f4bb8de8ba85f5e2cd2f561614cf7de5cd0dd031199336bf7af2203f`.
+Independent decoding verified 459 instructions and 59 labels; 23 actual packer
+calls passed. Real execution passed twelve methods, 42 full response/filesystem
+pairs, three live-fence cases and 40 syscall traces. Two initial fixture failures
+are retained: umask affected a precondition and both implementations contradicted
+the original `a/.` expectation. Their corrected run has no failures/errors/skips.
+
+New phases passed 1168 Core calls: 329 native phase comparisons, 827 original
+Rust Path helper calls across 101 paths and twelve Vec checks. Helpers are not
+native-call counts. Earlier 380 cleanup and original 116 phase comparisons remain.
+Discovery retained all 991 old methods and added thirteen: 1004 in 86 modules.
+These component/discovery results do not replace fresh candidate qualification.
+All existing limits and strict original-Rust producer admission remain unchanged.
+
+Exact 79b533f historically passed HIA run 49387403565: 991 tests, 85 modules,
+446173 shared native calls, fresh cold 140.291637807s with 5149+11 checks and
+post-cold 30+9. That result qualifies its own sources only. The complete original
+Rust product run is separate; cancellation does not mean PASS. Explicit artifact
+initialization, complete durability, primary service migration and crate retirement
+remain open. The following section retains preceding component evidence.
+
 ## Build and protocol
 
 After preparing the pinned complete-source cold compiler:
@@ -43,7 +76,7 @@ Rust backend. Mutation failures preserve actual partial or complete disk bytes.
 Physical read/truncate commands do not replace service authentication or generation
 compare-and-swap policy.
 
-## Qualification and remaining scope
+## Historical open/cleanup qualification
 
 The constructor component qualification produced a 102,509-byte static executable with SHA256
 `1ee12a223a6c1ad2749023a929899b1653ca9cf92a95163c5bbc01d5440bc9fe`.
@@ -94,7 +127,7 @@ snapshots before the next module can reuse the session fixtures, including in th
 diagnostic in-process suite. Component records are under
 `hia/evidence/durable-journal-constructor/`.
 
-The sources contain 47 policy and 20 encoder functions. Four natural encoder
+The preceding open/cleanup sources contained 47 policy and 20 encoder functions. Four natural encoder
 sections preserve the original dry-layout passes and compiler limits; before
 adding cleanup actions, this refactor reproduced the preceding ELF byte for byte.
 The two new transport actions perform one `unlinkat` or one directory `fsync`.
@@ -105,7 +138,7 @@ by the original directory verification, sync and post-verification sequence.
 
 This is a fixed platform
 descriptor owner, not a compiler-proven general linear descriptor capability.
-The `create_new` root-creation and empty-directory inventory path, encrypted
+Explicit `initialize_empty` publication, other FileBackend artifact APIs, encrypted
 codecs, generation bundles and CURRENT/CAS,
 complete recovery, durable service integration, production HTTP/TLS and HA remain
 open. No whole Rust crate is retired; production entrypoint migration and full

@@ -22,6 +22,10 @@ ROOTLEN, SCAN, ROOTDEV, ROOTINO, ATTEMPTS = range(56, 96, 8)
 RESULT, FLAGS, REPLYLEN, END, IO_LENGTH, EXIT = range(96, 144, 8)
 OPENED_MATCH = 144
 CLEAN_INDEX = 152
+CONSTRUCTOR_MODE = 160
+CREATE_CURSOR, CREATE_MISSING = 168, 176
+ENUM_REQUEST, ENUM_LEN, ENUM_POS, ENUM_STATUS = 184, 192, 200, 208
+ENUM_INCREMENT, ENUM_GROW_THRESHOLD = 768, 24576
 STAT = 256
 LSTAT_ROOT, OPEN_SLASH, OPEN_COMPONENT, FSTAT_ROOT = 1, 2, 3, 4
 FLOCK, SLEEP, OPEN_FILE, FSTAT_FILE = 5, 6, 7, 8
@@ -30,6 +34,9 @@ READ_FILE, TRUNCATE_FILE, EMIT, FINISH = 13, 14, 15, 16
 RELEASE_ROOT = 17
 STAT_ROOT = 18
 UNLINK_TEMP, FSYNC_ROOT = 19, 20
+MKDIR_CANDIDATE, STAT_CANDIDATE = 21, 22
+ENUM_GETFL, ENUM_OPEN, ENUM_READ, ENUM_CLOSE = 23, 24, 25, 26
+ROOT_NOT_EMPTY = 2
 INVALID_ROOT, MISSING, CORRUPT, IO, LOCKED, STALE, CAPACITY, UNKNOWN = 1, 3, 4, 5, 8, 9, 10, 11
 MALFORMED = 0x80030001
 code = ['hia-asm.v1 hepta.hia.program.v8 heptabao_durable_journal', '']
@@ -270,6 +277,197 @@ def stat_check(f, phase_number, action, end=0, identity_error=INVALID_ROOT):
 
 
 
+# Rust 1.98 Path::parent removes the last meaningful component and trims only
+# ignored trailing components. Internal bytes remain the original path prefix.
+f = F('create_trim_end', [('path', 'readbuf'), ('end', 'usize')], 'usize', 'read,trap')
+f.jump('trim', 'entry_path', 'entry_end')
+path, end = f.b('trim', [('path', 'readbuf'), ('end', 'usize')])
+f.branch(f.cmp('le', end, f.c(1)), 'done', (end,), 'scan', (path, end, end))
+ps = [('path', 'readbuf'), ('end', 'usize'), ('pos', 'usize')]
+path, end, pos = f.b('scan', ps)
+f.branch(f.cmp('eq', pos, f.c(1)), 'part', (path, end, pos), 'byte', (path, end, pos))
+path, end, pos = f.b('byte', ps)
+previous = f.sub(pos, f.c(1))
+f.branch(f.cmp('eq', f.load(path, previous), f.c(47, 'u8')), 'part', (path, end, pos),
+         'scan', (path, end, previous))
+path, end, pos = f.b('part', ps)
+count = f.sub(end, pos)
+f.branch(f.cmp('eq', count, f.c(0)), 'drop', (path, pos), 'single', (path, end, pos, count))
+path, end, pos, count = f.b('single', ps + [('count', 'usize')])
+f.branch(f.cmp('eq', count, f.c(1)), 'dot', (path, end, pos), 'done', (end,))
+path, end, pos = f.b('dot', ps)
+f.branch(f.cmp('eq', f.load(path, pos), f.c(46, 'u8')), 'drop', (path, pos), 'done', (end,))
+path, pos = f.b('drop', [('path', 'readbuf'), ('pos', 'usize')])
+following = f.v('usize', 'select', f.cmp('gt', pos, f.c(1)), f.sub(pos, f.c(1)), f.c(1))
+f.jump('trim', path, following)
+(end,) = f.b('done', [('end', 'usize')]); f.ret(end); f.end()
+
+f = F('create_parent_end', [('path', 'readbuf'), ('end', 'usize')], 'usize', 'read,trap')
+end = f.call('create_trim_end', 'usize', 'entry_path', 'entry_end')
+f.branch(f.cmp('le', end, f.c(1)), 'none', (), 'scan', ('entry_path', end))
+path, pos = f.b('scan', [('path', 'readbuf'), ('pos', 'usize')])
+f.branch(f.cmp('eq', pos, f.c(1)), 'parent', (path, pos), 'byte', (path, pos))
+path, pos = f.b('byte', [('path', 'readbuf'), ('pos', 'usize')])
+previous = f.sub(pos, f.c(1))
+f.branch(f.cmp('eq', f.load(path, previous), f.c(47, 'u8')), 'parent', (path, pos), 'scan', (path, previous))
+path, pos = f.b('parent', [('path', 'readbuf'), ('pos', 'usize')])
+remaining = f.v('usize', 'select', f.cmp('gt', pos, f.c(1)), f.sub(pos, f.c(1)), f.c(1))
+f.ret(f.call('create_trim_end', 'usize', path, remaining))
+f.b('none'); f.retc(0, 'usize'); f.end()
+
+f = F('create_ancestor_end', [('path', 'readbuf'), ('end', 'usize'), ('index', 'u64')], 'usize', 'read,trap')
+f.jump('next', 'entry_path', 'entry_end', 'entry_index')
+ps = [('path', 'readbuf'), ('end', 'usize'), ('index', 'u64')]
+path, end, index = f.b('next', ps)
+f.branch(f.cmp('eq', index, f.c(0, 'u64')), 'done', (end,), 'parent', (path, end, index))
+path, end, index = f.b('parent', ps)
+f.branch(f.cmp('eq', end, f.c(0)), 'done', (end,), 'step', (path, end, index))
+path, end, index = f.b('step', ps)
+parent = f.call('create_parent_end', 'usize', path, end)
+f.jump('next', path, parent, f.sub(index, f.c(1, 'u64')))
+(end,) = f.b('done', [('end', 'usize')]); f.ret(end); f.end()
+
+f = F('create_copy_candidate', [('out', 'mutbuf'), ('end', 'usize')], '', 'read,write,trap')
+f.unit('buffer.move_within', 'entry_out', f.c(COMPONENT), f.c(0), 'entry_end')
+f.unit('buffer.store', 'entry_out', f.add(f.c(COMPONENT), 'entry_end'), f.c(0, 'u8'))
+f.ret(); f.end()
+
+# The original Ancestors iterator is Copy. Recompute its kth prefix from the
+# untouched original path on descent; no host path algorithm or path stack.
+f = F('create_descend', [('out', 'mutbuf'), ('work', 'mutbuf')])
+missing = f.r('entry_work', CREATE_MISSING)
+f.branch(f.cmp('eq', missing, f.c(0, 'u64')), 'guard', ('entry_work',),
+         'next', ('entry_out', 'entry_work', missing))
+(work,) = f.b('guard', [('work', 'mutbuf')]); f.go(work, 1, LSTAT_ROOT)
+out, work, missing = f.b('next', [('out', 'mutbuf'), ('work', 'mutbuf'), ('missing', 'u64')])
+index = f.sub(missing, f.c(1, 'u64'))
+end = f.call('create_ancestor_end', 'usize', out, f.cast(f.r(work, ROOTLEN)), index)
+valid = f.both(f.cmp('gt', end, f.c(0)), f.cmp('lt', end, f.c(PATH_BYTES)),
+               f.cmp('le', f.cast(end, 'u64'), f.r(work, ROOTLEN)))
+f.branch(valid, 'candidate', (out, work, index, end), 'bad')
+out, work, index, end = f.b('candidate', [('out', 'mutbuf'), ('work', 'mutbuf'), ('index', 'u64'), ('end', 'usize')])
+f.branch(f.cmp('gt', f.call('create_parent_end', 'usize', out, end), f.c(0)),
+         'make', (out, work, index, end), 'bad')
+out, work, index, end = f.b('make', [('out', 'mutbuf'), ('work', 'mutbuf'), ('index', 'u64'), ('end', 'usize')])
+f.call('create_copy_candidate', '', out, end)
+f.w(work, CREATE_MISSING, index); f.w(work, CREATE_CURSOR, f.cast(end, 'u64'))
+f.go(work, 35, MKDIR_CANDIDATE)
+f.b('bad'); f.retc(0xFFFFFFFF); f.end()
+
+f = F('create_ascending', [('out', 'mutbuf'), ('work', 'mutbuf')])
+end = f.cast(f.r('entry_work', CREATE_CURSOR))
+parent = f.call('create_parent_end', 'usize', 'entry_out', end)
+f.branch(f.cmp('eq', parent, f.c(0)), 'descend', ('entry_out', 'entry_work'),
+         'make', ('entry_out', 'entry_work', end))
+out, work = f.b('descend', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('create_descend', 'u32', out, work))
+out, work, end = f.b('make', [('out', 'mutbuf'), ('work', 'mutbuf'), ('end', 'usize')])
+f.call('create_copy_candidate', '', out, end); f.go(work, 33, MKDIR_CANDIDATE); f.end()
+
+f = F('create_begin', [('out', 'mutbuf'), ('work', 'mutbuf')])
+length = f.r('entry_work', ROOTLEN)
+valid = f.both(f.cmp('gt', length, f.c(0, 'u64')), f.cmp('lt', length, f.c(PATH_BYTES, 'u64')))
+f.branch(valid, 'begin', ('entry_out', 'entry_work', length), 'bad')
+out, work, length = f.b('begin', [('out', 'mutbuf'), ('work', 'mutbuf'), ('length', 'u64')])
+f.wc(work, CREATE_MISSING, 0); f.w(work, CREATE_CURSOR, length)
+f.ret(f.call('create_ascending', 'u32', out, work))
+f.b('bad'); f.retc(0xFFFFFFFF); f.end()
+
+# rustix 1.1.6 reserves len+768 when len<24576, then resizes to Vec capacity.
+# Capacity is a scalar policy state; the existing COMPONENT region is its store.
+f = F('enum_more', [('out', 'mutbuf'), ('work', 'mutbuf')])
+length, capacity = f.r('entry_work', ENUM_LEN), f.r('entry_work', ENUM_REQUEST)
+valid = f.both(f.cmp('le', length, capacity), f.cmp('le', capacity, f.c(PATH_BYTES, 'u64')))
+f.branch(valid, 'reserve', ('entry_out', 'entry_work', length, capacity), 'bad')
+ps = [('out', 'mutbuf'), ('work', 'mutbuf'), ('length', 'u64'), ('capacity', 'u64')]
+out, work, length, capacity = f.b('reserve', ps)
+f.branch(f.cmp('lt', length, f.c(ENUM_GROW_THRESHOLD, 'u64')), 'required',
+         (out, work, length, capacity), 'resize', (out, work, length, capacity))
+out, work, length, capacity = f.b('required', ps)
+required = f.add(length, f.c(ENUM_INCREMENT, 'u64'))
+f.branch(f.cmp('gt', required, capacity), 'grow', (out, work, length, capacity, required),
+         'resize', (out, work, length, capacity))
+out, work, length, capacity, required = f.b('grow', ps + [('required', 'u64')])
+twice = f.add(capacity, capacity)
+grown = f.v('u64', 'select', f.cmp('gt', twice, required), twice, required)
+f.jump('resize', out, work, length, grown)
+out, work, length, capacity = f.b('resize', ps)
+valid = f.both(f.cmp('gt', capacity, f.c(0, 'u64')), f.cmp('le', capacity, f.c(PATH_BYTES, 'u64')))
+f.branch(valid, 'zero', (out, work, f.cast(length), f.cast(capacity)), 'bad')
+zp = [('out', 'mutbuf'), ('work', 'mutbuf'), ('position', 'usize'), ('end', 'usize')]
+out, work, position, end = f.b('zero', zp)
+f.branch(f.cmp('eq', position, end), 'read', (work, end), 'byte', (out, work, position, end))
+out, work, position, end = f.b('byte', zp)
+f.unit('buffer.store', out, f.add(f.c(COMPONENT), position), f.c(0, 'u8'))
+f.jump('zero', out, work, f.add(position, f.c(1)), end)
+work, end = f.b('read', [('work', 'mutbuf'), ('end', 'usize')])
+f.w(work, ENUM_REQUEST, f.cast(end, 'u64')); f.go(work, 40, ENUM_READ)
+f.b('bad'); f.retc(0xFFFFFFFF); f.end()
+
+f = F('enum_finish', [('out', 'mutbuf'), ('work', 'mutbuf'), ('status', 'u32')])
+f.w('entry_work', ENUM_STATUS, f.cast('entry_status', 'u64'))
+f.go('entry_work', 41, ENUM_CLOSE); f.end()
+
+# 0 means a malformed private/kernel record, 1 means '.' or '..', and 2 means
+# any other byte name. d_type, inode, offset and UTF-8 do not filter entries.
+f = F('enum_name_kind', [('out', 'readbuf'), ('position', 'usize'), ('length', 'usize')], 'u32', 'read,trap')
+valid = f.both(f.cmp('le', 'entry_position', 'entry_length'),
+               f.cmp('le', 'entry_length', f.c(PATH_BYTES)),
+               f.cmp('ge', f.size('entry_out'), f.add(f.c(COMPONENT), 'entry_length')))
+f.branch(valid, 'header', ('entry_out', 'entry_position', 'entry_length'), 'bad')
+ep = [('out', 'readbuf'), ('position', 'usize'), ('length', 'usize')]
+out, position, length = f.b('header', ep)
+f.branch(f.cmp('ge', f.sub(length, position), f.c(24)), 'record', (out, position, length), 'bad')
+out, position, length = f.b('record', ep)
+word = f.call('read32', 'u32', out, f.add(f.c(COMPONENT + 16), position))
+record = f.cast(f.v('u32', 'bit.and', word, f.c(0xFFFF, 'u32')))
+valid = f.both(f.cmp('ge', record, f.c(24)), f.cmp('le', record, f.sub(length, position)))
+start = f.add(position, f.c(19))
+f.branch(valid, 'scan', (out, start, f.add(position, record), start), 'bad')
+np = [('out', 'readbuf'), ('start', 'usize'), ('length', 'usize'), ('cursor', 'usize')]
+out, start, length, cursor = f.b('scan', np)
+f.branch(f.cmp('eq', cursor, length), 'bad', (), 'byte', (out, start, length, cursor))
+out, start, length, cursor = f.b('byte', np)
+f.branch(f.cmp('eq', f.load(out, f.add(f.c(COMPONENT), cursor)), f.c(0, 'u8')),
+         'name', (out, start, f.sub(cursor, start)), 'scan', (out, start, length, f.add(cursor, f.c(1))))
+out, start, count = f.b('name', [('out', 'readbuf'), ('start', 'usize'), ('count', 'usize')])
+f.branch(f.cmp('eq', count, f.c(0)), 'bad', (), 'name_length', (out, start, count))
+out, start, count = f.b('name_length', [('out', 'readbuf'), ('start', 'usize'), ('count', 'usize')])
+f.branch(f.cmp('eq', count, f.c(1)), 'one', (out, start), 'two_length', (out, start, count))
+out, start = f.b('one', [('out', 'readbuf'), ('start', 'usize')])
+f.branch(f.cmp('eq', f.load(out, f.add(f.c(COMPONENT), start)), f.c(46, 'u8')), 'dot', (), 'other')
+out, start, count = f.b('two_length', [('out', 'readbuf'), ('start', 'usize'), ('count', 'usize')])
+f.branch(f.cmp('eq', count, f.c(2)), 'two', (out, start), 'other')
+out, start = f.b('two', [('out', 'readbuf'), ('start', 'usize')])
+dotdot = f.both(f.cmp('eq', f.load(out, f.add(f.c(COMPONENT), start)), f.c(46, 'u8')),
+                f.cmp('eq', f.load(out, f.add(f.c(COMPONENT + 1), start)), f.c(46, 'u8')))
+f.branch(dotdot, 'dot', (), 'other')
+f.b('dot'); f.retc(1); f.b('other'); f.retc(2); f.b('bad'); f.retc(0); f.end()
+
+f = F('enum_scan', [('out', 'mutbuf'), ('work', 'mutbuf'), ('length', 'usize'), ('position', 'usize')])
+f.jump('next', 'entry_out', 'entry_work', 'entry_length', 'entry_position')
+sp = [('out', 'mutbuf'), ('work', 'mutbuf'), ('length', 'usize'), ('position', 'usize')]
+out, work, length, position = f.b('next', sp)
+f.branch(f.cmp('eq', position, length), 'more', (out, work, length, position), 'remaining', (out, work, length, position))
+out, work, length, position = f.b('remaining', sp)
+f.branch(f.cmp('lt', f.sub(length, position), f.c(24)), 'bad', (), 'item', (out, work, length, position))
+out, work, length, position = f.b('item', sp)
+kind = f.call('enum_name_kind', 'u32', out, position, length)
+f.branch(f.cmp('eq', kind, f.c(0, 'u32')), 'bad', (), 'advance', (out, work, length, position, kind))
+out, work, length, position, kind = f.b('advance', sp + [('kind', 'u32')])
+word = f.call('read32', 'u32', out, f.add(f.c(COMPONENT + 16), position))
+record = f.cast(f.v('u32', 'bit.and', word, f.c(0xFFFF, 'u32')))
+following = f.add(position, record)
+f.branch(f.cmp('eq', kind, f.c(1, 'u32')), 'next', (out, work, length, following),
+         'nonempty', (out, work, length, following))
+out, work, length, position = f.b('more', sp)
+f.w(work, ENUM_LEN, f.cast(length, 'u64')); f.w(work, ENUM_POS, f.cast(position, 'u64'))
+f.ret(f.call('enum_more', 'u32', out, work))
+out, work, length, position = f.b('nonempty', sp)
+f.w(work, ENUM_LEN, f.cast(length, 'u64')); f.w(work, ENUM_POS, f.cast(position, 'u64'))
+f.ret(f.call('enum_finish', 'u32', out, work, f.c(ROOT_NOT_EMPTY, 'u32')))
+f.b('bad'); f.retc(0xFFFFFFFF); f.end()
+
 # Names are fixed reserved leaves. COMPONENT is free after the root walk.
 f = F('cleanup_name', [('out', 'mutbuf'), ('index', 'u64')], '', 'write,trap')
 fixed = (b'state.tmp\0', b'ledger.tmp\0', b'journal.tmp\0', b'native-v6-object.tmp\0')
@@ -308,7 +506,10 @@ out, work, index = f.b('name', [('out', 'mutbuf'), ('work', 'mutbuf'), ('index',
 f.call('cleanup_name', '', out, index); f.go(work, 27, FSTAT_ROOT)
 out, work, index = f.b('end', [('out', 'mutbuf'), ('work', 'mutbuf'), ('index', 'u64')])
 f.branch(f.cmp('eq', index, f.c(36, 'u64')), 'complete', (out, work), 'bad')
-out, work = f.b('complete', [('out', 'mutbuf'), ('work', 'mutbuf')]); f.reply(out, work, 0)
+out, work = f.b('complete', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.branch(f.cmp('eq', f.r(work, CONSTRUCTOR_MODE), f.c(1, 'u64')), 'enumerate', (work,), 'ready', (out, work))
+(work,) = f.b('enumerate', [('work', 'mutbuf')]); f.go(work, 37, FSTAT_ROOT)
+out, work = f.b('ready', [('out', 'mutbuf'), ('work', 'mutbuf')]); f.reply(out, work, 0)
 f.b('bad'); f.retc(0xFFFFFFFF); f.end()
 
 f = F('cleanup_advance', [('out', 'mutbuf'), ('work', 'mutbuf')])
@@ -371,6 +572,124 @@ phase_error(f, UNKNOWN, 1); f.end()
 cleanup_verify(31)
 cleanup_verify(32, status=CORRUPT)
 
+
+def create_phase(number):
+    f = phase(number)
+    length, cursor, missing = f.r(W, ROOTLEN), f.r(W, CREATE_CURSOR), f.r(W, CREATE_MISSING)
+    valid = f.both(f.cmp('eq', f.r(W, CONSTRUCTOR_MODE), f.c(1, 'u64')),
+                   f.cmp('gt', length, f.c(0, 'u64')), f.cmp('lt', length, f.c(PATH_BYTES, 'u64')),
+                   f.cmp('gt', cursor, f.c(0, 'u64')), f.cmp('le', cursor, length), f.cmp('le', missing, length))
+    f.branch(valid, 'shape', (O, W, length, cursor, missing), 'bad')
+    out, work, length, cursor, missing = f.b('shape', [('out', 'mutbuf'), ('work', 'mutbuf'),
+        ('length', 'u64'), ('cursor', 'u64'), ('missing', 'u64')])
+    end = f.call('create_ancestor_end', 'usize', out, f.cast(length), missing)
+    parent = f.call('create_parent_end', 'usize', out, f.cast(cursor))
+    valid = f.both(f.cmp('eq', f.load(out, f.c(0)), f.c(47, 'u8')),
+                   f.cmp('eq', f.cast(end, 'u64'), cursor), f.cmp('gt', parent, f.c(0)))
+    f.branch(valid, 'active', (out, work), 'bad')
+    f.b('bad'); f.retc(0xFFFFFFFF)
+    out, work = f.b('active', [('out', 'mutbuf'), ('work', 'mutbuf')])
+    return f, out, work
+
+f, out, work = create_phase(33)
+result = f.r(work, RESULT)
+f.branch(f.cmp('eq', result, f.c(0, 'u64')), 'descend', (out, work), 'missing', (out, work, result))
+out, work, result = f.b('missing', [('out', 'mutbuf'), ('work', 'mutbuf'), ('result', 'u64')])
+f.branch(f.cmp('eq', result, f.c((1 << 64)-2, 'u64')), 'ascend', (out, work), 'exists', (out, work, result))
+out, work = f.b('ascend', [('out', 'mutbuf'), ('work', 'mutbuf')])
+parent = f.call('create_parent_end', 'usize', out, f.cast(f.r(work, CREATE_CURSOR)))
+f.w(work, CREATE_CURSOR, f.cast(parent, 'u64'))
+f.w(work, CREATE_MISSING, f.add(f.r(work, CREATE_MISSING), f.c(1, 'u64')))
+f.ret(f.call('create_ascending', 'u32', out, work))
+out, work, result = f.b('exists', [('out', 'mutbuf'), ('work', 'mutbuf'), ('result', 'u64')])
+f.branch(f.cmp('eq', result, f.c((1 << 64)-17, 'u64')), 'is_dir', (work,), 'error', (out, work))
+(work,) = f.b('is_dir', [('work', 'mutbuf')]); f.go(work, 34, STAT_CANDIDATE)
+out, work = f.b('descend', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('create_descend', 'u32', out, work))
+phase_error(f, IO, 1); f.end()
+
+for number in (34, 36):
+    f, out, work = create_phase(number)
+    mode = f.v('u64', 'bit.and', f.r(work, STAT + 24), f.c(0xF000, 'u64'))
+    directory = f.both(f.cmp('eq', f.r(work, RESULT), f.c(0, 'u64')),
+                       f.cmp('eq', mode, f.c(0x4000, 'u64')))
+    f.branch(directory, 'descend', (out, work), 'error', (out, work))
+    out, work = f.b('descend', [('out', 'mutbuf'), ('work', 'mutbuf')])
+    f.ret(f.call('create_descend', 'u32', out, work))
+    phase_error(f, IO, 1); f.end()
+
+f, out, work = create_phase(35)
+result = f.r(work, RESULT)
+f.branch(f.cmp('eq', result, f.c(0, 'u64')), 'descend', (out, work), 'exists', (out, work, result))
+out, work, result = f.b('exists', [('out', 'mutbuf'), ('work', 'mutbuf'), ('result', 'u64')])
+f.branch(f.cmp('eq', result, f.c((1 << 64)-17, 'u64')), 'is_dir', (work,), 'error', (out, work))
+(work,) = f.b('is_dir', [('work', 'mutbuf')]); f.go(work, 36, STAT_CANDIDATE)
+out, work = f.b('descend', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('create_descend', 'u32', out, work))
+phase_error(f, IO, 1); f.end()
+
+def enum_phase(number):
+    f = phase(number)
+    valid = f.both(f.cmp('eq', f.r(W, CONSTRUCTOR_MODE), f.c(1, 'u64')),
+                   f.cmp('eq', f.r(W, CLEAN_INDEX), f.c(36, 'u64')))
+    f.branch(valid, 'active', (O, W), 'bad')
+    f.b('bad'); f.retc(0xFFFFFFFF)
+    out, work = f.b('active', [('out', 'mutbuf'), ('work', 'mutbuf')])
+    return f, out, work
+
+f, out, work = enum_phase(37)
+verified = f.both(f.cmp('eq', f.r(work, RESULT), f.c(0, 'u64')), f.call('root_matches', 'bool', work))
+f.branch(verified, 'flags', (work,), 'error', (out, work))
+(work,) = f.b('flags', [('work', 'mutbuf')]); f.go(work, 38, ENUM_GETFL)
+phase_error(f, IO, 1); f.end()
+
+f, out, work = enum_phase(38)
+result = f.r(work, RESULT)
+f.branch(f.cmp('lt', result, f.c(1 << 63, 'u64')), 'open', (work, result), 'error', (out, work))
+work, result = f.b('open', [('work', 'mutbuf'), ('result', 'u64')])
+f.w(work, FLAGS, result); f.go(work, 39, ENUM_OPEN)
+phase_error(f, IO, 1); f.end()
+
+f, out, work = enum_phase(39)
+f.branch(f.cmp('lt', f.r(work, RESULT), f.c(1 << 63, 'u64')), 'read', (out, work), 'error', (out, work))
+out, work = f.b('read', [('out', 'mutbuf'), ('work', 'mutbuf')])
+for offset in (ENUM_REQUEST, ENUM_LEN, ENUM_POS, ENUM_STATUS): f.wc(work, offset, 0)
+f.ret(f.call('enum_more', 'u32', out, work))
+phase_error(f, IO, 1); f.end()
+
+f, out, work = enum_phase(40)
+capacity, length, position = f.r(work, ENUM_REQUEST), f.r(work, ENUM_LEN), f.r(work, ENUM_POS)
+valid = f.both(f.cmp('gt', capacity, f.c(0, 'u64')), f.cmp('le', capacity, f.c(PATH_BYTES, 'u64')),
+               f.cmp('le', length, capacity), f.cmp('le', position, length))
+f.branch(valid, 'result', (out, work, f.r(work, RESULT)), 'bad')
+out, work, result = f.b('result', [('out', 'mutbuf'), ('work', 'mutbuf'), ('result', 'u64')])
+f.branch(f.cmp('eq', result, f.c((1 << 64)-4, 'u64')), 'retry', (work,), 'eof', (out, work, result))
+(work,) = f.b('retry', [('work', 'mutbuf')]); f.go(work, 40, ENUM_READ)
+out, work, result = f.b('eof', [('out', 'mutbuf'), ('work', 'mutbuf'), ('result', 'u64')])
+eof = f.v('bool', 'bool.or', f.cmp('eq', result, f.c(0, 'u64')), f.cmp('eq', result, f.c((1 << 64)-2, 'u64')))
+f.branch(eof, 'empty', (out, work), 'error_or_data', (out, work, result))
+out, work, result = f.b('error_or_data', [('out', 'mutbuf'), ('work', 'mutbuf'), ('result', 'u64')])
+f.branch(f.cmp('lt', result, f.c(1 << 63, 'u64')), 'size', (out, work, result), 'io', (out, work))
+out, work, result = f.b('size', [('out', 'mutbuf'), ('work', 'mutbuf'), ('result', 'u64')])
+valid = f.both(f.cmp('ge', result, f.c(24, 'u64')), f.cmp('le', result, f.r(work, ENUM_REQUEST)))
+f.branch(valid, 'scan', (out, work, result), 'bad')
+out, work, result = f.b('scan', [('out', 'mutbuf'), ('work', 'mutbuf'), ('result', 'u64')])
+f.ret(f.call('enum_scan', 'u32', out, work, f.cast(result), f.c(0)))
+out, work = f.b('empty', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('enum_finish', 'u32', out, work, f.c(0, 'u32')))
+out, work = f.b('io', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('enum_finish', 'u32', out, work, f.c(IO, 'u32'))); f.end()
+
+f, out, work = enum_phase(41)
+status = f.r(work, ENUM_STATUS)
+f.branch(f.cmp('eq', status, f.c(0, 'u64')), 'ready', (out, work), 'failure', (out, work, status))
+out, work, status = f.b('failure', [('out', 'mutbuf'), ('work', 'mutbuf'), ('status', 'u64')])
+valid = f.v('bool', 'bool.or', f.cmp('eq', status, f.c(ROOT_NOT_EMPTY, 'u64')), f.cmp('eq', status, f.c(IO, 'u64')))
+f.branch(valid, 'release', (out, work, status), 'bad')
+out, work, status = f.b('release', [('out', 'mutbuf'), ('work', 'mutbuf'), ('status', 'u64')])
+f.reply(out, work, f.cast(status, 'u32'), end=1)
+out, work = f.b('ready', [('out', 'mutbuf'), ('work', 'mutbuf')]); f.reply(out, work, 0); f.end()
+
 f = phase(0)
 size = f.size(I)
 f.branch(f.both(f.cmp('gt', size, f.c(0)), f.cmp('lt', size, f.c(PATH_BYTES))), 'root', (I, O, W, size), 'error', (O, W))
@@ -388,8 +707,11 @@ f.go(work, 25, STAT_ROOT); phase_error(f, INVALID_ROOT, 1); f.end()
 # performs its own symlink_metadata. ExclusiveDirectory::open_unix performs
 # another independent lstat immediately before the anchored component walk.
 f = phase(25)
-f.branch(f.cmp('eq', f.r(W, RESULT), f.c(0, 'u64')), 'exists', (W,), 'error', (O, W))
+f.branch(f.cmp('eq', f.r(W, RESULT), f.c(0, 'u64')), 'exists', (W,), 'missing', (O, W))
 (work,) = f.b('exists', [('work', 'mutbuf')]); f.go(work, 26, LSTAT_ROOT)
+out, work = f.b('missing', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.branch(f.cmp('eq', f.r(work, CONSTRUCTOR_MODE), f.c(1, 'u64')), 'create', (out, work), 'error', (out, work))
+out, work = f.b('create', [('out', 'mutbuf'), ('work', 'mutbuf')]); f.ret(f.call('create_begin', 'u32', out, work))
 phase_error(f, INVALID_ROOT, 1); f.end()
 
 f = phase(26)
@@ -610,7 +932,9 @@ f.go(W, 9, EMIT); f.end()
 
 f = F('step', P)
 extent = f.both(f.cmp('ge', f.size(O), f.c(OUTPUT_BYTES)), f.cmp('ge', f.size(W), f.c(WORK_BYTES)))
-f.branch(extent, 'dispatch_0', (I, O, W), 'bad')
+f.branch(extent, 'mode', (I, O, W), 'bad')
+inp, out, work = f.b('mode', P)
+f.branch(f.cmp('le', f.r(work, CONSTRUCTOR_MODE), f.c(1, 'u64')), 'dispatch_0', (inp, out, work), 'bad')
 ordered = sorted(PHASES)
 for index, number in enumerate(ordered):
     inp, out, work = f.b('dispatch_' + str(index), P)

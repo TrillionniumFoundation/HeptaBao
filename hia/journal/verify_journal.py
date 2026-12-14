@@ -52,9 +52,10 @@ def child_limits(file_bytes=None, address_bytes=None):
 
 
 class Session:
-    def __init__(self, executable, root, *, role, prefix=(), preexec=None, input_fd=None):
+    def __init__(self, executable, root, *, role, prefix=(), preexec=None, input_fd=None, create_new=False):
         self.root, self.role, self.closed = str(root), role, False
-        self.proc = subprocess.Popen([*prefix, str(executable), self.root],
+        command = [*prefix, str(executable), self.root] + (['--create-new'] if create_new else [])
+        self.proc = subprocess.Popen(command,
             stdin=subprocess.PIPE if input_fd is None else input_fd,
             stdout=subprocess.PIPE, stderr=subprocess.PIPE, bufsize=0,
             env={'PATH': '', 'LC_ALL': 'C'}, preexec_fn=preexec)

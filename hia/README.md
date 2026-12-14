@@ -7,6 +7,12 @@ HeptaBao rewrite and the production entrypoint migration are incomplete.**
 The Rust service remains the product entrypoint. No legacy implementation or
 historical acceptance evidence has been removed by this migration.
 
+The [native journal session](journal/README.md) adds bounded create_new with
+original parent creation, writer fencing, 36-name cleanup and empty-directory
+admission. Component tests passed 42 full pairs, three live-fence cases and 329
+new Core/native phases. Discovery retains 991 methods and adds thirteen; every
+new candidate still requires its own complete source-bound CI qualification.
+
 ## Build and execute
 
 Prerequisites: Linux x86-64, Python 3.11 or newer for compilation and tests,

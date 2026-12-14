@@ -74,9 +74,9 @@ class JournalTransportTests(unittest.TestCase):
         review.build_custody(self.build_raw, image, policy, program_path.name,
                              sha256(self.pins[program_path]).hexdigest())
         self.assertEqual(objdump.read_bytes(), objdump_raw, 'Diagnostic decoder changed')
-        self.assertEqual(result['instruction_count'], 356)
-        self.assertEqual(len(result['labels']), 49)
-        self.assertEqual(len(rows), 405)
+        self.assertEqual(result['instruction_count'], 459)
+        self.assertEqual(len(result['labels']), 59)
+        self.assertEqual(len(rows), 519)
         self.assertTrue(result['all_instructions_and_targets_match'])
         self.assertTrue(result['all_policy_bytes_match'])
         self.assertTrue(result['padding_zero'])
