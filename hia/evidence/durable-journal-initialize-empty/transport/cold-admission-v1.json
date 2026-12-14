@@ -1,0 +1,56 @@
+{
+  "application_helper_candidates": [
+    {
+      "helper_sha256": "fa060981cf3d595acd9ce4599c92417da022933e35703d862cf7a6b5209a4e86",
+      "pins_a4": true,
+      "repo": "/home/qq/heptabao-hia-3e83c36015e7-20261214/journal-qualified-e947/HeptaBao"
+    },
+    {
+      "helper_sha256": "fa060981cf3d595acd9ce4599c92417da022933e35703d862cf7a6b5209a4e86",
+      "pins_a4": true,
+      "repo": "/home/qq/heptabao-hia-3e83c36015e7-20261214/handle-full-integration-dev/HeptaBao"
+    },
+    {
+      "helper_sha256": "6fa8d920a15de1c03fe4c28bfbed408d7bb571b9f83555e4d688431576dee63b",
+      "pins_a4": false,
+      "repo": "/home/qq/heptabao-hia-3e83c36015e7-20261214/service-module-mapper-dev/HeptaBao"
+    },
+    {
+      "helper_sha256": "6fa8d920a15de1c03fe4c28bfbed408d7bb571b9f83555e4d688431576dee63b",
+      "pins_a4": false,
+      "repo": "/home/qq/heptabao-hia-3e83c36015e7-20261214/consistency-admit-dev/HeptaBao"
+    }
+  ],
+  "cold_report": "/home/qq/heptabao-hia-3e83c36015e7-20261214/typed-feature-dev/cold-feature-v1.json",
+  "cold_report_sha256": "c3875d77ce681a8085b10f3ac566eadc16fbcda8bf30e67f84cfaa90eda32153",
+  "compiler": "/home/qq/heptabao-hia-3e83c36015e7-20261214/typed-feature-dev/cold-feature-v1.cold/qualification.evidence/B3.image.bin",
+  "compiler_bytes": 677160,
+  "compiler_sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+  "complete_source_files": 1151,
+  "files_unchanged": true,
+  "hepta": "/home/qq/heptabao-hia-3e83c36015e7-20261214/typed-feature-qualified/Hepta",
+  "mode": "reused",
+  "original_cold_keys": [
+    "checks",
+    "cleanup_wall_limit_seconds",
+    "generation_sha256",
+    "isolation",
+    "modified_generation_sha256",
+    "nested_report",
+    "nested_report_sha256",
+    "process_owner",
+    "profile",
+    "qualification_wall_limit_seconds",
+    "returncode",
+    "schema",
+    "seed_sha256",
+    "source_manifest",
+    "status",
+    "wall_elapsed_ns"
+  ],
+  "schema": "heptabao.initializer-retained-cold-admission.v1",
+  "source_clean": true,
+  "source_commit": "a4b61a87fb59eaa432f2aa37f43209624c90f853",
+  "source_tree": "acda5cbd4f810bdc873046e64c01a0749634583b",
+  "status": "PASS"
+}

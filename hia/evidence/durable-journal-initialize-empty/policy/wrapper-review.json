@@ -1,0 +1,37 @@
+{
+  "admission_review": {
+    "candidate_commit_and_tree_binding_retained": true,
+    "original_sources_and_compiler_binding_retained": true,
+    "original_strict_setup_called": true,
+    "producer_admission_not_replaced": true,
+    "producer_builder_and_wire_source_bindings_retained": true
+  },
+  "base_gate": {
+    "bytes": 15244,
+    "git_blob": "8e6a8ffb9c0e18c2139aab4cdc07dd481d2b5c6d",
+    "sha256": "d5b49a26fe89920d96037577a4fb89b672cf368e7dc94115af489769e20b2998"
+  },
+  "schema": "heptabao.initialize-wrapper-source-review.v1",
+  "scope": {
+    "native_executions": 0,
+    "original_rust_executions": 0,
+    "permanent_test_methods_executed": 0,
+    "producer_admission_executed": false,
+    "qualification_claimed": false,
+    "source_review_and_controlled_snapshot_lifetime_only": true
+  },
+  "snapshot_lifetime_controls": {
+    "caller_mutation_cannot_change_frozen_result": true,
+    "cleanup_still_called_after_pin_failure": true,
+    "failed_partial_observation_retained": true,
+    "later_shared_alias_mutation_cannot_erase_frozen_result": true,
+    "pin_failure_propagated": true,
+    "teardown_freezes_observation": true
+  },
+  "status": "PASS",
+  "wrapper": {
+    "bytes": 10940,
+    "git_blob": "9b1a8a51a1fafd46a24155784be9688facc7ae42",
+    "sha256": "1b1675bbf1245b7966a468f5673af48a09e09dc12d5a2e122cde823a0ef8df90"
+  }
+}

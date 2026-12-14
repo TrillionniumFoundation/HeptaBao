@@ -1,0 +1,91 @@
+{
+  "schema": "heptabao.evidence.recovered-prior-review.v2",
+  "original_summary_bytes_unavailable": true,
+  "original_summary_bytes_reproduced": false,
+  "prior_review_recovered": true,
+  "fresh_ci_artifact_readback": false,
+  "new_runtime_test_executions": 0,
+  "note": "This newly serialized receipt recovers the recorded prior review after the transient execution environment was lost. It does not reproduce or claim the SHA256 of the lost summary. Each section identifies whether it was recovered from prior review notes or reread from retained original evidence.",
+  "repository": "TrillionniumFoundation/HeptaBao",
+  "review_scope": "Previously completed independent review of the exact 79b533f HIA workflow, original-Rust prerequisite and consumer artifacts.",
+  "source_identity": {
+    "commit": "79b533f09156fccae5c84d5880c50c1f55ad1e45",
+    "tree": "e47a1fcde0753a216bf62067f4c6901c50b74bc6"
+  },
+  "historical_workflow": {
+    "run_id": 49387403565,
+    "run_url": "https://github.com/TrillionniumFoundation/HeptaBao/actions/runs/49387403565",
+    "producer_job": {
+      "id": 152002093441,
+      "conclusion": "success"
+    },
+    "consumer_job": {
+      "id": 152007380022,
+      "conclusion": "success"
+    },
+    "conclusion": "success",
+    "evidence_basis": "Retained results of the earlier full ZIP, source and artifact verification; no artifact was downloaded again during this recovery."
+  },
+  "artifacts": {
+    "producer": {
+      "artifact_id": 16807956224,
+      "zip_bytes": 8840414,
+      "zip_sha256": "3d7615c7a2e44395b4004d7a487bef0ac84a947a725394cad9f3756e46316264",
+      "portable_manifest_sha256": "a603b83b6088ae987dc0ad4d9f3a76163eb27a5f911fc2079134f87df64e1d91"
+    },
+    "consumer": {
+      "artifact_id": 16809747780,
+      "zip_bytes": 114744137,
+      "zip_sha256": "f31a2e49374e66673ef0c39030df2436dcb5bf5a030eebfb51274569a5228532"
+    },
+    "prior_independent_review_archive": {
+      "bytes": 20316,
+      "sha256": "d99ad03c1eb44a211aa39ead5f1b2edc7c6487cbe380d1643dd238dc528d5ca3"
+    }
+  },
+  "prior_verified_observations": {
+    "tests": 991,
+    "test_modules": 85,
+    "shared_native_calls": 446173,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "fresh_source_cold": {
+      "elapsed_seconds": 140.291637807,
+      "nested_checks": 5149,
+      "outer_checks": 11,
+      "all_passed": true
+    },
+    "matching_source_post_cold": {
+      "test_methods": 30,
+      "checks": 9,
+      "all_passed": true
+    },
+    "bound_application_sources": 1574,
+    "bound_compiler_sources": 1151,
+    "git_blob_count": 8098,
+    "git_blob_bytes": 158194561,
+    "final_standalone_elf_artifacts": 6,
+    "shared_native_artifacts": 40,
+    "same_run_original_rust_manifest_bound": true,
+    "source_and_artifact_hash_review_passed": true
+  },
+  "scope_limits": {
+    "new_create_new_candidate_qualified": false,
+    "new_initialize_empty_candidate_qualified": false,
+    "whole_repository_original_rust_pass_claimed": false,
+    "prior_pr172_full_rust_run": 49374564239,
+    "prior_pr172_cancelled_jobs": [
+      151962482587,
+      151962482917
+    ],
+    "prior_pr172_verdict_job": 152000466051,
+    "prior_pr172_verdict": "failure",
+    "note": "The HIA result and its original backend oracle prerequisite are distinct from the separate whole-product Rust workflow. This receipt neither upgrades a cancelled run nor certifies a later candidate."
+  },
+  "root_review_record": {
+    "prior_root_review_reported": true,
+    "fresh_root_readback_claimed": false,
+    "original_root_summary_bytes_recovered": false
+  }
+}

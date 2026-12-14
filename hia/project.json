@@ -904,11 +904,12 @@
       "build": "python3 -B -m hia.journal.build_durable_journal_cli --output OUTPUT",
       "runtime": "standalone HIA ELF",
       "production_service": false,
-      "input": "persistent HJQ1 requests and captured append payloads under one directory owner",
+      "input": "persistent HJQ1 requests, captured append payloads and three independently bounded initialization bodies under one directory owner",
       "output": "HJR1 statuses and actual physical journal bytes",
       "journal_maximum_bytes": 67108864,
       "persistent_process": true,
       "methods": [
+        "initialize_empty",
         "append_journal",
         "truncate_journal",
         "read_artifact(JOURNAL_LEAF)",
@@ -917,11 +918,44 @@
       "native_transport": "HIA instruction encoder and label resolver; fixed Linux x86-64 syscall owner",
       "general_linear_fd_ownership": false,
       "remaining": [
-        "constructor stale temporary-file cleanup",
         "encrypted snapshot/journal/ledger codecs and complete recovery",
         "generation bundles, CURRENT/CAS and HA",
         "primary service integration, network/TLS and external providers"
-      ]
+      ],
+      "constructors": [
+        "open",
+        "create_new"
+      ],
+      "creation_profile": {
+        "parent_paths": "original Rust 1.98 Path parent and ancestor order",
+        "directory_enumeration": "original rustix 1.1.6 descriptor-relative iterator; stop at first non-dot byte name",
+        "reserved_temporary_names": 36,
+        "artifacts_published_by_constructor": false,
+        "private_dirent_admission": "Each visited record must contain a nonempty NUL-terminated name within its declared length; unvisited tails after the first entry are not inspected."
+      },
+      "initialization_profile": {
+        "wire_operation": 5,
+        "body_order": [
+          "snapshot",
+          "ledger",
+          "journal"
+        ],
+        "maximum_bytes_per_artifact": 67108864,
+        "maximum_captured_body_bytes": 201326592,
+        "zero_length_artifacts_allowed": true,
+        "length_admission": "all three lengths before any capture",
+        "capture_before_method": "all three sealed byte strings before root or active-leaf checks",
+        "preparation": "prepare and sync all three temporary files before publishing the first active leaf",
+        "publication_order": [
+          "state.hbs",
+          "ledger.hbl",
+          "journal.hbj"
+        ],
+        "directory_sync_after_each_rename": true,
+        "method_errors_retain_writer_fence": true,
+        "python_or_rust_runtime_required": false,
+        "encrypted_codec_or_service_initialization_claimed": false
+      }
     }
   }
 }
