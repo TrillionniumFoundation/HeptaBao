@@ -1,0 +1,65 @@
+{
+  "case_groups": {
+    "all_flags_with_later_missing": 64,
+    "full_parse_precedes_lookup": 6,
+    "literal_fast_path_all_flags": 64,
+    "metadata_unicode_interior": 20,
+    "mixed_rust_whitespace": 50,
+    "nonwhitespace_neighbors": 20,
+    "parts_order_and_64_65_limit": 40,
+    "selector_structure_and_extents": 22,
+    "sorted_exact_lookup": 3,
+    "wire_precedence": 4
+  },
+  "core_resource_comparisons": 12,
+  "original_rust_identity": {
+    "auth_source_sha256": "a7db62ea92306023ba7d3c633144ef52d48e66e9b53a2ea219d7c6ac4289be46",
+    "authoritative_identity_projection_included": false,
+    "dependencies": {
+      "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+      "schema": "heptabao.plugin-manifest-oracle-dependencies.v1",
+      "test_only": true,
+      "zeroize": {
+        "artifact_sha256": "2a05e3f54ec2f2a8e896e23c53a2fd2be62b5a51431445d6587dacc11a5790b6",
+        "cargo_lock_checksum": "ced3678a2879b30306d323f4542626697a464a97c0a07c9aebf7ebca65cd4dde",
+        "commit": "7050a8402b44344023cd8d27fe6e0e4055d6bdde",
+        "features": [
+          "alloc"
+        ],
+        "source": "/workspace/scratch/97f6fa5501d1/plugin-manifest-zeroize",
+        "version": "1.8.1"
+      }
+    },
+    "error_helpers_sha256": "6829857e13d09d33023d7942b7a9f0965c37c4e060aa14954f4bd3f573ee15ad",
+    "executable_sha256": "2c3ef16f374a666a85808a9e1f55b46ef796387b1db20a79de9d02f108ca21ca",
+    "helpers_sha256": "b1af7149976826a9dab184818832e69bed6c8110e8eed1f20837fce025e8420a",
+    "original_business_functions_modified": false,
+    "real_zeroize": true,
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "service_authorization_included": false,
+    "source_sha256": "e5962d8bb3c05a5ad1506d78a7b8dd8ccde4788edac2cae4c748c64f47ae5f6c"
+  },
+  "review_modified_repository_files": false,
+  "rust_control_count": 65,
+  "rust_whitespace_count": 25,
+  "source_sha256": {
+    "crates/heptabao-server/src/auth.rs": "a7db62ea92306023ba7d3c633144ef52d48e66e9b53a2ea219d7c6ac4289be46",
+    "crates/heptabao-server/src/auth_acl_template.rs": "e5962d8bb3c05a5ad1506d78a7b8dd8ccde4788edac2cae4c748c64f47ae5f6c",
+    "hia/src/command.hepta": "a8777c2be482bdd21c6e24d094380f3979834327ae8367a7f1034e37a63e8dda",
+    "hia/src/server_acl.hepta": "ad0e0f475b958312e7e5688de6a46eb79046a27d5ef8152006dbde9f48231482",
+    "hia/src/server_policy_template.hepta": "dbc4334668627019b229065fafde6f8662e4b6bc47cac4c9ecb8b8b20dc0596c",
+    "hia/tests/server_policy_template_rust_oracle.py": "6a714d5774af6465593c8d17e1622d3d60a999830a139cec8d2f3235414647e5",
+    "hia/tests/test_builder_identity.py": "5605ec6f064448b1d77c76eb7c88aa31c98b6a74169dfb9573f9272bab9c7fc3",
+    "hia/tests/test_cli.py": "6c1ad2085b67ff022c88a489dd83f8cd2c5b794345f02a59dc1e278477f41020",
+    "hia/tests/test_server_policy_template.py": "d3766546872a043422ad18bc20853cba7f662ca629635e1966d41d546b37584b",
+    "hia/tests/test_server_policy_template_rust_differential.py": "3add6338d489ed4336c129f30b443ebcbbc686f9f27a03ca119f966fbf969ddc",
+    "hia/tools/build_cli.py": "834eab64fcbb7c9ed0715abefd9840e654e69509928dcff1e0f1b92f29704a7b"
+  },
+  "status": "PASS",
+  "targeted_original_rust_cases": 293,
+  "unicode_version": [
+    17,
+    0,
+    0
+  ]
+}

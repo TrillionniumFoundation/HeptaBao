@@ -1,0 +1,130 @@
+{
+  "limitations": [
+    "original 16 MiB and 32 MiB profiles",
+    "depth over 32 or nodes over 8192",
+    "LastWins",
+    "Rust Value and Number construction/conversion",
+    "Rust Sensitive/Zeroizing/Drop lifecycle",
+    "deserialize",
+    "decode_bounded_ha_response_raw",
+    "requires_lossless_format",
+    "server integration"
+  ],
+  "local": {
+    "bytes": 98431,
+    "module": "heptabao_domain_json_parser",
+    "path": "hia/src/domain_json_parser.hepta",
+    "sha256": "b41146a84498815f4b8c8636600072b8a05ceb67aceae265254c2df933c40872"
+  },
+  "owner": {
+    "path": "crates/heptabao-domain/src/json.rs",
+    "sha256": "fa950b1ab397b60d93a63753396f89878bcc1283cbdcb40700e46d2878466045"
+  },
+  "profile": {
+    "duplicate_policy": "Reject",
+    "max_arena_bytes": 983104,
+    "max_input_bytes": 524288,
+    "max_value_depth": 32,
+    "max_value_nodes": 8192,
+    "numbers": "exact input byte ranges, no conversion",
+    "private_workspace_bytes": 131072
+  },
+  "schema": "heptabao.domain-json-source.v1",
+  "transformation": {
+    "algorithm": "replace exact header module, anchored fn declaration names and exact JSON function attribute values; no other bytes changed",
+    "function_names": {
+      "f0": "domain_json_parser_0",
+      "f1": "domain_json_parser_1",
+      "f10": "domain_json_parser_10",
+      "f11": "domain_json_parser_11",
+      "f12": "domain_json_parser_12",
+      "f13": "domain_json_parser_13",
+      "f14": "domain_json_parser_14",
+      "f2": "domain_json_parser_2",
+      "f3": "domain_json_parser_3",
+      "f4": "domain_json_parser_4",
+      "f5": "domain_json_parser_5",
+      "f6": "domain_json_parser_6",
+      "f7": "domain_json_parser_7",
+      "f8": "domain_json_parser_8",
+      "f9": "domain_json_parser_9"
+    },
+    "occurrences": {
+      "f0": {
+        "call_occurrences": 0,
+        "definition_occurrences": 1
+      },
+      "f1": {
+        "call_occurrences": 1,
+        "definition_occurrences": 1
+      },
+      "f10": {
+        "call_occurrences": 1,
+        "definition_occurrences": 1
+      },
+      "f11": {
+        "call_occurrences": 2,
+        "definition_occurrences": 1
+      },
+      "f12": {
+        "call_occurrences": 4,
+        "definition_occurrences": 1
+      },
+      "f13": {
+        "call_occurrences": 39,
+        "definition_occurrences": 1
+      },
+      "f14": {
+        "call_occurrences": 87,
+        "definition_occurrences": 1
+      },
+      "f2": {
+        "call_occurrences": 3,
+        "definition_occurrences": 1
+      },
+      "f3": {
+        "call_occurrences": 1,
+        "definition_occurrences": 1
+      },
+      "f4": {
+        "call_occurrences": 1,
+        "definition_occurrences": 1
+      },
+      "f5": {
+        "call_occurrences": 1,
+        "definition_occurrences": 1
+      },
+      "f6": {
+        "call_occurrences": 2,
+        "definition_occurrences": 1
+      },
+      "f7": {
+        "call_occurrences": 2,
+        "definition_occurrences": 1
+      },
+      "f8": {
+        "call_occurrences": 2,
+        "definition_occurrences": 1
+      },
+      "f9": {
+        "call_occurrences": 1,
+        "definition_occurrences": 1
+      }
+    }
+  },
+  "upstream": {
+    "bytes": 95503,
+    "commit": "dafd797f12c3175241d5977166a243db51b2cea7",
+    "path": "examples/hia_bootstrap/agent_data_json.hepta",
+    "repository": "https://github.com/TrillionniumFoundation/Hepta",
+    "sha256": "e8eb5178f37963f945ef1f9fa42b3800b0a2e31b6285a2d5a7862d52bb4627b0"
+  },
+  "wrapper": {
+    "bytes": 3771,
+    "exports": [
+      "domain_json_decode"
+    ],
+    "path": "hia/src/domain_json.hepta",
+    "sha256": "10c939f41a2462be961078fe2ad7936001de8ae01adf2ac98bc1c872bfd7ceae"
+  }
+}

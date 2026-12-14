@@ -28,7 +28,10 @@ The registry also contains ports of actual primary-runtime owners:
 
 | Original source owner | Implemented bounded HIA surface | Integration still required |
 | --- | --- | --- |
+| Domain json.rs | Strict Reject parsing and decoded lexical tree within 512 KiB / 8192 nodes / depth 32 | Original capacities, LastWins, other JSON APIs, number/value lifecycle and service integration |
+| Server auth.rs admission | Six complete expiry/revision/TTL pure functions | Actual CAS transactions, JSON fields, clock and authenticated service |
 | Server auth.rs / auth_acl.rs | Rendered path matching/priority/capabilities and parameter decisions | Policy parser, identity projection, Principal and route authorization |
+| Server auth_acl_template.rs | Complete selector/parts/render pure boundary | Authoritative Identity projection and full policy authorization |
 | Server auth_acl_wrapping.rs | Original TTL bound merge and checks | Principal exemptions and actual request flow |
 | Server auth_token_precision.rs / auth_policy_expiration.rs | Nanosecond arithmetic, authority distinction and validity predicates | Clock capture, parser/write admission and authenticated record selection |
 | Server http.rs | Five original target/query/media/body-budget helpers | Full framing, JSON, transport and server entrypoint |

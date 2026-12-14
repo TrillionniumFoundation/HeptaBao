@@ -1,0 +1,270 @@
+hia-asm.v1 hepta.hia.program.v8 heptabao_server_auth_admission
+fn server_auth_admission_read64(data:readbuf,at:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(data:readbuf,at:usize)
+  v_1:u64 = const() {"value":0}
+  v_2:usize = const() {"value":0}
+  v_3:usize = int.add.wrap(at,v_2)
+  v_4:u8 = buffer.load(data,v_3)
+  v_5:u64 = int.cast(v_4) {"mode":"wrap"}
+  v_6:u64 = const() {"value":0}
+  v_7:u64 = int.shl.checked(v_5,v_6)
+  v_8:u64 = bit.or(v_1,v_7)
+  v_9:usize = const() {"value":1}
+  v_10:usize = int.add.wrap(at,v_9)
+  v_11:u8 = buffer.load(data,v_10)
+  v_12:u64 = int.cast(v_11) {"mode":"wrap"}
+  v_13:u64 = const() {"value":8}
+  v_14:u64 = int.shl.checked(v_12,v_13)
+  v_15:u64 = bit.or(v_8,v_14)
+  v_16:usize = const() {"value":2}
+  v_17:usize = int.add.wrap(at,v_16)
+  v_18:u8 = buffer.load(data,v_17)
+  v_19:u64 = int.cast(v_18) {"mode":"wrap"}
+  v_20:u64 = const() {"value":16}
+  v_21:u64 = int.shl.checked(v_19,v_20)
+  v_22:u64 = bit.or(v_15,v_21)
+  v_23:usize = const() {"value":3}
+  v_24:usize = int.add.wrap(at,v_23)
+  v_25:u8 = buffer.load(data,v_24)
+  v_26:u64 = int.cast(v_25) {"mode":"wrap"}
+  v_27:u64 = const() {"value":24}
+  v_28:u64 = int.shl.checked(v_26,v_27)
+  v_29:u64 = bit.or(v_22,v_28)
+  v_30:usize = const() {"value":4}
+  v_31:usize = int.add.wrap(at,v_30)
+  v_32:u8 = buffer.load(data,v_31)
+  v_33:u64 = int.cast(v_32) {"mode":"wrap"}
+  v_34:u64 = const() {"value":32}
+  v_35:u64 = int.shl.checked(v_33,v_34)
+  v_36:u64 = bit.or(v_29,v_35)
+  v_37:usize = const() {"value":5}
+  v_38:usize = int.add.wrap(at,v_37)
+  v_39:u8 = buffer.load(data,v_38)
+  v_40:u64 = int.cast(v_39) {"mode":"wrap"}
+  v_41:u64 = const() {"value":40}
+  v_42:u64 = int.shl.checked(v_40,v_41)
+  v_43:u64 = bit.or(v_36,v_42)
+  v_44:usize = const() {"value":6}
+  v_45:usize = int.add.wrap(at,v_44)
+  v_46:u8 = buffer.load(data,v_45)
+  v_47:u64 = int.cast(v_46) {"mode":"wrap"}
+  v_48:u64 = const() {"value":48}
+  v_49:u64 = int.shl.checked(v_47,v_48)
+  v_50:u64 = bit.or(v_43,v_49)
+  v_51:usize = const() {"value":7}
+  v_52:usize = int.add.wrap(at,v_51)
+  v_53:u8 = buffer.load(data,v_52)
+  v_54:u64 = int.cast(v_53) {"mode":"wrap"}
+  v_55:u64 = const() {"value":56}
+  v_56:u64 = int.shl.checked(v_54,v_55)
+  v_57:u64 = bit.or(v_50,v_56)
+  ret(v_57)
+end
+fn server_auth_admission_write64(data:mutbuf,at:usize,value:u64) -> () effects(write,trap) entry(entry)
+block entry(data:mutbuf,at:usize,value:u64)
+  v_1:u64 = const() {"value":0}
+  v_2:u64 = int.shr.checked(value,v_1)
+  v_3:usize = const() {"value":0}
+  v_4:usize = int.add.wrap(at,v_3)
+  v_5:u8 = int.cast(v_2) {"mode":"wrap"}
+  _ = buffer.store(data,v_4,v_5)
+  v_7:u64 = const() {"value":8}
+  v_8:u64 = int.shr.checked(value,v_7)
+  v_9:usize = const() {"value":1}
+  v_10:usize = int.add.wrap(at,v_9)
+  v_11:u8 = int.cast(v_8) {"mode":"wrap"}
+  _ = buffer.store(data,v_10,v_11)
+  v_13:u64 = const() {"value":16}
+  v_14:u64 = int.shr.checked(value,v_13)
+  v_15:usize = const() {"value":2}
+  v_16:usize = int.add.wrap(at,v_15)
+  v_17:u8 = int.cast(v_14) {"mode":"wrap"}
+  _ = buffer.store(data,v_16,v_17)
+  v_19:u64 = const() {"value":24}
+  v_20:u64 = int.shr.checked(value,v_19)
+  v_21:usize = const() {"value":3}
+  v_22:usize = int.add.wrap(at,v_21)
+  v_23:u8 = int.cast(v_20) {"mode":"wrap"}
+  _ = buffer.store(data,v_22,v_23)
+  v_25:u64 = const() {"value":32}
+  v_26:u64 = int.shr.checked(value,v_25)
+  v_27:usize = const() {"value":4}
+  v_28:usize = int.add.wrap(at,v_27)
+  v_29:u8 = int.cast(v_26) {"mode":"wrap"}
+  _ = buffer.store(data,v_28,v_29)
+  v_31:u64 = const() {"value":40}
+  v_32:u64 = int.shr.checked(value,v_31)
+  v_33:usize = const() {"value":5}
+  v_34:usize = int.add.wrap(at,v_33)
+  v_35:u8 = int.cast(v_32) {"mode":"wrap"}
+  _ = buffer.store(data,v_34,v_35)
+  v_37:u64 = const() {"value":48}
+  v_38:u64 = int.shr.checked(value,v_37)
+  v_39:usize = const() {"value":6}
+  v_40:usize = int.add.wrap(at,v_39)
+  v_41:u8 = int.cast(v_38) {"mode":"wrap"}
+  _ = buffer.store(data,v_40,v_41)
+  v_43:u64 = const() {"value":56}
+  v_44:u64 = int.shr.checked(value,v_43)
+  v_45:usize = const() {"value":7}
+  v_46:usize = int.add.wrap(at,v_45)
+  v_47:u8 = int.cast(v_44) {"mode":"wrap"}
+  _ = buffer.store(data,v_46,v_47)
+  ret()
+end
+fn server_auth_admission_checked_expiry(now:u64,ttl:u64,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(now:u64,ttl:u64,output:mutbuf)
+  v_1:usize = buffer.len(output)
+  v_2:usize = const() {"value":8}
+  v_3:bool = compare.eq(v_1,v_2)
+  branch v_3 admitted(now,ttl,output) wire()
+block admitted(admitted_now:u64,admitted_ttl:u64,admitted_output:mutbuf)
+  v_4:u64 = const() {"value":18446744073709551615}
+  v_5:u64 = int.sub.wrap(v_4,admitted_now)
+  v_6:bool = compare.le(admitted_ttl,v_5)
+  branch v_6 emit(admitted_now,admitted_ttl,admitted_output) overflow()
+block emit(emit_now:u64,emit_ttl:u64,emit_output:mutbuf)
+  v_7:u64 = int.add.wrap(emit_now,emit_ttl)
+  v_8:usize = const() {"value":0}
+  _ = call(emit_output,v_8,v_7) {"function":"server_auth_admission_write64"}
+  v_10:u32 = const() {"value":0}
+  ret(v_10)
+block overflow()
+  v_11:u32 = const() {"value":1}
+  ret(v_11)
+block wire()
+  v_12:u32 = const() {"value":256}
+  ret(v_12)
+end
+fn server_auth_admission_unlimited_zero(value:u64,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(value:u64,output:mutbuf)
+  v_1:usize = buffer.len(output)
+  v_2:usize = const() {"value":16}
+  v_3:bool = compare.eq(v_1,v_2)
+  branch v_3 emit(value,output) wire()
+block emit(emit_value:u64,emit_output:mutbuf)
+  v_4:u64 = const() {"value":0}
+  v_5:bool = compare.ne(emit_value,v_4)
+  v_6:u64 = const() {"value":1}
+  v_7:u64 = const() {"value":0}
+  v_8:u64 = select(v_5,v_6,v_7)
+  v_9:usize = const() {"value":0}
+  _ = call(emit_output,v_9,v_8) {"function":"server_auth_admission_write64"}
+  v_11:usize = const() {"value":8}
+  _ = call(emit_output,v_11,emit_value) {"function":"server_auth_admission_write64"}
+  v_13:u32 = const() {"value":0}
+  ret(v_13)
+block wire()
+  v_14:u32 = const() {"value":256}
+  ret(v_14)
+end
+fn server_auth_admission_require_auth_revision(present:u8,expected:u64,current:u64) -> (u32) effects() entry(entry)
+block entry(present:u8,expected:u64,current:u64)
+  v_1:u8 = const() {"value":1}
+  v_2:bool = compare.eq(present,v_1)
+  v_3:u8 = const() {"value":0}
+  v_4:bool = compare.eq(present,v_3)
+  v_5:u64 = const() {"value":0}
+  v_6:bool = compare.eq(expected,v_5)
+  v_7:bool = bool.and(v_4,v_6)
+  v_8:bool = bool.or(v_2,v_7)
+  branch v_8 admitted(present,expected,current) wire()
+block admitted(admitted_present:u8,admitted_expected:u64,admitted_current:u64)
+  v_9:u8 = const() {"value":0}
+  v_10:bool = compare.eq(admitted_present,v_9)
+  v_11:bool = compare.eq(admitted_expected,admitted_current)
+  v_12:bool = bool.or(v_10,v_11)
+  v_13:u32 = const() {"value":0}
+  v_14:u32 = const() {"value":2}
+  v_15:u32 = select(v_12,v_13,v_14)
+  ret(v_15)
+block wire()
+  v_16:u32 = const() {"value":256}
+  ret(v_16)
+end
+fn server_auth_admission_require_absent_auth_revision(present:u8,expected:u64) -> (u32) effects() entry(entry)
+block entry(present:u8,expected:u64)
+  v_1:u8 = const() {"value":1}
+  v_2:bool = compare.eq(present,v_1)
+  v_3:u8 = const() {"value":0}
+  v_4:bool = compare.eq(present,v_3)
+  v_5:u64 = const() {"value":0}
+  v_6:bool = compare.eq(expected,v_5)
+  v_7:bool = bool.and(v_4,v_6)
+  v_8:bool = bool.or(v_2,v_7)
+  branch v_8 admitted(present,expected) wire()
+block admitted(admitted_present:u8,admitted_expected:u64)
+  v_9:u8 = const() {"value":0}
+  v_10:bool = compare.eq(admitted_present,v_9)
+  v_11:u64 = const() {"value":0}
+  v_12:bool = compare.eq(admitted_expected,v_11)
+  v_13:bool = bool.or(v_10,v_12)
+  v_14:u32 = const() {"value":0}
+  v_15:u32 = const() {"value":3}
+  v_16:u32 = select(v_13,v_14,v_15)
+  ret(v_16)
+block wire()
+  v_17:u32 = const() {"value":256}
+  ret(v_17)
+end
+fn server_auth_admission_next_auth_revision(current:u64,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(current:u64,output:mutbuf)
+  v_1:usize = buffer.len(output)
+  v_2:usize = const() {"value":8}
+  v_3:bool = compare.eq(v_1,v_2)
+  branch v_3 admitted(current,output) wire()
+block admitted(admitted_current:u64,admitted_output:mutbuf)
+  v_4:u64 = const() {"value":18446744073709551615}
+  v_5:bool = compare.eq(admitted_current,v_4)
+  branch v_5 overflow() emit(admitted_current,admitted_output)
+block emit(emit_current:u64,emit_output:mutbuf)
+  v_6:u64 = const() {"value":0}
+  v_7:bool = compare.eq(emit_current,v_6)
+  v_8:u64 = const() {"value":1}
+  v_9:u64 = select(v_7,v_8,emit_current)
+  v_10:u64 = const() {"value":1}
+  v_11:u64 = int.add.wrap(v_9,v_10)
+  v_12:usize = const() {"value":0}
+  _ = call(emit_output,v_12,v_11) {"function":"server_auth_admission_write64"}
+  v_14:u32 = const() {"value":0}
+  ret(v_14)
+block overflow()
+  v_15:u32 = const() {"value":4}
+  ret(v_15)
+block wire()
+  v_16:u32 = const() {"value":256}
+  ret(v_16)
+end
+fn server_auth_admission_normalize_ttl(pair:mutbuf,default:u64,maximum:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(pair:mutbuf,default:u64,maximum:u64)
+  v_1:usize = buffer.len(pair)
+  v_2:usize = const() {"value":16}
+  v_3:bool = compare.eq(v_1,v_2)
+  branch v_3 admitted(pair,default,maximum) wire()
+block admitted(admitted_pair:mutbuf,admitted_default:u64,admitted_maximum:u64)
+  v_4:usize = const() {"value":0}
+  v_5:u64 = call(admitted_pair,v_4) {"function":"server_auth_admission_read64"}
+  v_6:usize = const() {"value":8}
+  v_7:u64 = call(admitted_pair,v_6) {"function":"server_auth_admission_read64"}
+  v_8:u64 = const() {"value":0}
+  v_9:bool = compare.eq(v_5,v_8)
+  v_10:u64 = select(v_9,admitted_default,v_5)
+  v_11:u64 = const() {"value":0}
+  v_12:bool = compare.eq(v_7,v_11)
+  v_13:u64 = select(v_12,admitted_maximum,v_7)
+  v_14:usize = const() {"value":0}
+  _ = call(admitted_pair,v_14,v_10) {"function":"server_auth_admission_write64"}
+  v_16:usize = const() {"value":8}
+  _ = call(admitted_pair,v_16,v_13) {"function":"server_auth_admission_write64"}
+  v_18:bool = compare.le(v_10,v_13)
+  v_19:u64 = const() {"value":2764800}
+  v_20:bool = compare.le(v_13,v_19)
+  v_21:bool = bool.and(v_18,v_20)
+  v_22:u32 = const() {"value":0}
+  v_23:u32 = const() {"value":5}
+  v_24:u32 = select(v_21,v_22,v_23)
+  ret(v_24)
+block wire()
+  v_25:u32 = const() {"value":256}
+  ret(v_25)
+end

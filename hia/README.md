@@ -40,11 +40,14 @@ native kernel libraries, not a replacement HTTP server or deployment package.
 
 | Module | HIA behavior | Remaining crate/product work |
 | --- | --- | --- |
-| Domain | Exact Id and CanonicalPath validation, bounded range validation, segment prefix checks, relative offsets, child-path byte construction, checked Tick addition, secret-length validation, range zeroization and equality | JSON parser, owned secret lifecycle, service integration |
+| Domain | Exact Id and CanonicalPath validation, bounded range validation, segment prefix checks, relative offsets, child-path byte construction, checked Tick addition, secret-length validation, range zeroization and equality | Complete JSON API and capacities, owned secret lifecycle, service integration |
 | Policy | Validate full rule/assignment packets and evaluate original default-deny, path-segment and Sudo semantics | Policy store mutations, full server policy language, service integration |
 | Token | Issue/validate/renew/revoke with exact revocation ticks and read-only expiration checks | Token debug redaction and current server integration |
 | Token store | All five collection methods, real TokenId/entity/policy sets, sorted insertion, batch entity revocation and direct HIA lifecycle calls | Capacity above 128 tokens, 64 policies per token or 1 MiB, persistence and current server integration |
-| Primary-server ACL | Actual rendered-path validation/matching, five-level priority, identical-pattern capability union, deny and separate sudo grant | Policy language parsing/templates, composition with the separate constraints/time kernels, authentication and route integration |
+| Domain JSON | Strict original Reject semantics within the declared profile, decoded UTF-8 strings/keys, complete typed hierarchy and unchanged numeric lexemes | Original capacities, LastWins and other JSON APIs, numeric conversion, owned secret lifecycle and server integration |
+| Primary-server auth admission | Six complete expiry/revision/TTL pure functions, full unsigned values and original error-side mutation | JSON fields, actual CAS transactions, lifecycle/authorization and persistent server integration |
+| Primary-server ACL | Actual rendered-path validation/matching, five-level priority, identical-pattern capability union, deny and separate sudo grant | Policy language parser, composition with the template/constraints/time kernels, authentication and route integration |
+| Primary-server identity templates | Actual selector parsing, template segmentation/path validation, ordered selectors and complete render options | Authoritative Identity projection, policy parser and authorization composition |
 | Primary-server parameter and wrapping constraints | Actual selected-pattern constraint merging, typed deep/value matching, required/allowed/denied parameters and TTL bounds | JSON parsing and serialized-size admission, principal exemptions and authorization integration |
 | Primary-server time | Nanosecond timestamp/duration arithmetic, coarse/precise authority distinctions, policy/rule expiry and service/batch validity predicates | Clock sampling, policy parsing, lease-record admission and authentication integration |
 | Primary-server HTTP helpers | Actual query/logical-path decoding, URI escape checks, media matching and JSON ingress body budgets | Request framing, headers, JSON, authentication, sockets/TLS and production dispatch |
@@ -205,10 +208,22 @@ validate ID/path in A and require empty B; operations 3 and 4 compute prefix
 match/relative offset using A and B; operation 5 accepts a 32-byte lease request
 and 32-byte record. Operation 6 takes the 32-byte token request and 40-byte
 record; operation 7 takes the 64-byte backup request and 80-byte coordinator
-record. The response is `HBAORES1`, u32 business status, u32 payload
+record. Operation 8 takes an exact 80-byte HBPTM001 time request in A and empty
+B, returning the complete 32-byte time result. It uses explicit request time
+and does not sample a clock. The response is `HBAORES1`, u32 business status, u32 payload
 length and payload. Lifecycle responses include the full updated record. Envelope,
 capacity and I/O failures use process exit codes 2, 3 and 4; unexpected arguments
 use 64. The upstream syscall transport caps input/output/workspace at 1 MiB.
+
+For operation 8, the result starts as 32 zero bytes. Core wire/business errors
+return their original status with that zero result and transport exit zero;
+outer envelope errors still produce no response. Full time wire/apply adapters
+are byte-bound to the original HIA functions during build, with only the
+already-proven request descriptor length and adapter call target changed.
+The temporary request tail is cleared after evaluation. The native ELF, shared
+HIA kernel and original Rust agree on 128 time-boundary requests across all
+16 inner operations. Separate tests cover malformed inner packets, envelope
+errors, complete mutable ranges and Core ownership closure.
 
 Required CLI tests execute the actual copied ELF with empty PATH and apply an
 additional seccomp restriction allowing only its fixed read/write/mmap/exit
@@ -522,3 +537,83 @@ Both arrays and loans close on each normal result; the store's existing two
 route calls and the deadline are unchanged. The
 [retained failure and repair observations](evidence/mount-index-qualification-repair/README.md)
 include the old failed qualification and actual original-Rust regressions.
+
+## Primary-server identity template rendering
+
+`server_policy_template.hepta` ports the complete pure template boundary in
+`auth_acl_template.rs`: field/selector parsing, parts, policy-path validation,
+selector collection, render and render_with_options. Entity, alias, group ID,
+group name, metadata and custom metadata retain their actual UTF-8 bytes.
+Selector collections preserve order and duplicates. Only directive interiors
+receive the original Rust Unicode trim. The complete template parses before
+value lookup, so an early missing binding cannot hide later malformed syntax.
+
+All eight option combinations preserve the original wildcard/slash/empty-value
+behavior and error precedence. The original no-template fast path is retained,
+including ordinary empty text and plain paths above the template-specific
+length limit. Substitutions are not recursively expanded. The new HTV1 binding
+snapshot contains up to 4,096 sorted unique key/value rows and 1 MiB, completely
+admitted before business execution. Output is unchanged for errors and None;
+success writes only the actual prefix. Private temporary bytes are cleared and
+released at normal exits. Caller-owned snapshots have a separate lifecycle.
+
+The 18,696 original-Rust comparisons compile the full unchanged template module
+and source-bound auth helpers with the real zeroize dependency. Unicode trim
+and control properties are checked against the actual Rust compiler. These
+pure functions do not produce an authoritative Identity projection or replace
+Principal/route authorization. `tests/test_server_policy_template.py` contains
+the full wire, statuses, options and scope.
+
+## Primary-server expiry, revision and TTL admission
+
+`server_auth_admission.hepta` implements six complete pure functions from the
+actual server `auth.rs`: checked_expiry, unlimited_zero, require_auth_revision,
+require_absent_auth_revision, next_auth_revision and normalize_ttl. All scalar
+values retain the original full u64 range. New typed-wire admission is separate
+from business errors. `None` and `Some(0)` are distinct; revision zero advances
+to two, and the maximum revision returns the original exhaustion error.
+
+TTL normalization first replaces both zero inputs with their supplied defaults,
+then checks the original limits. A business error preserves these original
+mutations; adding a blanket rollback would change the Rust behavior. New wire
+errors leave all bytes unchanged. The fixed-width ABI, original error mapping
+and mutation rules are documented in `tests/test_server_auth_admission.py`.
+The actual original six functions and MAX_TTL declaration are source-bound in
+the Rust oracle. Its 11,264 comparisons cover expiry, revision, TTL and wire
+admission. These helpers do not implement a mount CAS transaction, JSON field
+parsing, authoritative clock sampling or the authenticated service itself.
+
+## Native bounded JSON Reject decoder
+
+`domain_json_decode` accepts raw JSON bytes and writes a real decoded tree. JSON
+grammar, UTF-8, escapes and surrogate pairs execute in HIA. Duplicate keys are
+checked after decoding and within each object. Parent/child/sibling relations,
+decoded strings and decoded keys are actual output data. Numeric tokens retain
+the original input ranges, including negative zero, fractions, exponents and
+values outside machine integer ranges; no floating-point conversion occurs.
+Consumers must retain the matching input while using those ranges.
+
+The declared profile allows 512 KiB input, 8,192 value nodes and depth 32 with
+root depth zero. The largest arena is 983,104 bytes; the private parser workspace
+is 131,072 bytes. Parsing occurs in private buffers and only a successful arena
+is copied into the caller's output. Errors preserve the full output; success
+preserves its unused tail. Normal exits release both private allocations. This
+ownership check does not establish secret erasure or equivalence to Rust Drop.
+The header, 56-byte nodes, pool and error statuses are documented in
+`tests/domain_json_support.py`.
+
+The 15 parser functions are a project-local, exactly renamed copy of
+`examples/hia_bootstrap/agent_data_json.hepta` at the pinned Hepta commit.
+`tests/domain_json_provenance.json` binds upstream bytes, each permitted name
+replacement, the resulting parser and the HIA publication wrapper. Tests repeat
+the mapping and compare full bytes. The original complete domain `json.rs` is
+compiled unchanged for the Rust oracle, using the real pinned serde_json and
+zeroize dependencies. Its official serde_core traits are linked under the
+serde extern name; no substitute Value, Number or trait implementation is used.
+
+The 8,209 original-source comparisons observe actual decoded values and exact
+number lexemes. This includes explicitly distinguished larger-profile inputs
+that Rust accepts and this HIA profile refuses. Original 16/32 MiB capacities,
+LastWins, deserialize, HA response helpers, lossless-format decisions, Number
+conversion/classification, foreign Value materialization and its sensitive
+lifecycle, and current server dispatch remain separate work.

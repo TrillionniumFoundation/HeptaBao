@@ -1,0 +1,103 @@
+{
+  "application_sources": [
+    {
+      "bytes": 81728,
+      "path": "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/src/command.hepta",
+      "sha256": "a8777c2be482bdd21c6e24d094380f3979834327ae8367a7f1034e37a63e8dda"
+    },
+    {
+      "bytes": 22204,
+      "path": "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/src/domain.hepta",
+      "sha256": "efa25df7af5ae6ddc51af913f73156d52710a4692a50a33bdb5223d840708190"
+    },
+    {
+      "bytes": 31855,
+      "path": "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/src/lease.hepta",
+      "sha256": "18a2fa7e75cfe6251dbde1ee3b3c333e12e34bb44cfb27d0146f81eacf8fdfde"
+    },
+    {
+      "bytes": 16953,
+      "path": "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/src/token.hepta",
+      "sha256": "eadc393047ec4018af1ec4135c4ae5f10bc5e861fcbd5a072632437621b7c9ef"
+    },
+    {
+      "bytes": 22492,
+      "path": "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/src/retention.hepta",
+      "sha256": "174f743863a1b7e068606139338fe4069891af7f6e78ee68d3cc69c787d2041d"
+    },
+    {
+      "bytes": 49680,
+      "path": "/workspace/scratch/97f6fa5501d1/HeptaBao/hia/src/server_policy_time.hepta",
+      "sha256": "5c7bc820c0429f53cee16cdeee86597a449cac0520f92669440045601d14deae"
+    }
+  ],
+  "artifact_original_rust_comparisons": 129,
+  "cold_report_sha256": "4791908f9be0ae90417423d99f914eb932aa3b2037dc4d6d27c376b4841794d5",
+  "compiler_sha256": "9f5b9d548974b60156912bc56a9660a62a87b8021f8be3db305ad99d0c0e9c3e",
+  "error_payload_zero": true,
+  "linked_core_sha256": "9a929af94e4566b8e62cca83a53a5160002af3107ec91c6fe11ef66fa3adef1e",
+  "observed_core_status_counts": {
+    "0": 91,
+    "1": 18,
+    "2": 10,
+    "3": 1,
+    "4": 6,
+    "5": 2,
+    "256": 1
+  },
+  "original_time_identity": {
+    "clock_sampling_included": false,
+    "executable_sha256": "d824c02207e90ec8c423cb1e9961e60b281d8feb4466a54d35675dfbb390acc3",
+    "expiration_source_sha256": "3d7ff099eb3107815fc4bf9c4695c8d8b0c37cfb603e80e7fac2088bc856562e",
+    "lease_record_validation_included": false,
+    "original_business_methods_modified": false,
+    "original_excerpts_sha256": {
+      "authority": "bae3d6d45a2802cdcb89d780d5431ec6eb1f5594e528f06badd6feab45f51a1b",
+      "batch_type": "62bde1e645ed773ed962ab658cee54f0fe977e048c09857542c2b5bb1679c625",
+      "deadline_methods": "c1990c395331f1282f7644e6917bb3d23013ddeec58e2148f15b1e5bd13b4296",
+      "deadline_type": "a1dd748742efb67d5c5c109d401991a1923b5ddcc26fa8f8e501f207b29b8f40",
+      "deadline_wire": "869b730838c583669d54324e610e87f3adb9ec8699a53708c593c328d03d499a",
+      "duration": "bcec514fc78e1767a52264d41f73ae8572b6075ca4fe7b5003c5c472c7f1874f",
+      "expired_at_compile": "124e6a22c6d0ac9c5d0e9b2a5c9bd4a254d1c85dfcb5788d3a17e8cc429694d1",
+      "policy_live": "cff535edcd358900f45a2b5dab340814d14a1bfa5a78803ab46ecb51127411ec",
+      "precision_constants": "d82be1a431930eb6d81779465e1ad8db0eeed24ec84c75cd8de3683ceb9ace4a",
+      "precision_error": "5cc603beb54cc14edb08c7d4c90df0ec03ac8655258c9439d8c30ec628ca9221",
+      "rule_live": "224297e2107a1c88191c2fdfa39a5be037474c7dfb3c642cd336f4f1c70e7981",
+      "service_type": "7a4cb5bb33b7b929273522e1595ca8045909f249ba63089d25b41f58b8de2f5b",
+      "timestamp_after_render": "165fc91b3c501544970fad526f565f91a4ec85c16543947847beead9a699b313",
+      "timestamp_before_render": "eb813c6f7ae7a8e567944b6a27407162d6b993964300c916822de5dc74482475",
+      "timestamp_type": "6c0d0fb48325ed16a8c94136ac8ee921272454c98a72ae4a93fbe2f4fda38ce4"
+    },
+    "policy_parser_included": false,
+    "precision_source_sha256": "d027fd3bc29e53b688aaa778842e252190a4538add0ce33fab7532af128d5d56",
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)"
+  },
+  "result_bytes": 32,
+  "review_directory": "/workspace/scratch/97f6fa5501d1/heptabao-cli-policy-time-4t9y8kxy",
+  "runtime_environment": {
+    "PATH": ""
+  },
+  "selected_rust": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "standalone_elf_bytes": 171043,
+  "standalone_elf_sha256": "23d59574ef671e3e35682a7c71782824ff6ec17ea69e833aedb382284867549b",
+  "status": "PASS",
+  "time_operation_cases": {
+    "1": 4,
+    "2": 6,
+    "3": 5,
+    "4": 7,
+    "5": 7,
+    "6": 6,
+    "7": 8,
+    "8": 5,
+    "9": 8,
+    "10": 8,
+    "11": 9,
+    "12": 13,
+    "13": 11,
+    "14": 7,
+    "15": 13,
+    "16": 11
+  },
+  "toolchain_commit": "dafd797f12c3175241d5977166a243db51b2cea7"
+}

@@ -21,7 +21,11 @@ import tempfile
 import unittest
 
 from hia.tests.rust_oracle import RustOracle
+from hia.tests.server_policy_time_oracle import ServerPolicyTimeOracle
 from hia.tests.test_lease import EMPTY, MAX, record, request
+from hia.tests.test_server_policy_time import (
+    MAX as TIME_MAX, NS, SPAN, U64, request as time_request,
+)
 from hia.tools.build_cli import INPUT_LIMIT, REQUEST_MAGIC, RESPONSE_MAGIC, SOURCES, build_cli
 from hia.tools.native import NativeModule
 
@@ -79,6 +83,71 @@ def packet(operation, a=b"", b=b"", *, reserved=0):
     return REQUEST_MAGIC + struct.pack("<IIII", operation, len(a), len(b), reserved) + a + b
 
 
+def policy_time_cases():
+    """Fixed interface cases; all expected business results come from real Rust."""
+    cases = [time_request(1, left=value) for value in
+             ((0, 0), (TIME_MAX, NS-1), (TIME_MAX+1, 0), (0, NS))]
+    cases += [time_request(2, left=value, argument=span) for value, span in
+              (((100, NS-1), 1), ((TIME_MAX, NS-1), 0), ((TIME_MAX, NS-1), 1),
+               ((0, 0), SPAN), ((0, 0), SPAN+1), ((TIME_MAX+1, 0), SPAN+1))]
+    cases += [time_request(3, left=left, right=right) for left, right in
+              (((101, 0), (100, 1)), ((100, 1), (101, 0)),
+               ((SPAN//NS, SPAN%NS), (0, 0)), ((SPAN//NS, SPAN%NS+1), (0, 0)),
+               ((TIME_MAX+1, 0), (TIME_MAX+1, NS)))]
+    for operation in (4, 5):
+        cases += [time_request(operation, left=value) for value in
+                  ((100, 0), (100, 1), (100, 499999999), (100, 500000000),
+                   (TIME_MAX, 499999999), (TIME_MAX, 500000000), (0, NS))]
+    cases += [time_request(6, left=left, right=right) for left, right in
+              (((100, 1), (101, 0)), ((100, 0), (101, 0)),
+               ((101, NS-1), (100, 499999999)), ((101, NS-1), (100, 500000000)),
+               ((0, 0), (TIME_MAX, 0)), ((0, 0), (TIME_MAX, 500000000)))]
+    for operation in (7, 9, 10):
+        cases += [time_request(operation, argument=span) for span in
+                  (0, 1, NS-1, NS, NS+1, SPAN, SPAN+1, U64)]
+    cases += [time_request(8, argument=seconds) for seconds in (0, 1, SPAN//NS, SPAN//NS+1, U64)]
+    cases += [time_request(11, now=(seconds, 0), argument=floor) for seconds, floor in
+              ((0, U64), (U64, 0), (100, 101), (101, 100))]
+    cases += [time_request(11, kind=1, now=value, argument=floor) for value, floor in
+              (((100, 123), 100), ((100, 123), 101), ((TIME_MAX, NS-1), TIME_MAX),
+               ((TIME_MAX, 0), TIME_MAX+1), ((TIME_MAX+1, 0), 0))]
+    for operation in (12, 13):
+        cases += [time_request(operation, flags=1, kind=1, now=now, left=(101, 500000000))
+                  for now in ((101, 499999999), (101, 500000000), (101, 500000001))]
+        cases += [time_request(operation, now=(U64, 0)),
+                  time_request(operation, flags=1, now=(U64, 0), left=(-1, 0)),
+                  time_request(operation, flags=1, kind=1, left=(-(1 << 63), 0)),
+                  time_request(operation, flags=1, left=(0, NS)),
+                  time_request(operation, flags=1, kind=1, now=(TIME_MAX+1, 0), left=(0, NS))]
+    cases += [time_request(12, flags=1, kind=1, now=(100, 0), left=(100, 0), offset=offset)
+              for offset in (-86340, 86340, -86400, 1, 86400)]
+    cases += [time_request(13, flags=2, now=(U64, 0)),
+              time_request(13, flags=3, now=(U64, 0), left=(-1, 0)),
+              time_request(13, flags=3, left=(0, NS)),
+              time_request(14), time_request(14, flags=1, left=(-1, 0)),
+              time_request(14, flags=4, now=(101, 500000001)),
+              time_request(14, flags=4, now=(TIME_MAX+1, 0))]
+    cases += [time_request(14, flags=5, now=now, left=(101, 500000000))
+              for now in ((101, 499999999), (101, 500000000), (101, 500000001))]
+    cases += [time_request(15, flags=3, kind=1, now=now, left=(100, 10), right=(101, 20))
+              for now in ((100, 9), (100, 10), (101, 20), (101, 21))]
+    cases += [time_request(15, flags=3, now=(100, 0), left=(100, 10), right=(101, 20)),
+              time_request(15, flags=1, kind=1, now=(TIME_MAX, NS-1), left=(100, 10)),
+              time_request(15, flags=7, kind=1, now=(101, 20), left=(100, 10), right=(101, 20)),
+              time_request(15, now=(U64, 0)),
+              time_request(15, flags=1, kind=1, left=(TIME_MAX+1, 0))]
+    cases += [time_request(15, flags=4, kind=kind, now=now, argument=101)
+              for kind, now in ((0, (100, 0)), (0, (101, 0)), (1, (100, NS-1)), (1, (101, 0)))]
+    cases += [time_request(16, flags=1, kind=1, now=now, left=(101, 20), argument=100)
+              for now in ((99, NS-1), (100, 0), (101, 20), (101, 21))]
+    cases += [time_request(16, flags=1, now=(100, 0), left=(101, 20), argument=100, extra=U64),
+              time_request(16, flags=1, kind=1, now=(101, 20), left=(101, 20), argument=U64),
+              time_request(16, flags=1, kind=1, left=(TIME_MAX+1, 0)),
+              time_request(16, kind=1, now=(100, NS-1), argument=100, extra=101)]
+    cases += [time_request(16, now=(now, 0), argument=100, extra=101) for now in (99, 100, 101)]
+    return cases
+
+
 class StandaloneCliTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -89,6 +158,8 @@ class StandaloneCliTests(unittest.TestCase):
         cls.report = json.loads((cls.executable.parent / "build.json").read_text())
         cls.oracle = RustOracle()
         cls.addClassCleanup(cls.oracle.close)
+        cls.time_oracle = ServerPolicyTimeOracle()
+        cls.addClassCleanup(cls.time_oracle.close)
 
     def execute(self, data, *, executable=None, arguments=(), **options):
         return subprocess.run([str(executable or self.executable), *arguments], input=data,
@@ -127,6 +198,12 @@ class StandaloneCliTests(unittest.TestCase):
         self.assertEqual([], receipt["forbidden_compiler_modules_loaded"])
         self.assertEqual(self.report["compiler_sha256"], receipt["image_sha256"])
         self.assertEqual(self.report["linked_assembly_sha256"], receipt["source_sha256"])
+        self.assertEqual([str(path) for path in SOURCES],
+                         [row["path"] for row in self.report["application_sources"]])
+        self.assertEqual("server_policy_time_apply", self.report["commands"]["8"])
+        self.assertEqual((80, 0, 32, "32 zero bytes", False),
+                         tuple(self.report["policy_time_command"][key] for key in
+                               ("request_bytes", "b_bytes", "result_bytes", "error_result", "clock_sampling")))
 
     def test_copied_binary_needs_no_neighbor_files_or_runtime(self):
         isolated = self.work / "isolated"
@@ -250,14 +327,91 @@ class StandaloneCliTests(unittest.TestCase):
             status, state = self.observe(7, command, state)
             self.assertEqual((int(expected[0]), bytes.fromhex(expected[1])), (status, state))
 
+    def test_policy_time_all_operations_match_original_rust_and_shared_kernel(self):
+        cases = policy_time_cases()
+        self.assertEqual(128, len(cases))
+        self.assertEqual(set(range(1, 17)), {value[8] for value in cases})
+        self.assertFalse(self.time_oracle.identity['original_business_methods_modified'])
+        self.assertFalse(self.time_oracle.identity['clock_sampling_included'])
+        expected = self.time_oracle.batch([[value, bytes(32)] for value in cases])
+        self.assertEqual({0, 1, 2, 3, 4, 5}, {status for status, _ in expected})
+        with NativeModule(SOURCES[5], exports=('server_policy_time_apply',), maximum_bytes=256) as native:
+            shared = native.call_many([{'function': 'server_policy_time_apply',
+                                       'arguments': [value, bytes(32)]} for value in cases])
+        self.assertEqual(len(cases), len(shared))
+        for value, wanted, actual in zip(cases, expected, shared):
+            with self.subTest(operation=value[8], request=value.hex()):
+                self.assertEqual(('returned', 0), (actual['status'], actual['abi_status']))
+                self.assertEqual(value, actual['arguments'][0])
+                self.assertEqual(wanted, (actual['result'], actual['arguments'][1]))
+                self.assertEqual(32, len(wanted[1]))
+                if wanted[0]:
+                    self.assertEqual(bytes(32), wanted[1])
+                self.assertEqual(wanted, self.observe(8, value))
+
+    def test_policy_time_bad_inner_wire_returns_core_status_and_zero_result(self):
+        base = time_request(1, left=(100, 123))
+        cases = [bytes(80), time_request(0), time_request(17), time_request(1, flags=1),
+                 time_request(1, kind=1), time_request(1, argument=1), time_request(1, offset=60),
+                 time_request(12, flags=2), time_request(14, kind=1), time_request(15, flags=2)]
+        for offset in (0, 7, 11, 72, 79):
+            changed = bytearray(base)
+            changed[offset] ^= 1
+            cases.append(bytes(changed))
+        expected = self.time_oracle.batch([[value, bytes(32)] for value in cases])
+        for value, wanted in zip(cases, expected):
+            with self.subTest(request=value.hex()):
+                self.assertEqual((256, bytes(32)), wanted)
+                self.assertEqual(wanted, self.observe(8, value))
+
+    def test_policy_time_backing_capacity_and_full_mutation_extents(self):
+        valid = time_request(1, left=(100, 123))
+        cases = [valid, time_request(2, left=(TIME_MAX, NS-1), argument=1),
+                 time_request(7, argument=SPAN+1), bytes(80)]
+        expected = self.time_oracle.batch([[value, bytes(32)] for value in cases])
+        with NativeModule(SOURCES, exports=('command',), maximum_bytes=256) as native:
+            for output_size, workspace_size in ((0, 32), (47, 32), (48, 32), (79, 32), (80, 0), (80, 31)):
+                args = [packet(8, valid), b'X' * output_size, b'Z' * workspace_size]
+                result = native.call('command', args)
+                self.assertEqual((0, 0xFFFFFFFE, args),
+                                 (result['abi_status'], result['result'], result['arguments']))
+            malformed = [packet(8, valid[:-1]), packet(8, valid+b'x'), packet(8, valid, b'x'),
+                         packet(8, valid, reserved=1), packet(9, valid)]
+            for value in malformed:
+                args = [value, b'X' * 128, b'Z' * 96]
+                result = native.call('command', args)
+                self.assertEqual((0, 0xFFFFFFFF, args),
+                                 (result['abi_status'], result['result'], result['arguments']))
+            for output_size, workspace_size in ((80, 32), (128, 96)):
+                for value, (status, payload) in zip(cases, expected):
+                    output = bytes((index*37+91) % 256 for index in range(output_size))
+                    workspace = bytes((index*19+53) % 256 for index in range(workspace_size))
+                    args = [packet(8, value), output, workspace]
+                    result = native.call('command', args)
+                    self.assertEqual(('returned', 0, 48),
+                                     (result['status'], result['abi_status'], result['result']))
+                    self.assertEqual(args[0], result['arguments'][0])
+                    self.assertEqual(RESPONSE_MAGIC + struct.pack('<II', status, 32) + payload +
+                                     bytes(32) + output[80:], result['arguments'][1])
+                    self.assertEqual(payload + workspace[32:], result['arguments'][2])
+                    reference = native.reference('command', args, max_steps=1000000)
+                    self.assertEqual((result['result'], result['arguments']),
+                                     (reference['result'], reference['arguments']))
+                    self.assertEqual(0, reference['observation']['resources']['live_owners'])
+                    self.assertEqual(0, reference['observation']['resources']['live_local_loans'])
+
     def test_envelope_rejection_emits_no_partial_response(self):
         valid = packet(5, request(1, 5, 10), EMPTY)
         invalid = [valid[:end] for end in range(len(valid))]
+        time_packet = packet(8, time_request(1))
+        invalid += [time_packet[:end] for end in range(len(time_packet))]
         invalid += [b"X" + valid[1:], valid + b"\x00", valid + valid,
                     packet(1, b"a", reserved=1), packet(0), packet(6), packet(0xFFFFFFFF),
                     packet(1, b"a", b"unexpected"), packet(2, b"/", b"unexpected"),
                     packet(5, bytes(31), bytes(32)), packet(5, bytes(32), bytes(31)),
                     packet(5, bytes(33), bytes(32)), packet(5, bytes(32), bytes(33)),
+                    packet(8), packet(8, bytes(79)), packet(8, bytes(81)),
+                    packet(8, bytes(80), b'x'), packet(9, bytes(80)),
                     REQUEST_MAGIC + struct.pack("<IIII", 1, 0xFFFFFFFF, 0xFFFFFFFF, 0),
                     REQUEST_MAGIC + struct.pack("<IIII", 3, 0, 0xFFFFFFE8, 0)]
         for data in invalid:
@@ -364,6 +518,22 @@ class StandaloneCliTests(unittest.TestCase):
                 build_cli(output, sources=(changed, *SOURCES[1:]))
             self.assertFalse(output.exists())
 
+    def test_policy_time_adapters_are_source_bound_before_publication(self):
+        cases = [('wire', 'compare.ge(v0,v1)', 'compare.eq(v0,v1)'),
+                 ('apply', '{"function":"command_server_policy_time_wire"}',
+                  '{"function":"server_policy_time_wire"}'),
+                 ('apply', '{"value":253402300799}', '{"value":253402300798}')]
+        for index, (name, before, after) in enumerate(cases):
+            raw = SOURCES[0].read_text()
+            start = raw.index('fn command_server_policy_time_' + name + '(')
+            changed = self.work / f'command-time-stale-{index}.hepta'
+            self.assertIn(before, raw[start:])
+            changed.write_text(raw[:start] + raw[start:].replace(before, after, 1))
+            output = self.work / f'stale-time-{index}-build'
+            with self.assertRaisesRegex(ValueError, 'admission no longer matches'):
+                build_cli(output, sources=(changed, *SOURCES[1:]))
+            self.assertFalse(output.exists())
+
     def test_existing_output_is_not_replaced(self):
         before = {path.name: path.read_bytes() for path in self.executable.parent.iterdir()}
         with self.assertRaises(FileExistsError):
@@ -376,6 +546,8 @@ class StandaloneCliTests(unittest.TestCase):
                  packet(5, request(4, MAX, MAX, MAX), record()),
                  packet(6, struct.pack("<BB6xQQQ", 1, 1, 7, 10, 0), bytes(40)),
                  packet(7, struct.pack("<B7xQQQ32s", 1, 42, 7, 0, bytes(32)), bytes(80)),
+                 packet(8, time_request(2, left=(100, NS-1), argument=1)),
+                 packet(8, time_request(12, flags=1, left=(101, 0))),
                  packet(1, b"a", reserved=1), b"a" * (INPUT_LIMIT + 1)]
         for data in cases:
             with self.subTest(header=data[:24].hex(), length=len(data)):

@@ -1,0 +1,78 @@
+hia-asm.v1 hepta.hia.program.v8 heptabao_domain_json
+
+fn domain_json_publish(arena:readbuf,output:mutbuf,result:u32) -> (u32) effects(read,write,trap) entry(entry)
+block entry(arena:readbuf,output:mutbuf,result:u32)
+  error_floor:u32 = const() {"value":4294967292}
+  failed:bool = compare.ge(result,error_floor)
+  branch failed failed_return(result) check(arena,output,result)
+block failed_return(failed_result:u32)
+  ret(failed_result)
+block check(check_arena:readbuf,check_output:mutbuf,check_result:u32)
+  lower:u32 = const() {"value":64}
+  enough:bool = compare.ge(check_result,lower)
+  length:usize = int.cast(check_result) {"mode":"wrap"}
+  arena_len:usize = buffer.len(check_arena)
+  bounded:bool = compare.le(length,arena_len)
+  valid:bool = bool.and(enough,bounded)
+  branch valid capacity(check_arena,check_output,check_result,length) profile_error()
+block capacity(capacity_arena:readbuf,capacity_output:mutbuf,capacity_result:u32,capacity_length:usize)
+  output_len:usize = buffer.len(capacity_output)
+  fits:bool = compare.le(capacity_length,output_len)
+  branch fits publish(capacity_arena,capacity_output,capacity_result,capacity_length) output_small()
+block publish(publish_arena:readbuf,publish_output:mutbuf,publish_result:u32,publish_length:usize)
+  zero:usize = const() {"value":0}
+  _ = buffer.copy_range(publish_output,publish_arena,zero,zero,publish_length)
+  ret(publish_result)
+block profile_error()
+  profile_code:u32 = const() {"value":4294967293}
+  ret(profile_code)
+block output_small()
+  output_code:u32 = const() {"value":4294967290}
+  ret(output_code)
+end
+
+fn domain_json_decode(input:readbuf,output:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf)
+  input_size:usize = buffer.len(input)
+  maximum_input:usize = const() {"value":524288}
+  input_allowed:bool = compare.le(input_size,maximum_input)
+  branch input_allowed sizing(input,output,input_size) input_large()
+block sizing(sizing_input:readbuf,sizing_output:mutbuf,sizing_size:usize)
+  one:usize = const() {"value":1}
+  plus_one:usize = int.add.wrap(sizing_size,one)
+  shift:usize = const() {"value":1}
+  half:usize = int.shr.checked(plus_one,shift)
+  possible_nodes:usize = int.add.wrap(half,one)
+  maximum_nodes:usize = const() {"value":8192}
+  under:bool = compare.lt(possible_nodes,maximum_nodes)
+  bound:usize = select(under,possible_nodes,maximum_nodes)
+  record_bytes:usize = const() {"value":56}
+  records:usize = int.mul.wrap(bound,record_bytes)
+  header_bytes:usize = const() {"value":64}
+  base:usize = int.add.wrap(header_bytes,records)
+  graph_bytes:usize = int.add.wrap(base,sizing_size)
+  stack_bytes:usize = const() {"value":1184}
+  short:bool = compare.lt(graph_bytes,stack_bytes)
+  arena_bytes:usize = select(short,stack_bytes,graph_bytes)
+  workspace_bytes:usize = const() {"value":131072}
+  arena_owner:buffer = buffer.new(arena_bytes)
+  workspace_owner:buffer = buffer.new(workspace_bytes)
+  arena:mutbuf = borrow.mut(arena_owner)
+  workspace:mutbuf = borrow.mut(workspace_owner)
+  nodes_offset:u64 = const() {"value":48}
+  nodes:u64 = const() {"value":8192}
+  ignored_nodes:u64 = call(workspace,nodes_offset,nodes) {"function":"domain_json_parser_14"}
+  depth_offset:u64 = const() {"value":56}
+  depth:u64 = const() {"value":32}
+  ignored_depth:u64 = call(workspace,depth_offset,depth) {"function":"domain_json_parser_14"}
+  parsed:u32 = call(sizing_input,arena,workspace) {"function":"domain_json_parser_0"}
+  result:u32 = call(arena,sizing_output,parsed) {"function":"domain_json_publish"}
+  _ = loan.end(arena)
+  _ = loan.end(workspace)
+  _ = owner.drop(arena_owner)
+  _ = owner.drop(workspace_owner)
+  ret(result)
+block input_large()
+  input_code:u32 = const() {"value":4294967291}
+  ret(input_code)
+end

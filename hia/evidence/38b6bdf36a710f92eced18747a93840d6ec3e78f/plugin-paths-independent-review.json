@@ -1,0 +1,17 @@
+{
+  "schema": "heptabao.plugin-paths-independent-review.v1",
+  "result": "PASS",
+  "cases": 1692,
+  "comparison_owner": "complete unchanged original sdk_paths.rs",
+  "hia_sha256": "32fd76dbe9cee6cc11d036fcdd6f5a5a805ec6221255d0b7344f60392015200a",
+  "original_sha256": "0e410e0a9d62d0ca41a764d143ce506e3cbbb4b276ae9e32597e2be0f322b287",
+  "core_sha256": "23955cb99f2b800ad79d3021d88cbcbe4cf4aa892f6f6ff53449db64f54affae",
+  "oracle": {
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "source_sha256": "0e410e0a9d62d0ca41a764d143ce506e3cbbb4b276ae9e32597e2be0f322b287",
+    "executable_sha256": "a49e5043bf2ee2a2d706f881e251136a623f7157f02d961c2215257fbbdb7ec9",
+    "original_business_functions_modified": false,
+    "production_plugin_transport_included": false
+  },
+  "scope": "independent directed radix/duplicate/order/login fallback and maximum ordered-packet comparisons; no production integration claim"
+}

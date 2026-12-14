@@ -2,7 +2,7 @@
 from hashlib import sha256
 from pathlib import Path
 import unittest
-from hia.tools.build_cli import _require_source_identity
+from hia.tools.build_cli import SOURCES, _check_policy_time_admission, _function, _require_source_identity
 
 
 class BuildSourceIdentityTests(unittest.TestCase):
@@ -33,6 +33,38 @@ class BuildSourceIdentityTests(unittest.TestCase):
         changed[next(iter(changed))] += b'\n'
         with self.assertRaises(ValueError):
             _require_source_identity(changed, self.identities)
+
+
+class PolicyTimeAdapterIdentityTests(unittest.TestCase):
+    def setUp(self):
+        self.command = SOURCES[0].read_text()
+        self.owner = SOURCES[5].read_text()
+
+    def test_complete_wire_and_apply_adapters_bind_to_the_current_owner(self):
+        _check_policy_time_admission(self.command, self.owner)
+
+    def test_admission_routing_and_business_changes_in_adapter_are_rejected(self):
+        cases = [('wire', 'compare.ge(v0,v1)', 'compare.eq(v0,v1)'),
+                 ('apply', '{"function":"command_server_policy_time_wire"}',
+                  '{"function":"server_policy_time_wire"}'),
+                 ('apply', '{"value":253402300799}', '{"value":253402300798}')]
+        for name, before, after in cases:
+            function = _function(self.command, 'command_server_policy_time_' + name)
+            self.assertIn(before, function)
+            changed = self.command.replace(function, function.replace(before, after, 1), 1)
+            with self.subTest(function=name, changed=before), self.assertRaises(ValueError):
+                _check_policy_time_admission(changed, self.owner)
+
+    def test_changed_owner_extent_or_business_body_requires_adapter_review(self):
+        cases = [('wire', 'v1:usize = const() {"value":80}', 'v1:usize = const() {"value":81}'),
+                 ('apply', 'v2:usize = const() {"value":32}', 'v2:usize = const() {"value":33}'),
+                 ('apply', '{"value":253402300799}', '{"value":253402300798}')]
+        for name, before, after in cases:
+            function = _function(self.owner, 'server_policy_time_' + name)
+            self.assertIn(before, function)
+            changed = self.owner.replace(function, function.replace(before, after, 1), 1)
+            with self.subTest(function=name, changed=before), self.assertRaises(ValueError):
+                _check_policy_time_admission(self.command, changed)
 
 
 if __name__ == '__main__':

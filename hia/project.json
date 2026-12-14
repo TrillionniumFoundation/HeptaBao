@@ -29,7 +29,7 @@
       "legacy_crate": "heptabao-domain",
       "remaining": [
         "SecretValue ownership, Drop/Debug and copy lifecycle",
-        "domain JSON parsing",
+        "complete domain JSON API and original capacities; bounded Reject lexical-tree decode implemented separately",
         "service integration"
       ]
     },
@@ -245,8 +245,8 @@
       "status": "native_kernel",
       "legacy_crate": "heptabao-server",
       "remaining": [
-        "JSON/HCL policy parser and identity templates",
-        "integration with separately implemented parameter/wrapping and precise time kernels",
+        "JSON/HCL policy parser and authoritative Identity projection",
+        "integration with separately implemented template, parameter/wrapping and precise time kernels",
         "namespace, token and principal constraints, capacity above 4096 rendered rules or 1 MiB and current server route integration"
       ]
     },
@@ -317,7 +317,7 @@
       "status": "native_kernel",
       "legacy_crate": "heptabao-server",
       "remaining": [
-        "JSON/HCL parsing and original serialized-JSON size admission; identity templates and timed rule selection",
+        "JSON/HCL parsing and original serialized-JSON size admission; composition with template and timed rule selection",
         "capacity above 4096 rules/nodes, depth 32, 1 MiB or 16384 bytes per typed candidate",
         "principal exemptions, capability admission and current server authorization integration"
       ]
@@ -333,7 +333,7 @@
       "legacy_crate": "heptabao-server",
       "remaining": [
         "JSON/HCL/RFC3339 parsing, strict-future policy write admission and real clock capture/advancement",
-        "identity templates, lease-record admission, current server authentication and timed rule selection integration"
+        "template composition, lease-record admission, current server authentication and timed rule selection integration"
       ]
     },
     "server_http": {
@@ -377,6 +377,62 @@
         "caller copy/secret lifecycle, persistent configuration and current server integration",
         "executable verification, plugin process custody, provider transport and execution/reconciliation"
       ]
+    },
+    "server_policy_template": {
+      "sources": [
+        "hia/src/server_acl.hepta",
+        "hia/src/server_policy_template.hepta"
+      ],
+      "exports": [
+        "server_policy_template_parse_selector",
+        "server_policy_template_selectors",
+        "server_policy_template_validate_policy_path",
+        "server_policy_template_render",
+        "server_policy_template_render_with_options",
+        "server_policy_template_values_validate"
+      ],
+      "status": "native_kernel",
+      "legacy_crate": "heptabao-server",
+      "remaining": [
+        "authoritative Identity projection and current server authorization composition",
+        "capacity above 4096 binding rows or 1 MiB; caller-owned snapshot secret lifecycle",
+        "policy parser, persistent identity state and production entrypoint integration"
+      ]
+    },
+    "server_auth_admission": {
+      "sources": [
+        "hia/src/server_auth_admission.hepta"
+      ],
+      "exports": [
+        "server_auth_admission_checked_expiry",
+        "server_auth_admission_unlimited_zero",
+        "server_auth_admission_require_auth_revision",
+        "server_auth_admission_require_absent_auth_revision",
+        "server_auth_admission_next_auth_revision",
+        "server_auth_admission_normalize_ttl"
+      ],
+      "status": "native_kernel",
+      "legacy_crate": "heptabao-server",
+      "remaining": [
+        "JSON field parsing, actual mount revision CAS transactions and token lifecycle/authorization",
+        "clock capture, persistent custody and current server integration"
+      ]
+    },
+    "domain_json": {
+      "sources": [
+        "hia/src/domain_json_parser.hepta",
+        "hia/src/domain_json.hepta"
+      ],
+      "exports": [
+        "domain_json_decode"
+      ],
+      "status": "native_kernel",
+      "legacy_crate": "heptabao-domain",
+      "remaining": [
+        "capacity above 512 KiB input, 8192 value nodes or value depth 32; original 16/32 MiB entrypoints",
+        "LastWins, deserialize, HA response helpers, requires_lossless_format and Rust Number conversion/classification",
+        "caller-owned input/arena lifecycle, Sensitive/Zeroizing/Drop equivalence and current server integration"
+      ]
     }
   },
   "executables": {
@@ -386,7 +442,8 @@
         "hia/src/domain.hepta",
         "hia/src/lease.hepta",
         "hia/src/token.hepta",
-        "hia/src/retention.hepta"
+        "hia/src/retention.hepta",
+        "hia/src/server_policy_time.hepta"
       ],
       "target": "linux-x86_64",
       "build": "python3 -B -m hia.tools.build_cli --output OUTPUT",
@@ -396,7 +453,8 @@
         "domain values",
         "single-record lease lifecycle",
         "single-record token lifecycle",
-        "backup coordinator"
+        "backup coordinator",
+        "explicit primary-server policy/token time requests"
       ]
     }
   }
