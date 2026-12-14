@@ -120,6 +120,10 @@ jobs:
           HEPTABAO_HIA_TOOLCHAIN="$RUNNER_TEMP/heptabao-hia-toolchain" python3 -B -m hia.tools.bootstrap_cli --output "$RUNNER_TEMP/heptabao-hia-reports/bootstrap"
           printf 'HEPTABAO_HIA_COMPILER=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/bootstrap/compiler.bin" >> "$GITHUB_ENV"
           printf 'HEPTABAO_HIA_COLD_REPORT=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/bootstrap/cold.json" >> "$GITHUB_ENV"
+          python3 -B "$RUNNER_TEMP/heptabao-hia-toolchain/tools/qualify_hia_core_loan_modules.py" \
+            --compiler "$RUNNER_TEMP/heptabao-hia-reports/bootstrap/compiler.bin" \
+            --cold-report "$RUNNER_TEMP/heptabao-hia-reports/bootstrap/cold.json" \
+            --output "$RUNNER_TEMP/heptabao-hia-reports/typed-module-qualification"
       - name: Execute HIA machine code and original Rust differential cases
         shell: bash
         run: |
@@ -136,6 +140,7 @@ jobs:
           python3 -B -m hia.tools.build_json_cli --output "$RUNNER_TEMP/heptabao-hia-reports/json-cli"
           python3 -B -m hia.tools.build_json_cli --duplicate-policy LastWins --output "$RUNNER_TEMP/heptabao-hia-reports/json-cli-lastwins"
           python3 -B -m hia.tools.build_service_recovery_cli --output "$RUNNER_TEMP/heptabao-hia-reports/recovery-cli"
+          python3 -B -m hia.tools.build_service_handle_cli --output "$RUNNER_TEMP/heptabao-hia-reports/handle-cli"
           python3 -B -m hia.tools.inventory --output "$RUNNER_TEMP/heptabao-hia-reports/inventory.json"
           git diff --exit-code
       - name: Preserve exact native results and source bindings

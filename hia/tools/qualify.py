@@ -19,6 +19,7 @@ from .native import NativeModule
 from . import build_cli as cli_builder
 from . import build_json_cli as json_cli_builder
 from . import build_service_recovery_cli as recovery_cli_builder
+from . import build_service_handle_cli as handle_cli_builder
 from .toolchain import HEPTA_COMMIT, REPOSITORY_ROOT, verify_toolchain
 
 
@@ -120,6 +121,7 @@ def main(argv=None):
     original_cli_build=cli_builder.build_cli
     original_json_cli_build=json_cli_builder.build_json_cli
     original_recovery_cli_build=recovery_cli_builder.build_service_recovery_cli
+    original_handle_cli_build=handle_cli_builder.build_service_handle_cli
     def observed_init(self,*a,**kw):
         original_init(self,*a,**kw)
         images.append({'sources':self.sources,'core_sha256':self.program.sha256,
@@ -148,10 +150,22 @@ def main(argv=None):
         return observe_executable(executable,json_executable_profile(receipt))
     def observed_recovery_cli_build(*a,**kw):
         return observe_executable(original_recovery_cli_build(*a,**kw),'service-core-recovery')
+    def observed_handle_cli_build(*a,**kw):
+        executable=original_handle_cli_build(*a,**kw)
+        receipt=json.loads((executable.parent/'build.json').read_text())
+        observation={key:receipt[key] for key in (
+            'application_sources','full_source_core_sha256','transformed_core_sha256',
+            'full_source_graph','transformed_graph','mapping','modules','dependency_order',
+            'producer','linker','native_link','executable','compiler_sha256',
+            'cold_report_sha256','cold_source_manifest_sha256','transport','claims')}
+        observation['executable_profile']='service-core-handle'
+        standalone_images.append(observation)
+        return executable
     NativeModule.__init__=observed_init;NativeModule.call_many=observed_calls
     cli_builder.build_cli=observed_cli_build
     json_cli_builder.build_json_cli=observed_json_cli_build
     recovery_cli_builder.build_service_recovery_cli=observed_recovery_cli_build
+    handle_cli_builder.build_service_handle_cli=observed_handle_cli_build
     started=datetime.now(timezone.utc).isoformat();clock=time.monotonic()
     try:
         suite=unittest.defaultTestLoader.discover(str(REPOSITORY_ROOT/'hia/tests'),pattern=args.test_file or 'test_*.py')
@@ -162,6 +176,17 @@ def main(argv=None):
         cli_builder.build_cli=original_cli_build
         json_cli_builder.build_json_cli=original_json_cli_build
         recovery_cli_builder.build_service_recovery_cli=original_recovery_cli_build
+        handle_cli_builder.build_service_handle_cli=original_handle_cli_build
+    standalone_execution=[]
+    target=(REPOSITORY_ROOT/'hia/tests/test_service_handle_cli.py').resolve()
+    for name in sorted({identity.rsplit('.',2)[0] for identity in selected_ids}):
+        module=sys.modules.get(name)
+        filename=getattr(module,'__file__',None)
+        if filename is not None and Path(filename).resolve()==target:
+            observation=module.qualification_observation()
+            observation['selected_test_ids']=[identity for identity in selected_ids
+                                              if identity.rsplit('.',2)[0]==name]
+            standalone_execution.append(observation)
     unchanged=before==_sources() and commit==_git('rev-parse','HEAD') and tree==_git('rev-parse','HEAD^{tree}')
     dirty=bool(dirty) or bool(_git('status','--porcelain'))
     passed=complete_success(result,selected_ids) and not dirty and unchanged and (bool(args.test_file) or sum(returned.values())>0)
@@ -176,6 +201,7 @@ def main(argv=None):
         'test_observations':result.observations,'native_calls_returned':dict(sorted(returned.items())),
         'total_native_calls_returned':sum(returned.values()),'native_call_exceptions_including_negative_controls':dict(failures),
         'native_images':images,'standalone_images':standalone_images,
+        'standalone_execution_observations':standalone_execution,
         'execution_mode':'isolated-module' if args.test_file else 'in-process',
         'test_file':args.test_file,'selected_test_ids':selected_ids,'complete_suite':not bool(args.test_file),
         'worker_parent_pid':args.parent_pid,'worker_parent_guard':args.parent_pid is not None,

@@ -180,3 +180,11 @@ registered in the shared-native ServiceCore module. Its combined 1 MiB wire
 contract and complete returned-state comparisons are explicit. This framing
 integration does not close typed standalone module linking, the separate
 primary server, encrypted storage or network/HA integration.
+
+## Typed native module and complete handle boundary
+
+The bounded handle process has a dedicated ordinary build path using immutable Hepta `a4b61a87fb59eaa432f2aa37f43209624c90f853`. Its source tree is exactly the tree admitted by the retained [complete source cold and normal post-cold observations](evidence/cold-core-loan-feature/observation.json). The retained cold ran before the remote commit metadata existed; the local and published commit IDs are recorded separately. Application CI performs its own fresh cold qualification on the published pin and requires both native component test families before running HeptaBao.
+
+No original compiler capacity or budget is enlarged. The complete ServiceCore graph retains every function and business operation, with explicit non-escaping read reborrows, independently reversible source/Core provenance and typed imports. The resulting handle process and recovery process operate on complete caller snapshots. Setup/comparison calls and variable output capacities retain their stated shared/Core backend; actual ELF execution is recorded separately from shared-native call totals.
+
+The [05b9cdc CI observation](evidence/ci-05b9cdc/observation.json) belongs to that exact earlier tree: 916 tests and 440,597 native calls. It also records two separate main-push cold timeouts; completed phases do not substitute for a missing final qualification report. Later candidates require their own complete source-bound CI evidence. The primary server, persistence, crypto custody, HA, platform matrix, clients and old-runtime retirement gates remain open.

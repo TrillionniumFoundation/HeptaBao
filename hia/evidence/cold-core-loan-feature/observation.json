@@ -1,0 +1,70 @@
+{
+  "schema": "heptabao.core-loan-feature-qualification-observation.v1",
+  "published_commit": "a4b61a87fb59eaa432f2aa37f43209624c90f853",
+  "tested_local_commit": "6de015c324764035f30581093b83f47ffb62a147",
+  "identical_source_tree": "acda5cbd4f810bdc873046e64c01a0749634583b",
+  "cold_sha256": "c3875d77ce681a8085b10f3ac566eadc16fbcda8bf30e67f84cfaa90eda32153",
+  "nested_sha256": "b301dfc67198198021f0a6c8c614e8053349d90a3bd13ef1d65a8441c7ceba8f",
+  "post_cold_sha256": "9c8e12b5c042344f016238eae21a052158756a1d3df90daa1692bf7e6c582548",
+  "cold": {
+    "status": "COLD_SELFHOST_REPLAY_PASS",
+    "checks": {
+      "export_manifest_matches_qualification": true,
+      "isolated_python_without_site": true,
+      "nested_full_qualification_pass": true,
+      "nested_process_exit_zero": true,
+      "no_ancestor_git_identity": true,
+      "no_bytecode_cache_created": true,
+      "no_inherited_home_or_python_cache": true,
+      "no_inherited_seed_or_successor_images": true,
+      "origin_hashes_preserved": true,
+      "owned_process_tree_cleanup_confirmed": true,
+      "source_export_hashes_preserved": true
+    },
+    "elapsed_seconds": 77.603615337,
+    "budget_seconds": 180,
+    "cleanup_seconds": 3,
+    "source_files": 1151,
+    "generation_sha256": [
+      "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+      "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+      "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9"
+    ],
+    "nested_checks": 5149,
+    "original_nested_check_names_preserved": true,
+    "original_nested_check_names_sha256": "2fca435d57260ad5c582268e69ee2692917913694b312a3ed4d8fa439401263a"
+  },
+  "post_cold": {
+    "status": "CORE_LOAN_MODULES_POST_COLD_PASS",
+    "checks": {
+      "both_native_test_families_pass_without_skips": true,
+      "compiler_cold_and_nested_bytes_preserved": true,
+      "complete_source_contract_preserved": true,
+      "completed_matching_full_source_cold": true,
+      "isolated_test_python_without_site_or_bytecode": true,
+      "no_bytecode_cache_created": true,
+      "original_nested_checks_all_pass": true,
+      "test_owner_cleanup_complete": true,
+      "test_process_exit_zero": true
+    },
+    "tests": 30,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "component_modes": {
+      "tests.test_hia_core_loan_module_linker_native": [
+        "MATCHING_COMPLETE_SOURCE_COLD"
+      ],
+      "tests.test_hia_core_loan_module_object_native": [
+        "MATCHING_COMPLETE_SOURCE_COLD"
+      ]
+    },
+    "prototype_environment_used": false
+  },
+  "source_contract_sha256": "356f29281f381e6b295549284f34dbb6bcf4d53e6d4ecb5388f05e5cc53b6bd8",
+  "cold_job_id": "1a27563790f-10ced-1a126",
+  "post_cold_job_id": "1a27567af1a-10ced-1a182",
+  "original_reports_unchanged": true,
+  "cold_execution_predates_published_commit_metadata": true,
+  "production_activated": false
+}

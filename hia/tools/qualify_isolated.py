@@ -81,7 +81,7 @@ def run(output):
     if Counter(test for ids in modules.values() for test in ids)!=Counter(complete):
         raise ValueError('Isolated discovery differs from the full suite')
     started=datetime.now(timezone.utc).isoformat();clock=time.monotonic()
-    returned=Counter();exceptions=Counter();observations=[];images=[];standalone=[];runs=[]
+    returned=Counter();exceptions=Counter();observations=[];images=[];standalone=[];standalone_execution=[];runs=[]
     totals=Counter();all_passed=True
     for name,expected in modules.items():
         report_path=folder/(name+'.json');log_path=folder/(name+'.log')
@@ -108,6 +108,7 @@ def run(output):
             exceptions.update(child['native_call_exceptions_including_negative_controls'])
             observations.extend(child['test_observations']);images.extend(child['native_images'])
             standalone.extend(child['standalone_images'])
+            standalone_execution.extend(child['standalone_execution_observations'])
             all_passed=all_passed and returncode==0 and child['result']=='PASS'
         except (OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError) as error:
             all_passed=False;totals['errors']+=1
@@ -136,6 +137,7 @@ def run(output):
             'total_native_calls_returned':sum(returned.values()),
             'native_call_exceptions_including_negative_controls':dict(exceptions),
             'native_images':images,'standalone_images':standalone,'module_runs':runs,
+            'standalone_execution_observations':standalone_execution,
             'production_entrypoint_migrated':False,'whole_rewrite_complete':False,
             'scope':'complete discovered suite for implemented HIA kernels and infrastructure only'}
     temporary=output.with_name(output.name+'.partial')

@@ -1248,3 +1248,19 @@ service, returns all mutable bytes and clears its eight private copies.
 The permanent suite exercises original native/Rust trajectories and full Core
 framing, ownership, capacity and u64-clock cases. Typed native module linking
 and a separately executed standalone handle artifact remain distinct gates.
+
+## Complete bounded handle executable
+
+The fifth standalone entrypoint builds the complete `service_core_handle_command` graph as fourteen natural HCL1 native modules. The mapper checks the full Core graph, preserves all 323 functions and their original signatures, records reversible explicit read reborrows, and removes verifier-only import bodies before native object admission. The selected HIA object producer and linker emit the executable; its runtime uses Linux syscalls without Python, Rust, libc or a dynamic loader.
+
+Build with the pinned compiler and its matching complete cold report:
+
+```sh
+python3 -B -m hia.tools.build_service_handle_cli --output /absolute/new/handle-cli
+```
+
+The builder consumes `HEPTABAO_HIA_TOOLCHAIN`, `HEPTABAO_HIA_COMPILER` and `HEPTABAO_HIA_COLD_REPORT`, refuses an existing output directory, and retains source/Core/module/object/link/ELF identities in `build.json`. [The handle CLI ABI](SERVICE_HANDLE_CLI_ABI.md) describes the combined 1 MiB HHQ1/HHP1 packet and exact error behavior. The [shared command ABI](SERVICE_HANDLE_COMMAND_ABI.md) retains its separate variable-output-capacity contract.
+
+Permanent product tests execute handle and resolve operations through their respective ELF processes and feed the complete returned state into later trace steps. Shared HIA remains the setup and differential reference; variable outer output-capacity and pre-drop owner-byte observations remain shared/Core scope. Qualification reports record these backends separately. CI runs a fresh full compiler cold build, the mandatory normal object/linker test families, all application modules, and both complete service executable builds.
+
+This snapshot command does not start the primary HTTP/TLS server or implement encrypted persistence, concurrent transactions, HA or external provider calls. Whole-rewrite and production-entrypoint flags remain false.

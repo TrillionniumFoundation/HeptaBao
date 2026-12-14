@@ -3,7 +3,7 @@
   "rewrite_complete": false,
   "production_entrypoint_migrated": false,
   "target": "linux-x86_64",
-  "hepta_commit": "29ce89eda8ecfaf914f458db23f361bee2314cf7",
+  "hepta_commit": "a4b61a87fb59eaa432f2aa37f43209624c90f853",
   "modules": {
     "domain": {
       "sources": [
@@ -698,7 +698,7 @@
         "joint configuration above 1 MiB, control above 512 references and inherited component capacity bounds",
         "persistent/network/crypto/concurrency integration and primary server dispatch",
         "arbitrary external commit callbacks, concurrent intermediate-state visibility and Rust destructor timing",
-        "complete standalone handle and primary server migration; bounded resolve_unknown has a separate snapshot executable",
+        "primary server dispatch; the separate bounded handle and recovery executables operate on caller-supplied snapshots",
         "HHQ1/HHP1 command admits at most 1 MiB combined input/output; independent ABI capacities remain separate"
       ]
     },
@@ -854,9 +854,45 @@
       "max_output_bytes": 1048576,
       "one_request_per_process": true,
       "remaining": [
-        "complete standalone ServiceCore.handle and primary server entrypoint",
+        "primary server entrypoint and coordination with durable storage",
         "original independent ABI maxima above the combined 1 MiB packet",
         "network transport, persistence, concurrency and actual durable recovery"
+      ]
+    },
+    "service_core_handle": {
+      "target": "linux-x86_64",
+      "runtime": "standalone HIA ELF",
+      "build": "python3 -B -m hia.tools.build_service_handle_cli --output OUTPUT",
+      "sources": [
+        "hia/src/service_handle_command.hepta",
+        "hia/src/domain.hepta",
+        "hia/src/token.hepta",
+        "hia/src/token_store.hepta",
+        "hia/src/identity.hepta",
+        "hia/src/namespace.hepta",
+        "hia/src/policy.hepta",
+        "hia/src/policy_store.hepta",
+        "hia/src/mount.hepta",
+        "hia/src/mount_store.hepta",
+        "hia/src/kv.hepta",
+        "hia/src/telemetry.hepta",
+        "hia/src/operator.hepta",
+        "hia/src/service_request_registry.hepta",
+        "hia/src/service_core.hepta"
+      ],
+      "input": "HHQ1 request, u64 clock, configuration and six complete mutable snapshots",
+      "output": "HHP1 original status and all updated snapshots/output; HHE1 for malformed frames",
+      "max_input_bytes": 1048576,
+      "max_output_bytes": 1048576,
+      "one_request_per_process": true,
+      "natural_modules": 14,
+      "native_link_profile": "HCL1 typed Core loans; HIACLSN1 stdio",
+      "production_service": false,
+      "remaining": [
+        "primary HTTP/TLS service, real clocks, concurrency and external commit callbacks",
+        "original independent buffer maxima above the combined 1 MiB packet",
+        "encrypted persistent state, durable transactions, network and provider transport",
+        "pre-unmap zeroization observation in actual ELF and whole-crate retirement"
       ]
     }
   }

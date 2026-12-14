@@ -16,7 +16,7 @@ import sys
 import tempfile
 
 HEPTA_REPOSITORY = "https://github.com/TrillionniumFoundation/Hepta.git"
-HEPTA_COMMIT = "29ce89eda8ecfaf914f458db23f361bee2314cf7"
+HEPTA_COMMIT = "a4b61a87fb59eaa432f2aa37f43209624c90f853"
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CHECKOUT = REPOSITORY_ROOT.parent / "toolchain" / "Hepta"
 

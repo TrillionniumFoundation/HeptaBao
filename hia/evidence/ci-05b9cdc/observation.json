@@ -1,0 +1,129 @@
+{
+  "artifact_id": 16776563582,
+  "cold_elapsed_seconds": 137.694645811,
+  "compiler_checks": 5149,
+  "compiler_mode": "fresh-source-cold",
+  "compiler_sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+  "complete_suite": true,
+  "errors": 0,
+  "failures": 0,
+  "handle_permanent_methods": 33,
+  "inventory": {
+    "bounded_native_owned_regions": 1,
+    "bounded_native_services": 1,
+    "bounded_native_stores": 15,
+    "legacy_rust_files": 1199,
+    "legacy_rust_lines_including_tests": 711903,
+    "native_hia_function_definitions": 834,
+    "native_hia_source_files": 51,
+    "production_entrypoint_migrated": false,
+    "registered_native_kernels": 40,
+    "rewrite_complete": false,
+    "whole_crates_replaced": 0,
+    "workspace_crates": 53
+  },
+  "job_id": 151789190148,
+  "native_calls": 440597,
+  "prior_main_cold_failures": [
+    {
+      "application_suite_started": false,
+      "job_id": 151746092811,
+      "reason": "QUALIFICATION_TIMEOUT at unchanged180secondbudget",
+      "run_id": 49316004354,
+      "source_commit": "25451a4a50eededeb6b0951384dadb5dbf7422f1"
+    },
+    {
+      "application_suite_started": false,
+      "artifact_bytes": 86906449,
+      "artifact_id": 16775795857,
+      "artifact_sha256": "24a858ce01d24518b5c45b7a4328ccb154e723a2ce2bc27d4250c1de7226fd76",
+      "cleanup_complete": true,
+      "completed_phases": 36,
+      "completed_phases_returncode_zero": true,
+      "final_nested_report_present": false,
+      "job_id": 151782889616,
+      "reason": "QUALIFICATION_TIMEOUT at unchanged 180-second budget",
+      "remaining_phase_families": [
+        "explicit-traps-original",
+        "explicit-traps-modified"
+      ],
+      "run_id": 49326285900,
+      "source_commit": "ecdaf3efaeedf0aae6bafa938e20ebe9ded60bfe",
+      "wall_elapsed_seconds": 180.235981874
+    }
+  ],
+  "production_entrypoint_migrated": false,
+  "recovery_executable": {
+    "bytes": 92968,
+    "dynamic_loader": false,
+    "elf_type": "ET_EXEC",
+    "entry": 4194480,
+    "interpreter": null,
+    "libc": false,
+    "machine": "EM_X86_64",
+    "program_headers": [
+      "PT_LOAD_RX",
+      "PT_GNU_STACK_RW"
+    ],
+    "sha256": "b8304da11c723c4449127fa4738e8d5c9ee33711f0c420d5f9cc1d2d69fd427f"
+  },
+  "registered_native_modules_built": 40,
+  "reports": {
+    "bootstrap/bootstrap.json": {
+      "bytes": 2883,
+      "sha256": "6813a758b60667108340dd6158a3225f70ca8609b153cb40027688639a05abfe"
+    },
+    "bootstrap/cold.json": {
+      "bytes": 134505,
+      "sha256": "5a7e946a5b1ebb717456f21758be593a30bb5bc73a9691ab7535b41e763203b1"
+    },
+    "bootstrap/nested-qualification.json": {
+      "bytes": 34183626,
+      "sha256": "87ff7c7fd8d546fd717621527c65724afc022eddf109e8d80f60ae41866b897a"
+    },
+    "cli/build.json": {
+      "bytes": 5756,
+      "sha256": "c407f6fa06ca56d54c290980174ccf507ae8635de62cf5c9ecaaafe9e850c83a"
+    },
+    "inventory.json": {
+      "bytes": 52548,
+      "sha256": "3e6198e02e5d376978e1540c75d997ecad0a5975be66d3fa9a9c15982d740bac"
+    },
+    "json-cli-lastwins/build.json": {
+      "bytes": 7781,
+      "sha256": "f48b29ce94d022533616296410256b67a16f84533368d1f5570b30aa830ac828"
+    },
+    "json-cli/build.json": {
+      "bytes": 6061,
+      "sha256": "8d516df6dee40d5480298eebf9d1da5f5b42b50b7d5fdeef4bd37811d788238e"
+    },
+    "native/build.json": {
+      "bytes": 379967,
+      "sha256": "89904b6690f0057060a635770aa17810b5f93d868369cab37f1001c466c43314"
+    },
+    "qualification.json": {
+      "bytes": 646130,
+      "sha256": "b1e305992800e0492d52e648160d39192571dd0a3f43a22b847551058bc14590"
+    },
+    "recovery-cli/build.json": {
+      "bytes": 69455,
+      "sha256": "a0112789844cdb7fa7b612b6d3ea3093560b08c9f245bb02aa9ee1daaf3db06a"
+    }
+  },
+  "result": "PASS",
+  "run_id": 49328042853,
+  "skipped": 0,
+  "source_clean": true,
+  "source_commit": "05b9cdc117e7ea80b7f839bd5ccfc3addfcf885a",
+  "source_tree": "22e757b9504b6ff6699f43e0e80caf773f9f4462",
+  "source_unchanged": true,
+  "tests_run": 916,
+  "trust_jobs_success": [
+    151789192566,
+    151789193731
+  ],
+  "trust_run_id": 49328043416,
+  "whole_rewrite_complete": false,
+  "zip_bytes": 99947369,
+  "zip_sha256": "869a6951b9ad74ced5eec7be5fae7c95fb075971705c3941435242319d9d8157"
+}
