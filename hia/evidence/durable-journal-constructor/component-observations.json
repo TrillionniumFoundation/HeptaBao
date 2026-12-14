@@ -1,0 +1,163 @@
+{
+  "base_commit": "e947b0ba6cd8d7fc6b44efb4fb45a492f2c2b4ff",
+  "base_tree": "5334c68ef36af6c6fc840fb5d2a17e582eb155b8",
+  "cold_timeout_seconds": 180,
+  "compiler_limits_changed": false,
+  "full_fault_matrix_passed": false,
+  "module_timeout_seconds": 180,
+  "original_oracle_manifest_sha256": "bc8d7d734f4ab2538602d1a7ccbfb6282695e0a831ec022b0d3d6cbfce369a8f",
+  "permanent_test_count_expected": 991,
+  "production_entrypoint_migrated": false,
+  "production_sources": {
+    "hia/journal/build_durable_journal_cli.py": {
+      "bytes": 9456,
+      "sha256": "655fd445ad9f5a4e4eda7e185e530df6f42f645c7bcb1365f2ecc786e65c9705"
+    },
+    "hia/journal/durable_journal_policy.hepta": {
+      "bytes": 112295,
+      "sha256": "56b72136d6d9dc8b4c9123b04d1d5980000966bdfddda8c88a1768a881359b72"
+    },
+    "hia/journal/durable_journal_transport.hepta": {
+      "bytes": 143295,
+      "sha256": "94f9d38a59f707784fda48917c57a8c6c6a4d0bd360507691ffc18620bebc03d"
+    },
+    "hia/journal/durable_journal_transport_program.py": {
+      "bytes": 21216,
+      "sha256": "a13c515c568849484a1d90fdf4a76bbfaac77891d458b9640a648498e84fb4dc"
+    },
+    "hia/journal/generate_durable_journal.py": {
+      "bytes": 35990,
+      "sha256": "55d9346a4aa9721173a62cd24bb12e0b89e1affce0902879c332f19cba94654a"
+    },
+    "hia/journal/generate_durable_journal_transport.py": {
+      "bytes": 20498,
+      "sha256": "1b38d2ad5ba7d4b9d9ba19301288cf59e134a19840e3264f0ff05f0c190f9e04"
+    },
+    "hia/tests/fixtures/journal_transport_oracle.S": {
+      "bytes": 7042,
+      "sha256": "ac19ee6e1f45c5e1e8f1a0e18ebfd6ae1485bcd1cb1a7a378a203b00b5557e5d"
+    }
+  },
+  "qualification_status": "COMPONENTS_PASSED_FULL_CANDIDATE_QUALIFICATION_REQUIRED",
+  "records": {
+    "constructor_encoder": {
+      "bytes": 217300,
+      "capacity_refusals": 11,
+      "compiler_limits_changed": false,
+      "constructor_session_equivalence_claimed": false,
+      "executable_bytes": 102509,
+      "executable_sha256": "1ee12a223a6c1ad2749023a929899b1653ca9cf92a95163c5bbc01d5440bc9fe",
+      "instruction_count": 356,
+      "malformed_refusals": 9,
+      "native_packer_calls": 23,
+      "policy_function_count": 47,
+      "schema": "heptabao.journal.constructor-encoder-native.v1",
+      "sha256": "2a178d0a3833fb3827d12ec29b52c7f52cf07f5d84efb99580e64f42f819f747",
+      "status": "PASS",
+      "successful_elf_emissions": 3,
+      "symbolic_rows": 405,
+      "transport_function_count": 20
+    },
+    "constructor_injected_phases": {
+      "bytes": 454685,
+      "case_count": 380,
+      "native_comparison_count": 380,
+      "schema": "heptabao.journal.constructor-injected-phases.v1",
+      "sha256": "89154a2d35f06dc6a1db1b20c4f3a8556e0d828a5894871a8a9c08a522bda17e",
+      "status": "PASS"
+    },
+    "constructor_traced_attempt": {
+      "bytes": 687286,
+      "cause": "Container denies PTRACE_TRACEME/PTRACE_SETOPTIONS with EPERM before handshake; full nine-method fault matrix did not pass.",
+      "elapsed_seconds": 5.78949329599709,
+      "errors": 59,
+      "failures": 0,
+      "paired_observation_count": 0,
+      "python_implements_cleanup": false,
+      "runtime_PATH": "",
+      "runtime_timeout_seconds_per_exchange": 5,
+      "schema": "heptabao.journal.constructor-real-sessions.v1",
+      "sha256": "8c23f984ca117b3c50f7e714ad3005613f2502830de4c652fd742b59244cd6b6",
+      "skips": 0,
+      "source_and_executables_unchanged": true,
+      "status": "FAIL",
+      "tests_run": 9
+    },
+    "constructor_untraced_real_sessions": {
+      "bytes": 786412,
+      "elapsed_seconds": 0.45176746400102274,
+      "errors": 0,
+      "failures": 0,
+      "full_nine_method_fault_matrix_passed": false,
+      "paired_observation_count": 41,
+      "python_implements_cleanup": false,
+      "runtime_PATH": "",
+      "runtime_timeout_seconds_per_exchange": 5,
+      "schema": "heptabao.journal.constructor-direct-sessions.v1",
+      "sha256": "da4a446f08c3a05eecee7caab56d0ea7e995cfd3252e9cf91efa29ebd3dfd8ae",
+      "skips": 0,
+      "source_and_executables_unchanged": true,
+      "status": "PASS",
+      "syscall_trace_or_fault_injection": false,
+      "tests_run": 4
+    },
+    "encoder_section_refactor": {
+      "baseline_executable_bytes_identical": true,
+      "bytes": 211453,
+      "capacity_refusals": 11,
+      "compiler_limits_changed": false,
+      "executable_bytes": 78886,
+      "executable_sha256": "5ff65fda9ef8b0ca03ec2bdd712241055da7fa75410321718ec92a462345c76a",
+      "instruction_count": 342,
+      "malformed_refusals": 9,
+      "native_packer_calls": 23,
+      "schema": "heptabao.journal.sectioned-encoder-native.v1",
+      "sha256": "f67a46f5900082d8501100192f7b7a9efc7bf94f89ca45d976d91f2e3413d55f",
+      "status": "PASS",
+      "successful_elf_emissions": 3,
+      "transport_function_count": 20
+    },
+    "permanent_integration_components": {
+      "bytes": 1192,
+      "cold_reused": true,
+      "full_fault_matrix_claimed": false,
+      "groups": [
+        {
+          "group": 0,
+          "log_sha256": "c479cc8be251935ee86b2ae66a392cf0e65ea7a16ec6913ba98ac08c50b28893",
+          "returncode": 0,
+          "tests": [
+            "hia.tests.test_journal_constructor.JournalConstructorTests.test_10_constructor_phases_match_full_core_and_native"
+          ]
+        },
+        {
+          "group": 1,
+          "log_sha256": "6f4519a35ad1fc0167567151d836bde59609e7a9f9663d30461bf092c8e6f366",
+          "returncode": 0,
+          "tests": [
+            "hia.tests.test_durable_journal_cli.DurableJournalCLITests.test_23_constructor_cleanup_matches_original",
+            "hia.tests.test_durable_journal_cli.DurableJournalCLITests.test_24_policy_phase_core_native_equivalence"
+          ]
+        },
+        {
+          "group": 2,
+          "log_sha256": "99101491d7776f9cafc7c5a7619e576a97dd8d2e6916c229be6b4d7eeda42f5f",
+          "returncode": 0,
+          "tests": [
+            "hia.tests.test_journal_transport"
+          ]
+        }
+      ],
+      "schema": "heptabao.constructor.integration-component.v1",
+      "sha256": "91a9b125b95c8fb5c9c5baa87e502d6d9e894a52ea2b4748eed9916afb75c0a2",
+      "source_is_dirty_development": true,
+      "success": true,
+      "unchanged_module_timeout_seconds": 180
+    }
+  },
+  "runtime_timeout_seconds": 5,
+  "schema": "heptabao.journal.constructor-component-observations.v1",
+  "toolchain_commit": "a4b61a87fb59eaa432f2aa37f43209624c90f853",
+  "whole_crates_retired": 0,
+  "whole_rewrite_complete": false
+}

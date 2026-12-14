@@ -373,9 +373,17 @@ impl Token {
                 return Err(err(503, "native Token API public owner is missing"));
             }
             origin.validate()?;
-            if let Some(role) = &self.token_role
-                && origin.creation_path != role.path
-            {
+            // A role carries the exact original route plus its configured suffix.
+            // Without that owner, only the two ordinary Token API issuers can
+            // produce this public origin; an inherited JWT mount is not one.
+            let path_matches_issuer = match &self.token_role {
+                Some(role) => origin.creation_path == role.path,
+                None => matches!(
+                    origin.creation_path.as_str(),
+                    "auth/token/create" | "auth/token/create-orphan"
+                ),
+            };
+            if !path_matches_issuer {
                 return Err(err(503, "native Token API creation path owner rejected"));
             }
         }

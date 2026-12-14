@@ -298,7 +298,7 @@ fn retained_revoked_and_nonleased_pki_owners_stay_visible_to_format_validation()
                 .err()
                 .ok_or("expired original lease")?
                 .status,
-                404,
+                400,
             );
             let still_live = BTreeSet::from([("team".to_owned(), owner.clone())]);
             assert!(cold.reconcile_lease_state_observed(

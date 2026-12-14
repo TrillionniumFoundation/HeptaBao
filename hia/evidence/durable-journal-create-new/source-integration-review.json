@@ -1,0 +1,228 @@
+{
+  "schema": "heptabao.journal.create-new.recovered-source-integration-review.v2",
+  "original_summary_bytes_unavailable": true,
+  "original_summary_bytes_reproduced": false,
+  "prior_review_recovered": true,
+  "fresh_ci_artifact_readback": false,
+  "new_runtime_test_executions": 0,
+  "note": "This newly serialized receipt recovers the recorded prior review after the transient execution environment was lost. It does not reproduce or claim the SHA256 of the lost summary. Each section identifies whether it was recovered from prior review notes or reread from retained original evidence.",
+  "base": {
+    "commit": "79b533f09156fccae5c84d5880c50c1f55ad1e45",
+    "tree": "e47a1fcde0753a216bf62067f4c6901c50b74bc6"
+  },
+  "prior_review": {
+    "status": "PASS",
+    "original_report": {
+      "bytes": 8162,
+      "sha256": "9400732c3fa2c3a84bad126b771325b5efeb6cbe09c4fd8fe88e5398ae3c97c8"
+    },
+    "discovery": {
+      "tests": 1004,
+      "modules": 86,
+      "baseline_tests": 991,
+      "retained_baseline_tests": 991,
+      "new_methods": 13,
+      "import_failures": 0,
+      "tests_executed": 0,
+      "report_bytes": 116216,
+      "report_sha256": "230a37d115017f0d9dbe2be2d4bafce7cd9839e71265ebd96900a445b21ee40d"
+    },
+    "scope": "Read-only source and permanent discovery review before the execution environment was lost; no full candidate test run was claimed."
+  },
+  "wrapper_identity": {
+    "bytes": 7788,
+    "sha256": "d78ec52af8dbf82aa5b9ecd89b07da71fe15226b838a6c0d9d0b6075f6b52011",
+    "git_blob_sha": "b7a2e0f5c63083acf11d592c6e1adc6f60dcbe70",
+    "mode": "100644",
+    "type": "blob",
+    "create_returned_sha": "b7a2e0f5c63083acf11d592c6e1adc6f60dcbe70",
+    "fetch_readback_exact": true
+  },
+  "current_recovery_checks": {
+    "wrapper_original_sha256_reproduced": true,
+    "wrapper_github_blob_fetch_exact": true,
+    "actual_phase_main_call_present": true,
+    "method_13_present": true,
+    "snapshot_is_serialized_deep_copy": true,
+    "frozen_snapshot_returns_a_new_copy": true,
+    "note": "These checks reread the recovered exact wrapper bytes. Runtime and discovery were not rerun."
+  },
+  "phase_method_contract": {
+    "cli": "hia/journal/verify_create_policy.py",
+    "cli_sha256": "c279d4a521ac504f2b69cb2c79c747ce9683090dad255bd9aa6984a342f58045",
+    "calls_real_cli_with_current_repository_toolchain_policy_rustc_build": true,
+    "total_cases": 1168,
+    "injected_phase_core_native_comparisons": 329,
+    "original_path_helper_calls": 827,
+    "original_vector_cases": 12,
+    "path_vector_helpers_backend": "Core plus actual Rust standard-library oracle; only the 329 durable_journal_step phase cases count as native comparisons",
+    "core_max_steps": 8000000,
+    "core_max_memory_bytes": 16777216,
+    "core_max_depth": 256,
+    "rust_reference_timeout_seconds": 5,
+    "rust_compile_timeout_seconds": 30,
+    "complete_core_functions": 67
+  },
+  "strict_binding_review": {
+    "session_gate_sha256": "d5b49a26fe89920d96037577a4fb89b672cf368e7dc94115af489769e20b2998",
+    "unchanged_from_exact_79": true,
+    "external_manifest_digest_required": true,
+    "current_checkout_commit_and_tree_required": true,
+    "original_sources": 1254,
+    "actual_rust_release": "1.98.0",
+    "builder_wire_bridge_and_artifacts_bound_before_chmod": true,
+    "original_backend_tests_required": 3,
+    "final_native_and_original_oracle_binding_rechecked": true,
+    "partial_observations_preserved": true,
+    "setup_resets_cached_snapshot": true,
+    "teardown_freezes_independent_deep_copy": true,
+    "source_read_error_records_failure_before_raising": true
+  },
+  "previously_reviewed_fixture_and_license_files": [
+    {
+      "path": "hia/journal/baseline-policy.hepta",
+      "bytes": 112295,
+      "sha256": "56b72136d6d9dc8b4c9123b04d1d5980000966bdfddda8c88a1768a881359b72"
+    },
+    {
+      "path": "hia/journal/create_policy_std_oracle.rs",
+      "bytes": 1702,
+      "sha256": "f3aa857f4e0c5ea822c89f9e1bda70879cf129a4bed3ef811251b1db13222698"
+    },
+    {
+      "path": "hia/journal/original-library-sources/rust-1.98-fs.rs",
+      "bytes": 122615,
+      "sha256": "d90d36fa6f8f80a62530e86ff5898cd75e8ed4fc19997e24d7a340a9b97479c6"
+    },
+    {
+      "path": "hia/journal/original-library-sources/rust-1.98-path.rs",
+      "bytes": 139026,
+      "sha256": "952adc88d6eff62ac326065f2178c8f05eadf9c9044d2c9d34e64445cde2768c"
+    },
+    {
+      "path": "hia/journal/original-library-sources/rust-1.98-unix-fs.rs",
+      "bytes": 86526,
+      "sha256": "b8a72cfd2af073ee9eaa5acddc0b6c95a2f6d9e69cbdad18ba1ee4ae2fa7b800"
+    },
+    {
+      "path": "hia/journal/original-library-sources/rustix-1.1.6-linux-dir.rs",
+      "bytes": 12063,
+      "sha256": "93395b58420a9bcc9e8cfaf1d3c6664b6065f1f12175a2d015aaa40d3b95216f"
+    },
+    {
+      "path": "hia/journal/original-library-sources/RUST-LICENSE-MIT",
+      "bytes": 1069,
+      "sha256": "b25189d638b67b70e913334c11b9fa48917b9000e4a6564dfa23b4232b92af3d"
+    },
+    {
+      "path": "hia/journal/original-library-sources/RUSTIX-LICENSE-MIT",
+      "bytes": 1024,
+      "sha256": "6ae314acf8e015716cdfbed46fdc6ded0a599411b8b98cd61c87f9940f85ffc7"
+    }
+  ],
+  "recovery_overlay_blobs": {
+    "hia/tools/qualify.py": {
+      "bytes": 13589,
+      "sha256": "936af8f00adfa2aa7a58c54f2b496ea8f9c5123c817e8b509a3397ecc5e30104",
+      "git_blob_sha": "bfd69198517b4aec342a5c979b8b02644921918d",
+      "mode": "100644",
+      "type": "blob",
+      "create_returned_sha": "bfd69198517b4aec342a5c979b8b02644921918d",
+      "fetch_readback_exact": true
+    },
+    "hia/journal/verify_policy.py": {
+      "bytes": 13528,
+      "sha256": "6ebcdd25d19136ec74e541a8aeb8bce5f239d7d9191c18fe515040d7cfb52b6c",
+      "git_blob_sha": "ceb109926fb8cfbe08512295b5ad3080d000f32b",
+      "mode": "100644",
+      "type": "blob",
+      "create_returned_sha": "ceb109926fb8cfbe08512295b5ad3080d000f32b",
+      "fetch_readback_exact": true
+    },
+    "hia/tests/test_journal_transport.py": {
+      "bytes": 8085,
+      "sha256": "553b3a37ca63a73e531384227f526c72c4320e6b6a3b871c8fb00ed065fe2aa2",
+      "git_blob_sha": "ec8654d308801c73793148aef1e4869abe9df3ce",
+      "mode": "100644",
+      "type": "blob",
+      "create_returned_sha": "ec8654d308801c73793148aef1e4869abe9df3ce",
+      "fetch_readback_exact": true
+    },
+    "hia/project.json": {
+      "bytes": 34495,
+      "sha256": "e98b2d550f7ddad309ef558677d6d925e2190d6cf9c6bcb4796c528d40cff333",
+      "git_blob_sha": "c2f03422a6c08adcd9389f70482c26811cee2d73",
+      "mode": "100644",
+      "type": "blob",
+      "create_returned_sha": "c2f03422a6c08adcd9389f70482c26811cee2d73",
+      "fetch_readback_exact": true
+    },
+    "hia/tools/inventory.py": {
+      "bytes": 8215,
+      "sha256": "5859c6246a342c99c1d712d044b6da6c43a68d0d60c6de3a82ee5099f391e8e9",
+      "git_blob_sha": "befdb319f72d0e51ed35f8a57ccde36facdc8173",
+      "mode": "100644",
+      "type": "blob",
+      "create_returned_sha": "befdb319f72d0e51ed35f8a57ccde36facdc8173",
+      "fetch_readback_exact": true
+    },
+    "hia/tests/journal_rust_oracle.py": {
+      "bytes": 20790,
+      "sha256": "0e16a9f624a0b2433973f7f2af79599c341f0ebccd436a6686c3961e3571aff7",
+      "git_blob_sha": "1d0727e33da8d87a031453f3df755decadc7c2d3",
+      "mode": "100644",
+      "type": "blob",
+      "create_returned_sha": "1d0727e33da8d87a031453f3df755decadc7c2d3",
+      "fetch_readback_exact": true
+    },
+    "hia/tests/fixtures/journal_wire_oracle.rs": {
+      "bytes": 4247,
+      "sha256": "80eed91f549cd1a07107b00fae3ce3c575cfdb30b6ade0572ed61b3a8dabee5d",
+      "git_blob_sha": "1cf928f2c014e0180cfafb7cec2fafa23c69d17a",
+      "mode": "100644",
+      "type": "blob",
+      "create_returned_sha": "1cf928f2c014e0180cfafb7cec2fafa23c69d17a",
+      "fetch_readback_exact": true
+    },
+    "hia/tests/test_journal_create_new.py": {
+      "bytes": 7788,
+      "sha256": "d78ec52af8dbf82aa5b9ecd89b07da71fe15226b838a6c0d9d0b6075f6b52011",
+      "git_blob_sha": "b7a2e0f5c63083acf11d592c6e1adc6f60dcbe70",
+      "mode": "100644",
+      "type": "blob",
+      "create_returned_sha": "b7a2e0f5c63083acf11d592c6e1adc6f60dcbe70",
+      "fetch_readback_exact": true
+    },
+    "hia/journal/verify_create_new.py": {
+      "bytes": 23484,
+      "sha256": "8540243614f4dc05ca78b8dcfed4958c948922fa6aeab329f559f06ace2850fa",
+      "git_blob_sha": "2291864c70a6669ef37ed80fde46de539d8866e0",
+      "mode": "100644",
+      "type": "blob",
+      "create_returned_sha": "2291864c70a6669ef37ed80fde46de539d8866e0",
+      "fetch_readback_exact": true
+    },
+    "hia/journal/verify_journal.py": {
+      "bytes": 30289,
+      "sha256": "b5126804b2bcf87c7437b2609f87511e1fe2074029b11e12707ce146c88657f6",
+      "git_blob_sha": "94e3253621f3633816ad848fd637af9cb7dea6ba",
+      "mode": "100644",
+      "type": "blob",
+      "create_returned_sha": "94e3253621f3633816ad848fd637af9cb7dea6ba",
+      "fetch_readback_exact": true
+    }
+  },
+  "recovery_scope": {
+    "project_and_inventory_are_new_honest_reconstructions": true,
+    "other_recovered_sources_identified_by_their_actual_hashes": true,
+    "old_991_tests_removed": 0,
+    "old_23_session_methods_removed": 0,
+    "old_116_phase_controls_removed": 0,
+    "worker_timeout_seconds": 180,
+    "worker_cleanup_seconds": 3,
+    "oracle_workers_maximum": 2,
+    "cold_timeout_seconds": 180,
+    "native_ci_minutes": 15,
+    "full_candidate_runtime_qualification_claimed": false
+  }
+}

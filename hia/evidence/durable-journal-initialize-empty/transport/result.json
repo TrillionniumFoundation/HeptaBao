@@ -1,0 +1,60 @@
+{
+  "disassembly": [
+    {
+      "all_instructions_and_targets_match": true,
+      "assembler_or_linker_used": false,
+      "assembly_oracle_sha256": "79aa9abc50b0f635fbc09447fefc47cad250b1b5182eb67a26e7bd1ba80ec451",
+      "backend": "independent-objdump-diagnostic",
+      "build_sha256": "472d1fcd0ad4e8be2008e288c3891937c7c5564a11a905ad920d067907e3d58e",
+      "decoder_sha256": "e704a8337428ce037b666a9ca6f4b22cc75b6e0acbcd065dfbfc81beec760e7a",
+      "encoder_imported_by_verifier": false,
+      "executable_executed": false,
+      "full_disassembly_report_sha256": "6870c27d9e6eab1b9265bc36f17f5449fb9690cd16b897d47e78a7a212b469f3",
+      "image_sha256": "ee9f5e3440b9be468a81b86ce20899621bde945689aad9455e5ddc918475b4d5",
+      "instruction_count": 591,
+      "label_count": 74,
+      "no_dynamic_or_wx": true,
+      "padding_zero": true,
+      "policy_bytes_equal": true,
+      "policy_sha256": "d7d95207b4c647b100049a9322d752c439929168c14854512f9855877b1188d5",
+      "program_sha256": "c82e38b1f0f6b54ab139df74f6331e5554b058042d839ec3412a88713ad117c5",
+      "reference_count": 157
+    }
+  ],
+  "observed_native_calls": {
+    "rejections": 20,
+    "success": 3,
+    "total": 23
+  },
+  "phase_cases": 116,
+  "phase_command": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-initializer-transport-v3/hia/journal/verify_policy.py",
+    "--repository",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-initializer-transport-v3",
+    "--toolchain",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/typed-feature-qualified/Hepta",
+    "--build",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-initializer-transport-v3/native-build-v2",
+    "--source",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-initializer-transport-v3/hia/journal/durable_journal_policy.hepta",
+    "--output",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-initializer-transport-v3/regression-v1/old-116-policy.json"
+  ],
+  "phase_exit_code": 0,
+  "schema": "heptabao.initializer-original-regressions.v1",
+  "source_sha256": {
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-initializer-transport-v3/hia/journal/verify_policy.py": "055407cfe3eb7343f4af2e658aa842ec582a16d82c7580eb14900c1340d9562c",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-initializer-transport-v3/hia/tests/journal_transport_native_support.py": "c92c5b8df954683ccbc728179a1bf514741b95785efb609bb708f0b487f36e7e",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-initializer-transport-v3/hia/tests/journal_transport_observer_child.py": "5ac87953593d357fbe214bd3c740f298a3a0fee977c9b36d523cd336008f9d39",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-initializer-transport-v3/hia/tests/test_journal_transport.py": "b38e4e597ac5ce3eb1672aefa9a9051388f1874d665c878aa500b0b1362f8304",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-initializer-transport-v3/hia/tools/toolchain.py": "fa060981cf3d595acd9ce4599c92417da022933e35703d862cf7a6b5209a4e86"
+  },
+  "status": "PASS",
+  "transport_errors": 0,
+  "transport_failures": 0,
+  "transport_skipped": 0,
+  "transport_tests": 3,
+  "wall_seconds": 3.359160757623613
+}

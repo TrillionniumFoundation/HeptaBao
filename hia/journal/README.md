@@ -2,7 +2,8 @@
 
 This candidate implements a bounded Linux x86-64 journal session. HIA owns request
 admission, directory identity checks, method ordering, partial I/O progress and
-backend error classification. The fixed platform transport holds actual directory
+backend error classification. After acquiring the writer fence, HIA cleans the
+36 reserved temporary names in the original order. The fixed platform transport holds actual directory
 and file descriptors for the session lifetime.
 
 The transport is a symbolic instruction program. A cold-compiled HIA encoder
@@ -11,6 +12,103 @@ and packs the compiled policy into a static ELF. The builder reads no assembly
 file or assembled code template and invokes no assembler, object copier or linker.
 Python orchestrates the build; the executable needs no Python, Rust, libc, child
 process or dynamic loader.
+
+## initialize_empty component
+
+Operation 5 implements original `FileBackend::initialize_empty` for the three
+caller-sealed opaque artifacts. HIA admits each length independently up to
+64 MiB, then the fixed transport captures all three complete bodies before
+the method checks the root or active names. Empty artifacts are valid. The
+maximum combined body is 192 MiB; the three mappings have separate owners.
+
+HIA checks absence of `state.hbs`, `ledger.hbl` and `journal.hbj` in that
+order. Unrelated directory entries are allowed. It prepares and file-syncs
+`state.tmp`, `ledger.tmp` and `journal.tmp` before publishing the first
+active name. Publication then renames snapshot, ledger and journal in order,
+with the original verified directory sync after every rename.
+
+The error path preserves the original partial state. Preparation failures
+clean only the applicable prepared prefix. A failed first rename returns
+Io; a later failed rename returns OutcomeUnknown and cleans the remaining
+temporary suffix. A directory-sync failure after rename returns
+OutcomeUnknown and retains remaining prepared files. Cleanup errors do not
+replace the initiating error. Successful and failed method responses retain
+the same writer fence, so later requests use the existing owner.
+
+The policy has 102 HIA functions; 65 of the 67 create_new functions remain
+byte-identical, while request admission and phase dispatch admit the new
+operation. The encoder has 21 functions in five natural instruction sections.
+The first four-section attempt exceeded the fixed compiler's per-function
+SSA capacity in `program_actions`; its failed build and source cursor 171001
+are retained. Compiler indices include parameters and must not be confused
+with textual value labels. Splitting at the existing `read_request` boundary
+kept all 591 instructions, 74 labels and 666 authoring rows, while reducing
+the largest function to 1,311 SSA definitions. The compiler and its limits
+did not change.
+
+The new executable was built by the ordinary builder with the complete
+retained a4 cold qualification explicitly admitted as reuse. This is not a
+new cold replay. The source-bound injected matrix passed 1,783 complete
+Core/native state comparisons, 28 additional Core helper calls and 30
+complete comparisons against the old policy across 240 scenarios. Those
+injected observations are separate from the real original-Rust/native
+session gate.
+
+The completed component session gate passed all seventeen methods with
+154 full response/filesystem comparisons, 274 retained-writer-fence checks,
+208 syscall traces and 1,210 raw events. It actually transmitted and compared
+three files of 67,108,864 bytes each: 201,326,592 physical bytes compared,
+with both implementations retaining the fence and releasing it on close.
+All methods ran without a selector or a skip in 3.057942898 seconds, with
+the original five-second exchange budget. The result and independent
+readback are in [the evidence directory](../evidence/durable-journal-initialize-empty/README.md).
+The 244,837-byte ELF has SHA256
+`ee9f5e3440b9be468a81b86ce20899621bde945689aad9455e5ddc918475b4d5`.
+The Rust component links the original backend and reuses an earlier complete
+producer; this is not the new candidate's fresh original-Rust CI producer.
+
+Permanent qualification retains all earlier test methods and adds seventeen
+real-session methods plus the injected-policy method. The old unknown
+operation and phase controls move from newly implemented values 5 and 42
+to still-undefined values 6 and 62, with their refusal assertions and case
+counts retained. Actual discovery found 1,022 methods in 87 modules, retaining
+every one of the 1,004 preceding IDs. Full candidate qualification, all final
+publication artifacts and complete original Rust product qualification
+must each be observed independently. Whole-backend and production-service
+replacement remain false.
+
+## Historical create_new component
+
+The exact `--create-new` argument selects bounded original FileBackend::create_new.
+HIA preserves literal Rust Path parent ordering, mkdir mode 0777 subject to umask,
+created parents on failure, the writer fence and all 36 cleanup names. Missing
+`a/.` returns original Io=5 without creating `a`. Enumeration uses a separate
+descriptor and the original first-non-dot decision; no inventory or per-entry
+metadata check is added. Getdents EINTR retries, ENOENT ends iteration, and scan
+close precedes acknowledgement. Successful construction creates no artifacts.
+
+The component has 67 policy and 20 encoder functions; 44 preceding policy functions
+remain byte-identical. Its 151208-byte ELF has SHA256
+`fb572a38f4bb8de8ba85f5e2cd2f561614cf7de5cd0dd031199336bf7af2203f`.
+Independent decoding verified 459 instructions and 59 labels; 23 actual packer
+calls passed. Real execution passed twelve methods, 42 full response/filesystem
+pairs, three live-fence cases and 40 syscall traces. Two initial fixture failures
+are retained: umask affected a precondition and both implementations contradicted
+the original `a/.` expectation. Their corrected run has no failures/errors/skips.
+
+New phases passed 1168 Core calls: 329 native phase comparisons, 827 original
+Rust Path helper calls across 101 paths and twelve Vec checks. Helpers are not
+native-call counts. Earlier 380 cleanup and original 116 phase comparisons remain.
+Discovery retained all 991 old methods and added thirteen: 1004 in 86 modules.
+These component/discovery results do not replace fresh candidate qualification.
+All existing limits and strict original-Rust producer admission remain unchanged.
+
+Exact 79b533f historically passed HIA run 49387403565: 991 tests, 85 modules,
+446173 shared native calls, fresh cold 140.291637807s with 5149+11 checks and
+post-cold 30+9. That result qualifies its own sources only. The complete original
+Rust product run is separate; cancellation does not mean PASS. That historical
+snapshot predates the initialization component above. Complete durability,
+primary service migration and crate retirement remain open.
 
 ## Build and protocol
 
@@ -26,7 +124,10 @@ The compiler environment variables are `HEPTABAO_HIA_TOOLCHAIN`,
 output directories, changed sources, stale generated HIA and mismatched compiler
 source closure. Each stdin request has a 32-byte little-endian header: `HJQ1`,
 `u32` operation, `u64` expected length, `u64` target length and `u64` payload length,
-followed by the exact payload. HIA validates unused fields.
+followed by the exact payload for append. HIA validates unused fields for
+operations 1 through 4. Operation 5 instead interprets the three u64 fields
+as snapshot, ledger and journal lengths, followed by those three exact bodies
+in the same order; no intermediate length fields or padding are present.
 
 | Operation | Value | Meaning |
 | --- | ---: | --- |
@@ -34,33 +135,41 @@ followed by the exact payload. HIA validates unused fields.
 | Truncate | 2 | Shorten to the target after checking the expected length |
 | Read | 3 | Return physical journal bytes |
 | Close | 4 | Release the directory owner before acknowledging closure |
+| Initialize | 5 | Capture all three sealed bodies, require absent active artifacts, then prepare and publish the bundle |
 
 Responses contain `HJR1`, a `u32` status and a `u64` observed length. Successful
-reads append that many bytes. The journal limit is 64 MiB. This process acquires
+reads append that many bytes. Initialization replies have length zero. Each
+individual artifact limit is 64 MiB; initialization admits up to 192 MiB total. This process acquires
 its own directory lock; it must not try to reacquire a directory held by its parent
 Rust backend. Mutation failures preserve actual partial or complete disk bytes.
 Physical read/truncate commands do not replace service authentication or generation
 compare-and-swap policy.
 
-## Qualification and remaining scope
+## Historical open/cleanup qualification
 
-The component qualification produced a 78,886-byte static executable with SHA256
-`5ff65fda9ef8b0ca03ec2bdd712241055da7fa75410321718ec92a462345c76a`.
-An independent decoder checked all 342 transport instructions, operands, labels,
+The constructor component qualification produced a 102,509-byte static executable with SHA256
+`1ee12a223a6c1ad2749023a929899b1653ca9cf92a95163c5bbc01d5440bc9fe`.
+An independent decoder checked all 356 transport instructions, operands, labels,
 the actual policy call, embedded policy bytes and ELF permissions. Twenty refusal
 packets preserved complete output and workspace bytes, and three successful
 packets reproduced the exact ELF. The capacity precheck uses a HIA dry layout.
 
-The real session harness passed 23 methods against the complete original Rust
+The preceding journal component harness passed 23 methods against the complete original Rust
 crate with its append-only private-read observation bridge. A separate injected
 phase matrix compared 116 cases through Core and native code; its injected
 observations are not claims of physical disk failures. Real kernel resource-limit,
 closed-pipe and directory-input cases are recorded separately from strace-injected
 syscall faults. Source-bound component receipts are under
-`hia/evidence/durable-journal-native-session/`.
+`hia/evidence/durable-journal-native-session/`. The exact preceding candidate
+`e947b0b` also passed its complete 981-test GitHub run `49374564860`; that result
+belongs to the preceding sources and does not qualify the constructor changes.
 
-The permanent application suite adds 24 journal methods, three transport
-methods and three oracle artifact admission methods. CI first builds the original journal oracle with pinned Rust 1.98.0,
+The permanent application suite retains 24 journal methods, three transport
+methods and three oracle artifact admission methods, and adds ten constructor
+methods. The basic stale-temporary regression now requires both implementations
+to remove the same file. The original 116-phase matrix remains, and 380 additional
+constructor cases compare every input/output/work buffer through Core and native
+execution. CI first builds the original journal oracle with pinned Rust 1.98.0,
 checks the three original backend regressions, and publishes a portable receipt
 without rewriting the original producer identity. The consuming job checks the
 manifest digest supplied by the prerequisite job, the exact checkout commit/tree,
@@ -70,9 +179,35 @@ and five-second executable exchanges remain unchanged. The full candidate suite
 and its exact GitHub artifacts still require their own passing results; the
 component receipts do not substitute for that qualification.
 
-The sources contain 38 policy and 16 encoder functions. This is a fixed platform
+The constructor component ran 41 actual, untraced original-Rust/native session
+pairs covering all 36 directory-error positions, regular leaves, symlinks,
+hardlinks, FIFOs and immediate lock reacquisition. The traced nine-method attempt
+failed because the local container refused ptrace; it is retained as a failure,
+with no skips. A separate, completed run on the observation host then passed all
+nine methods: 73 paired sessions, 320 raw events and 146 syscall trace files, with
+zero failures, errors or skips. Its strict original-Rust producer manifest is
+`5ed2a6796e5ac2781b1601d0acb69c3d39ceeb2f65b665932bbc5f3d50647983`;
+it is distinct from the official GitHub producer used for the local supplement.
+The strict permanent tests retain actual syscall observations,
+injected unlink/metadata/fsync failures, close-before-error acknowledgement and
+concurrent root replacement. Their complete result must come from the current
+candidate's qualification. Both journal modules freeze their final observation
+snapshots before the next module can reuse the session fixtures, including in the
+diagnostic in-process suite. Component records are under
+`hia/evidence/durable-journal-constructor/`.
+
+The preceding open/cleanup sources contained 47 policy and 20 encoder functions. Four natural encoder
+sections preserve the original dry-layout passes and compiler limits; before
+adding cleanup actions, this refactor reproduced the preceding ELF byte for byte.
+The two new transport actions perform one `unlinkat` or one directory `fsync`.
+HIA selects the name, controls ordering and classifies the raw result, including
+the original distinction between ordinary and immutable temporary files. Only
+directory-fsync EINTR is retried. Every immutable successful deletion is followed
+by the original directory verification, sync and post-verification sequence.
+
+This is a fixed platform
 descriptor owner, not a compiler-proven general linear descriptor capability.
-Full temporary-file cleanup, encrypted codecs, generation bundles and CURRENT/CAS,
+Other FileBackend artifact APIs, encrypted codecs, generation bundles and CURRENT/CAS,
 complete recovery, durable service integration, production HTTP/TLS and HA remain
 open. No whole Rust crate is retired; production entrypoint migration and full
 rewrite completion remain false.
