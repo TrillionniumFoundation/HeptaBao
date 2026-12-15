@@ -7,6 +7,7 @@ Public contract: https://openbao.org/docs/api/secret/transit/
 """
 import base64
 from pathlib import Path
+import time
 from cryptography.hazmat.primitives import hashes, hmac
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM, ChaCha20Poly1305
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
@@ -18,11 +19,16 @@ MODES = (("ordinary", False, False), ("derived", True, False), ("convergent", Tr
 DESCRIPTOR = {"allow_plaintext_backup", "auto_rotate_period", "deletion_allowed", "derived", "exportable", "imported_key", "keys", "latest_version", "min_available_version", "min_decryption_version", "min_encryption_version", "name", "soft_deleted", "supports_decryption", "supports_derivation", "supports_encryption", "supports_signing", "type"}
 _CONTEXT = {}
 ABSENT = object()
+# Keep this functional corpus below the unchanged default ingress budget of
+# 200 requests/second. Every candidate and reference request is issued once;
+# pacing happens before submission and never retries a refusal or unknown result.
+REQUEST_INTERVAL_SECONDS = 0.01
 
 
 class Trace:
     def __init__(self, client, rows):
         self.client, self.rows = client, rows
+        self.next_request_at = time.monotonic()
 
     def check(self, name, predicate):
         row = {"case": "derived270." + name, "passed": bool(predicate)}
@@ -31,6 +37,9 @@ class Trace:
             raise ScenarioFailure(row["case"])
 
     def call(self, name, method, path, status, body=None):
+        while (delay := self.next_request_at - time.monotonic()) > 0:
+            time.sleep(delay)
+        self.next_request_at = time.monotonic() + REQUEST_INTERVAL_SECONDS
         begin_case(self.client, name)
         response = self.client.request(method, "/v1/" + path, body)
         complete_case(self.client)

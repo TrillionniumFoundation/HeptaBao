@@ -1,0 +1,58 @@
+{
+  "cold_worker_limit_unchanged": true,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "hia.tests.test_qualification_isolation",
+    "-v"
+  ],
+  "control_test_methods": 13,
+  "files": {
+    "hia/README.md": {
+      "bytes": 86160,
+      "sha256": "9163f40bbceea20c0f107e34cbcada487ea5040fca4eb3e3184980d647bef0dc"
+    },
+    "hia/tests/test_qualification_isolation.py": {
+      "bytes": 9461,
+      "sha256": "5113e352d23925a00281d77c32be10b893e9abe9f2cff15d798742d7dcfac7ad"
+    },
+    "hia/tools/qualify_isolated.py": {
+      "bytes": 11645,
+      "sha256": "b2acf8131f5edd15a0e4e69bdfa8821c6231a763ca3336cc19d7b0b9b82c7c21"
+    }
+  },
+  "full_native_suite_pass": false,
+  "logs": {
+    "controls.stderr.log": "9fc5da1e94c6b27679b6cf945326a10eac81eb381ef15e8d5a38834a413d3e03",
+    "controls.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "module_admission_function_unchanged": true,
+  "module_timeout_seconds": 180,
+  "module_worker_limit": 2,
+  "new_test_methods": [
+    "test_cancelled_owner_does_not_launch_another_process",
+    "test_fatal_driver_error_cancels_and_reaps_the_other_live_worker",
+    "test_long_module_priority_preserves_the_complete_inventory",
+    "test_two_module_lanes_execute_every_item_and_preserve_result_order"
+  ],
+  "observed_utc": "2026-12-15T07:15:43.444800+00:00",
+  "original_test_methods_unchanged": {
+    "test_expected_failure_and_unexpected_success_are_never_complete_success": true,
+    "test_json_artifact_observation_uses_the_built_duplicate_policy": true,
+    "test_missing_duplicate_or_changed_test_ids_are_refused": true,
+    "test_missing_parent_ownership_cannot_claim_pass": true,
+    "test_native_call_totals_must_equal_observed_function_counts": true,
+    "test_non_native_control_module_can_contribute_only_its_observed_test": true,
+    "test_owned_worker_preserves_exit_status_and_reaps_timeout": true,
+    "test_skip_failure_error_or_nonzero_exit_cannot_claim_pass": true,
+    "test_source_identity_changes_are_refused": true
+  },
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "reap_timeout_seconds": 5,
+  "result": "PASS",
+  "returncode": 0,
+  "schema": "heptabao.qualification-scheduling-controls.v1",
+  "source_base": "f89113189ff6d245fc4d1f2298b2a78d0b8a0831"
+}

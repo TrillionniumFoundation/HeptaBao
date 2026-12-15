@@ -84,10 +84,10 @@ def inventory(root=REPOSITORY_ROOT):
         {'id':'complete-original-behavior','state':'open','reason':'Every original crate still has retained Rust source and no whole-crate replacement evidence.'},
         {'id':'primary-service-entrypoint','state':'open','reason':'The HTTP/TLS/storage/authentication product entrypoint remains Rust.'},
         {'id':'secret-lifecycle-and-crypto','state':'open','reason':'Explicit owned SecretValue regions are implemented, but nominal custom Drop, caller custody, crypto providers and persistent key custody remain open.'},
-        {'id':'durability-and-ha','state':'open','reason':'The bounded physical journal owner is implemented; encrypted bundles, CURRENT/CAS, complete recovery, Raft and provider integration remain open.'},
+        {'id':'durability-and-ha','state':'open','reason':'The bounded physical journal owner, open/create_new constructors, initialize_empty, load and compare-and-publish checkpoint are implemented; encrypted bundles, staged restore, CURRENT/CAS, complete recovery, Raft and provider integration remain open.'},
         {'id':'clients-and-platform-bridges','state':'open','reason':'Android, Chromium, SDK/KMS bridges, clients and SQL lifecycle remain separate migration surfaces.'},
         {'id':'native-platform-matrix','state':'open','reason':'Current kernel backend is Linux x86-64; other supported product targets are not qualified.'},
-        {'id':'remote-ci','state':'requires-current-run-evidence','reason':'Verified complete GitHub HIA runs 49342923571 and 49352070373 belong to exact 9f121d2; earlier cold timeouts remain recorded. Every later candidate requires its own source-bound full run.'},
+        {'id':'remote-ci','state':'requires-current-run-evidence','reason':'Verified complete GitHub HIA run 49387403565 belongs to exact 79b533f (991 tests); this is HIA and associated oracle evidence, not whole-product Rust qualification. Earlier candidates and cold timeouts remain recorded. Every later candidate requires its own source-bound full run.'},
         {'id':'native-service-transport','state':'open','reason':'A persistent native journal owner now performs bounded physical file operations; network/TLS, provider transports and complete durable service dispatch remain open.'},
         {'id':'compatibility-and-retirement','state':'open','reason':'Full compatibility acceptance and old-runtime retirement have not been executed.'},
     ]
@@ -107,7 +107,7 @@ def inventory(root=REPOSITORY_ROOT):
             'native_hia_function_definitions':sum(len(re.findall(r'^fn ',(root/p).read_text(),re.M)) for p in hia_sources),
             'standalone_entrypoints':project.get('executables',{}),
             'recorded_fresh_compiler_observation':'hia/evidence/cold-core-loan-feature/observation.json',
-            'recorded_github_ci_observation':'hia/evidence/ci-9f121d2/observation.json',
+            'recorded_github_ci_observation':'hia/evidence/ci-79b533f/observation.json',
             'client_bootstrap_tool_source_files_by_suffix':dict(sorted(extensions.items())),
             'open_completion_gates':gates,'crates':crates}
 

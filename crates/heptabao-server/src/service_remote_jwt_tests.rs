@@ -87,16 +87,17 @@ fn observed(
 }
 
 fn fixture(root: &Root) -> TestResult<(Service, String)> {
-    fixture_with_bootstrap(root, bootstrap)
+    fixture_with_bootstrap(root, bootstrap, false)
 }
 
 fn fixture_pre141(root: &Root) -> TestResult<(Service, String)> {
-    fixture_with_bootstrap(root, super::super::tests::bootstrap_pre141)
+    fixture_with_bootstrap(root, super::super::tests::bootstrap_pre141, true)
 }
 
 fn fixture_with_bootstrap(
     root: &Root,
     initialize: fn(&mut Service) -> TestResult<(String, String)>,
+    historical_role: bool,
 ) -> TestResult<(Service, String)> {
     let mut service = root.service()?;
     let (_, root_token) = initialize(&mut service)?;
@@ -119,7 +120,32 @@ fn fixture_with_bootstrap(
         None,
     )?;
     assert_eq!(observed(&mut service, *request, true)?.status, 204);
-    assert_eq!(call(&mut service, "POST", "auth/remote/role/app", &root_token, json!({"role_type":"jwt","user_claim":"sub","bound_audiences":["service"],"token_ttl":120,"token_max_ttl":600})).status, 204);
+    let role = json!({"role_type":"jwt","user_claim":"sub","bound_audiences":["service"],"token_ttl":120,"token_max_ttl":600});
+    if historical_role {
+        // Preserve the authentic pre147 role policy owner for these reader
+        // probes, instead of assigning an old header to a current role.
+        crate::service::jwt_policy_tests::historical_role(
+            &mut service,
+            &root_token,
+            "",
+            "remote",
+            "app",
+            role,
+            100,
+        )?;
+    } else {
+        assert_eq!(
+            call(
+                &mut service,
+                "POST",
+                "auth/remote/role/app",
+                &root_token,
+                role
+            )
+            .status,
+            204
+        );
+    }
     Ok((service, root_token))
 }
 

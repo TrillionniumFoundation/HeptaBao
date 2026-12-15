@@ -1,0 +1,69 @@
+{
+  "path": "/workspace/scratch/3e83c36015e7/load_transport_work/local-toolchain-a4",
+  "environment_restart_recovery": true,
+  "commands": [
+    {
+      "cmd": [
+        "git",
+        "init",
+        "--quiet",
+        "/workspace/scratch/3e83c36015e7/load_transport_work/local-toolchain-a4"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.004878460000327323
+    },
+    {
+      "cmd": [
+        "git",
+        "-C",
+        "/workspace/scratch/3e83c36015e7/load_transport_work/local-toolchain-a4",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/TrillionniumFoundation/Hepta.git"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.003204472999641439
+    },
+    {
+      "cmd": [
+        "git",
+        "-C",
+        "/workspace/scratch/3e83c36015e7/load_transport_work/local-toolchain-a4",
+        "-c",
+        "http.sslCAInfo=/opt/codex/browser-runtime/acs-proxy-ca-bundle.pem",
+        "fetch",
+        "--no-tags",
+        "--depth=1",
+        "origin",
+        "a4b61a87fb59eaa432f2aa37f43209624c90f853"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "From https://github.com/TrillionniumFoundation/Hepta\n * branch            a4b61a87fb59eaa432f2aa37f43209624c90f853 -> FETCH_HEAD\n",
+      "seconds": 8.95518149399868
+    },
+    {
+      "cmd": [
+        "git",
+        "-C",
+        "/workspace/scratch/3e83c36015e7/load_transport_work/local-toolchain-a4",
+        "checkout",
+        "--quiet",
+        "--detach",
+        "a4b61a87fb59eaa432f2aa37f43209624c90f853"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.6803885070003162
+    }
+  ],
+  "head": "a4b61a87fb59eaa432f2aa37f43209624c90f853",
+  "tree": "acda5cbd4f810bdc873046e64c01a0749634583b",
+  "status": ""
+}

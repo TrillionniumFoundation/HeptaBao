@@ -1,0 +1,31 @@
+{
+  "additional_address_space_limit_bytes": 2147483648,
+  "command": [
+    "python",
+    "-B",
+    "hia/journal/verify_policy.py",
+    "--repository",
+    ".",
+    "--toolchain",
+    "/workspace/scratch/3e83c36015e7/load_transport_work/local-toolchain-a4",
+    "--source",
+    "hia/journal/durable_journal_policy.hepta",
+    "--build",
+    "/workspace/scratch/3e83c36015e7/load_transport_work/native-build-local-v2",
+    "--output",
+    "checkpoint-old-policy-native-v2.json"
+  ],
+  "cwd": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work",
+  "elapsed_seconds": 3.947623839998414,
+  "log": {
+    "bytes": 51,
+    "path": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-old-policy-native-v2.process.log",
+    "sha256": "604f35a67a03eddc4bc171a3a8217a3ae54baf12651e8dbcbf965257fdf0bd18"
+  },
+  "pid": 5,
+  "returncode": 0,
+  "runtime_limit_seconds": 180,
+  "schema": "heptabao.checkpoint-policy-bounded-process.v1",
+  "status": "COMPLETED",
+  "worker_reap_seconds": 5
+}

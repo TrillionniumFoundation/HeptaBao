@@ -69,6 +69,7 @@ jobs:
       PYTHONDONTWRITEBYTECODE: '1'
     outputs:
       manifest_sha256: ${{ steps.prepare.outputs.manifest_sha256 }}
+      artifact_id: ${{ steps.publish.outputs.artifact-id }}
     steps:
       - name: Checkout exact candidate
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -79,7 +80,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
         with:
-          python-version: '3.13'
+          python-version: '3.12'
       - name: Compile source-bound original journal oracle
         id: prepare
         shell: bash
@@ -93,6 +94,7 @@ jobs:
             --work "$RUNNER_TEMP/heptabao-journal-original-work" \
             --output "$RUNNER_TEMP/heptabao-journal-rust"
       - name: Preserve source-bound original journal oracle
+        id: publish
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
@@ -117,7 +119,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
         with:
-          python-version: '3.13'
+          python-version: '3.12'
       - name: Prepare exact compiler and independent Rust oracle
         shell: bash
         run: |
@@ -180,7 +182,7 @@ jobs:
       - name: Download this run's source-bound journal oracle
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
-          name: heptabao-journal-rust-${{ github.run_id }}-${{ github.run_attempt }}
+          artifact-ids: ${{ needs.journal-original-rust.outputs.artifact_id }}
           path: ${{ runner.temp }}/heptabao-hia-reports/journal-oracle
       - name: Execute HIA machine code and original Rust differential cases
         shell: bash

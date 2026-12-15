@@ -1,0 +1,18 @@
+test_cancelled_owner_does_not_launch_another_process (hia.tests.test_qualification_isolation.QualificationIsolationTests.test_cancelled_owner_does_not_launch_another_process) ... ok
+test_expected_failure_and_unexpected_success_are_never_complete_success (hia.tests.test_qualification_isolation.QualificationIsolationTests.test_expected_failure_and_unexpected_success_are_never_complete_success) ... ok
+test_fatal_driver_error_cancels_and_reaps_the_other_live_worker (hia.tests.test_qualification_isolation.QualificationIsolationTests.test_fatal_driver_error_cancels_and_reaps_the_other_live_worker) ... ok
+test_json_artifact_observation_uses_the_built_duplicate_policy (hia.tests.test_qualification_isolation.QualificationIsolationTests.test_json_artifact_observation_uses_the_built_duplicate_policy) ... ok
+test_long_module_priority_preserves_the_complete_inventory (hia.tests.test_qualification_isolation.QualificationIsolationTests.test_long_module_priority_preserves_the_complete_inventory) ... ok
+test_missing_duplicate_or_changed_test_ids_are_refused (hia.tests.test_qualification_isolation.QualificationIsolationTests.test_missing_duplicate_or_changed_test_ids_are_refused) ... ok
+test_missing_parent_ownership_cannot_claim_pass (hia.tests.test_qualification_isolation.QualificationIsolationTests.test_missing_parent_ownership_cannot_claim_pass) ... ok
+test_native_call_totals_must_equal_observed_function_counts (hia.tests.test_qualification_isolation.QualificationIsolationTests.test_native_call_totals_must_equal_observed_function_counts) ... ok
+test_non_native_control_module_can_contribute_only_its_observed_test (hia.tests.test_qualification_isolation.QualificationIsolationTests.test_non_native_control_module_can_contribute_only_its_observed_test) ... ok
+test_owned_worker_preserves_exit_status_and_reaps_timeout (hia.tests.test_qualification_isolation.QualificationIsolationTests.test_owned_worker_preserves_exit_status_and_reaps_timeout) ... ok
+test_skip_failure_error_or_nonzero_exit_cannot_claim_pass (hia.tests.test_qualification_isolation.QualificationIsolationTests.test_skip_failure_error_or_nonzero_exit_cannot_claim_pass) ... ok
+test_source_identity_changes_are_refused (hia.tests.test_qualification_isolation.QualificationIsolationTests.test_source_identity_changes_are_refused) ... ok
+test_two_module_lanes_execute_every_item_and_preserve_result_order (hia.tests.test_qualification_isolation.QualificationIsolationTests.test_two_module_lanes_execute_every_item_and_preserve_result_order) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.185s
+
+OK

@@ -9387,6 +9387,9 @@ fn token_info(token: &Token, now: u64) -> Value {
     }
     if let Some(TokenAuthProvenance::Jwt { role_name }) = &token.auth_provenance {
         info["meta"] = json!({"role":role_name});
+        if let Some(mount) = &token.auth_mount {
+            info["path"] = json!(format!("auth/{mount}/login"));
+        }
     }
     if let Some(TokenAuthProvenance::Userpass {
         username,

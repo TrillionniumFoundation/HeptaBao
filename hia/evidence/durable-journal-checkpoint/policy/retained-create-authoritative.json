@@ -1,0 +1,77 @@
+{
+  "schema": "heptabao.checkpoint-original-create-authoritative-status.v1",
+  "host": "ai395",
+  "launch": {
+    "job_id": "1a278906454-10ced-1c9fc",
+    "idempotency_key": "bao-3e83-checkpoint-generation2-create-native-v1",
+    "request_digest": "ee6f30a6f939b8eb9c8869f65a35c1bf22c86235255799d2dfd2c422baf343e1",
+    "created_unix_ms": 1797319058516,
+    "launch_state": "launched",
+    "reused": false,
+    "backend": "systemd",
+    "ok": true
+  },
+  "status": {
+    "at_unix_ms": 1797319072394,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a278906454-10ced-1c9fc",
+    "launch_nonce": "2bfa6f3e4a91a01068c12f9378ebb402",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 19744,
+        "stored": 19744
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "source_readback": {
+    "atomic_snapshot": false,
+    "files": [
+      {
+        "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-policy-generation2-regressions-v1/create-native-process-v1.json",
+        "sha256": "4d58829276285de3e4d50c82a47e105737be15ce2ab2b02620b8e4b0c68b609b",
+        "size": 32264,
+        "version": "66306:56636765:32264:1797319072369605038:1797319072369605038",
+        "eof": true
+      },
+      {
+        "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-policy-generation2-regressions-v1/create-result-chunk-0.json",
+        "sha256": "8bb24972c1ba3b15aa8421b67b4a806ac0faa00ff9c2ee866962f645fe55a127",
+        "size": 48027,
+        "version": "66306:56636639:48027:1797319072368366194:1797319072368366194",
+        "eof": true
+      },
+      {
+        "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-policy-generation2-regressions-v1/create-result-chunk-1.json",
+        "sha256": "d3df9f4b2fb1b87cc8aa3b5c070530683a09010193b5791d41eba67b7ccca2ff",
+        "size": 13859,
+        "version": "66306:56636763:13859:1797319072368452467:1797319072368452467",
+        "eof": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "schema": "heptabao.hia.ci-observation.v1",
+  "observation_kind": "independent readback of retained GitHub Actions artifacts",
+  "source_commit": "f69426229d6ad249dc3ea6068dcc1325ec2b9ac2",
+  "source_tree": "6b130ef4098747116897f4df6ca0c9802aae8ba4",
+  "run_id": 49405464975,
+  "workflow_result": "cancelled",
+  "complete_workflow_pass_claimed": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "producer_job": 152066327648,
+      "producer_result": "success",
+      "consumer_job": 152068650169,
+      "consumer_result": "failure",
+      "failed_stage": "fresh source-only cold replay",
+      "cold_status": "FAIL",
+      "process_owner_status": "QUALIFICATION_TIMEOUT",
+      "wall_elapsed_ns": 180241332916,
+      "qualification_wall_limit_seconds": 180,
+      "returncode": -9,
+      "nested_complete_report_present": false,
+      "outer_checks_true": 6,
+      "outer_checks_total": 11,
+      "owned_process_cleanup_complete": true,
+      "cleanup_elapsed_ns": 57558190,
+      "artifact": {
+        "id": 16814484660,
+        "bytes": 87158439,
+        "sha256": "1417d81e892cbefe4d3b856bee47b3fcdb4f48ca861e246a969006124f5e4580",
+        "archive_sha256_verified": true,
+        "zip_crc_verified": true
+      },
+      "cold_report_sha256": "e57950c8be486a51ecd0ec56ab9db59b9e02714d03eb2a6875e8691a7c16d8ff"
+    },
+    {
+      "attempt": 2,
+      "producer_job": 152075684928,
+      "producer_result": "success",
+      "consumer_job": 152077997399,
+      "consumer_result": "cancelled",
+      "cancelled_stage": "Build and bind native artifacts",
+      "cancellation_observation": "Runner log began 22:27:34Z and recorded cancellation at 22:42:45Z, near the unchanged 15-minute job budget; no separate cancellation-cause annotation was returned by the connector.",
+      "artifact": {
+        "id": 16818740771,
+        "bytes": 115112208,
+        "sha256": "1bfb956ab8aefc8f296885c3dd96e520dad9403707d12aef13887df49029f5e7",
+        "members": 2425,
+        "archive_sha256_verified": true,
+        "zip_crc_verified": true
+      },
+      "producer_manifest_sha256": "91c2aff490aca150bf75621743b1be56fdebe1681256cf05c94b5a6628755c87",
+      "qualification": {
+        "result": "PASS",
+        "complete_suite": true,
+        "tests": 1004,
+        "modules": 86,
+        "shared_native_calls": 446173,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "expected_failures": 0,
+        "unexpected_successes": 0,
+        "elapsed_seconds": 604.2422391570001,
+        "bytes": 9457360,
+        "sha256": "6afc339d1bd91a150916882a2187a3491abf0cd7641428c169f08869b3c5e26e",
+        "source_files": 1587,
+        "all_module_report_and_log_hashes_verified": true,
+        "complete_test_id_multisets_verified": true,
+        "module_sources_match_aggregate": true,
+        "source_commit_and_tree_verified": true,
+        "source_dirty": false,
+        "source_unchanged_during_run": true
+      },
+      "cold": {
+        "status": "COLD_SELFHOST_REPLAY_PASS",
+        "fresh": true,
+        "compiler_pin": "a4b61a87fb59eaa432f2aa37f43209624c90f853",
+        "wall_elapsed_ns": 178739459904,
+        "qualification_wall_limit_seconds": 180,
+        "outer_checks": 11,
+        "nested_checks": 5149,
+        "source_files": 1151,
+        "cold_report_sha256": "c00d2122a66e73e9fcedbea34e845869c0540ba3017ee33b9a5d3e5184b03abd",
+        "nested_report_sha256": "2af4b77a15b7317023ab4d78514ef1a94ed72bae82f699ee67e642c54bf05193"
+      },
+      "missing_final_outputs": [
+        "journal-cli/build.json",
+        "journal-cli/heptabao-journal",
+        "inventory.json"
+      ],
+      "application_test_pass_does_not_complete_workflow": true
+    }
+  ],
+  "source_git_readback": {
+    "status": "PASS",
+    "source_files": 1587,
+    "source_bytes": 40194394,
+    "method": "Read each exact-commit blob with git cat-file and compare SHA-256 against qualification.json source_files.",
+    "working_checkout_head_unchanged": "79b533f09156fccae5c84d5880c50c1f55ad1e45",
+    "working_checkout_clean_before_and_after": true,
+    "report_bytes": 398564,
+    "report_sha256": "d00efe2d3bbf090c92d24751741e4876cc3cc7bb15ea7d3810247b3797ae3e9e",
+    "durable_job": "1a276c13b96-10ced-1b4cd"
+  },
+  "retained_review": {
+    "report_bytes": 6889819,
+    "report_sha256": "6db22500b7484e38d3576159f3528f79d353baad113a0bebc1f3b949d85a64fa",
+    "durable_job": "1a276bc043f-10ced-1b49a"
+  },
+  "next_candidate": {
+    "change": "Pin both native workflow CPython setup steps from floating 3.13 to exact 3.14.10.",
+    "application_qualification": "pending for new commit",
+    "compiler_pin_unchanged": true,
+    "all_hia_sources_unchanged": true,
+    "qualification_limits_unchanged": true,
+    "all_existing_tests_retained": true,
+    "precedent": {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "017a97268009e2308c0f17a4157cc990d338964e",
+      "push_run": 49391114357,
+      "source_job": 152015288239,
+      "native_job": 152015288652,
+      "both_jobs": "success",
+      "application_qualification_inferred": false
+    },
+    "qualification_result": "rejected by unchanged workflow runtime allowlist",
+    "application_candidate_commit": "cbaa7e3b49730bfd37a6b775183794a42a432c7b",
+    "trust_run": 49413759392,
+    "trust_jobs": [
+      152095753462,
+      152095754332
+    ],
+    "each_trust_test_result": {
+      "tests": 97,
+      "failures": 1,
+      "reason": "setup-python version must be a reviewed static version"
+    },
+    "runtime_admission_source": "scripts/workflow_trust_v2.py",
+    "runtime_admission_source_git_blob": "357da6f6b54aad87495e09283ade79723f2436e8",
+    "allowed_versions": [
+      "3.12",
+      "3.13"
+    ],
+    "runtime_admission_rule_changed": false,
+    "whole_workflow_pass_claimed": false
+  },
+  "whole_rewrite_complete": false,
+  "production_entrypoint_migrated": false,
+  "original_rust_product_qualification": "separate runs still pending; not qualified by this application fragment report",
+  "followup_candidate": {
+    "change": "Use the already admitted static Python selection 3.12 for both setup steps.",
+    "new_python_patch_version": "must be observed from actual runner; not inferred",
+    "performance_improvement": "unproven pending fresh exact-candidate execution",
+    "all_compiler_pins_and_limits_unchanged": true,
+    "all_existing_tests_retained": true,
+    "approval_rule_changes": 0,
+    "prior_rejected_proposal_retained": true
+  }
+}

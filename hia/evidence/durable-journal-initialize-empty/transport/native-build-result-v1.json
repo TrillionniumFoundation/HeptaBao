@@ -1,0 +1,30 @@
+{
+  "builder_sha256": "655fd445ad9f5a4e4eda7e185e530df6f42f645c7bcb1365f2ecc786e65c9705",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-initializer-transport-v2/hia/journal/build_durable_journal_cli.py",
+    "--output",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-initializer-transport-v2/native-build-v1",
+    "--repo",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/journal-qualified-e947/HeptaBao",
+    "--toolchain",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/typed-feature-qualified/Hepta",
+    "--compiler",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/typed-feature-dev/cold-feature-v1.cold/qualification.evidence/B3.image.bin",
+    "--cold-report",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/typed-feature-dev/cold-feature-v1.json",
+    "--policy-root",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-initializer-transport-v2/hia/journal"
+  ],
+  "exit_code": 1,
+  "mode": "reused",
+  "original_budgets_unchanged": true,
+  "schema": "heptabao.initializer-ordinary-build-invocation.v1",
+  "status": "FAIL",
+  "stderr": "Traceback (most recent call last):\n  File \"/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-initializer-transport-v2/hia/journal/build_durable_journal_cli.py\", line 174, in <module>\n    main()\n    ~~~~^^\n  File \"/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-initializer-transport-v2/hia/journal/build_durable_journal_cli.py\", line 169, in main\n    print(build(args.output, toolchain=args.toolchain, compiler=args.compiler,\n          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                cold_report=args.cold_report, repo=args.repo, policy_root=args.policy_root))\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-initializer-transport-v2/hia/journal/build_durable_journal_cli.py\", line 94, in build\n    transport_image, transport_receipt = compile_stage(output, 'transport', compiler, transport_source)\n                                         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/heptabao-hia-3e83c36015e7-20261214/typed-feature-qualified/Hepta/tools/qualify_hia_selfhost.py\", line 215, in compile_stage\n    raise AssertionError({\"compile_failed\": label, \"receipt\": result})\nAssertionError: {'compile_failed': 'transport', 'receipt': {'abi_status': 0, 'core_u32': 4294967295, 'forbidden_compiler_modules_loaded': [], 'image_sha256': '31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9', 'limits': {'address_bytes': 268435456, 'core_dumpable': False, 'cpu_seconds': 10, 'output_capacity': 1048576, 'stack_bytes': 8388608, 'workspace_bytes': 1048576}, 'loader_operations': 'copy; sealed shared loader or RW-to-RX mmap; fixed ABI call', 'native_elapsed_ns': 24931039, 'output_sha256': '16c7f1d8a38b4b84560e558ab03b13c82e2ff374d87eaacb4df22f03604e7a4f', 'output_unchanged': True, 'result_u64': 4294967295, 'return_encoding': 'zero-extended-u32', 'source_sha256': '9d7ebd81d656e104f1e895ea553bb09d01d2a108a3336681393d293f972df431', 'source_unchanged': True, 'status': 'returned', 'workspace_header': {'0': 171012, '1024': 0, '104': 171001, '112': 3076, '16': 0, '224': 1, '24': 171007, '248': 32812, '40': 37, '48': 0, '56': 0, '64': 17, '72': 16, '8': 321, '80': 37, '88': 36, '96': 1}, 'case': 'transport', 'input_sha256': '9d7ebd81d656e104f1e895ea553bb09d01d2a108a3336681393d293f972df431', 'input_bytes': 231245, 'artifact_sha256': '31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9', 'format': 'flat-x86-64', 'runner_sha256': '1d298396e97b6d362bcd51121eff1d2f411305133fadb1c974477b2dd9052c29', 'wall_elapsed_ns': 54991616}}\n",
+  "stderr_bytes": 2645,
+  "stdout": "",
+  "stdout_bytes": 0,
+  "wall_seconds": 1.5091317491605878
+}

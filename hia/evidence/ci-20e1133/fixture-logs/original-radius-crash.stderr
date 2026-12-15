@@ -1,0 +1,27 @@
+E
+======================================================================
+ERROR: test_native_radius_restart_retires_the_original_killed_child (__main__.OracleCrashControls.test_native_radius_restart_retires_the_original_killed_child)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/3e83c36015e7/root_product_work/HeptaBao/qa/openbao-acceptance/tests/test_official_oracle_crash.py", line 125, in test_native_radius_restart_retires_the_original_killed_child
+    scope["restart_reference"]()
+  File "/workspace/scratch/3e83c36015e7/root_product_work/HeptaBao/qa/openbao-acceptance/radius_native_live.py", line 464, in restart_reference
+    oracle['process'].kill();oracle['process'].wait(timeout=5);stop_oracle(oracle);restart_oracle(oracle)
+                                                               ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/3e83c36015e7/root_product_work/HeptaBao/qa/openbao-acceptance/official_openbao_launcher.py", line 193, in stop_oracle
+    owned_process.close_all([
+  File "/workspace/scratch/3e83c36015e7/root_product_work/HeptaBao/qa/openbao-acceptance/owned_process.py", line 659, in close_all
+    raise first
+  File "/workspace/scratch/3e83c36015e7/root_product_work/HeptaBao/qa/openbao-acceptance/owned_process.py", line 652, in close_all
+    callback()
+  File "/workspace/scratch/3e83c36015e7/root_product_work/HeptaBao/qa/openbao-acceptance/official_openbao_launcher.py", line 194, in <lambda>
+    lambda: owned_process.stop(process, action="TERM", timeout=5, expected_codes=(0,)),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/3e83c36015e7/root_product_work/HeptaBao/qa/openbao-acceptance/owned_process.py", line 586, in stop
+    raise OwnedFailure("owned_standalone_shutdown_code")
+owned_process.OwnedFailure: owned_standalone_shutdown_code
+
+----------------------------------------------------------------------
+Ran 1 test in 0.034s
+
+FAILED (errors=1)

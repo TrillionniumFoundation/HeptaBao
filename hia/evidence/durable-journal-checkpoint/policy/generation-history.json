@@ -1,0 +1,94 @@
+{
+  "all_original_limits_preserved": true,
+  "baseline": {
+    "functions": 117,
+    "published_commit": "8fb56da3183fb3fd7cfd82a7811fc17195135a87",
+    "source_sha256": "25078b74706ca6404a3232229bb6e0f15610c9802a1681ed159101d27092b054"
+  },
+  "failures_removed": 0,
+  "fixture_history": [
+    {
+      "artifact": {
+        "bytes": 79133,
+        "git_blob_sha": "d13603ba9043241fff9de43a21954bb730dd5199",
+        "path": "checkpoint-matrix-projection-v1.json.gz",
+        "sha256": "fa99370d31b604f2202e378893066e0b431a67c184f16b201b52c397b34480bd"
+      },
+      "classification": "reference-driver defect",
+      "observation": "Read length discrepancy test injected short read2of3 then default driver supplied final1; expected Corrupt incorrectly. Fixed explicit EOF after the prefix; original failure retained."
+    },
+    {
+      "artifact": {
+        "bytes": 38485,
+        "git_blob_sha": "8087fb291ab8f8fcf5f20754f1c165cec14872fc",
+        "path": "checkpoint-old-load-native-v1.json.gz",
+        "sha256": "5bd685c18fc351e1b6b3864ff8fddf13d6e13c41c761908ccb4a8622c5e79dba"
+      },
+      "classification": "retained generic unknown-operation negative",
+      "observation": "The load framing fixture treated newly admitted opcode7 as unknown. Only that generic negative changed to opcode8; old private load phase op7 refusal remains. Corrected complete3234-case run passed."
+    }
+  ],
+  "generation1": {
+    "complete_core_sha256": "abbc6e824202aabfe2e6df390a20f8a3164e63e35f737379766d10bbb9ccebfc",
+    "core_assignments": 9718,
+    "functions": 155,
+    "generator": {
+      "bytes": 110204,
+      "git_blob_sha": "d4bc9fec4ad3f41794e7407a878d692684ec6e82",
+      "path": "history/generation1/generate_durable_journal.py",
+      "sha256": "210a48c0a3a604adab81544211963918d18785837f3e6a5a98b6a10a9dbd3aa3"
+    },
+    "ordinary_native_build": "FAIL at B3 MAX_INSTRUCTIONS8192, sourcecursor432047, phase95, workspaceerror54; also exceeded function cap128. See sibling transport/native-build-local-v1.result.json.",
+    "policy": {
+      "bytes": 511491,
+      "git_blob_sha": "136fdb3976875f1cda9223184526c573b0f76dd9",
+      "path": "history/generation1/durable_journal_policy.hepta",
+      "sha256": "c90680cc971b6dd2ab261efd207594cd787a4e0a783e14339889662f7541d239"
+    },
+    "private_publication_defect": "Direct private phase84 accepted index1 before replacement publication. Fixed generation2 requires index0 and published0 before any publication action.",
+    "private_publication_failure": {
+      "bytes": 360956,
+      "git_blob_sha": "e3206093028c07c3ff0116cbb814bc3b3e7cfc49",
+      "path": "checkpoint-matrix-core-v2.json.gz",
+      "sha256": "9b3421b9ad51f6ec327c32df5adb32954dd02a6fd81ae2d609a0a149317ade13"
+    },
+    "private_publication_focused_proof": {
+      "bytes": 1584,
+      "git_blob_sha": "0cef0e15306d06e178db1951b05f438e4cdf7b15",
+      "path": "checkpoint-private-publication-start-generation1.json",
+      "sha256": "b1746bf739d896d85092209d3aab96bc9d4e8decec0c026ddc15c7ed2b32c248"
+    }
+  },
+  "generation2": {
+    "complete_core_sha256": "4c8c27d3968b98813c4658fc679a22da8f7285359a5a2ab66b7fa4d9ca5fbdc2",
+    "complete_native_matrix": {
+      "bytes": 367623,
+      "git_blob_sha": "666cb4cfa66623cb2f4ce04d33b0367bc9d34a23",
+      "path": "checkpoint-matrix-native-v5-generation2.json.gz",
+      "sha256": "2b2612457b6e1e5164ebc465d1464fc41b43e868d38519e578daa04f764a13c5"
+    },
+    "complete_regression_summary": "checkpoint-regression-summary.json",
+    "core_assignments": 6834,
+    "functions": 127,
+    "generator": {
+      "bytes": 114115,
+      "git_blob_sha": "924061fdcb99d98770e3b5c8e85f53df9e3f0ca9",
+      "path": "hia/journal/generate_durable_journal.py",
+      "sha256": "6b00141ce11e76f8eb7f2dfb1e068a22a7d4b112f920b1170e15713a971ac8fa"
+    },
+    "implementation": "One shared checkpoint continuation router replaces29 duplicated phase wrappers; original115 function bodies are byte-identical. One guarded borrowed equality entry shares the same native image; transport effects stay under existing ABI.",
+    "policy": {
+      "bytes": 402508,
+      "git_blob_sha": "c4b1197da5b8dd08b4c7b01c6d9d5a1d04f5c668",
+      "path": "hia/journal/durable_journal_policy.hepta",
+      "sha256": "ed390deb14372a24b91e5cb916be42475a4a21aaa18e8937aa11b5ab272cc0e1"
+    }
+  },
+  "interrupted_or_unknown_attempts": {
+    "bytes": 1763,
+    "git_blob_sha": "acbf4418aa2175680a607fbe2af0ae4790efd176",
+    "path": "checkpoint-interrupted-attempts.json",
+    "sha256": "15daa916d3d945633fd754b364dc88a04959f400f241aa345593df97864cd9c9"
+  },
+  "schema": "heptabao.checkpoint-policy-generation-history.v1"
+}

@@ -1,0 +1,104 @@
+{
+  "cold_report_sha256": "c3875d77ce681a8085b10f3ac566eadc16fbcda8bf30e67f84cfaa90eda32153",
+  "compiler_sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+  "complete_compiler_sources": 1151,
+  "executable": {
+    "bytes": 289466,
+    "mode": "0o500",
+    "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/native-build-generation2/heptabao-journal",
+    "sha256": "9e6a92c2986b63eea5952512fe76aef4355fe73433d94c2ca06e82781507783e"
+  },
+  "free_bytes": 375390208,
+  "generation": 2,
+  "independent_decode": {
+    "all_instructions_and_targets_match": true,
+    "decoder_sha256": "e704a8337428ce037b666a9ca6f4b22cc75b6e0acbcd065dfbfc81beec760e7a",
+    "instructions": 726,
+    "labels": 78,
+    "no_dynamic_or_wx": true,
+    "padding_zero": true,
+    "policy_bytes_equal": true,
+    "references": 208,
+    "report_bytes": 275925,
+    "report_sha256": "044eb77d1aec7c2b84d351947a2942d4ce8e1d2651913d1510708021e90ec717",
+    "symbolic_rows": 805
+  },
+  "limits_changed": false,
+  "ordinary_build": {
+    "bytes": 146914,
+    "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/native-build-generation2/build.json",
+    "sha256": "be549d4a77da7859e50a2813802d05473486ee61c662f39deac8d9596dca6e35"
+  },
+  "policy_functions": 117,
+  "policy_image": {
+    "bytes": 285226,
+    "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/native-build-generation2/policy.image.bin",
+    "sha256": "6413f9edf17b5a97c6c09128a3693424f95c5da50e3dcd59debf4d8504e2e9d2"
+  },
+  "retired_prior_request": {
+    "current_original_unit_inactive": true,
+    "future_original_launch_fenced": true,
+    "historical_outcome": "unknown",
+    "job_id": "1a277053d5f-10ced-1b99a",
+    "original_request_replayed": false,
+    "original_target_directories_absent_before_generation": true,
+    "state": "retired_unobserved"
+  },
+  "schema": "heptabao.load-ordinary-build-and-independent-decode.v1",
+  "scope": "Actual ordinary matching-cold native compilation of the 117-function load policy and HIA transport, native packer ELF emission, plus independent decoding. No load/session method qualification claimed by this build receipt.",
+  "source_pins": {
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/drafts/durable_journal_load_policy_prototype_v1.hepta": {
+      "bytes": 329174,
+      "sha256": "25078b74706ca6404a3232229bb6e0f15610c9802a1681ed159101d27092b054"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/drafts/generate_durable_journal_load_prototype_v1.py": {
+      "bytes": 94197,
+      "sha256": "e526c4b1cad9c3b4369e31d5d7d66bbc846164ab5b81483e509b2884b46058ca"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/hia/journal/build_durable_journal_cli.py": {
+      "bytes": 9456,
+      "sha256": "655fd445ad9f5a4e4eda7e185e530df6f42f645c7bcb1365f2ecc786e65c9705"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/hia/journal/durable_journal_transport.authoring.json": {
+      "bytes": 2365,
+      "sha256": "8cfa265c2380f74be741d4729f615fc8ffdf57344508c3ea5c659337cf035ccf"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/hia/journal/durable_journal_transport.hepta": {
+      "bytes": 280074,
+      "sha256": "a68dd19c265ae3789a5967c10b8908e09058e569f6a56d91ae09aa2e0ac0be8a"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/hia/journal/durable_journal_transport_program.py": {
+      "bytes": 30376,
+      "sha256": "0b2ecafcb68217abdaa9478cdecc9f3052457183d33f7a3edcb5130a685f115f"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/hia/journal/generate_durable_journal_transport.py": {
+      "bytes": 20621,
+      "sha256": "188cc827c164d5938fff4c6cdab3adea882bd1fb4872265597e312be08c8d91f"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/hia/tests/fixtures/journal_transport_oracle.S": {
+      "bytes": 14936,
+      "sha256": "79d252c10a85a51054a46aff370c1cb5c98a69f4e0e6e23dd6c10343862aaeb3"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/hia/tests/journal_transport_review.py": {
+      "bytes": 24245,
+      "sha256": "7c34ff413143a4100602e57db46eba85b20f6d7aee76787032a0248374a15388"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/policy-generation2/durable_journal_policy.hepta": {
+      "bytes": 329174,
+      "sha256": "25078b74706ca6404a3232229bb6e0f15610c9802a1681ed159101d27092b054"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/policy-generation2/generate_durable_journal.py": {
+      "bytes": 94197,
+      "sha256": "e526c4b1cad9c3b4369e31d5d7d66bbc846164ab5b81483e509b2884b46058ca"
+    }
+  },
+  "sources_unchanged_after_build": true,
+  "status": "PASS",
+  "transport_functions": 22,
+  "transport_image": {
+    "bytes": 238753,
+    "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/native-build-generation2/transport.image.bin",
+    "sha256": "8b36f976f5890e92851bc454be82fff8da285c84990d07e75691a52972602610"
+  },
+  "wall_seconds": 1.9879005402326584
+}

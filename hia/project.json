@@ -904,11 +904,14 @@
       "build": "python3 -B -m hia.journal.build_durable_journal_cli --output OUTPUT",
       "runtime": "standalone HIA ELF",
       "production_service": false,
-      "input": "persistent HJQ1 requests and captured append payloads under one directory owner",
-      "output": "HJR1 statuses and actual physical journal bytes",
+      "input": "persistent HJQ1 requests, sealed append/initialization/checkpoint bodies and zero-field load requests under one directory owner",
+      "output": "HJR1 statuses, actual journal bytes and complete three-artifact load responses",
       "journal_maximum_bytes": 67108864,
       "persistent_process": true,
       "methods": [
+        "initialize_empty",
+        "load",
+        "publish_checkpoint",
         "append_journal",
         "truncate_journal",
         "read_artifact(JOURNAL_LEAF)",
@@ -917,11 +920,98 @@
       "native_transport": "HIA instruction encoder and label resolver; fixed Linux x86-64 syscall owner",
       "general_linear_fd_ownership": false,
       "remaining": [
-        "constructor stale temporary-file cleanup",
         "encrypted snapshot/journal/ledger codecs and complete recovery",
         "generation bundles, CURRENT/CAS and HA",
         "primary service integration, network/TLS and external providers"
-      ]
+      ],
+      "constructors": [
+        "open",
+        "create_new"
+      ],
+      "creation_profile": {
+        "parent_paths": "original Rust 1.98 Path parent and ancestor order",
+        "directory_enumeration": "original rustix 1.1.6 descriptor-relative iterator; stop at first non-dot byte name",
+        "reserved_temporary_names": 36,
+        "artifacts_published_by_constructor": false,
+        "private_dirent_admission": "Each visited record must contain a nonempty NUL-terminated name within its declared length; unvisited tails after the first entry are not inspected."
+      },
+      "initialization_profile": {
+        "wire_operation": 5,
+        "body_order": [
+          "snapshot",
+          "ledger",
+          "journal"
+        ],
+        "maximum_bytes_per_artifact": 67108864,
+        "maximum_captured_body_bytes": 201326592,
+        "zero_length_artifacts_allowed": true,
+        "length_admission": "all three lengths before any capture",
+        "capture_before_method": "all three sealed byte strings before root or active-leaf checks",
+        "preparation": "prepare and sync all three temporary files before publishing the first active leaf",
+        "publication_order": [
+          "state.hbs",
+          "ledger.hbl",
+          "journal.hbj"
+        ],
+        "directory_sync_after_each_rename": true,
+        "method_errors_retain_writer_fence": true,
+        "python_or_rust_runtime_required": false,
+        "encrypted_codec_or_service_initialization_claimed": false
+      },
+      "load_profile": {
+        "wire_operation": 6,
+        "request_reserved_u64_fields": [
+          0,
+          0,
+          0
+        ],
+        "artifact_order": [
+          "state.hbs",
+          "ledger.hbl",
+          "journal.hbj"
+        ],
+        "maximum_bytes_per_artifact": 67108864,
+        "maximum_artifact_body_bytes": 201326592,
+        "response_metadata_bytes": 24,
+        "reading": "three guarded descriptor-relative opens, independently captured metadata lengths, and bounded read_to_end(MAX+1)",
+        "length_comparison": "after EOF or the Take limit; intervening I/O errors retain their original priority",
+        "final_root_verification_before_response": true,
+        "successful_payloads_retained_until_complete_bundle": true,
+        "interrupted_reads_retried": true,
+        "file_drop_close_errors_ignored": true,
+        "method_errors_retain_writer_fence": true,
+        "filesystem_mutations": false,
+        "python_or_rust_runtime_required": false,
+        "encrypted_decode_or_recovery_claimed": false
+      },
+      "checkpoint_profile": {
+        "wire_operation": 7,
+        "expected_lengths_in_base_header": true,
+        "replacement_length_prefix_bytes": 24,
+        "input_body_order": [
+          "expected_snapshot",
+          "expected_ledger",
+          "expected_journal",
+          "replacement_snapshot",
+          "replacement_ledger",
+          "replacement_journal"
+        ],
+        "maximum_bytes_per_artifact": 67108864,
+        "maximum_captured_input_bytes": 402653184,
+        "maximum_retained_input_and_current_mapping_bytes": 469762049,
+        "all_six_lengths_admitted_before_capture": true,
+        "all_six_bodies_captured_before_method": true,
+        "current_artifacts_read_before_stale_result": true,
+        "final_load_root_verification_before_stale_result": true,
+        "current_byte_equality_executed_in_hia": true,
+        "replacement_root_reverified": true,
+        "require_active_artifacts_absent": false,
+        "prepare_all_temps_before_first_rename": true,
+        "directory_sync_after_each_rename": true,
+        "method_errors_retain_writer_fence": true,
+        "runtime_python_or_rust_required": false,
+        "encrypted_restore_or_complete_service_claimed": false
+      }
     }
   }
 }

@@ -1,0 +1,78 @@
+{
+  "cold_reuse": {
+    "B3_sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+    "acquisition": "Previously extracted and independently hash-verified CI178 artifact members, retained across runtime restart; source manifest revalidated now.",
+    "artifact_bytes": 115886364,
+    "artifact_id": 16831461360,
+    "artifact_sha256": "896c07e33671cb71bcd3e2f254b773399a18df36dbe9c0ab1f9ab1a2a2f5123c",
+    "cold_report_sha256": "9dcedcde80ed72617d119c52d6d2e6ce3bf7d00aa74a36d23ae87f713acde26b",
+    "fresh_cold_run_claimed": false,
+    "run_id": 49432633260,
+    "source_application_commit": "8fb56da3183fb3fd7cfd82a7811fc17195135a87",
+    "whole_ci_pass_claimed": false
+  },
+  "compiler_commit": "a4b61a87fb59eaa432f2aa37f43209624c90f853",
+  "compiler_tree": "acda5cbd4f810bdc873046e64c01a0749634583b",
+  "complete_cold_sources": 1151,
+  "component_scope": "Actual unchanged ordinary native builder, complete matching cold admission, and independent decoding; method paired I/O qualification is separate.",
+  "executable": {
+    "bytes": 349608,
+    "path": "/workspace/scratch/3e83c36015e7/load_transport_work/native-build-local-v2/heptabao-journal",
+    "sha256": "2bc28fa311feff376c8395a5c277cd5b13778b2fc423be3296de097bd32a123a"
+  },
+  "executor": "local unified exec",
+  "full_checkpoint_qualified": false,
+  "independent_disassembly": {
+    "all_instructions_and_targets_match": true,
+    "bytes": 350808,
+    "instructions": 908,
+    "labels": 92,
+    "no_dynamic_or_wx": true,
+    "path": "/workspace/scratch/3e83c36015e7/load_transport_work/native-build-local-v2/transport-disassembly.json",
+    "policy_bytes_equal": true,
+    "references": 269,
+    "sha256": "298ec9cb94ae88b5fdd950744b254662ac08ce7e75f9a25111e3b65e26ae5347"
+  },
+  "limits_changed": false,
+  "ordinary_build": {
+    "bytes": 147305,
+    "path": "/workspace/scratch/3e83c36015e7/load_transport_work/native-build-local-v2/build.json",
+    "sha256": "211dca8dc7dd3e6f4c188d29211f0cb91102c4b397d06a83606eaddc1367aae7"
+  },
+  "pid": 5,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "policy_core_sha256": "4c8c27d3968b98813c4658fc679a22da8f7285359a5a2ab66b7fa4d9ca5fbdc2",
+  "policy_functions": 127,
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "schema": "heptabao.checkpoint-ordinary-native-build.v2",
+  "source_pins": {
+    "/workspace/scratch/3e83c36015e7/load_transport_work/candidate/hia/journal/build_durable_journal_cli.py": {
+      "bytes": 9456,
+      "sha256": "655fd445ad9f5a4e4eda7e185e530df6f42f645c7bcb1365f2ecc786e65c9705"
+    },
+    "/workspace/scratch/3e83c36015e7/load_transport_work/candidate/hia/journal/durable_journal_policy.hepta": {
+      "bytes": 402508,
+      "sha256": "ed390deb14372a24b91e5cb916be42475a4a21aaa18e8937aa11b5ab272cc0e1"
+    },
+    "/workspace/scratch/3e83c36015e7/load_transport_work/candidate/hia/journal/durable_journal_transport.hepta": {
+      "bytes": 350336,
+      "sha256": "9234c59d7d10275ab63b9d5d29dc2039373b614b9d141e04ed42c4ce4a82dc7a"
+    },
+    "/workspace/scratch/3e83c36015e7/load_transport_work/candidate/hia/journal/durable_journal_transport_program.py": {
+      "bytes": 39268,
+      "sha256": "0ef47984d0e06876a578ae37a9506fcb6b570675fc3a7309c3c11906d130653e"
+    },
+    "/workspace/scratch/3e83c36015e7/load_transport_work/candidate/hia/journal/generate_durable_journal.py": {
+      "bytes": 114115,
+      "sha256": "6b00141ce11e76f8eb7f2dfb1e068a22a7d4b112f920b1170e15713a971ac8fa"
+    },
+    "/workspace/scratch/3e83c36015e7/load_transport_work/candidate/hia/journal/generate_durable_journal_transport.py": {
+      "bytes": 20770,
+      "sha256": "4df95f46c2f54d7cac4de9d735569b30bd4ff67d9eeab9715d03e4102f3061a0"
+    }
+  },
+  "status": "PASS",
+  "transport_core_sha256": "4e68f201e48c01b35cfe8ee4b1f36d986a2ba86446560a322afced604e7b2742",
+  "transport_functions": 24,
+  "wall_seconds": 7.224913353999
+}
