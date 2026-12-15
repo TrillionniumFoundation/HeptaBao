@@ -130,12 +130,22 @@ def _prepared_oracle():
     verbose = subprocess.check_output([str(compiler), '-vV'], text=True, timeout=5)
     if verbose != data['rustc_verbose_version']:
         raise RuntimeError('Journal compiler verbose identity differs from its producer')
-    # Artifact transport need not retain executable modes. Only the fully
-    # validated single-link executable receives execution permission.
-    executable.chmod(0o500)
+    # The prepared artifact is shared by concurrent module workers. Admission
+    # must remain read-only, including when ZIP transport removed execute bits.
     _file_identity(executable, data['executable'])
     return executable, raw, {'portable': portable, 'producer': data,
         'producer_identity_sha256': _sha(producer_raw)}, verbose
+
+
+def _private_oracle(source, destination, expected):
+    """Give one module its own verified executable without mutating the archive."""
+    source, destination = Path(source), Path(destination)
+    raw = _file_identity(source, expected)
+    with destination.open('xb') as stream:
+        stream.write(raw)
+    destination.chmod(0o500)
+    _file_identity(destination, expected)
+    return destination.resolve()
 
 
 class _ObservedSession(_ORIGINAL_SESSION):
@@ -177,6 +187,11 @@ def setUpModule():
     work = Path(temporary.name)
     _STATE.update({'temporary': temporary, 'work': work, 'oracle_manifest': manifest_raw})
     try:
+        shared_executable = executable
+        executable = _private_oracle(shared_executable, work / 'durable-journal-rust-oracle',
+                                     oracle['producer']['executable'])
+        _STATE.update({'private_rust': executable,
+                       'private_rust_identity': oracle['producer']['executable']})
         native = builder.build(work / 'build', toolchain=Path(os.environ['HEPTABAO_HIA_TOOLCHAIN']),
             compiler=Path(os.environ['HEPTABAO_HIA_COMPILER']), cold_report=Path(os.environ['HEPTABAO_HIA_COLD_REPORT']),
             repo=ROOT, policy_root=ROOT / 'hia/journal')
@@ -188,7 +203,11 @@ def setUpModule():
         fixtures.Session = _ObservedSession
         JOURNAL_EXECUTION_OBSERVATIONS.update({'build_receipt': json.loads((work / 'build/build.json').read_text()),
             'rust_oracle_identity': oracle, 'rust_oracle_manifest_sha256': _sha(manifest_raw),
-            'actual_rustc_verbose_version': verbose})
+            'actual_rustc_verbose_version': verbose,
+            'private_original_executable': {'path': str(executable),
+                'source': str(shared_executable), 'source_permission_mutated': False,
+                'bytes': oracle['producer']['executable']['bytes'],
+                'sha256': oracle['producer']['executable']['sha256']}})
     except BaseException:
         temporary.cleanup(); raise
 
@@ -198,6 +217,7 @@ def tearDownModule():
     try:
         if _STATE['native'].read_bytes() != _STATE['native_bytes']:
             raise RuntimeError('Journal executable changed during its matrix')
+        _file_identity(_STATE['private_rust'], _STATE['private_rust_identity'])
         _, manifest_raw, _, _ = _prepared_oracle()
         if manifest_raw != _STATE['oracle_manifest']:
             raise RuntimeError('Prepared oracle receipt changed during its matrix')

@@ -1,0 +1,17 @@
+{
+  "after_sha256": "fd290590b8c5fa611ab5a730fda97bc61453b545f36297aa2a0bae58c1accabe",
+  "before_git_blob": "8e6a8ffb9c0e18c2139aab4cdc07dd481d2b5c6d",
+  "before_sha256": "d5b49a26fe89920d96037577a4fb89b672cf368e7dc94115af489769e20b2998",
+  "concurrent_module_limit": 2,
+  "failure_result_preserved": true,
+  "fresh_candidate_full_ci_pass_claimed": false,
+  "full_original_candidate_manifest_source_compiler_and_binary_validation_retained": true,
+  "prepared_admission_ast_only_removes_shared_chmod": true,
+  "private_copy_mode": "0500",
+  "private_copy_verified_before_use_and_teardown": true,
+  "regular_file_identity_and_all_original_test_classes_ast_unchanged": true,
+  "schema": "heptabao.shared-oracle-isolation-source-review.v1",
+  "shared_source_read_only": true,
+  "status": "PASS",
+  "whole_exchange_seconds": 5
+}
