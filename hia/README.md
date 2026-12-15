@@ -423,6 +423,16 @@ Workers bind their parent lifetime, remain in owned process groups, and receive
 private temporary directories cleaned by the parent after every observed exit.
 The parent retains exit status before releasing the process-group leader.
 
+Application qualification uses at most two module processes. Large journal and
+service fixtures start first; every discovered module still executes once and
+the aggregate keeps deterministic module order. Fatal driver errors cancel
+queued work, stop active owned process groups and reap their leaders. The
+180-second module deadline and 5-second reap bound remain. This scheduling
+occurs after cold qualification and does not change its two-oracle-worker cap,
+180-second budget, compiler limits or qualification families. Reports record
+the module worker limit and launch order. A cancelled or missing module cannot
+contribute a successful aggregate.
+
 ## Primary-server parameter and wrapping constraints
 
 `server_policy_constraints.hepta` implements the actual `Decision` parameter
