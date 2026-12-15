@@ -1161,10 +1161,12 @@ bounded Headers::decide and listener Settings helpers are implemented separately
 
 ## Owned executable compiler upgrade
 
-The current `29ce89e` pin adds owned allocation to independent executables. Its
+The earlier `29ce89e` pin added owned allocation to independent executables.
+The current registry uses `a4b61a87fb59eaa432f2aa37f43209624c90f853`, as described
+under complete bounded handle executable below. Its
 retained full cold replay on ai395 completed in 75.175 seconds, passed all 5,149
 nested checks and retained the 180-second budget. The
-[current admission observation](evidence/cold-29ce89e-ai395/observation.json)
+[recorded 29ce89e admission observation](evidence/cold-29ce89e-ai395/observation.json)
 binds the 677,160-byte compiler, full nested report and 1,138 compiler source
 files. This integration explicitly reuses that completed run. CI still performs
 a fresh complete replay. Copied JSON/SHA primitives keep their original `dafd797`
@@ -1227,7 +1229,8 @@ prefix mutations and atomic profile refusals within a combined 1 MiB packet.
 The standard builder reconstructs the verified call closure and records every
 reversible explicit read loan under unchanged compiler limits. CI runs original
 Rust, shared HIA, Core and actual process comparisons and uploads the executable.
-Complete standalone `handle`, the network service and persistent recovery remain open.
+The later complete standalone `handle` artifact is described below; the primary
+network service and encrypted persistent recovery still require migration.
 
 ## Scoped owned SecretValue and HTTP execution deadlines
 
