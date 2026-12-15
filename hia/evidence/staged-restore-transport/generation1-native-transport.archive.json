@@ -1,0 +1,15 @@
+{
+  "all_members_readback_equal": true,
+  "archive": "/workspace/scratch/3e83c36015e7/staged_restore_work/evidence/generation1-native-transport.tar.xz",
+  "bytes": 645816,
+  "git_blob": "5444e244f3bca6f2b6990a9757bba185ae49d261",
+  "members": 478,
+  "original_test_zip": {
+    "bytes": 8494606,
+    "member_crcs_verified": true,
+    "sha256": "75e3e56c3aa505a224e882faf52c50a3d8b2f9eadfba2775c05b7ce5b83451ab"
+  },
+  "raw_member_bytes": 174466412,
+  "schema": "heptabao.restore-generation1-evidence-archive-custody.v1",
+  "sha256": "a1aae5864723e377ec3c5e330f720daf7a34f97ab75edc6b7ef190c868b3176e"
+}

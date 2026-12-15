@@ -1,0 +1,104 @@
+{
+  "schema": "heptabao.checkpoint-policy-source-custody.v2",
+  "repository": "TrillionniumFoundation/HeptaBao",
+  "scope": "Exact UTF-8 source objects; no branch or production entrypoint changed; complete current policy matrices recorded separately.",
+  "files": {
+    "generate_durable_journal.py": {
+      "bytes": 114115,
+      "sha256": "6b00141ce11e76f8eb7f2dfb1e068a22a7d4b112f920b1170e15713a971ac8fa",
+      "git_blob_sha": "924061fdcb99d98770e3b5c8e85f53df9e3f0ca9",
+      "created_sha": "924061fdcb99d98770e3b5c8e85f53df9e3f0ca9"
+    },
+    "durable_journal_policy.hepta": {
+      "bytes": 402508,
+      "sha256": "ed390deb14372a24b91e5cb916be42475a4a21aaa18e8937aa11b5ab272cc0e1",
+      "git_blob_sha": "c4b1197da5b8dd08b4c7b01c6d9d5a1d04f5c668",
+      "created_sha": "c4b1197da5b8dd08b4c7b01c6d9d5a1d04f5c668"
+    },
+    "verify_checkpoint_policy.py": {
+      "bytes": 30696,
+      "sha256": "aff1e6c36a1f0a7c0e4098d173a081dcda6b502b4e0249bcb3e547d0faf728fd",
+      "git_blob_sha": "3715a34924b5ada5b254e695fdf8394be3b23fe0",
+      "created_sha": "3715a34924b5ada5b254e695fdf8394be3b23fe0"
+    },
+    "verify_create_policy.py": {
+      "bytes": 24970,
+      "sha256": "348cc287f28968054f017ba4b49e09e14aa469814ea800c745a80df76a2dd182",
+      "git_blob_sha": "58a4162bf063ae26a031a41d58b786c3184ca25b",
+      "created_sha": "58a4162bf063ae26a031a41d58b786c3184ca25b"
+    },
+    "verify_initialize_policy.py": {
+      "bytes": 29330,
+      "sha256": "93064b554425d0ac42228975278c4774c9ed2442174db3db4e9966a3574ee4d8",
+      "git_blob_sha": "ea78e68fd6f0979fe1ab2313c133505ca98eeddd",
+      "created_sha": "ea78e68fd6f0979fe1ab2313c133505ca98eeddd"
+    },
+    "verify_load_policy.py": {
+      "bytes": 30898,
+      "sha256": "568f84d2ce951940ac0ac50d8b5c61ce9f85ab054d6d9df3516546eefde9b36f",
+      "git_blob_sha": "26c7c4e7e6fc433f10aead15919fd687cd828daa",
+      "created_sha": "26c7c4e7e6fc433f10aead15919fd687cd828daa"
+    },
+    "verify_policy.py": {
+      "bytes": 13529,
+      "sha256": "898cc65f74dd55584596996dc17627977f378d90fda643c0964a0670cc6f6c44",
+      "git_blob_sha": "d50e3200deb279a2f8f425fdc7e41198c2019717",
+      "created_sha": "d50e3200deb279a2f8f425fdc7e41198c2019717"
+    },
+    "baseline-load-policy.hepta": {
+      "bytes": 329174,
+      "sha256": "25078b74706ca6404a3232229bb6e0f15610c9802a1681ed159101d27092b054",
+      "git_blob_sha": "d8b323405bca646c902c4b184df8ab521f20600c",
+      "created_sha": "d8b323405bca646c902c4b184df8ab521f20600c"
+    }
+  },
+  "readbacks": [
+    {
+      "path": "generate_durable_journal.py",
+      "sha": "924061fdcb99d98770e3b5c8e85f53df9e3f0ca9",
+      "exact": true
+    },
+    {
+      "path": "durable_journal_policy.hepta",
+      "sha": "c4b1197da5b8dd08b4c7b01c6d9d5a1d04f5c668",
+      "exact": true
+    },
+    {
+      "path": "verify_checkpoint_policy.py",
+      "sha": "3715a34924b5ada5b254e695fdf8394be3b23fe0",
+      "exact": true
+    },
+    {
+      "path": "verify_create_policy.py",
+      "sha": "58a4162bf063ae26a031a41d58b786c3184ca25b",
+      "exact": true
+    },
+    {
+      "path": "verify_initialize_policy.py",
+      "sha": "ea78e68fd6f0979fe1ab2313c133505ca98eeddd",
+      "exact": true
+    },
+    {
+      "path": "verify_load_policy.py",
+      "sha": "26c7c4e7e6fc433f10aead15919fd687cd828daa",
+      "exact": true
+    },
+    {
+      "path": "verify_policy.py",
+      "sha": "d50e3200deb279a2f8f425fdc7e41198c2019717",
+      "exact": true
+    },
+    {
+      "path": "baseline-load-policy.hepta",
+      "sha": "d8b323405bca646c902c4b184df8ab521f20600c",
+      "exact": true
+    }
+  ],
+  "superseded_load_fixture": {
+    "bytes": 30898,
+    "sha256": "dade45ded655e7c782d257581c7d537f9266912ef415b2bfb5b1bb21dd5b94b8",
+    "git_blob_sha": "ec36cdc3bb824f6d83208b113204c16a52b7c270",
+    "created_sha": "ec36cdc3bb824f6d83208b113204c16a52b7c270",
+    "reason": "Retained framing negative initially used newly admitted opcode7; changed only that generic unknown operation to8. Private old load op7 refusal remains and all3234 cases passed."
+  }
+}

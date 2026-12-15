@@ -1,0 +1,132 @@
+--- a/crates/heptabao-server/src/auth_public_origin.rs
++++ b/crates/heptabao-server/src/auth_public_origin.rs
+@@ -373,9 +373,17 @@
+                 return Err(err(503, "native Token API public owner is missing"));
+             }
+             origin.validate()?;
+-            if let Some(role) = &self.token_role
+-                && origin.creation_path != role.path
+-            {
++            // A role carries the exact original route plus its configured suffix.
++            // Without that owner, only the two ordinary Token API issuers can
++            // produce this public origin; an inherited JWT mount is not one.
++            let path_matches_issuer = match &self.token_role {
++                Some(role) => origin.creation_path == role.path,
++                None => matches!(
++                    origin.creation_path.as_str(),
++                    "auth/token/create" | "auth/token/create-orphan"
++                ),
++            };
++            if !path_matches_issuer {
+                 return Err(err(503, "native Token API creation path owner rejected"));
+             }
+         }
+--- a/crates/heptabao-server/src/service_alias_metadata_tests.rs
++++ b/crates/heptabao-server/src/service_alias_metadata_tests.rs
+@@ -7,16 +7,17 @@
+ type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
+ 
+ fn fixture(root: &Root) -> TestResult<(Service, String, String, String)> {
+-    fixture_with_bootstrap(root, bootstrap)
++    fixture_with_bootstrap(root, bootstrap, false)
+ }
+ 
+ fn historical_fixture(root: &Root) -> TestResult<(Service, String, String, String)> {
+-    fixture_with_bootstrap(root, crate::service::tests::bootstrap_pre141)
++    fixture_with_bootstrap(root, crate::service::tests::bootstrap_pre141, true)
+ }
+ 
+ fn fixture_with_bootstrap(
+     root: &Root,
+     initialize: fn(&mut Service) -> TestResult<(String, String)>,
++    historical_roles: bool,
+ ) -> TestResult<(Service, String, String, String)> {
+     let mut service = root.service()?;
+     let (key, admin) = initialize(&mut service)?;
+@@ -37,11 +38,25 @@
+             json!({"role_type":"jwt","user_claim":"sub","bound_audiences":["service"],"token_ttl":60,"token_max_ttl":600}),
+         ),
+     ] {
+-        assert_eq!(
+-            call(&mut service, "POST", path, &admin, body).status,
+-            204,
+-            "{path}"
+-        );
++        if historical_roles && let Some(role) = path.strip_prefix("auth/jwt/role/") {
++            // Select the old role before its first publication. A current role
++            // has schema147 policy metadata and cannot be relabelled schema43.
++            crate::service::jwt_policy_tests::historical_role(
++                &mut service,
++                &admin,
++                "",
++                "jwt",
++                role,
++                body,
++                100,
++            )?;
++        } else {
++            assert_eq!(
++                call(&mut service, "POST", path, &admin, body).status,
++                204,
++                "{path}"
++            );
++        }
+     }
+     let signed = format!("{}.{}", URL_SAFE_NO_PAD.encode(br#"{"alg":"EdDSA","kid":"key"}"#),
+         URL_SAFE_NO_PAD.encode(br#"{"iss":"https://issuer.example","aud":"service","sub":"subject","iat":100,"exp":1000}"#));
+--- a/crates/heptabao-server/src/service_remote_jwt_tests.rs
++++ b/crates/heptabao-server/src/service_remote_jwt_tests.rs
+@@ -87,16 +87,17 @@
+ }
+ 
+ fn fixture(root: &Root) -> TestResult<(Service, String)> {
+-    fixture_with_bootstrap(root, bootstrap)
++    fixture_with_bootstrap(root, bootstrap, false)
+ }
+ 
+ fn fixture_pre141(root: &Root) -> TestResult<(Service, String)> {
+-    fixture_with_bootstrap(root, super::super::tests::bootstrap_pre141)
++    fixture_with_bootstrap(root, super::super::tests::bootstrap_pre141, true)
+ }
+ 
+ fn fixture_with_bootstrap(
+     root: &Root,
+     initialize: fn(&mut Service) -> TestResult<(String, String)>,
++    historical_role: bool,
+ ) -> TestResult<(Service, String)> {
+     let mut service = root.service()?;
+     let (_, root_token) = initialize(&mut service)?;
+@@ -119,7 +120,32 @@
+         None,
+     )?;
+     assert_eq!(observed(&mut service, *request, true)?.status, 204);
+-    assert_eq!(call(&mut service, "POST", "auth/remote/role/app", &root_token, json!({"role_type":"jwt","user_claim":"sub","bound_audiences":["service"],"token_ttl":120,"token_max_ttl":600})).status, 204);
++    let role = json!({"role_type":"jwt","user_claim":"sub","bound_audiences":["service"],"token_ttl":120,"token_max_ttl":600});
++    if historical_role {
++        // Preserve the authentic pre147 role policy owner for these reader
++        // probes, instead of assigning an old header to a current role.
++        crate::service::jwt_policy_tests::historical_role(
++            &mut service,
++            &root_token,
++            "",
++            "remote",
++            "app",
++            role,
++            100,
++        )?;
++    } else {
++        assert_eq!(
++            call(
++                &mut service,
++                "POST",
++                "auth/remote/role/app",
++                &root_token,
++                role
++            )
++            .status,
++            204
++        );
++    }
+     Ok((service, root_token))
+ }
+ 

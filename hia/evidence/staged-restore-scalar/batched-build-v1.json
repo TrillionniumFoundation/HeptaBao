@@ -1,0 +1,28 @@
+{
+  "archive": {
+    "all_readbacks_equal": true,
+    "bytes": 234296,
+    "git_blob": "e210ff00c23879b00440f4460d29bf276ef51a95",
+    "members": 35,
+    "path": "/workspace/scratch/3e83c36015e7/staged_restore_work/evidence/batched-session-build-v1.tar.xz",
+    "sha256": "3047a4a6bbad3acdc54d850cc84285af4f80bf3be03452eb9674a6937f19f3a3"
+  },
+  "both_padding_gaps_zero": true,
+  "build_bytes": 153241,
+  "build_path": "/dev/shm/heptabao-3e83c36015e7-restore-batched-session-v1",
+  "build_sha256": "f55a30aa36ae7fc082d318ea54a6546ce0b5d812ef9ed1599ce91e7699e4f2de",
+  "cold_compiler_reused": true,
+  "executable_bytes": 480182,
+  "executable_sha256": "1fb2d16222113ea140d8f8ba0199d2b0ff568c7454127509f013c9d22d4c0738",
+  "full_method_equivalence_claimed": false,
+  "instructions": 1519,
+  "kernel_sha256": "82e1249e6fb2704791892f6a9bba44fa95fe0a0088d91159d638e84a5720a5f9",
+  "labels": 114,
+  "maximum_size_method_deadline_qualified": false,
+  "policy_image_sha256": "5c8df0b6403f5badce310704200b150f942fe33db2bc871f2e3754cb4ab66bfb",
+  "references": 374,
+  "restore_policy_image_sha256": "0cb91622298fa10ea9194decba246d2323b0ae8692e89c896026a36d7edd89c4",
+  "schema": "heptabao.restore-batched-session-build-custody.v1",
+  "status": "ORDINARY_NATIVE_BUILD_AND_COMPLETE_INDEPENDENT_DECODE_PASS",
+  "transport_image_sha256": "eea78ca005e106d8ab1815f2ecbde9984340a80d8af590e2ec92fcdc1eeb7a20"
+}

@@ -1,0 +1,268 @@
+{
+  "actual_encoder_sha256": "f971eacc1f7d2b51dac89599569c4a40a06bd17ffe786b371362853722e2ad33",
+  "actual_prior_native_receipt_sha256": "a2ed03e05defed065ea09e89b052c49c7f54bfa5d57a2a806a89c36c84d2509c",
+  "builder_sha256": "3c4ef983c9ae5688e3b92c92ed4cdb21f07b040f960630f19c4e366ac0768a5b",
+  "control_count": 51,
+  "controls": [
+    {
+      "field": "output_sha256",
+      "kind": "receipt-refusal",
+      "value": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": "output_sha256",
+      "kind": "receipt-refusal",
+      "value": null
+    },
+    {
+      "field": "output_sha256",
+      "kind": "receipt-refusal",
+      "value": "65ab7f7a1422f51809da3d7bfdd1a8ba9426bd0a308470738ee78290d3ea4357"
+    },
+    {
+      "field": "result_u64",
+      "kind": "receipt-refusal",
+      "value": true
+    },
+    {
+      "field": "result_u64",
+      "kind": "receipt-refusal",
+      "value": 700520.0
+    },
+    {
+      "field": "result_u64",
+      "kind": "receipt-refusal",
+      "value": 4295667816
+    },
+    {
+      "field": "result_u64",
+      "kind": "receipt-refusal",
+      "value": 700519
+    },
+    {
+      "field": "result_u64",
+      "kind": "receipt-refusal",
+      "value": null
+    },
+    {
+      "field": "image_sha256",
+      "kind": "receipt-refusal",
+      "value": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": "image_sha256",
+      "kind": "receipt-refusal",
+      "value": null
+    },
+    {
+      "field": "source_sha256",
+      "kind": "receipt-refusal",
+      "value": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": "source_sha256",
+      "kind": "receipt-refusal",
+      "value": null
+    },
+    {
+      "field": "return_encoding",
+      "kind": "receipt-refusal",
+      "value": null
+    },
+    {
+      "field": "return_encoding",
+      "kind": "receipt-refusal",
+      "value": "packed-ABI-status-and-u32"
+    },
+    {
+      "field": "abi_status",
+      "kind": "receipt-refusal",
+      "value": false
+    },
+    {
+      "field": "abi_status",
+      "kind": "receipt-refusal",
+      "value": 0.0
+    },
+    {
+      "field": "abi_status",
+      "kind": "receipt-refusal",
+      "value": 1
+    },
+    {
+      "field": "core_u32",
+      "kind": "receipt-refusal",
+      "value": true
+    },
+    {
+      "field": "core_u32",
+      "kind": "receipt-refusal",
+      "value": 0
+    },
+    {
+      "field": "core_u32",
+      "kind": "receipt-refusal",
+      "value": 1.0
+    },
+    {
+      "field": "core_u32",
+      "kind": "receipt-refusal",
+      "value": 1048577
+    },
+    {
+      "field": "source_unchanged",
+      "kind": "receipt-refusal",
+      "value": false
+    },
+    {
+      "field": "source_unchanged",
+      "kind": "receipt-refusal",
+      "value": 1
+    },
+    {
+      "field": "source_unchanged",
+      "kind": "receipt-refusal",
+      "value": "true"
+    },
+    {
+      "field": "forbidden_compiler_modules_loaded",
+      "kind": "receipt-refusal",
+      "value": null
+    },
+    {
+      "field": "forbidden_compiler_modules_loaded",
+      "kind": "receipt-refusal",
+      "value": {}
+    },
+    {
+      "field": "forbidden_compiler_modules_loaded",
+      "kind": "receipt-refusal",
+      "value": [
+        "compiler"
+      ]
+    },
+    {
+      "field": "input_bytes",
+      "kind": "receipt-refusal",
+      "value": true
+    },
+    {
+      "field": "input_bytes",
+      "kind": "receipt-refusal",
+      "value": 694785
+    },
+    {
+      "field": "input_sha256",
+      "kind": "receipt-refusal",
+      "value": null
+    },
+    {
+      "field": "input_sha256",
+      "kind": "receipt-refusal",
+      "value": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": "artifact_sha256",
+      "kind": "receipt-refusal",
+      "value": null
+    },
+    {
+      "field": "artifact_sha256",
+      "kind": "receipt-refusal",
+      "value": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": "status",
+      "kind": "receipt-refusal",
+      "value": "timeout"
+    },
+    {
+      "field": "status",
+      "kind": "receipt-refusal",
+      "value": "child_failed"
+    },
+    {
+      "field": "format",
+      "kind": "receipt-refusal",
+      "value": null
+    },
+    {
+      "field": "format",
+      "kind": "receipt-refusal",
+      "value": "linked-selfhost"
+    },
+    {
+      "field": "produced_bytes",
+      "kind": "produced-image-refusal",
+      "value": true
+    },
+    {
+      "field": "produced_bytes",
+      "kind": "produced-image-refusal",
+      "value": 315085
+    },
+    {
+      "field": "produced_sha256",
+      "kind": "produced-image-refusal",
+      "value": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": "produced_image",
+      "kind": "produced-image-refusal",
+      "value": "/tmp/heptabao-restore-builder-review-882efbny/different.bin"
+    },
+    {
+      "field": "core_u32",
+      "kind": "produced-image-refusal",
+      "value": true
+    },
+    {
+      "field": "abi_status",
+      "kind": "produced-image-refusal",
+      "value": false
+    },
+    {
+      "field": "status",
+      "kind": "produced-image-refusal",
+      "value": "child_failed"
+    },
+    {
+      "kind": "produced-image-byte-change-refusal"
+    },
+    {
+      "captured_source_value": 2,
+      "kind": "valid-stale-bytecode-refused",
+      "old_loader_value": 1
+    },
+    {
+      "kind": "selected-root-dependency",
+      "selected": "repo-b",
+      "unselected": "repo-a"
+    },
+    {
+      "declaration": "AUTHORING_SOURCES = ('../repo-a/hia/support/helper.py',)\n",
+      "kind": "invalid-source-closure-refusal"
+    },
+    {
+      "declaration": "AUTHORING_SOURCES = ('hia/support/helper.py','hia/support/helper.py')\n",
+      "kind": "invalid-source-closure-refusal"
+    },
+    {
+      "declaration": "AUTHORING_SOURCES = '/absolute'\n",
+      "kind": "invalid-source-closure-refusal"
+    },
+    {
+      "declaration": "AUTHORING_SOURCES = []\nAUTHORING_SOURCES = []\n",
+      "kind": "invalid-source-closure-refusal"
+    }
+  ],
+  "elapsed_seconds": 0.07898901699809358,
+  "fresh_two-image_product_build_claimed": false,
+  "native_evidence_reused_from": "69-call immutable layout run; ELF never executed",
+  "new_native_calls": 0,
+  "prior_native_input_sha256": "952899ff1f33b8f4ad80a312b1a76b0d42128bc905e276a3f30ebdfa89f1dcd0",
+  "prior_native_output_sha256": "52b66eccdcadea6aa9971213882001f516c59d453858321a722c49977e986da5",
+  "schema": "heptabao.restore-builder-independent-review-controls.v2",
+  "source_bytes": 20023,
+  "status": "PASS"
+}

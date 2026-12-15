@@ -1,0 +1,281 @@
+{
+  "schema": "heptabao.staged-restore-transport-component-handoff.v3",
+  "status": "GENERATION1_ORDINARY_BUILD_AND_PERMANENT_TRANSPORT_PASS",
+  "source_root": "/workspace/scratch/3e83c36015e7/staged_restore_work/generation2",
+  "sources": {
+    "hia/journal/durable_restore_transport.authoring.json": {
+      "bytes": 3465,
+      "git_blob": "d96da04a479a033fa794b5c33f1ac987d0debd0d",
+      "sha256": "dffb30caaaffedc08fc53b77ac3c5dc561ccfd7be8eae9505176f1b0aade0a2b",
+      "remote_blob_confirmed": true
+    },
+    "hia/journal/durable_restore_transport.hepta": {
+      "bytes": 420305,
+      "git_blob": "f92aa0366d4a7f9604a00f5733da6b5e21bb0aac",
+      "sha256": "ac07a87819f35567ad5fd3d697a9c650654fed605092a6d46aba0a91aa291804",
+      "remote_blob_confirmed": true
+    },
+    "hia/journal/durable_restore_transport_program.py": {
+      "bytes": 47548,
+      "git_blob": "81da93ebe121888718d23b11ceb5dcd4b5582896",
+      "sha256": "14232e0a6b332cad3cb7e6521bd31b07fd119b57a7fe179c5b8757e6ab849ec2",
+      "remote_blob_confirmed": true
+    },
+    "hia/journal/generate_durable_restore_transport.py": {
+      "bytes": 23089,
+      "sha256": "d5f7d9b271873ce95f88bf3922b1c0b5c896d81024b3c81ca88f12fcf3f1e597",
+      "git_blob": "b39c2fca805068b7e0221d36e3650f278bfb02ad",
+      "remote_blob_confirmed": true
+    },
+    "hia/tests/fixtures/restore_transport_oracle.S": {
+      "bytes": 23917,
+      "git_blob": "04c68803332164ec909a44b04956b6e654c8c8da",
+      "sha256": "580c47e06655f8d667eee0595e5405d464e7830cd42366e1b05b8a67503eed87",
+      "remote_blob_confirmed": true
+    },
+    "hia/tests/restore_transport_review.py": {
+      "bytes": 12132,
+      "sha256": "16f7b0d6f9e9e594e5a98ecdc486d2271d777a0e3e379a9c839234df283b10d0",
+      "git_blob": "e87b9fc6d4a7d04f1397b19fab02010385b735bf",
+      "remote_blob_confirmed": true
+    },
+    "hia/tests/restore_transport_native_support.py": {
+      "bytes": 13269,
+      "sha256": "7ff17808b57c3c5ee0f28ecd975de102a8f6dea3c23b6b63a69fcaa7ee498e44",
+      "git_blob": "d83ce327cc3329fa3ecf94dc514e9eab4466dc56",
+      "remote_blob_confirmed": true
+    },
+    "hia/tests/test_restore_transport.py": {
+      "bytes": 8518,
+      "sha256": "dbfe1cb5d891a71820d0c931a02c11ac8e576081237d5dd267f3352e16ec689a",
+      "git_blob": "4f905efeac551c7a998b84953044657579879bf1",
+      "remote_blob_confirmed": true
+    }
+  },
+  "evidence": {
+    "hia/evidence/staged-restore-transport/encoder-core-methods-v2.json": {
+      "bytes": 4285,
+      "sha256": "b0a923d03a53596b7b411534c3ac0bc9528f091452f42d6ef0d35136554266e7",
+      "git_blob": "43715e88ea06c7d09084e5fcf978da468171e02c",
+      "remote_blob_confirmed": true
+    },
+    "hia/evidence/staged-restore-transport/encoder-native-methods-v2.json": {
+      "bytes": 2962,
+      "sha256": "4a9b4dd5205608e6aa6c1f96c05b5d4deb67feb5ba7bd7581fe6e5e4a6e0ba41",
+      "git_blob": "8a41e3b3c86fe05a5d2b6b334a9136161c0f0d1a",
+      "remote_blob_confirmed": true
+    },
+    "hia/evidence/staged-restore-transport/single-image-preservation-v1.json": {
+      "bytes": 1410,
+      "sha256": "ab18519d7e5aad7554bd6f9be8f93e0ba6708436abdcefe6b51156f8d4ab4b73",
+      "git_blob": "65978063c71f61e95097774b9e531c864506f75b",
+      "remote_blob_confirmed": true
+    },
+    "hia/evidence/staged-restore-transport/encoder-native-layout-v1.json": {
+      "bytes": 2962,
+      "sha256": "f8ff03b8077244cf47e2dfa771168703e1d417143fb54ceb3859a60a7fbbe6f9",
+      "git_blob": "81004881f9f5bb6fb03807bb3fec57dd17006852",
+      "remote_blob_confirmed": true
+    },
+    "hia/evidence/staged-restore-transport/oracle-semantics-layout-v1.json": {
+      "bytes": 377,
+      "sha256": "d185c3cda0622b5ab0a2297d0a3450f620efe7510654a2caf784774f3385eb3f",
+      "git_blob": "8816ed05b6b707e1f6cd5bcddf398f6f15d9b9ee",
+      "remote_blob_confirmed": true
+    },
+    "hia/evidence/staged-restore-transport/compile_method_encoder_v2.py": {
+      "bytes": 4174,
+      "sha256": "9fd75c9b8cb95dff3b60726d1cd879b26dd891aab07041f5dcd7d9cae77deaca",
+      "git_blob": "90aeaa8593b8029d3d2cce551ddad69fc5490e09",
+      "remote_blob_confirmed": true
+    },
+    "hia/evidence/staged-restore-transport/encoder-native-methods-v2.json.gz": {
+      "bytes": 366755,
+      "sha256": "609136efcbfb17b386d3a674a9d6077eacc3ef54925b3e05b72edbe71d98a3f7",
+      "git_blob": "96580c7c65de9150dd14030afa8d971c47b5342f",
+      "remote_blob_confirmed": true
+    },
+    "hia/evidence/staged-restore-transport/encoder-native-layout-v1.json.gz": {
+      "bytes": 334267,
+      "sha256": "0d9f0157e7be6f6f0abf11387ff27e99f3275b0bf912866735b626be90e4c52e",
+      "git_blob": "0b31ec3e004cbef5e0fa24033a07901d7d896dc9",
+      "remote_blob_confirmed": true
+    },
+    "hia/evidence/staged-restore-transport/layout-source-checkpoint-v1.json.gz": {
+      "bytes": 90957,
+      "sha256": "9d0d646a8f17c0a59195250a93b217298d8be5d778ec823eef59a3d04539078a",
+      "git_blob": "1bf3bf382b84940adea311b8ece379bfdc28281d",
+      "remote_blob_confirmed": true
+    },
+    "hia/evidence/staged-restore-transport/source-loader-fix-v3.json": {
+      "bytes": 604,
+      "sha256": "f268febf39c903ffb6b931776b52ce1672c3cde4f1f5c3fe4a38d88e7688a882",
+      "git_blob": "3acc4e1cca744355902b5d695a501ccaf872652d",
+      "remote_blob_confirmed": true
+    },
+    "hia/evidence/staged-restore-transport/native-v2-independent-decode.json": {
+      "bytes": 970,
+      "sha256": "535072af136af4ca0f643df2a9512b289990082d1ca4691d0c18479b02246614",
+      "git_blob": "4daedb8057c48dc9fff5f0259469bc94217547d9",
+      "remote_blob_confirmed": true
+    },
+    "hia/evidence/staged-restore-transport/run_native_transport_gen1.py": {
+      "bytes": 4394,
+      "sha256": "85c103327be44d984f8c6ff739dc50c6f3b4ec71196c70137d13b434f6a73cc7",
+      "git_blob": "0baaca553f7fd28d0f423b8d2b47d6b549b7086a",
+      "remote_blob_confirmed": true
+    },
+    "hia/evidence/staged-restore-transport/generation1-native-transport.tar.xz": {
+      "bytes": 645816,
+      "sha256": "a1aae5864723e377ec3c5e330f720daf7a34f97ab75edc6b7ef190c868b3176e",
+      "git_blob": "5444e244f3bca6f2b6990a9757bba185ae49d261",
+      "remote_blob_confirmed": true
+    },
+    "hia/evidence/staged-restore-transport/generation1-native-transport.archive.json": {
+      "bytes": 601,
+      "sha256": "09bc6a31a378d0ad97ebe65c8ae7e1de85461e12088b2bd64b93a90ebb85c1aa",
+      "git_blob": "021fb8fccf33bc89df1c16ebf1985326c08497a4",
+      "remote_blob_confirmed": true
+    }
+  },
+  "packer": {
+    "entry": "durable_restore_transport_pack",
+    "magic": "HIAJRM02",
+    "header_bytes": 24,
+    "exact_policy_count": 2,
+    "policy_labels": [
+      "_policy",
+      "_restore_policy"
+    ],
+    "length_order": [
+      "journal",
+      "restore"
+    ],
+    "maximum_input_bytes": 1048576,
+    "maximum_output_bytes": 1048576,
+    "image_alignment_bytes": 16,
+    "elf_entry_offset": 176,
+    "malformed_result": 4294967295,
+    "capacity_result": 4294967294,
+    "rejection_preserves_output_and_work": true
+  },
+  "runtime": {
+    "entry_order": [
+      "_restore_policy",
+      "_policy if action36"
+    ],
+    "delegate_action": 36,
+    "persistent_native_module_state": false,
+    "original_journal_image_unchanged": true,
+    "checkpoint_borrow_direct_original_policy": true,
+    "restore_cookie_work_offset": 640,
+    "restore_active_cookie": 827544136,
+    "stream_buffer": [
+      131072,
+      196608
+    ],
+    "commitments_buffer": [
+      196608,
+      196848
+    ],
+    "sha_state_buffer": [
+      197632,
+      198656
+    ],
+    "actions": {
+      "15": "OP9/10 method errors retire current payload and captures before existing reply",
+      "30": "New OP9 branch requires phase109 cookieHRS1 and held root/file, then existing bounded capture checks",
+      "31": "New OP9 branch requires phase9 cookie0 index2 and held root, then existing exact bundle owner/framing checks",
+      "37": "OP9/10 phase104 cookieHRS1, valid index, held root/closed file, FLAGS0xA0800 -> openat COMPONENT; observe exact syscall result",
+      "38": "OP10 phase111 cookieHRS1 index<6 IO_LENGTH65536 OFFSET<=LENGTH=NEXT<=64MiB, held root/file -> one raw read into COMPONENT; observe EINTR without retry",
+      "39": "OP10 phase9 cookie0 index5 fixed HJR1 success length240 REPLYLEN256 END0, held root/closed file -> retire payload/captures and emit header plus 240 HIA-authored bytes at196608"
+    }
+  },
+  "preservation": {
+    "single_image_sources_byte_exact": 7,
+    "single_image_transport_generation_byte_exact": true,
+    "journal_policy_generation_byte_exact": true,
+    "prior_symbolic_rows_retained_in_order": 1035
+  },
+  "counts": {
+    "encoder_functions": 25,
+    "encoder_instructions": 7637,
+    "maximum_ssa_number": 1492,
+    "symbolic_rows": 1177,
+    "native_instructions": 1073,
+    "defined_labels": 102,
+    "external_labels": 2
+  },
+  "native_encoder": {
+    "path": "/dev/shm/heptabao-3e83c36015e7-restore-method-encoder-v2/transport.image.bin",
+    "bytes": 359350,
+    "sha256": "8636a45a61d579e71e179c1941f6e2053af2c4138146ea62dd5cdcb1e9649d28",
+    "core_sha256": "c37a0fcbd341c2dec1e628d384ab69f52b32a34978dff8bfb1dca1888e73b7fd",
+    "native_compile_seconds": 0.7273870569988503,
+    "compiler_commit": "a4b61a87fb59eaa432f2aa37f43209624c90f853",
+    "reused_compiler_sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+    "reused_cold_report_sha256": "9dcedcde80ed72617d119c52d6d2e6ce3bf7d00aa74a36d23ae87f713acde26b",
+    "complete_source_closure_count": 1151,
+    "fresh_cold_qualification_claimed": false,
+    "compiler_limits_changed": false
+  },
+  "completed": [
+    "Pinned Core verification and unchanged full-source cold admission",
+    "Actual ordinary two-image build using captured-source corrected builder",
+    "Three permanent transport tests, 69 real packer calls, every successful output independently decoded",
+    "Fresh ModuleType generator loader with generated HIA and authoring metadata unchanged",
+    "Preserved exact full gen1 outputs and receipts before volatile executor loss",
+    "Eight production source Git blobs and fourteen historical evidence Git blobs"
+  ],
+  "pending": [
+    "Use corrected pure-HIA policy generation2 for the next active ordinary build and filesystem session pairs",
+    "Full original/HIA staged restore filesystem and fault pairs",
+    "Maximum six 64MiB commitments within the unchanged five-second method exchange deadline",
+    "Separate proposed bounded-batch scalar compression implementation and qualification"
+  ],
+  "scope": "Generation1 component/transport evidence is genuine historical evidence, not qualification of the subsequently corrected policy or maximum-size hashing. Production source map contains only the non-CSE action37/38/39 transport and its permanent tests. Original single-image implementation and remote refs unchanged.",
+  "integration_parent": "b0945070403dc09c145b296f0d69389f1370981d",
+  "ordinary_build": {
+    "generation": "Frozen restore policy generation1; historical after pure-HIA private guard repair",
+    "executable_bytes": 464205,
+    "executable_sha256": "f748eaa056e06f8a610577a41e5a21a353a0103d47dea38c28fb7f40e1aef691",
+    "build_bytes": 152877,
+    "build_sha256": "51bd0da25bed08658c1d2b2e3d9f46d0aaa8a054cb95f5a1c59e45cdc5c288c4",
+    "builder_sha256": "3c4ef983c9ae5688e3b92c92ed4cdb21f07b040f960630f19c4e366ac0768a5b",
+    "journal_image_sha256": "5c8df0b6403f5badce310704200b150f942fe33db2bc871f2e3754cb4ab66bfb",
+    "restore_image_sha256": "3be71e318ee4088455db31eea0071d4b46572019c62afd737c2adc086f26e1a2",
+    "transport_image_sha256": "8636a45a61d579e71e179c1941f6e2053af2c4138146ea62dd5cdcb1e9649d28",
+    "local_volatile_artifacts_lost_on_environment_restart": true,
+    "complete_raw_artifacts_preserved_in_git_archive": true
+  },
+  "permanent_tests": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "wall_seconds": 17.283691261000058,
+    "native_calls": 69,
+    "malformed_refusals": 39,
+    "capacity_refusals": 11,
+    "successes": 19,
+    "successful_elf_outputs_independently_decoded": 19,
+    "native_instructions": 1073,
+    "total_labels": 104,
+    "references": 345,
+    "external_policy_calls": {
+      "_policy": 2,
+      "_restore_policy": 1
+    },
+    "both_image_bytes_and_padding_gaps_exact": true,
+    "emitted_session_executable_executed_by_transport_tests": false,
+    "limits_and_deadlines_unchanged": true,
+    "full_capture_archive_git_blob": "5444e244f3bca6f2b6990a9757bba185ae49d261"
+  },
+  "archive_notes": {
+    "members": 478,
+    "raw_member_bytes": 174466412,
+    "all_readbacks_equal": true,
+    "contains_assessment_only_cse_and_prior_opaque_decode": true,
+    "assessment_sources_not_in_production_source_map": true,
+    "scalar_kernel_source_not_included": true
+  }
+}

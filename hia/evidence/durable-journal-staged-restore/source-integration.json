@@ -1,0 +1,223 @@
+{
+  "fresh_cold_compiler_claimed": false,
+  "gen1_transport_archive_is_historical": true,
+  "maximum_five_second_commitment_gate": "open",
+  "object_count": 29,
+  "objects": [
+    {
+      "bytes": 30641,
+      "git_blob": "fe36696ae31b3b39c9027546a614aaad0b263e51",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_policy_work/generation2/hia/journal/generate_durable_restore.py",
+      "path": "hia/journal/generate_durable_restore.py",
+      "sha256": "e2ca4e6fb33096ce3ae77b0896c3a1b06d414fc834f177d3e71544f8f83fef9e"
+    },
+    {
+      "bytes": 144335,
+      "git_blob": "f3b33e6f8db0945d7ed242bb4ed4448cf9aa8715",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_policy_work/generation2/hia/journal/durable_restore_policy.hepta",
+      "path": "hia/journal/durable_restore_policy.hepta",
+      "sha256": "133431cc09e028e7e7676e75107e4254ea773929f40a9be117e9c88b54605423"
+    },
+    {
+      "bytes": 26464,
+      "git_blob": "40a1af91cbcddb25637ad54f8304cb456d25fedb",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_policy_work/generation2/hia/journal/verify_staged_restore_policy.py",
+      "path": "hia/journal/verify_staged_restore_policy.py",
+      "sha256": "7f12879122c8219132924ca9c12862ee7f5e74b00b93eacacadd64ad0fdab86e"
+    },
+    {
+      "bytes": 3765,
+      "git_blob": "8098aef63d50b82aae72ea37ffa7a470721b0cec",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_policy_work/staged-policy-native-v2.json",
+      "path": "hia/journal/evidence/staged-restore/policy-generation2-native.json",
+      "sha256": "68f3c561a6e13df321d5d15f02148826cbb985fbf4a7287e35c36e75f59220c1"
+    },
+    {
+      "bytes": 349609,
+      "git_blob": "6d978b4003872b6e9a653085fedac05d17704b30",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_policy_work/staged-policy-matrix-v2.json.gz",
+      "path": "hia/journal/evidence/staged-restore/policy-generation2-phases.json.gz",
+      "sha256": "1b993e26b0d996ebc6339796e11b8f9d4d91574b53375e2ad56e3d06933df085"
+    },
+    {
+      "bytes": 13120,
+      "git_blob": "37a5d2400cf0400d177531c246f2d3501119ef1f",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_policy_work/history/generation1-sha-private-cursor-probe.json.gz",
+      "path": "hia/journal/evidence/staged-restore/generation1-sha-private-cursor-failure.json.gz",
+      "sha256": "288c91136a249c7f987d4e8b871e245fd785354e449404d33854f989f5f02283"
+    },
+    {
+      "bytes": 89178,
+      "git_blob": "be22db2ead047faecd03441641f4856d1123cddd",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_policy_work/history/generation1-source-and-native-custody.json.gz",
+      "path": "hia/journal/evidence/staged-restore/generation1-source-and-native-custody.json.gz",
+      "sha256": "2f9d839c0e467e3c08dc83cf11ec2fff658db86b7b46d9249292c8aadd913a4e"
+    },
+    {
+      "bytes": 3465,
+      "git_blob": "d96da04a479a033fa794b5c33f1ac987d0debd0d",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_work/generation2/hia/journal/durable_restore_transport.authoring.json",
+      "path": "hia/journal/durable_restore_transport.authoring.json",
+      "sha256": "dffb30caaaffedc08fc53b77ac3c5dc561ccfd7be8eae9505176f1b0aade0a2b"
+    },
+    {
+      "bytes": 420305,
+      "git_blob": "f92aa0366d4a7f9604a00f5733da6b5e21bb0aac",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_work/generation2/hia/journal/durable_restore_transport.hepta",
+      "path": "hia/journal/durable_restore_transport.hepta",
+      "sha256": "ac07a87819f35567ad5fd3d697a9c650654fed605092a6d46aba0a91aa291804"
+    },
+    {
+      "bytes": 47548,
+      "git_blob": "81da93ebe121888718d23b11ceb5dcd4b5582896",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_work/generation2/hia/journal/durable_restore_transport_program.py",
+      "path": "hia/journal/durable_restore_transport_program.py",
+      "sha256": "14232e0a6b332cad3cb7e6521bd31b07fd119b57a7fe179c5b8757e6ab849ec2"
+    },
+    {
+      "bytes": 23089,
+      "git_blob": "b39c2fca805068b7e0221d36e3650f278bfb02ad",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_work/generation2/hia/journal/generate_durable_restore_transport.py",
+      "path": "hia/journal/generate_durable_restore_transport.py",
+      "sha256": "d5f7d9b271873ce95f88bf3922b1c0b5c896d81024b3c81ca88f12fcf3f1e597"
+    },
+    {
+      "bytes": 23917,
+      "git_blob": "04c68803332164ec909a44b04956b6e654c8c8da",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_work/generation2/hia/tests/fixtures/restore_transport_oracle.S",
+      "path": "hia/tests/fixtures/restore_transport_oracle.S",
+      "sha256": "580c47e06655f8d667eee0595e5405d464e7830cd42366e1b05b8a67503eed87"
+    },
+    {
+      "bytes": 12132,
+      "git_blob": "e87b9fc6d4a7d04f1397b19fab02010385b735bf",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_work/generation2/hia/tests/restore_transport_review.py",
+      "path": "hia/tests/restore_transport_review.py",
+      "sha256": "16f7b0d6f9e9e594e5a98ecdc486d2271d777a0e3e379a9c839234df283b10d0"
+    },
+    {
+      "bytes": 13269,
+      "git_blob": "d83ce327cc3329fa3ecf94dc514e9eab4466dc56",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_work/generation2/hia/tests/restore_transport_native_support.py",
+      "path": "hia/tests/restore_transport_native_support.py",
+      "sha256": "7ff17808b57c3c5ee0f28ecd975de102a8f6dea3c23b6b63a69fcaa7ee498e44"
+    },
+    {
+      "bytes": 8518,
+      "git_blob": "4f905efeac551c7a998b84953044657579879bf1",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_work/generation2/hia/tests/test_restore_transport.py",
+      "path": "hia/tests/test_restore_transport.py",
+      "sha256": "dbfe1cb5d891a71820d0c931a02c11ac8e576081237d5dd267f3352e16ec689a"
+    },
+    {
+      "bytes": 4285,
+      "git_blob": "43715e88ea06c7d09084e5fcf978da468171e02c",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_work/encoder-core-methods-v2.json",
+      "path": "hia/evidence/staged-restore-transport/encoder-core-methods-v2.json",
+      "sha256": "b0a923d03a53596b7b411534c3ac0bc9528f091452f42d6ef0d35136554266e7"
+    },
+    {
+      "bytes": 2962,
+      "git_blob": "8a41e3b3c86fe05a5d2b6b334a9136161c0f0d1a",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_work/encoder-native-methods-v2.json",
+      "path": "hia/evidence/staged-restore-transport/encoder-native-methods-v2.json",
+      "sha256": "4a9b4dd5205608e6aa6c1f96c05b5d4deb67feb5ba7bd7581fe6e5e4a6e0ba41"
+    },
+    {
+      "bytes": 1410,
+      "git_blob": "65978063c71f61e95097774b9e531c864506f75b",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_work/single-image-preservation-v1.json",
+      "path": "hia/evidence/staged-restore-transport/single-image-preservation-v1.json",
+      "sha256": "ab18519d7e5aad7554bd6f9be8f93e0ba6708436abdcefe6b51156f8d4ab4b73"
+    },
+    {
+      "bytes": 2962,
+      "git_blob": "81004881f9f5bb6fb03807bb3fec57dd17006852",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_work/encoder-native-layout-v1.json",
+      "path": "hia/evidence/staged-restore-transport/encoder-native-layout-v1.json",
+      "sha256": "f8ff03b8077244cf47e2dfa771168703e1d417143fb54ceb3859a60a7fbbe6f9"
+    },
+    {
+      "bytes": 377,
+      "git_blob": "8816ed05b6b707e1f6cd5bcddf398f6f15d9b9ee",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_work/oracle-semantics-layout-v1.json",
+      "path": "hia/evidence/staged-restore-transport/oracle-semantics-layout-v1.json",
+      "sha256": "d185c3cda0622b5ab0a2297d0a3450f620efe7510654a2caf784774f3385eb3f"
+    },
+    {
+      "bytes": 4174,
+      "git_blob": "90aeaa8593b8029d3d2cce551ddad69fc5490e09",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_work/compile_method_encoder_v2.py",
+      "path": "hia/evidence/staged-restore-transport/compile_method_encoder_v2.py",
+      "sha256": "9fd75c9b8cb95dff3b60726d1cd879b26dd891aab07041f5dcd7d9cae77deaca"
+    },
+    {
+      "bytes": 366755,
+      "git_blob": "96580c7c65de9150dd14030afa8d971c47b5342f",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_work/encoder-native-methods-v2.json.gz",
+      "path": "hia/evidence/staged-restore-transport/encoder-native-methods-v2.json.gz",
+      "sha256": "609136efcbfb17b386d3a674a9d6077eacc3ef54925b3e05b72edbe71d98a3f7"
+    },
+    {
+      "bytes": 334267,
+      "git_blob": "0b31ec3e004cbef5e0fa24033a07901d7d896dc9",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_work/encoder-native-layout-v1.json.gz",
+      "path": "hia/evidence/staged-restore-transport/encoder-native-layout-v1.json.gz",
+      "sha256": "0d9f0157e7be6f6f0abf11387ff27e99f3275b0bf912866735b626be90e4c52e"
+    },
+    {
+      "bytes": 90957,
+      "git_blob": "1bf3bf382b84940adea311b8ece379bfdc28281d",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_work/layout-source-checkpoint-v1.json.gz",
+      "path": "hia/evidence/staged-restore-transport/layout-source-checkpoint-v1.json.gz",
+      "sha256": "9d0d646a8f17c0a59195250a93b217298d8be5d778ec823eef59a3d04539078a"
+    },
+    {
+      "bytes": 604,
+      "git_blob": "3acc4e1cca744355902b5d695a501ccaf872652d",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_work/source-loader-fix-v3.json",
+      "path": "hia/evidence/staged-restore-transport/source-loader-fix-v3.json",
+      "sha256": "f268febf39c903ffb6b931776b52ce1672c3cde4f1f5c3fe4a38d88e7688a882"
+    },
+    {
+      "bytes": 970,
+      "git_blob": "4daedb8057c48dc9fff5f0259469bc94217547d9",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_work/native-v2-independent-decode.json",
+      "path": "hia/evidence/staged-restore-transport/native-v2-independent-decode.json",
+      "sha256": "535072af136af4ca0f643df2a9512b289990082d1ca4691d0c18479b02246614"
+    },
+    {
+      "bytes": 4394,
+      "git_blob": "0baaca553f7fd28d0f423b8d2b47d6b549b7086a",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_work/run_native_transport_gen1.py",
+      "path": "hia/evidence/staged-restore-transport/run_native_transport_gen1.py",
+      "sha256": "85c103327be44d984f8c6ff739dc50c6f3b4ec71196c70137d13b434f6a73cc7"
+    },
+    {
+      "bytes": 645816,
+      "git_blob": "5444e244f3bca6f2b6990a9757bba185ae49d261",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_work/evidence/generation1-native-transport.tar.xz",
+      "path": "hia/evidence/staged-restore-transport/generation1-native-transport.tar.xz",
+      "sha256": "a1aae5864723e377ec3c5e330f720daf7a34f97ab75edc6b7ef190c868b3176e"
+    },
+    {
+      "bytes": 601,
+      "git_blob": "021fb8fccf33bc89df1c16ebf1985326c08497a4",
+      "local": "/workspace/scratch/3e83c36015e7/staged_restore_work/evidence/generation1-native-transport.archive.json",
+      "path": "hia/evidence/staged-restore-transport/generation1-native-transport.archive.json",
+      "sha256": "09bc6a31a378d0ad97ebe65c8ae7e1de85461e12088b2bd64b93a90ebb85c1aa"
+    }
+  ],
+  "paired_staged_filesystem_gate": "pending",
+  "parent_commit": "b0945070403dc09c145b296f0d69389f1370981d",
+  "policy_core_native_comparisons": 4036,
+  "policy_core_sha256": "e22f8f24fda1bbdc7a8fe5d58c380741bf4e22d878dfb98182727b011aa5a17e",
+  "policy_generation": 2,
+  "policy_regeneration_exact": true,
+  "schema": "heptabao.staged-restore-root-integration.v1",
+  "source_object_count": 11,
+  "status": "PASS",
+  "transport_core_sha256": "c37a0fcbd341c2dec1e628d384ab69f52b32a34978dff8bfb1dca1888e73b7fd",
+  "transport_regeneration_exact": true,
+  "whole_rewrite_complete": false
+}

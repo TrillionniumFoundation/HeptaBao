@@ -1,0 +1,24 @@
+{
+  "emitted_elf_executed": false,
+  "emitted_elf_sha256": "7ff3f36a50c9819306374f5ffd12f728e14ae66b0ec4f09133cd30f2126b1e76",
+  "encoder_sha256": "8636a45a61d579e71e179c1941f6e2053af2c4138146ea62dd5cdcb1e9649d28",
+  "external_policy_calls": {
+    "_policy": 2,
+    "_restore_policy": 1
+  },
+  "full_disassembly_sha256": "9a4ce5ba0f08b8d02f54114b156f5d995afc706d7228919e8c08f30e46e07db1",
+  "inter_image_padding_bytes": 14,
+  "labels": 104,
+  "limits_unchanged": true,
+  "method_eligibility_claimed": false,
+  "native_calls": 1,
+  "native_instructions": 1073,
+  "output": "/dev/shm/heptabao-3e83c36015e7-restore-v2-independent-decode",
+  "padding_bytes": 5,
+  "permanent_suite_executed": false,
+  "permanent_test_sources_syntax_checked": 3,
+  "policy_images": "Distinct historical profile/checkpoint compiled images as opaque layout inputs only",
+  "references": 345,
+  "source_program_matches_assembly": true,
+  "status": "V2_NATIVE_PACK_AND_INDEPENDENT_DECODE_PASS"
+}

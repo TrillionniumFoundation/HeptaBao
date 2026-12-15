@@ -1,0 +1,111 @@
+{
+  "schema": "heptabao.staged-restore-pure-policy-generation2-handoff.v1",
+  "status": "INJECTED_CORE_NATIVE_PASS_MAXIMUM_PERFORMANCE_BLOCKED",
+  "rows": [
+    {
+      "path": "generation2/hia/journal/generate_durable_restore.py",
+      "blob": "fe36696ae31b3b39c9027546a614aaad0b263e51",
+      "bytes": 30641,
+      "sha256": "e2ca4e6fb33096ce3ae77b0896c3a1b06d414fc834f177d3e71544f8f83fef9e",
+      "local_path": "/workspace/scratch/3e83c36015e7/staged_restore_policy_work/generation2/hia/journal/generate_durable_restore.py",
+      "repository_path": "hia/journal/generate_durable_restore.py"
+    },
+    {
+      "path": "generation2/hia/journal/durable_restore_policy.hepta",
+      "blob": "f3b33e6f8db0945d7ed242bb4ed4448cf9aa8715",
+      "bytes": 144335,
+      "sha256": "133431cc09e028e7e7676e75107e4254ea773929f40a9be117e9c88b54605423",
+      "local_path": "/workspace/scratch/3e83c36015e7/staged_restore_policy_work/generation2/hia/journal/durable_restore_policy.hepta",
+      "repository_path": "hia/journal/durable_restore_policy.hepta"
+    },
+    {
+      "path": "generation2/hia/journal/verify_staged_restore_policy.py",
+      "blob": "40a1af91cbcddb25637ad54f8304cb456d25fedb",
+      "bytes": 26464,
+      "sha256": "7f12879122c8219132924ca9c12862ee7f5e74b00b93eacacadd64ad0fdab86e",
+      "local_path": "/workspace/scratch/3e83c36015e7/staged_restore_policy_work/generation2/hia/journal/verify_staged_restore_policy.py",
+      "repository_path": "hia/journal/verify_staged_restore_policy.py"
+    },
+    {
+      "path": "staged-policy-native-v2.json",
+      "blob": "8098aef63d50b82aae72ea37ffa7a470721b0cec",
+      "bytes": 3765,
+      "sha256": "68f3c561a6e13df321d5d15f02148826cbb985fbf4a7287e35c36e75f59220c1",
+      "local_path": "/workspace/scratch/3e83c36015e7/staged_restore_policy_work/staged-policy-native-v2.json",
+      "repository_path": "hia/journal/evidence/staged-restore/policy-generation2-native.json"
+    },
+    {
+      "path": "staged-policy-matrix-v2.json.gz",
+      "blob": "6d978b4003872b6e9a653085fedac05d17704b30",
+      "bytes": 349609,
+      "sha256": "1b993e26b0d996ebc6339796e11b8f9d4d91574b53375e2ad56e3d06933df085",
+      "local_path": "/workspace/scratch/3e83c36015e7/staged_restore_policy_work/staged-policy-matrix-v2.json.gz",
+      "repository_path": "hia/journal/evidence/staged-restore/policy-generation2-phases.json.gz"
+    },
+    {
+      "path": "history/generation1-sha-private-cursor-probe.json.gz",
+      "blob": "37a5d2400cf0400d177531c246f2d3501119ef1f",
+      "bytes": 13120,
+      "sha256": "288c91136a249c7f987d4e8b871e245fd785354e449404d33854f989f5f02283",
+      "local_path": "/workspace/scratch/3e83c36015e7/staged_restore_policy_work/history/generation1-sha-private-cursor-probe.json.gz",
+      "repository_path": "hia/journal/evidence/staged-restore/generation1-sha-private-cursor-failure.json.gz"
+    },
+    {
+      "path": "staged_restore_policy_work/history/generation1-source-and-native-custody.json.gz",
+      "local_path": "/workspace/scratch/3e83c36015e7/staged_restore_policy_work/history/generation1-source-and-native-custody.json.gz",
+      "repository_path": "hia/journal/evidence/staged-restore/generation1-source-and-native-custody.json.gz",
+      "blob": "be22db2ead047faecd03441641f4856d1123cddd",
+      "bytes": 89178,
+      "sha256": "2f9d839c0e467e3c08dc83cf11ec2fff658db86b7b46d9249292c8aadd913a4e"
+    }
+  ],
+  "counts": {
+    "core_native_calls": 4036,
+    "scenarios": 1136,
+    "injected_faults": 1122,
+    "private_abi_refusals": 945,
+    "immutable_legacy_delegations": 259
+  },
+  "elapsed_seconds": 46.66015161500036,
+  "functions": 20,
+  "instructions": 3069,
+  "complete_core_sha256": "e22f8f24fda1bbdc7a8fe5d58c380741bf4e22d878dfb98182727b011aa5a17e",
+  "native_policy_image_sha256": "30a286d592ecb68cd4c6be1d2ad2b9651128f9bf48c9ed5df32bab0445468224",
+  "legacy": {
+    "functions": 128,
+    "source_sha256": "b79c5ec25f0527231bb242e1dd846911fe92dc2f6d6ef6ad416189a87215dac8",
+    "complete_core_sha256": "7995a274aaa75b16ea5e19f0b3f37bc49db4af32165a9a38fe76ae31702c6c4f",
+    "changed": false
+  },
+  "actual_processes": [
+    {
+      "role": "component_compile",
+      "session": 18961,
+      "exit_code": 0
+    },
+    {
+      "role": "full_phase_matrix",
+      "session": 39394,
+      "exit_code": 0
+    },
+    {
+      "role": "preserved_non_atomic_cursor_failure",
+      "session": 11504,
+      "exit_code": 1
+    }
+  ],
+  "limits": {
+    "functions": 128,
+    "instructions": 8192,
+    "module_seconds": 180,
+    "native_exchange_seconds": 5,
+    "changed": false
+  },
+  "not_claimed": [
+    "Actual filesystem paired method sessions",
+    "Six 64 MiB commitment completion within 5 seconds",
+    "Whole durable backend replacement"
+  ],
+  "next": "Separately authored bounded scalar compression action40/phase114, preserving this pure HIA generation and historical performance/atomicity failures."
+}
+

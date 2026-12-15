@@ -1,0 +1,31 @@
+{
+  "schema": "heptabao.durable-journal-load.source-map.v1",
+  "base_commit": "1d141263d7d7787344e1c01618e1699688daab48",
+  "base_tree": "1aaddf0c30f5c9f20efad32fd40a6802aa878fe7",
+  "source_count": 22,
+  "source_map": {
+    "hia/journal/durable_journal_policy.hepta": "d8b323405bca646c902c4b184df8ab521f20600c",
+    "hia/journal/generate_durable_journal.py": "ed928b7fff785feddff3155d87db5c3069d7fac8",
+    "hia/journal/baseline-initialize-policy.hepta": "c50740376cc51d20f069a713356aa15f42bab8a0",
+    "hia/journal/verify_load_policy.py": "14be5df2dbc360c933342ca9ae4d582049f37101",
+    "hia/journal/verify_create_policy.py": "0c29966de21e67692b6c45eae11e62dbdeb58e36",
+    "hia/journal/verify_initialize_policy.py": "8ff94a73f77b233325603fa947c7dcad2ab8f86a",
+    "hia/journal/verify_policy.py": "122517bb035e97a0db1ebd3b3e561cff13e0e158",
+    "hia/journal/verify_journal.py": "164542c96bdf759d794393258fafe06e490fc340",
+    "hia/journal/durable_journal_transport_program.py": "937015e5e9c2a5936805ac114ac0efd55b77b222",
+    "hia/journal/generate_durable_journal_transport.py": "358f293d4a1cf0fec82734624705c39d3c4db255",
+    "hia/journal/durable_journal_transport.hepta": "c61df995f47d7ed2d3b740259f2d1fe2caba05bf",
+    "hia/tests/fixtures/journal_transport_oracle.S": "8978d94e1f715c4f92999b1c7c0f9aa9b07e1a47",
+    "hia/journal/durable_journal_transport.authoring.json": "8826957e5cadc0f4f2edceac771c14e9a1b07331",
+    "hia/tests/test_journal_transport.py": "e15e35f0d86f9d2a48e5444521e778411a6abffa",
+    "hia/tests/fixtures/journal_wire_oracle.rs": "7b41cbbf27fb173308dabd8f6230e9068927c7c8",
+    "hia/journal/verify_load.py": "1361734b15900c0e3e38a0a38704f4931fd324da",
+    "hia/tests/journal_rust_oracle.py": "445ce7fba50f0b4e6094fb57dcf11bdec430a413",
+    "hia/tests/test_journal_load.py": "8892b9040774cf4fad8af23a9ad0ffa3eb7d76d8",
+    "hia/tools/qualify.py": "fad37de61bccabcbf7b6409a2559a5d6ea06c855",
+    "hia/project.json": "1ca85da857257085fb08b7bf267d9a9f52410d73",
+    "hia/README.md": "c3bab8821f392d277b9fea8a60aea3f4d1afcb51",
+    "hia/journal/README.md": "1221816398c9dcdf818a202d6befa775978ec404"
+  },
+  "scope": "Exact 22-source candidate; no Rust product source, workflow, compiler or limit changes."
+}

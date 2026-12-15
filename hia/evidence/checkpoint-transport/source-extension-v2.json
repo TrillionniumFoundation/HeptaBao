@@ -1,0 +1,39 @@
+{
+  "baseline_git_commit": "8fb56da3183fb3fd7cfd82a7811fc17195135a87",
+  "baseline_program_blob": "937015e5e9c2a5936805ac114ac0efd55b77b222",
+  "baseline_rows": 805,
+  "borrow_flag_clear_before_call": true,
+  "borrow_flag_clear_before_observation": true,
+  "borrowed_compare_phase": 81,
+  "inserted_rows": 196,
+  "instructions": 908,
+  "labels": 92,
+  "new_actions": {
+    "32": "read_checkpoint_lengths",
+    "33": "read_checkpoint_payload",
+    "34": "compare_checkpoint_body"
+  },
+  "new_constants": {
+    "CHECKPOINT_BORROWED_CALL": 544,
+    "CHECKPOINT_CAPTURE_GROUP": 496,
+    "CHECKPOINT_EQUAL": 504,
+    "CHECKPOINT_EXPECTED_JOURNAL": 464,
+    "CHECKPOINT_EXPECTED_LEDGER": 456,
+    "CHECKPOINT_EXPECTED_SNAPSHOT": 448,
+    "CHECKPOINT_REPLACEMENT_JOURNAL": 488,
+    "CHECKPOINT_REPLACEMENT_LEDGER": 480,
+    "CHECKPOINT_REPLACEMENT_SNAPSHOT": 472,
+    "EXPECTED_COUNT": 152,
+    "EXPECTED_JOURNAL_LEN": 144,
+    "EXPECTED_JOURNAL_PTR": 136,
+    "EXPECTED_LEDGER_LEN": 128,
+    "EXPECTED_LEDGER_PTR": 120,
+    "EXPECTED_SNAPSHOT_LEN": 112,
+    "EXPECTED_SNAPSHOT_PTR": 104
+  },
+  "prior_read_journal_tuples_unchanged": true,
+  "prior_tuples_preserved_in_order": true,
+  "schema": "heptabao.checkpoint-transport-source-extension.v1",
+  "symbolic_rows": 1001,
+  "whole_checkpoint_qualified": false
+}

@@ -1,0 +1,13 @@
+{
+  "all_abi_constants_match": true,
+  "all_oracle_semantics_match": true,
+  "external_labels": [
+    "_policy",
+    "_restore_policy"
+  ],
+  "instructions": 950,
+  "labels": 93,
+  "note": "Independent existing instruction/assembly parser used without changing its single-image reviewer; complete new ELF reviewer owned by root.",
+  "status": "PASS",
+  "symbolic_rows": 1045
+}

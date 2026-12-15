@@ -1,402 +1,1071 @@
-"""Fixed Linux x86-64 journal transport semantic instruction program.
+"""Fixed Linux x86-64 journal, initializer, load and checkpoint transport program.
 
-Register and memory operands are encoded by HIA at build time. The temporary
-assembly is only an independent review oracle; this module contains no
-preassembled machine-code template and the native builder does not read it.
+The published create_new baseline is preserved by explicit action extensions.
+Operation 5 captures snapshot, ledger and journal as three independent mmap
+owners before the HIA policy starts any method filesystem work. The prior
+legacy payload owner is released before the first new capture. Private CFG
+slots own captures; write_file only borrows their selected bytes. All returns,
+transport failures, response emission and next requests retire capture owners.
+Operation 6 moves each complete read owner into the same private CFG slots;
+its actual byte lengths remain in INIT_SNAPSHOT/LEDGER/JOURNAL while capture
+LEN slots record the owned MAX+1 mapping extents. The reply validates all
+owners and framing before its first write, then retires all three mappings on
+success or write failure. A load error also retires the current read owner.
+The review assembly is not a production executable template.
+
+Operation 7 captures expected and replacement bundles in six independently
+owned mappings before filesystem calls. Each current artifact is read fully
+into the prior payload owner and compared by the HIA policy through a bounded
+borrowed call. All three reads and final root verification precede a stale
+reply. Existing write_bundle borrows the replacement captures only. Every
+response, transport failure, next request and exit retires all captured owners.
+The comparison borrow flag uses WORK+544, separate from the sleep timespecs.
+
+Operation 8 carries a restore-profile response authored entirely by HIA. Its
+success action checks the fixed frame and owner shape, retires prior payload
+and bundle owners, then writes the header and sixteen COMPONENT bytes. It
+never constructs or interprets the device/inode identity. Method errors use
+the prior response path with payload retirement and retain the writer fence.
 """
 
-ASSEMBLY_ORACLE_SHA256 = 'cb5dbfbb5dbf2cc686053ac89dec177c64322cce4590293c795a889a39fa6ef6'
+ASSEMBLY_ORACLE_SHA256 = 'f6f9d931886d36430a9bd6d65c44d63b725ad597bb11b17f67fa85df1b4abde8'
 
-ABI_CONSTANTS = {'COMPONENT': 131072, 'REQUEST': 262144, 'REPLY': 262176, 'LEAF': 262192, 'OUTPUT_BYTES': 262208, 'WORK': 266240, 'CFG': 267264, 'MAPSIZE': 270336, 'RESULT': 96, 'FLAGS': 104, 'REPLYLEN': 112, 'IO_LENGTH': 128, 'EXIT_STATUS': 136, 'STAT': 256}
+ABI_CONSTANTS = {'COMPONENT': 131072, 'REQUEST': 262144, 'REPLY': 262176, 'LEAF': 262192, 'OUTPUT_BYTES': 262208, 'WORK': 266240, 'CFG': 267264, 'MAPSIZE': 270336, 'RESULT': 96, 'FLAGS': 104, 'REPLYLEN': 112, 'IO_LENGTH': 128, 'EXIT_STATUS': 136, 'STAT': 256, 'MODE': 160, 'CREATE_CURSOR': 168, 'CREATE_MISSING': 176, 'ENUM_REQUEST': 184, 'ENUM_LEN': 192, 'ENUM_POS': 200, 'ENUM_STATUS': 208, 'INIT_SNAPSHOT': 216, 'INIT_LEDGER': 224, 'INIT_JOURNAL': 232, 'BUNDLE_INDEX': 240, 'PUBLISHED': 248, 'INIT_ERROR': 400, 'INIT_CLEAN_INDEX': 408, 'INIT_CLEAN_END': 416, 'INIT_CLEAN_NEXT': 424, 'INIT_CLOSE_NEXT': 432, 'CAPTURE_SNAPSHOT_PTR': 48, 'CAPTURE_SNAPSHOT_LEN': 56, 'CAPTURE_LEDGER_PTR': 64, 'CAPTURE_LEDGER_LEN': 72, 'CAPTURE_JOURNAL_PTR': 80, 'CAPTURE_JOURNAL_LEN': 88, 'CAPTURE_COUNT': 96, 'CHECKPOINT_EXPECTED_SNAPSHOT': 448, 'CHECKPOINT_EXPECTED_LEDGER': 456, 'CHECKPOINT_EXPECTED_JOURNAL': 464, 'CHECKPOINT_REPLACEMENT_SNAPSHOT': 472, 'CHECKPOINT_REPLACEMENT_LEDGER': 480, 'CHECKPOINT_REPLACEMENT_JOURNAL': 488, 'CHECKPOINT_CAPTURE_GROUP': 496, 'CHECKPOINT_EQUAL': 504, 'CHECKPOINT_BORROWED_CALL': 544, 'EXPECTED_SNAPSHOT_PTR': 104, 'EXPECTED_SNAPSHOT_LEN': 112, 'EXPECTED_LEDGER_PTR': 120, 'EXPECTED_LEDGER_LEN': 128, 'EXPECTED_JOURNAL_PTR': 136, 'EXPECTED_JOURNAL_LEN': 144, 'EXPECTED_COUNT': 152}
 
 PROGRAM = [
-    ('label', '_start'),  # _start:
-    ('rr', 'mov', 64, 'rbx', 'rsp'),  # mov rbx,rsp
-    ('cmp_mem_imm', 64, 'rbx', None, 0, 2),  # cmp QWORD PTR [rbx],2
-    ('jcc', 'ne', 'usage'),  # jne usage
-    ('load', 64, 'rsi', 'rbx', None, 16),  # mov rsi,[rbx+16]
-    ('rr', 'xor', 32, 'rcx', 'rcx'),  # xor ecx,ecx
-    ('label', 'root_length'),  # root_length:
-    ('alu_imm', 'cmp', 64, 'rcx', 131072),  # cmp rcx,131072
-    ('jcc', 'e', 'usage'),  # je usage
-    ('cmp_mem_imm', 8, 'rsi', 'rcx', 0, 0),  # cmp BYTE PTR [rsi+rcx],0
-    ('jcc', 'e', 'root_length_done'),  # je root_length_done
-    ('inc', 64, 'rcx'),  # inc rcx
-    ('jmp', 'root_length'),  # jmp root_length
-    ('label', 'root_length_done'),  # root_length_done:
-    ('rr', 'mov', 64, 'r8', 'rcx'),  # mov r8,rcx
-    ('rr', 'mov', 64, 'r9', 'rsi'),  # mov r9,rsi
-    ('rr', 'xor', 32, 'rdi', 'rdi'),  # xor edi,edi
-    ('mov_imm', 32, 'rsi', 270336),  # mov esi,MAPSIZE
-    ('mov_imm', 32, 'rdx', 3),  # mov edx,3
-    ('mov_imm', 32, 'r10', 34),  # mov r10d,0x22
-    ('push', 'r8'),  # push r8
-    ('push', 'r9'),  # push r9
-    ('mov_imm', 64, 'r8', -1),  # mov r8,-1
-    ('rr', 'xor', 32, 'r9', 'r9'),  # xor r9d,r9d
-    ('mov_imm', 32, 'rax', 9),  # mov eax,9
-    ('syscall',),  # syscall
-    ('pop', 'r9'),  # pop r9
-    ('pop', 'r8'),  # pop r8
-    ('alu_imm', 'cmp', 64, 'rax', -4095),  # cmp rax,-4095
-    ('jcc', 'ae', 'transport_exit'),  # jae transport_exit
-    ('rr', 'mov', 64, 'rbp', 'rax'),  # mov rbp,rax
-    ('store', 64, 'r9', 'rbp', None, 267264),  # mov [rbp+CFG],r9
-    ('store', 64, 'r8', 'rbp', None, 267272),  # mov [rbp+CFG+8],r8
-    ('mov_imm', 64, 'r14', -1),  # mov r14,-1
-    ('mov_imm', 64, 'r15', -1),  # mov r15,-1
-    ('rr', 'xor', 32, 'r12', 'r12'),  # xor r12d,r12d
-    ('rr', 'xor', 32, 'r13', 'r13'),  # xor r13d,r13d
-    ('store_imm', 64, 'rbp', None, 266800, 1),  # mov QWORD PTR [rbp+WORK+560],1
-    ('mov_imm', 32, 'rdi', 13),  # mov edi,13
-    ('lea', 64, 'rsi', 'rbp', None, 266800),  # lea rsi,[rbp+WORK+560]
-    ('rr', 'xor', 32, 'rdx', 'rdx'),  # xor edx,edx
-    ('mov_imm', 32, 'r10', 8),  # mov r10d,8
-    ('mov_imm', 32, 'rax', 13),  # mov eax,13
-    ('syscall',),  # syscall
-    ('rr', 'test', 64, 'rax', 'rax'),  # test rax,rax
-    ('jcc', 's', 'fatal_transport'),  # js fatal_transport
-    ('label', 'dispatch'),  # dispatch:
-    ('load', 64, 'rdi', 'rbp', None, 267264),  # mov rdi,[rbp+CFG]
-    ('load', 64, 'rsi', 'rbp', None, 267272),  # mov rsi,[rbp+CFG+8]
-    ('rr', 'mov', 64, 'rdx', 'rbp'),  # mov rdx,rbp
-    ('mov_imm', 32, 'rcx', 262208),  # mov ecx,OUTPUT_BYTES
-    ('lea', 64, 'r8', 'rbp', None, 266240),  # lea r8,[rbp+WORK]
-    ('mov_imm', 32, 'r9', 1024),  # mov r9d,1024
-    ('call', '_policy'),  # call the actual compiled HIA policy entry
-    ('alu_imm', 'cmp', 32, 'rax', 1),  # cmp eax,1
-    ('jcc', 'e', 'lstat_root'),  # je lstat_root
-    ('alu_imm', 'cmp', 32, 'rax', 2),  # cmp eax,2
-    ('jcc', 'e', 'open_slash'),  # je open_slash
-    ('alu_imm', 'cmp', 32, 'rax', 3),  # cmp eax,3
-    ('jcc', 'e', 'open_component'),  # je open_component
-    ('alu_imm', 'cmp', 32, 'rax', 4),  # cmp eax,4
-    ('jcc', 'e', 'fstat_root'),  # je fstat_root
-    ('alu_imm', 'cmp', 32, 'rax', 5),  # cmp eax,5
-    ('jcc', 'e', 'lock_root'),  # je lock_root
-    ('alu_imm', 'cmp', 32, 'rax', 6),  # cmp eax,6
-    ('jcc', 'e', 'sleep_retry'),  # je sleep_retry
-    ('alu_imm', 'cmp', 32, 'rax', 7),  # cmp eax,7
-    ('jcc', 'e', 'open_journal'),  # je open_journal
-    ('alu_imm', 'cmp', 32, 'rax', 8),  # cmp eax,8
-    ('jcc', 'e', 'fstat_journal'),  # je fstat_journal
-    ('alu_imm', 'cmp', 32, 'rax', 9),  # cmp eax,9
-    ('jcc', 'e', 'read_request'),  # je read_request
-    ('alu_imm', 'cmp', 32, 'rax', 10),  # cmp eax,10
-    ('jcc', 'e', 'read_payload'),  # je read_payload
-    ('alu_imm', 'cmp', 32, 'rax', 11),  # cmp eax,11
-    ('jcc', 'e', 'write_journal'),  # je write_journal
-    ('alu_imm', 'cmp', 32, 'rax', 12),  # cmp eax,12
-    ('jcc', 'e', 'sync_journal'),  # je sync_journal
-    ('alu_imm', 'cmp', 32, 'rax', 13),  # cmp eax,13
-    ('jcc', 'e', 'read_journal'),  # je read_journal
-    ('alu_imm', 'cmp', 32, 'rax', 14),  # cmp eax,14
-    ('jcc', 'e', 'truncate_journal'),  # je truncate_journal
-    ('alu_imm', 'cmp', 32, 'rax', 15),  # cmp eax,15
-    ('jcc', 'e', 'emit_response'),  # je emit_response
-    ('alu_imm', 'cmp', 32, 'rax', 16),  # cmp eax,16
-    ('jcc', 'e', 'finish'),  # je finish
-    ('alu_imm', 'cmp', 32, 'rax', 17),  # cmp eax,17
-    ('jcc', 'e', 'release_root'),  # je release_root
-    ('alu_imm', 'cmp', 32, 'rax', 18),  # cmp eax,18
-    ('jcc', 'e', 'stat_root'),  # je stat_root
-    ('jmp', 'internal_error'),  # jmp internal_error
-    ('label', 'observe'),  # observe:
-    ('store', 64, 'rax', 'rbp', None, 266336),  # mov [rbp+WORK+RESULT],rax
-    ('jmp', 'dispatch'),  # jmp dispatch
-    ('label', 'lstat_root'),  # lstat_root:
-    ('mov_imm', 64, 'rdi', -100),  # mov rdi,-100
-    ('rr', 'mov', 64, 'rsi', 'rbp'),  # mov rsi,rbp
-    ('lea', 64, 'rdx', 'rbp', None, 266496),  # lea rdx,[rbp+WORK+STAT]
-    ('mov_imm', 32, 'r10', 256),  # mov r10d,256
-    ('mov_imm', 32, 'rax', 262),  # mov eax,262
-    ('syscall',),  # syscall
-    ('jmp', 'observe'),  # jmp observe
-    ('label', 'stat_root'),  # stat_root:
-    ('mov_imm', 64, 'rdi', -100),  # mov rdi,-100
-    ('rr', 'mov', 64, 'rsi', 'rbp'),  # mov rsi,rbp
-    ('lea', 64, 'rdx', 'rbp', None, 266496),  # lea rdx,[rbp+WORK+STAT]
-    ('rr', 'xor', 32, 'r10', 'r10'),  # xor r10d,r10d
-    ('mov_imm', 32, 'rax', 262),  # mov eax,262
-    ('syscall',),  # syscall
-    ('jmp', 'observe'),  # jmp observe
-    ('label', 'open_slash'),  # open_slash:
-    ('mov_imm', 64, 'rdi', -100),  # mov rdi,-100
-    ('lea_label', 'rsi', 'slash'),  # lea rsi,[rip+slash]
-    ('mov_imm', 32, 'rdx', 720896),  # mov edx,0xb0000
-    ('rr', 'xor', 32, 'r10', 'r10'),  # xor r10d,r10d
-    ('mov_imm', 32, 'rax', 257),  # mov eax,257
-    ('syscall',),  # syscall
-    ('rr', 'test', 64, 'rax', 'rax'),  # test rax,rax
-    ('jcc', 's', 'observe'),  # js observe
-    ('rr', 'mov', 64, 'r14', 'rax'),  # mov r14,rax
-    ('jmp', 'observe'),  # jmp observe
-    ('label', 'open_component'),  # open_component:
-    ('rr', 'mov', 64, 'rdi', 'r14'),  # mov rdi,r14
-    ('lea', 64, 'rsi', 'rbp', None, 131072),  # lea rsi,[rbp+COMPONENT]
-    ('mov_imm', 32, 'rdx', 720896),  # mov edx,0xb0000
-    ('rr', 'xor', 32, 'r10', 'r10'),  # xor r10d,r10d
-    ('mov_imm', 32, 'rax', 257),  # mov eax,257
-    ('syscall',),  # syscall
-    ('rr', 'test', 64, 'rax', 'rax'),  # test rax,rax
-    ('jcc', 's', 'observe'),  # js observe
-    ('store', 64, 'rax', 'rbp', None, 267280),  # mov [rbp+CFG+16],rax
-    ('rr', 'mov', 64, 'rdi', 'r14'),  # mov rdi,r14
-    ('mov_imm', 32, 'rax', 3),  # mov eax,3
-    ('syscall',),  # syscall
-    ('load', 64, 'r14', 'rbp', None, 267280),  # mov r14,[rbp+CFG+16]
-    ('rr', 'mov', 64, 'rax', 'r14'),  # mov rax,r14
-    ('jmp', 'observe'),  # jmp observe
-    ('label', 'fstat_root'),  # fstat_root:
-    ('rr', 'mov', 64, 'rdi', 'r14'),  # mov rdi,r14
-    ('lea', 64, 'rsi', 'rbp', None, 266496),  # lea rsi,[rbp+WORK+STAT]
-    ('mov_imm', 32, 'rax', 5),  # mov eax,5
-    ('syscall',),  # syscall
-    ('jmp', 'observe'),  # jmp observe
-    ('label', 'lock_root'),  # lock_root:
-    ('rr', 'mov', 64, 'rdi', 'r14'),  # mov rdi,r14
-    ('mov_imm', 32, 'rsi', 6),  # mov esi,6
-    ('mov_imm', 32, 'rax', 73),  # mov eax,73
-    ('syscall',),  # syscall
-    ('jmp', 'observe'),  # jmp observe
-    ('label', 'sleep_retry'),  # sleep_retry:
-    ('store_imm', 64, 'rbp', None, 266752, 0),  # mov QWORD PTR [rbp+WORK+512],0
-    ('store_imm', 64, 'rbp', None, 266760, 2000000),  # mov QWORD PTR [rbp+WORK+520],2000000
-    ('label', 'sleep_next'),  # sleep_next:
-    ('lea', 64, 'rdi', 'rbp', None, 266752),  # lea rdi,[rbp+WORK+512]
-    ('lea', 64, 'rsi', 'rbp', None, 266768),  # lea rsi,[rbp+WORK+528]
-    ('mov_imm', 32, 'rax', 35),  # mov eax,35
-    ('syscall',),  # syscall
-    ('alu_imm', 'cmp', 64, 'rax', -4),  # cmp rax,-4
-    ('jcc', 'ne', 'observe'),  # jne observe
-    ('load', 64, 'rax', 'rbp', None, 266768),  # mov rax,[rbp+WORK+528]
-    ('store', 64, 'rax', 'rbp', None, 266752),  # mov [rbp+WORK+512],rax
-    ('load', 64, 'rax', 'rbp', None, 266776),  # mov rax,[rbp+WORK+536]
-    ('store', 64, 'rax', 'rbp', None, 266760),  # mov [rbp+WORK+520],rax
-    ('jmp', 'sleep_next'),  # jmp sleep_next
-    ('label', 'open_journal'),  # open_journal:
-    ('rr', 'mov', 64, 'rdi', 'r14'),  # mov rdi,r14
-    ('lea', 64, 'rsi', 'rbp', None, 262192),  # lea rsi,[rbp+LEAF]
-    ('load', 64, 'rdx', 'rbp', None, 266344),  # mov rdx,[rbp+WORK+FLAGS]
-    ('mov_imm', 32, 'r10', 384),  # mov r10d,384
-    ('mov_imm', 32, 'rax', 257),  # mov eax,257
-    ('syscall',),  # syscall
-    ('rr', 'test', 64, 'rax', 'rax'),  # test rax,rax
-    ('jcc', 's', 'observe'),  # js observe
-    ('rr', 'mov', 64, 'r15', 'rax'),  # mov r15,rax
-    ('jmp', 'observe'),  # jmp observe
-    ('label', 'fstat_journal'),  # fstat_journal:
-    ('rr', 'mov', 64, 'rdi', 'r15'),  # mov rdi,r15
-    ('lea', 64, 'rsi', 'rbp', None, 266496),  # lea rsi,[rbp+WORK+STAT]
-    ('mov_imm', 32, 'rax', 5),  # mov eax,5
-    ('syscall',),  # syscall
-    ('jmp', 'observe'),  # jmp observe
-    ('label', 'read_request'),  # read_request:
-    ('rr', 'xor', 32, 'rdi', 'rdi'),  # xor edi,edi
-    ('lea', 64, 'rsi', 'rbp', None, 262144),  # lea rsi,[rbp+REQUEST]
-    ('mov_imm', 32, 'rdx', 32),  # mov edx,32
-    ('call', 'read_exact'),  # call read_exact
-    ('rr', 'test', 64, 'rax', 'rax'),  # test rax,rax
-    ('jcc', 'ns', 'observe'),  # jns observe
-    ('rr', 'test', 64, 'r8', 'r8'),  # test r8,r8
-    ('jcc', 'z', 'fatal_transport'),  # jz fatal_transport
-    ('jmp', 'observe'),  # jmp observe
-    ('label', 'read_payload'),  # read_payload:
-    ('load', 64, 'rsi', 'rbp', None, 266272),  # mov rsi,[rbp+WORK+32]
-    ('call', 'ensure_payload'),  # call ensure_payload
-    ('rr', 'test', 64, 'rax', 'rax'),  # test rax,rax
-    ('jcc', 's', 'fatal_transport'),  # js fatal_transport
-    ('rr', 'xor', 32, 'rdi', 'rdi'),  # xor edi,edi
-    ('rr', 'mov', 64, 'rsi', 'r12'),  # mov rsi,r12
-    ('load', 64, 'rdx', 'rbp', None, 266272),  # mov rdx,[rbp+WORK+32]
-    ('call', 'read_exact'),  # call read_exact
-    ('jmp', 'observe'),  # jmp observe
-    ('label', 'write_journal'),  # write_journal:
-    ('load', 64, 'rax', 'rbp', None, 266280),  # mov rax,[rbp+WORK+40]
-    ('rr', 'cmp', 64, 'rax', 'r13'),  # cmp rax,r13
-    ('jcc', 'a', 'internal_error'),  # ja internal_error
-    ('load', 64, 'rdx', 'rbp', None, 266368),  # mov rdx,[rbp+WORK+IO_LENGTH]
-    ('rr', 'mov', 64, 'rsi', 'r13'),  # mov rsi,r13
-    ('rr', 'sub', 64, 'rsi', 'rax'),  # sub rsi,rax
-    ('rr', 'cmp', 64, 'rdx', 'rsi'),  # cmp rdx,rsi
-    ('jcc', 'a', 'internal_error'),  # ja internal_error
-    ('lea', 64, 'rsi', 'r12', 'rax', 0),  # lea rsi,[r12+rax]
-    ('rr', 'mov', 64, 'rdi', 'r15'),  # mov rdi,r15
-    ('mov_imm', 32, 'rax', 1),  # mov eax,1
-    ('syscall',),  # syscall
-    ('jmp', 'observe'),  # jmp observe
-    ('label', 'sync_journal'),  # sync_journal:
-    ('rr', 'mov', 64, 'rdi', 'r15'),  # mov rdi,r15
-    ('mov_imm', 32, 'rax', 74),  # mov eax,74
-    ('syscall',),  # syscall
-    ('jmp', 'observe'),  # jmp observe
-    ('label', 'read_journal'),  # read_journal:
-    ('mov_imm', 32, 'rsi', 67108865),  # mov esi,67108865
-    ('call', 'ensure_payload'),  # call ensure_payload
-    ('rr', 'test', 64, 'rax', 'rax'),  # test rax,rax
-    ('jcc', 's', 'fatal_transport'),  # js fatal_transport
-    ('load', 64, 'rax', 'rbp', None, 266280),  # mov rax,[rbp+WORK+40]
-    ('rr', 'cmp', 64, 'rax', 'r13'),  # cmp rax,r13
-    ('jcc', 'a', 'internal_error'),  # ja internal_error
-    ('load', 64, 'rdx', 'rbp', None, 266368),  # mov rdx,[rbp+WORK+IO_LENGTH]
-    ('rr', 'mov', 64, 'rsi', 'r13'),  # mov rsi,r13
-    ('rr', 'sub', 64, 'rsi', 'rax'),  # sub rsi,rax
-    ('rr', 'cmp', 64, 'rdx', 'rsi'),  # cmp rdx,rsi
-    ('jcc', 'a', 'internal_error'),  # ja internal_error
-    ('lea', 64, 'rsi', 'r12', 'rax', 0),  # lea rsi,[r12+rax]
-    ('rr', 'mov', 64, 'rdi', 'r15'),  # mov rdi,r15
-    ('rr', 'xor', 32, 'rax', 'rax'),  # xor eax,eax
-    ('syscall',),  # syscall
-    ('jmp', 'observe'),  # jmp observe
-    ('label', 'truncate_journal'),  # truncate_journal:
-    ('rr', 'mov', 64, 'rdi', 'r15'),  # mov rdi,r15
-    ('load', 64, 'rsi', 'rbp', None, 266288),  # mov rsi,[rbp+WORK+48]
-    ('mov_imm', 32, 'rax', 77),  # mov eax,77
-    ('syscall',),  # syscall
-    ('jmp', 'observe'),  # jmp observe
-    ('label', 'release_root'),  # release_root:
-    ('rr', 'xor', 32, 'rax', 'rax'),  # xor eax,eax
-    ('rr', 'test', 64, 'r14', 'r14'),  # test r14,r14
-    ('jcc', 's', 'observe'),  # js observe
-    ('rr', 'mov', 64, 'rdi', 'r14'),  # mov rdi,r14
-    ('mov_imm', 32, 'rax', 3),  # mov eax,3
-    ('syscall',),  # syscall
-    ('mov_imm', 64, 'r14', -1),  # mov r14,-1
-    ('jmp', 'observe'),  # jmp observe
-    ('label', 'emit_response'),  # emit_response:
-    ('rr', 'test', 64, 'r15', 'r15'),  # test r15,r15
-    ('jcc', 's', 'emit_header'),  # js emit_header
-    ('rr', 'mov', 64, 'rdi', 'r15'),  # mov rdi,r15
-    ('mov_imm', 32, 'rax', 3),  # mov eax,3
-    ('syscall',),  # syscall
-    ('mov_imm', 64, 'r15', -1),  # mov r15,-1
-    ('label', 'emit_header'),  # emit_header:
-    ('cmp_mem_imm', 64, 'rbp', None, 266352, 16),  # cmp QWORD PTR [rbp+WORK+REPLYLEN],16
-    ('jcc', 'b', 'internal_error'),  # jb internal_error
-    ('lea', 64, 'rsi', 'rbp', None, 262176),  # lea rsi,[rbp+REPLY]
-    ('mov_imm', 32, 'rdx', 16),  # mov edx,16
-    ('call', 'write_stdout'),  # call write_stdout
-    ('rr', 'test', 64, 'rax', 'rax'),  # test rax,rax
-    ('jcc', 's', 'observe'),  # js observe
-    ('load', 64, 'rdx', 'rbp', None, 266352),  # mov rdx,[rbp+WORK+REPLYLEN]
-    ('alu_imm', 'sub', 64, 'rdx', 16),  # sub rdx,16
-    ('rr', 'cmp', 64, 'rdx', 'r13'),  # cmp rdx,r13
-    ('jcc', 'a', 'internal_error'),  # ja internal_error
-    ('rr', 'test', 64, 'rdx', 'rdx'),  # test rdx,rdx
-    ('jcc', 'z', 'observe'),  # jz observe
-    ('rr', 'mov', 64, 'rsi', 'r12'),  # mov rsi,r12
-    ('call', 'write_stdout'),  # call write_stdout
-    ('jmp', 'observe'),  # jmp observe
-    ('label', 'read_exact'),  # read_exact:
-    ('rr', 'xor', 32, 'r8', 'r8'),  # xor r8d,r8d
-    ('label', 'read_exact_next'),  # read_exact_next:
-    ('rr', 'test', 64, 'rdx', 'rdx'),  # test rdx,rdx
-    ('jcc', 'z', 'read_exact_done'),  # jz read_exact_done
-    ('rr', 'xor', 32, 'rax', 'rax'),  # xor eax,eax
-    ('syscall',),  # syscall
-    ('alu_imm', 'cmp', 64, 'rax', -4),  # cmp rax,-4
-    ('jcc', 'e', 'read_exact_next'),  # je read_exact_next
-    ('rr', 'test', 64, 'rax', 'rax'),  # test rax,rax
-    ('jcc', 's', 'read_exact_return'),  # js read_exact_return
-    ('jcc', 'z', 'read_exact_done'),  # jz read_exact_done
-    ('rr', 'add', 64, 'r8', 'rax'),  # add r8,rax
-    ('rr', 'add', 64, 'rsi', 'rax'),  # add rsi,rax
-    ('rr', 'sub', 64, 'rdx', 'rax'),  # sub rdx,rax
-    ('jmp', 'read_exact_next'),  # jmp read_exact_next
-    ('label', 'read_exact_done'),  # read_exact_done:
-    ('rr', 'mov', 64, 'rax', 'r8'),  # mov rax,r8
-    ('label', 'read_exact_return'),  # read_exact_return:
-    ('ret',),  # ret
-    ('label', 'write_stdout'),  # write_stdout:
-    ('mov_imm', 32, 'rdi', 1),  # mov edi,1
-    ('label', 'write_stdout_next'),  # write_stdout_next:
-    ('rr', 'test', 64, 'rdx', 'rdx'),  # test rdx,rdx
-    ('jcc', 'z', 'write_stdout_done'),  # jz write_stdout_done
-    ('mov_imm', 32, 'rax', 1),  # mov eax,1
-    ('syscall',),  # syscall
-    ('alu_imm', 'cmp', 64, 'rax', -4),  # cmp rax,-4
-    ('jcc', 'e', 'write_stdout_next'),  # je write_stdout_next
-    ('rr', 'test', 64, 'rax', 'rax'),  # test rax,rax
-    ('jcc', 's', 'write_stdout_return'),  # js write_stdout_return
-    ('jcc', 'z', 'write_stdout_zero'),  # jz write_stdout_zero
-    ('rr', 'add', 64, 'rsi', 'rax'),  # add rsi,rax
-    ('rr', 'sub', 64, 'rdx', 'rax'),  # sub rdx,rax
-    ('jmp', 'write_stdout_next'),  # jmp write_stdout_next
-    ('label', 'write_stdout_done'),  # write_stdout_done:
-    ('rr', 'xor', 32, 'rax', 'rax'),  # xor eax,eax
-    ('label', 'write_stdout_return'),  # write_stdout_return:
-    ('ret',),  # ret
-    ('label', 'write_stdout_zero'),  # write_stdout_zero:
-    ('mov_imm', 64, 'rax', -5),  # mov rax,-5
-    ('ret',),  # ret
-    ('label', 'ensure_payload'),  # ensure_payload:
-    ('rr', 'cmp', 64, 'rsi', 'r13'),  # cmp rsi,r13
-    ('jcc', 'be', 'payload_ready'),  # jbe payload_ready
-    ('store', 64, 'rsi', 'rbp', None, 267288),  # mov [rbp+CFG+24],rsi
-    ('rr', 'xor', 32, 'rdi', 'rdi'),  # xor edi,edi
-    ('mov_imm', 32, 'rdx', 3),  # mov edx,3
-    ('mov_imm', 32, 'r10', 34),  # mov r10d,0x22
-    ('mov_imm', 64, 'r8', -1),  # mov r8,-1
-    ('rr', 'xor', 32, 'r9', 'r9'),  # xor r9d,r9d
-    ('mov_imm', 32, 'rax', 9),  # mov eax,9
-    ('syscall',),  # syscall
-    ('alu_imm', 'cmp', 64, 'rax', -4095),  # cmp rax,-4095
-    ('jcc', 'ae', 'payload_return'),  # jae payload_return
-    ('store', 64, 'rax', 'rbp', None, 267296),  # mov [rbp+CFG+32],rax
-    ('rr', 'test', 64, 'r12', 'r12'),  # test r12,r12
-    ('jcc', 'z', 'payload_replace'),  # jz payload_replace
-    ('rr', 'mov', 64, 'rdi', 'r12'),  # mov rdi,r12
-    ('rr', 'mov', 64, 'rsi', 'r13'),  # mov rsi,r13
-    ('mov_imm', 32, 'rax', 11),  # mov eax,11
-    ('syscall',),  # syscall
-    ('label', 'payload_replace'),  # payload_replace:
-    ('load', 64, 'r12', 'rbp', None, 267296),  # mov r12,[rbp+CFG+32]
-    ('load', 64, 'r13', 'rbp', None, 267288),  # mov r13,[rbp+CFG+24]
-    ('label', 'payload_ready'),  # payload_ready:
-    ('rr', 'xor', 32, 'rax', 'rax'),  # xor eax,eax
-    ('label', 'payload_return'),  # payload_return:
-    ('ret',),  # ret
-    ('label', 'internal_error'),  # internal_error:
-    ('store_imm', 64, 'rbp', None, 266376, 70),  # mov QWORD PTR [rbp+WORK+EXIT_STATUS],70
-    ('jmp', 'finish'),  # jmp finish
-    ('label', 'fatal_transport'),  # fatal_transport:
-    ('store_imm', 64, 'rbp', None, 266376, 74),  # mov QWORD PTR [rbp+WORK+EXIT_STATUS],74
-    ('label', 'finish'),  # finish:
-    ('rr', 'test', 64, 'r15', 'r15'),  # test r15,r15
-    ('jcc', 's', 'finish_root'),  # js finish_root
-    ('rr', 'mov', 64, 'rdi', 'r15'),  # mov rdi,r15
-    ('mov_imm', 32, 'rax', 3),  # mov eax,3
-    ('syscall',),  # syscall
-    ('label', 'finish_root'),  # finish_root:
-    ('rr', 'test', 64, 'r14', 'r14'),  # test r14,r14
-    ('jcc', 's', 'finish_capture'),  # js finish_capture
-    ('rr', 'mov', 64, 'rdi', 'r14'),  # mov rdi,r14
-    ('mov_imm', 32, 'rax', 3),  # mov eax,3
-    ('syscall',),  # syscall
-    ('label', 'finish_capture'),  # finish_capture:
-    ('rr', 'test', 64, 'r12', 'r12'),  # test r12,r12
-    ('jcc', 'z', 'finish_mapping'),  # jz finish_mapping
-    ('rr', 'mov', 64, 'rdi', 'r12'),  # mov rdi,r12
-    ('rr', 'mov', 64, 'rsi', 'r13'),  # mov rsi,r13
-    ('mov_imm', 32, 'rax', 11),  # mov eax,11
-    ('syscall',),  # syscall
-    ('label', 'finish_mapping'),  # finish_mapping:
-    ('load', 64, 'rbx', 'rbp', None, 266376),  # mov rbx,[rbp+WORK+EXIT_STATUS]
-    ('rr', 'mov', 64, 'rdi', 'rbp'),  # mov rdi,rbp
-    ('mov_imm', 32, 'rsi', 270336),  # mov esi,MAPSIZE
-    ('mov_imm', 32, 'rax', 11),  # mov eax,11
-    ('syscall',),  # syscall
-    ('rr', 'mov', 64, 'rdi', 'rbx'),  # mov rdi,rbx
-    ('mov_imm', 32, 'rax', 60),  # mov eax,60
-    ('syscall',),  # syscall
-    ('label', 'usage'),  # usage:
-    ('mov_imm', 32, 'rdi', 64),  # mov edi,64
-    ('mov_imm', 32, 'rax', 60),  # mov eax,60
-    ('syscall',),  # syscall
-    ('label', 'transport_exit'),  # transport_exit:
-    ('mov_imm', 32, 'rdi', 74),  # mov edi,74
-    ('mov_imm', 32, 'rax', 60),  # mov eax,60
-    ('syscall',),  # syscall
-    ('label', 'slash'),  # slash:
-    ('data', 47, 0),  # .byte 47,0
+    ('label', '_start'),
+    ('rr', 'mov', 64, 'rbx', 'rsp'),
+    ('rr', 'xor', 32, 'r12', 'r12'),
+    ('cmp_mem_imm', 64, 'rbx', None, 0, 2),
+    ('jcc', 'e', 'root_argument'),
+    ('cmp_mem_imm', 64, 'rbx', None, 0, 3),
+    ('jcc', 'ne', 'usage'),
+    ('load', 64, 'rdx', 'rbx', None, 24),
+    ('cmp_mem_imm', 8, 'rdx', None, 0, 45),
+    ('jcc', 'ne', 'usage'),
+    ('cmp_mem_imm', 8, 'rdx', None, 1, 45),
+    ('jcc', 'ne', 'usage'),
+    ('cmp_mem_imm', 8, 'rdx', None, 2, 99),
+    ('jcc', 'ne', 'usage'),
+    ('cmp_mem_imm', 8, 'rdx', None, 3, 114),
+    ('jcc', 'ne', 'usage'),
+    ('cmp_mem_imm', 8, 'rdx', None, 4, 101),
+    ('jcc', 'ne', 'usage'),
+    ('cmp_mem_imm', 8, 'rdx', None, 5, 97),
+    ('jcc', 'ne', 'usage'),
+    ('cmp_mem_imm', 8, 'rdx', None, 6, 116),
+    ('jcc', 'ne', 'usage'),
+    ('cmp_mem_imm', 8, 'rdx', None, 7, 101),
+    ('jcc', 'ne', 'usage'),
+    ('cmp_mem_imm', 8, 'rdx', None, 8, 45),
+    ('jcc', 'ne', 'usage'),
+    ('cmp_mem_imm', 8, 'rdx', None, 9, 110),
+    ('jcc', 'ne', 'usage'),
+    ('cmp_mem_imm', 8, 'rdx', None, 10, 101),
+    ('jcc', 'ne', 'usage'),
+    ('cmp_mem_imm', 8, 'rdx', None, 11, 119),
+    ('jcc', 'ne', 'usage'),
+    ('cmp_mem_imm', 8, 'rdx', None, 12, 0),
+    ('jcc', 'ne', 'usage'),
+    ('mov_imm', 32, 'r12', 1),
+    ('label', 'root_argument'),
+    ('load', 64, 'rsi', 'rbx', None, 16),
+    ('rr', 'xor', 32, 'rcx', 'rcx'),
+    ('label', 'root_length'),
+    ('alu_imm', 'cmp', 64, 'rcx', 131072),
+    ('jcc', 'e', 'usage'),
+    ('cmp_mem_imm', 8, 'rsi', 'rcx', 0, 0),
+    ('jcc', 'e', 'root_length_done'),
+    ('inc', 64, 'rcx'),
+    ('jmp', 'root_length'),
+    ('label', 'root_length_done'),
+    ('rr', 'mov', 64, 'r8', 'rcx'),
+    ('rr', 'mov', 64, 'r9', 'rsi'),
+    ('rr', 'xor', 32, 'rdi', 'rdi'),
+    ('mov_imm', 32, 'rsi', 270336),
+    ('mov_imm', 32, 'rdx', 3),
+    ('mov_imm', 32, 'r10', 34),
+    ('push', 'r8'),
+    ('push', 'r9'),
+    ('push', 'r12'),
+    ('mov_imm', 64, 'r8', -1),
+    ('rr', 'xor', 32, 'r9', 'r9'),
+    ('mov_imm', 32, 'rax', 9),
+    ('syscall',),
+    ('pop', 'r12'),
+    ('pop', 'r9'),
+    ('pop', 'r8'),
+    ('alu_imm', 'cmp', 64, 'rax', -4095),
+    ('jcc', 'ae', 'transport_exit'),
+    ('rr', 'mov', 64, 'rbp', 'rax'),
+    ('store', 64, 'r9', 'rbp', None, 267264),
+    ('store', 64, 'r8', 'rbp', None, 267272),
+    ('store', 64, 'r12', 'rbp', None, 266400),
+    ('store_imm', 64, 'rbp', None, 267304, -1),
+    ('mov_imm', 64, 'r14', -1),
+    ('mov_imm', 64, 'r15', -1),
+    ('rr', 'xor', 32, 'r12', 'r12'),
+    ('rr', 'xor', 32, 'r13', 'r13'),
+    ('store_imm', 64, 'rbp', None, 266800, 1),
+    ('mov_imm', 32, 'rdi', 13),
+    ('lea', 64, 'rsi', 'rbp', None, 266800),
+    ('rr', 'xor', 32, 'rdx', 'rdx'),
+    ('mov_imm', 32, 'r10', 8),
+    ('mov_imm', 32, 'rax', 13),
+    ('syscall',),
+    ('rr', 'test', 64, 'rax', 'rax'),
+    ('jcc', 's', 'fatal_transport'),
+    ('label', 'dispatch'),
+    ('load', 64, 'rdi', 'rbp', None, 267264),
+    ('load', 64, 'rsi', 'rbp', None, 267272),
+    ('rr', 'mov', 64, 'rdx', 'rbp'),
+    ('mov_imm', 32, 'rcx', 262208),
+    ('lea', 64, 'r8', 'rbp', None, 266240),
+    ('mov_imm', 32, 'r9', 1024),
+    ('call', '_policy'),
+    ('alu_imm', 'cmp', 32, 'rax', 1),
+    ('jcc', 'e', 'lstat_root'),
+    ('alu_imm', 'cmp', 32, 'rax', 2),
+    ('jcc', 'e', 'open_slash'),
+    ('alu_imm', 'cmp', 32, 'rax', 3),
+    ('jcc', 'e', 'open_component'),
+    ('alu_imm', 'cmp', 32, 'rax', 4),
+    ('jcc', 'e', 'fstat_root'),
+    ('alu_imm', 'cmp', 32, 'rax', 5),
+    ('jcc', 'e', 'lock_root'),
+    ('alu_imm', 'cmp', 32, 'rax', 6),
+    ('jcc', 'e', 'sleep_retry'),
+    ('alu_imm', 'cmp', 32, 'rax', 7),
+    ('jcc', 'e', 'open_journal'),
+    ('alu_imm', 'cmp', 32, 'rax', 8),
+    ('jcc', 'e', 'fstat_journal'),
+    ('alu_imm', 'cmp', 32, 'rax', 9),
+    ('jcc', 'e', 'read_request'),
+    ('alu_imm', 'cmp', 32, 'rax', 10),
+    ('jcc', 'e', 'read_payload'),
+    ('alu_imm', 'cmp', 32, 'rax', 11),
+    ('jcc', 'e', 'write_journal'),
+    ('alu_imm', 'cmp', 32, 'rax', 12),
+    ('jcc', 'e', 'sync_journal'),
+    ('alu_imm', 'cmp', 32, 'rax', 13),
+    ('jcc', 'e', 'read_journal'),
+    ('alu_imm', 'cmp', 32, 'rax', 14),
+    ('jcc', 'e', 'truncate_journal'),
+    ('alu_imm', 'cmp', 32, 'rax', 15),
+    ('jcc', 'e', 'emit_response'),
+    ('alu_imm', 'cmp', 32, 'rax', 16),
+    ('jcc', 'e', 'finish'),
+    ('alu_imm', 'cmp', 32, 'rax', 17),
+    ('jcc', 'e', 'release_root'),
+    ('alu_imm', 'cmp', 32, 'rax', 18),
+    ('jcc', 'e', 'stat_root'),
+    ('alu_imm', 'cmp', 32, 'rax', 19),
+    ('jcc', 'e', 'unlink_temp'),
+    ('alu_imm', 'cmp', 32, 'rax', 20),
+    ('jcc', 'e', 'sync_root'),
+    ('alu_imm', 'cmp', 32, 'rax', 21),
+    ('jcc', 'e', 'mkdir_candidate'),
+    ('alu_imm', 'cmp', 32, 'rax', 22),
+    ('jcc', 'e', 'stat_candidate'),
+    ('alu_imm', 'cmp', 32, 'rax', 23),
+    ('jcc', 'e', 'enum_flags'),
+    ('alu_imm', 'cmp', 32, 'rax', 24),
+    ('jcc', 'e', 'open_enum'),
+    ('alu_imm', 'cmp', 32, 'rax', 25),
+    ('jcc', 'e', 'read_enum'),
+    ('alu_imm', 'cmp', 32, 'rax', 26),
+    ('jcc', 'e', 'close_enum'),
+    ('alu_imm', 'cmp', 32, 'rax', 27),
+    ('jcc', 'e', 'stat_leaf_nofollow'),
+    ('alu_imm', 'cmp', 32, 'rax', 28),
+    ('jcc', 'e', 'rename_temporary'),
+    ('alu_imm', 'cmp', 32, 'rax', 29),
+    ('jcc', 'e', 'close_file'),
+    ('alu_imm', 'cmp', 32, 'rax', 30),
+    ('jcc', 'e', 'retain_loaded_body'),
+    ('alu_imm', 'cmp', 32, 'rax', 31),
+    ('jcc', 'e', 'emit_loaded_bundle'),
+    ('alu_imm', 'cmp', 32, 'rax', 32),
+    ('jcc', 'e', 'read_checkpoint_lengths'),
+    ('alu_imm', 'cmp', 32, 'rax', 33),
+    ('jcc', 'e', 'read_checkpoint_payload'),
+    ('alu_imm', 'cmp', 32, 'rax', 34),
+    ('jcc', 'e', 'compare_checkpoint_body'),
+    ('alu_imm', 'cmp', 32, 'rax', 35),
+    ('jcc', 'e', 'emit_restore_profile'),
+    ('jmp', 'internal_error'),
+    ('label', 'observe'),
+    ('store', 64, 'rax', 'rbp', None, 266336),
+    ('jmp', 'dispatch'),
+    ('label', 'lstat_root'),
+    ('mov_imm', 64, 'rdi', -100),
+    ('rr', 'mov', 64, 'rsi', 'rbp'),
+    ('lea', 64, 'rdx', 'rbp', None, 266496),
+    ('mov_imm', 32, 'r10', 256),
+    ('mov_imm', 32, 'rax', 262),
+    ('syscall',),
+    ('jmp', 'observe'),
+    ('label', 'stat_root'),
+    ('mov_imm', 64, 'rdi', -100),
+    ('rr', 'mov', 64, 'rsi', 'rbp'),
+    ('lea', 64, 'rdx', 'rbp', None, 266496),
+    ('rr', 'xor', 32, 'r10', 'r10'),
+    ('mov_imm', 32, 'rax', 262),
+    ('syscall',),
+    ('jmp', 'observe'),
+    ('label', 'open_slash'),
+    ('mov_imm', 64, 'rdi', -100),
+    ('lea_label', 'rsi', 'slash'),
+    ('mov_imm', 32, 'rdx', 720896),
+    ('rr', 'xor', 32, 'r10', 'r10'),
+    ('mov_imm', 32, 'rax', 257),
+    ('syscall',),
+    ('rr', 'test', 64, 'rax', 'rax'),
+    ('jcc', 's', 'observe'),
+    ('rr', 'mov', 64, 'r14', 'rax'),
+    ('jmp', 'observe'),
+    ('label', 'open_component'),
+    ('rr', 'mov', 64, 'rdi', 'r14'),
+    ('lea', 64, 'rsi', 'rbp', None, 131072),
+    ('mov_imm', 32, 'rdx', 720896),
+    ('rr', 'xor', 32, 'r10', 'r10'),
+    ('mov_imm', 32, 'rax', 257),
+    ('syscall',),
+    ('rr', 'test', 64, 'rax', 'rax'),
+    ('jcc', 's', 'observe'),
+    ('store', 64, 'rax', 'rbp', None, 267280),
+    ('rr', 'mov', 64, 'rdi', 'r14'),
+    ('mov_imm', 32, 'rax', 3),
+    ('syscall',),
+    ('load', 64, 'r14', 'rbp', None, 267280),
+    ('rr', 'mov', 64, 'rax', 'r14'),
+    ('jmp', 'observe'),
+    ('label', 'fstat_root'),
+    ('rr', 'mov', 64, 'rdi', 'r14'),
+    ('lea', 64, 'rsi', 'rbp', None, 266496),
+    ('mov_imm', 32, 'rax', 5),
+    ('syscall',),
+    ('jmp', 'observe'),
+    ('label', 'lock_root'),
+    ('rr', 'mov', 64, 'rdi', 'r14'),
+    ('mov_imm', 32, 'rsi', 6),
+    ('mov_imm', 32, 'rax', 73),
+    ('syscall',),
+    ('jmp', 'observe'),
+    ('label', 'sleep_retry'),
+    ('store_imm', 64, 'rbp', None, 266752, 0),
+    ('store_imm', 64, 'rbp', None, 266760, 2000000),
+    ('label', 'sleep_next'),
+    ('lea', 64, 'rdi', 'rbp', None, 266752),
+    ('lea', 64, 'rsi', 'rbp', None, 266768),
+    ('mov_imm', 32, 'rax', 35),
+    ('syscall',),
+    ('alu_imm', 'cmp', 64, 'rax', -4),
+    ('jcc', 'ne', 'observe'),
+    ('load', 64, 'rax', 'rbp', None, 266768),
+    ('store', 64, 'rax', 'rbp', None, 266752),
+    ('load', 64, 'rax', 'rbp', None, 266776),
+    ('store', 64, 'rax', 'rbp', None, 266760),
+    ('jmp', 'sleep_next'),
+    ('label', 'mkdir_candidate'),
+    ('lea', 64, 'rdi', 'rbp', None, 131072),
+    ('mov_imm', 32, 'rsi', 511),
+    ('mov_imm', 32, 'rax', 83),
+    ('syscall',),
+    ('jmp', 'observe'),
+    ('label', 'stat_candidate'),
+    ('mov_imm', 64, 'rdi', -100),
+    ('lea', 64, 'rsi', 'rbp', None, 131072),
+    ('lea', 64, 'rdx', 'rbp', None, 266496),
+    ('rr', 'xor', 32, 'r10', 'r10'),
+    ('mov_imm', 32, 'rax', 262),
+    ('syscall',),
+    ('jmp', 'observe'),
+    ('label', 'enum_flags'),
+    ('rr', 'mov', 64, 'rdi', 'r14'),
+    ('mov_imm', 32, 'rsi', 3),
+    ('rr', 'xor', 32, 'rdx', 'rdx'),
+    ('mov_imm', 32, 'rax', 72),
+    ('syscall',),
+    ('jmp', 'observe'),
+    ('label', 'open_enum'),
+    ('cmp_mem_imm', 64, 'rbp', None, 267304, -1),
+    ('jcc', 'ne', 'internal_error'),
+    ('rr', 'mov', 64, 'rdi', 'r14'),
+    ('lea_label', 'rsi', 'dot'),
+    ('load', 64, 'rdx', 'rbp', None, 266344),
+    ('alu_imm', 'or', 64, 'rdx', 524288),
+    ('rr', 'xor', 32, 'r10', 'r10'),
+    ('mov_imm', 32, 'rax', 257),
+    ('syscall',),
+    ('rr', 'test', 64, 'rax', 'rax'),
+    ('jcc', 's', 'observe'),
+    ('store', 64, 'rax', 'rbp', None, 267304),
+    ('jmp', 'observe'),
+    ('label', 'read_enum'),
+    ('load', 64, 'rdx', 'rbp', None, 266424),
+    ('alu_imm', 'cmp', 64, 'rdx', 131072),
+    ('jcc', 'a', 'internal_error'),
+    ('load', 64, 'rdi', 'rbp', None, 267304),
+    ('lea', 64, 'rsi', 'rbp', None, 131072),
+    ('mov_imm', 32, 'rax', 217),
+    ('syscall',),
+    ('jmp', 'observe'),
+    ('label', 'close_enum'),
+    ('load', 64, 'rdi', 'rbp', None, 267304),
+    ('store_imm', 64, 'rbp', None, 267304, -1),
+    ('mov_imm', 32, 'rax', 3),
+    ('syscall',),
+    ('jmp', 'observe'),
+    ('label', 'stat_leaf_nofollow'),
+    ('rr', 'mov', 64, 'rdi', 'r14'),
+    ('lea', 64, 'rsi', 'rbp', None, 262192),
+    ('lea', 64, 'rdx', 'rbp', None, 266496),
+    ('mov_imm', 32, 'r10', 256),
+    ('mov_imm', 32, 'rax', 262),
+    ('syscall',),
+    ('jmp', 'observe'),
+    ('label', 'rename_temporary'),
+    ('rr', 'mov', 64, 'rdi', 'r14'),
+    ('lea', 64, 'rsi', 'rbp', None, 131072),
+    ('rr', 'mov', 64, 'rdx', 'r14'),
+    ('lea', 64, 'r10', 'rbp', None, 262192),
+    ('mov_imm', 32, 'rax', 264),
+    ('syscall',),
+    ('jmp', 'observe'),
+    ('label', 'close_file'),
+    ('rr', 'mov', 64, 'rdi', 'r15'),
+    ('mov_imm', 64, 'r15', -1),
+    ('mov_imm', 32, 'rax', 3),
+    ('syscall',),
+    ('jmp', 'observe'),
+    ('label', 'unlink_temp'),
+    ('rr', 'mov', 64, 'rdi', 'r14'),
+    ('lea', 64, 'rsi', 'rbp', None, 131072),
+    ('rr', 'xor', 32, 'rdx', 'rdx'),
+    ('mov_imm', 32, 'rax', 263),
+    ('syscall',),
+    ('jmp', 'observe'),
+    ('label', 'sync_root'),
+    ('rr', 'mov', 64, 'rdi', 'r14'),
+    ('mov_imm', 32, 'rax', 74),
+    ('syscall',),
+    ('jmp', 'observe'),
+    ('label', 'open_journal'),
+    ('rr', 'mov', 64, 'rdi', 'r14'),
+    ('lea', 64, 'rsi', 'rbp', None, 262192),
+    ('load', 64, 'rdx', 'rbp', None, 266344),
+    ('mov_imm', 32, 'r10', 384),
+    ('mov_imm', 32, 'rax', 257),
+    ('syscall',),
+    ('rr', 'test', 64, 'rax', 'rax'),
+    ('jcc', 's', 'observe'),
+    ('rr', 'mov', 64, 'r15', 'rax'),
+    ('jmp', 'observe'),
+    ('label', 'fstat_journal'),
+    ('rr', 'mov', 64, 'rdi', 'r15'),
+    ('lea', 64, 'rsi', 'rbp', None, 266496),
+    ('mov_imm', 32, 'rax', 5),
+    ('syscall',),
+    ('jmp', 'observe'),
+    ('label', 'read_request'),
+    ('call', 'release_bundle'),
+    ('rr', 'xor', 32, 'rdi', 'rdi'),
+    ('lea', 64, 'rsi', 'rbp', None, 262144),
+    ('mov_imm', 32, 'rdx', 32),
+    ('call', 'read_exact'),
+    ('rr', 'test', 64, 'rax', 'rax'),
+    ('jcc', 'ns', 'observe'),
+    ('rr', 'test', 64, 'r8', 'r8'),
+    ('jcc', 'e', 'fatal_transport'),
+    ('jmp', 'observe'),
+    ('label', 'read_payload'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266248, 5),
+    ('jcc', 'e', 'read_bundle_payload'),
+    ('load', 64, 'rsi', 'rbp', None, 266272),
+    ('call', 'ensure_payload'),
+    ('rr', 'test', 64, 'rax', 'rax'),
+    ('jcc', 's', 'fatal_transport'),
+    ('rr', 'xor', 32, 'rdi', 'rdi'),
+    ('rr', 'mov', 64, 'rsi', 'r12'),
+    ('load', 64, 'rdx', 'rbp', None, 266272),
+    ('call', 'read_exact'),
+    ('jmp', 'observe'),
+    ('label', 'read_bundle_payload'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266456, 67108864),
+    ('jcc', 'a', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266464, 67108864),
+    ('jcc', 'a', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266472, 67108864),
+    ('jcc', 'a', 'internal_error'),
+    ('load', 64, 'rax', 'rbp', None, 266480),
+    ('load', 64, 'rdx', 'rbp', None, 267360),
+    ('rr', 'cmp', 64, 'rax', 'rdx'),
+    ('jcc', 'ne', 'internal_error'),
+    ('call', 'capture_slot'),
+    ('load', 64, 'rsi', 'rbp', None, 266272),
+    ('rr', 'cmp', 64, 'rsi', 'rdx'),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbx', None, 0, 0),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbx', None, 8, 0),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266480, 0),
+    ('jcc', 'ne', 'bundle_allocate'),
+    ('call', 'release_payload'),
+    ('label', 'bundle_allocate'),
+    ('load', 64, 'rsi', 'rbp', None, 266272),
+    ('rr', 'test', 64, 'rsi', 'rsi'),
+    ('jcc', 'e', 'bundle_read'),
+    ('rr', 'xor', 32, 'rdi', 'rdi'),
+    ('mov_imm', 32, 'rdx', 3),
+    ('mov_imm', 32, 'r10', 34),
+    ('mov_imm', 64, 'r8', -1),
+    ('rr', 'xor', 32, 'r9', 'r9'),
+    ('mov_imm', 32, 'rax', 9),
+    ('syscall',),
+    ('alu_imm', 'cmp', 64, 'rax', -4095),
+    ('jcc', 'ae', 'fatal_transport'),
+    ('store', 64, 'rax', 'rbx', None, 0),
+    ('load', 64, 'rsi', 'rbp', None, 266272),
+    ('store', 64, 'rsi', 'rbx', None, 8),
+    ('label', 'bundle_read'),
+    ('load', 64, 'rax', 'rbp', None, 267360),
+    ('inc', 64, 'rax'),
+    ('store', 64, 'rax', 'rbp', None, 267360),
+    ('rr', 'xor', 32, 'rdi', 'rdi'),
+    ('load', 64, 'rsi', 'rbx', None, 0),
+    ('load', 64, 'rdx', 'rbx', None, 8),
+    ('call', 'read_exact'),
+    ('jmp', 'observe'),
+    ('label', 'write_journal'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266248, 7),
+    ('jcc', 'e', 'write_bundle'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266248, 5),
+    ('jcc', 'e', 'write_bundle'),
+    ('rr', 'mov', 64, 'r8', 'r12'),
+    ('rr', 'mov', 64, 'r9', 'r13'),
+    ('jmp', 'write_capture'),
+    ('label', 'write_bundle'),
+    ('cmp_mem_imm', 64, 'rbp', None, 267360, 3),
+    ('jcc', 'ne', 'internal_error'),
+    ('call', 'capture_slot'),
+    ('load', 64, 'r8', 'rbx', None, 0),
+    ('load', 64, 'r9', 'rbx', None, 8),
+    ('rr', 'cmp', 64, 'r9', 'rdx'),
+    ('jcc', 'ne', 'internal_error'),
+    ('label', 'write_capture'),
+    ('load', 64, 'rax', 'rbp', None, 266280),
+    ('rr', 'cmp', 64, 'rax', 'r9'),
+    ('jcc', 'a', 'internal_error'),
+    ('load', 64, 'rdx', 'rbp', None, 266368),
+    ('rr', 'mov', 64, 'rsi', 'r9'),
+    ('rr', 'sub', 64, 'rsi', 'rax'),
+    ('rr', 'cmp', 64, 'rdx', 'rsi'),
+    ('jcc', 'a', 'internal_error'),
+    ('lea', 64, 'rsi', 'r8', 'rax', 0),
+    ('rr', 'mov', 64, 'rdi', 'r15'),
+    ('mov_imm', 32, 'rax', 1),
+    ('syscall',),
+    ('jmp', 'observe'),
+    ('label', 'sync_journal'),
+    ('rr', 'mov', 64, 'rdi', 'r15'),
+    ('mov_imm', 32, 'rax', 74),
+    ('syscall',),
+    ('jmp', 'observe'),
+    ('label', 'read_journal'),
+    ('mov_imm', 32, 'rsi', 67108865),
+    ('call', 'ensure_payload'),
+    ('rr', 'test', 64, 'rax', 'rax'),
+    ('jcc', 's', 'fatal_transport'),
+    ('load', 64, 'rax', 'rbp', None, 266280),
+    ('rr', 'cmp', 64, 'rax', 'r13'),
+    ('jcc', 'a', 'internal_error'),
+    ('load', 64, 'rdx', 'rbp', None, 266368),
+    ('rr', 'mov', 64, 'rsi', 'r13'),
+    ('rr', 'sub', 64, 'rsi', 'rax'),
+    ('rr', 'cmp', 64, 'rdx', 'rsi'),
+    ('jcc', 'a', 'internal_error'),
+    ('lea', 64, 'rsi', 'r12', 'rax', 0),
+    ('rr', 'mov', 64, 'rdi', 'r15'),
+    ('rr', 'xor', 32, 'rax', 'rax'),
+    ('syscall',),
+    ('jmp', 'observe'),
+    ('label', 'truncate_journal'),
+    ('rr', 'mov', 64, 'rdi', 'r15'),
+    ('load', 64, 'rsi', 'rbp', None, 266288),
+    ('mov_imm', 32, 'rax', 77),
+    ('syscall',),
+    ('jmp', 'observe'),
+    ('label', 'release_root'),
+    ('call', 'release_bundle'),
+    ('load', 64, 'rdi', 'rbp', None, 267304),
+    ('rr', 'test', 64, 'rdi', 'rdi'),
+    ('jcc', 's', 'release_root_only'),
+    ('store_imm', 64, 'rbp', None, 267304, -1),
+    ('mov_imm', 32, 'rax', 3),
+    ('syscall',),
+    ('label', 'release_root_only'),
+    ('rr', 'xor', 32, 'rax', 'rax'),
+    ('rr', 'test', 64, 'r14', 'r14'),
+    ('jcc', 's', 'observe'),
+    ('rr', 'mov', 64, 'rdi', 'r14'),
+    ('mov_imm', 32, 'rax', 3),
+    ('syscall',),
+    ('mov_imm', 64, 'r14', -1),
+    ('jmp', 'observe'),
+    ('label', 'emit_response'),
+    ('rr', 'test', 64, 'r15', 'r15'),
+    ('jcc', 's', 'emit_header'),
+    ('rr', 'mov', 64, 'rdi', 'r15'),
+    ('mov_imm', 32, 'rax', 3),
+    ('syscall',),
+    ('mov_imm', 64, 'r15', -1),
+    ('label', 'emit_header'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266248, 8),
+    ('jcc', 'e', 'emit_read_owner'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266248, 7),
+    ('jcc', 'e', 'emit_read_owner'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266248, 6),
+    ('jcc', 'ne', 'emit_payload_ready'),
+    ('label', 'emit_read_owner'),
+    ('call', 'release_payload'),
+    ('label', 'emit_payload_ready'),
+    ('call', 'release_bundle'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266352, 16),
+    ('jcc', 'b', 'internal_error'),
+    ('lea', 64, 'rsi', 'rbp', None, 262176),
+    ('mov_imm', 32, 'rdx', 16),
+    ('call', 'write_stdout'),
+    ('rr', 'test', 64, 'rax', 'rax'),
+    ('jcc', 's', 'observe'),
+    ('load', 64, 'rdx', 'rbp', None, 266352),
+    ('alu_imm', 'sub', 64, 'rdx', 16),
+    ('rr', 'cmp', 64, 'rdx', 'r13'),
+    ('jcc', 'a', 'internal_error'),
+    ('rr', 'test', 64, 'rdx', 'rdx'),
+    ('jcc', 'e', 'observe'),
+    ('rr', 'mov', 64, 'rsi', 'r12'),
+    ('call', 'write_stdout'),
+    ('jmp', 'observe'),
+    ('label', 'emit_restore_profile'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266248, 8),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266240, 9),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266352, 32),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266360, 0),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 32, 'rbp', None, 262176, 827476552),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 32, 'rbp', None, 262180, 0),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 262184, 16),
+    ('jcc', 'ne', 'internal_error'),
+    ('rr', 'test', 64, 'r14', 'r14'),
+    ('jcc', 's', 'internal_error'),
+    ('rr', 'test', 64, 'r15', 'r15'),
+    ('jcc', 'ns', 'internal_error'),
+    ('call', 'release_payload'),
+    ('call', 'release_bundle'),
+    ('lea', 64, 'rsi', 'rbp', None, 262176),
+    ('mov_imm', 32, 'rdx', 16),
+    ('call', 'write_stdout'),
+    ('rr', 'test', 64, 'rax', 'rax'),
+    ('jcc', 's', 'observe'),
+    ('lea', 64, 'rsi', 'rbp', None, 131072),
+    ('mov_imm', 32, 'rdx', 16),
+    ('call', 'write_stdout'),
+    ('jmp', 'observe'),
+    ('label', 'retain_loaded_body'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266248, 6),
+    ('jcc', 'ne', 'internal_error'),
+    ('load', 64, 'rax', 'rbp', None, 266480),
+    ('load', 64, 'rdx', 'rbp', None, 267360),
+    ('rr', 'cmp', 64, 'rax', 'rdx'),
+    ('jcc', 'ne', 'internal_error'),
+    ('call', 'capture_slot'),
+    ('alu_imm', 'cmp', 64, 'rdx', 67108864),
+    ('jcc', 'a', 'internal_error'),
+    ('load', 64, 'rax', 'rbp', None, 266280),
+    ('rr', 'cmp', 64, 'rax', 'rdx'),
+    ('jcc', 'ne', 'internal_error'),
+    ('load', 64, 'rax', 'rbp', None, 266288),
+    ('rr', 'cmp', 64, 'rax', 'rdx'),
+    ('jcc', 'ne', 'internal_error'),
+    ('alu_imm', 'cmp', 64, 'r13', 67108865),
+    ('jcc', 'ne', 'internal_error'),
+    ('rr', 'test', 64, 'r12', 'r12'),
+    ('jcc', 'e', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbx', None, 0, 0),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbx', None, 8, 0),
+    ('jcc', 'ne', 'internal_error'),
+    ('store', 64, 'r12', 'rbx', None, 0),
+    ('store', 64, 'r13', 'rbx', None, 8),
+    ('rr', 'xor', 32, 'r12', 'r12'),
+    ('rr', 'xor', 32, 'r13', 'r13'),
+    ('load', 64, 'rax', 'rbp', None, 267360),
+    ('inc', 64, 'rax'),
+    ('store', 64, 'rax', 'rbp', None, 267360),
+    ('rr', 'xor', 32, 'rax', 'rax'),
+    ('jmp', 'observe'),
+    ('label', 'emit_loaded_bundle'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266248, 6),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 267360, 3),
+    ('jcc', 'ne', 'internal_error'),
+    ('rr', 'test', 64, 'r15', 'r15'),
+    ('jcc', 'ns', 'internal_error'),
+    ('rr', 'test', 64, 'r12', 'r12'),
+    ('jcc', 'ne', 'internal_error'),
+    ('rr', 'test', 64, 'r13', 'r13'),
+    ('jcc', 'ne', 'internal_error'),
+    ('rr', 'xor', 32, 'r8', 'r8'),
+    ('load', 64, 'rdx', 'rbp', None, 266456),
+    ('alu_imm', 'cmp', 64, 'rdx', 67108864),
+    ('jcc', 'a', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 267312, 0),
+    ('jcc', 'e', 'internal_error'),
+    ('load', 64, 'r9', 'rbp', None, 267320),
+    ('alu_imm', 'cmp', 64, 'r9', 67108865),
+    ('jcc', 'ne', 'internal_error'),
+    ('rr', 'cmp', 64, 'rdx', 'r9'),
+    ('jcc', 'a', 'internal_error'),
+    ('load', 64, 'rax', 'rbp', None, 131072),
+    ('rr', 'cmp', 64, 'rdx', 'rax'),
+    ('jcc', 'ne', 'internal_error'),
+    ('rr', 'add', 64, 'r8', 'rdx'),
+    ('load', 64, 'rdx', 'rbp', None, 266464),
+    ('alu_imm', 'cmp', 64, 'rdx', 67108864),
+    ('jcc', 'a', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 267328, 0),
+    ('jcc', 'e', 'internal_error'),
+    ('load', 64, 'r9', 'rbp', None, 267336),
+    ('alu_imm', 'cmp', 64, 'r9', 67108865),
+    ('jcc', 'ne', 'internal_error'),
+    ('rr', 'cmp', 64, 'rdx', 'r9'),
+    ('jcc', 'a', 'internal_error'),
+    ('load', 64, 'rax', 'rbp', None, 131080),
+    ('rr', 'cmp', 64, 'rdx', 'rax'),
+    ('jcc', 'ne', 'internal_error'),
+    ('rr', 'add', 64, 'r8', 'rdx'),
+    ('load', 64, 'rdx', 'rbp', None, 266472),
+    ('alu_imm', 'cmp', 64, 'rdx', 67108864),
+    ('jcc', 'a', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 267344, 0),
+    ('jcc', 'e', 'internal_error'),
+    ('load', 64, 'r9', 'rbp', None, 267352),
+    ('alu_imm', 'cmp', 64, 'r9', 67108865),
+    ('jcc', 'ne', 'internal_error'),
+    ('rr', 'cmp', 64, 'rdx', 'r9'),
+    ('jcc', 'a', 'internal_error'),
+    ('load', 64, 'rax', 'rbp', None, 131088),
+    ('rr', 'cmp', 64, 'rdx', 'rax'),
+    ('jcc', 'ne', 'internal_error'),
+    ('rr', 'add', 64, 'r8', 'rdx'),
+    ('cmp_mem_imm', 32, 'rbp', None, 262176, 827476552),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 32, 'rbp', None, 262180, 0),
+    ('jcc', 'ne', 'internal_error'),
+    ('rr', 'mov', 64, 'r9', 'r8'),
+    ('alu_imm', 'add', 64, 'r9', 24),
+    ('load', 64, 'rax', 'rbp', None, 262184),
+    ('rr', 'cmp', 64, 'rax', 'r9'),
+    ('jcc', 'ne', 'internal_error'),
+    ('rr', 'mov', 64, 'r9', 'r8'),
+    ('alu_imm', 'add', 64, 'r9', 40),
+    ('load', 64, 'rax', 'rbp', None, 266352),
+    ('rr', 'cmp', 64, 'rax', 'r9'),
+    ('jcc', 'ne', 'internal_error'),
+    ('lea', 64, 'rsi', 'rbp', None, 262176),
+    ('mov_imm', 32, 'rdx', 16),
+    ('call', 'write_stdout'),
+    ('rr', 'test', 64, 'rax', 'rax'),
+    ('jcc', 's', 'emit_bundle_done'),
+    ('lea', 64, 'rsi', 'rbp', None, 131072),
+    ('mov_imm', 32, 'rdx', 24),
+    ('call', 'write_stdout'),
+    ('rr', 'test', 64, 'rax', 'rax'),
+    ('jcc', 's', 'emit_bundle_done'),
+    ('load', 64, 'rsi', 'rbp', None, 267312),
+    ('load', 64, 'rdx', 'rbp', None, 266456),
+    ('call', 'write_stdout'),
+    ('rr', 'test', 64, 'rax', 'rax'),
+    ('jcc', 's', 'emit_bundle_done'),
+    ('load', 64, 'rsi', 'rbp', None, 267328),
+    ('load', 64, 'rdx', 'rbp', None, 266464),
+    ('call', 'write_stdout'),
+    ('rr', 'test', 64, 'rax', 'rax'),
+    ('jcc', 's', 'emit_bundle_done'),
+    ('load', 64, 'rsi', 'rbp', None, 267344),
+    ('load', 64, 'rdx', 'rbp', None, 266472),
+    ('call', 'write_stdout'),
+    ('rr', 'test', 64, 'rax', 'rax'),
+    ('jcc', 's', 'emit_bundle_done'),
+    ('label', 'emit_bundle_done'),
+    ('rr', 'mov', 64, 'rbx', 'rax'),
+    ('call', 'release_bundle'),
+    ('rr', 'mov', 64, 'rax', 'rbx'),
+    ('jmp', 'observe'),
+    ('label', 'read_checkpoint_lengths'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266248, 7),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 267360, 0),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 267416, 0),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266784, 0),
+    ('jcc', 'ne', 'internal_error'),
+    ('rr', 'xor', 32, 'rdi', 'rdi'),
+    ('lea', 64, 'rsi', 'rbp', None, 131072),
+    ('mov_imm', 32, 'rdx', 24),
+    ('call', 'read_exact'),
+    ('jmp', 'observe'),
+    ('label', 'read_checkpoint_payload'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266248, 7),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266784, 0),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266688, 67108864),
+    ('jcc', 'a', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266696, 67108864),
+    ('jcc', 'a', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266704, 67108864),
+    ('jcc', 'a', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266712, 67108864),
+    ('jcc', 'a', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266720, 67108864),
+    ('jcc', 'a', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266728, 67108864),
+    ('jcc', 'a', 'internal_error'),
+    ('load', 64, 'r10', 'rbp', None, 266736),
+    ('call', 'checkpoint_owner_slot'),
+    ('load', 64, 'rax', 'r10', None, 0),
+    ('load', 64, 'r8', 'rbp', None, 266480),
+    ('rr', 'cmp', 64, 'rax', 'r8'),
+    ('jcc', 'ne', 'internal_error'),
+    ('load', 64, 'rsi', 'rbp', None, 266272),
+    ('rr', 'cmp', 64, 'rsi', 'rdx'),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbx', None, 0, 0),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbx', None, 8, 0),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266736, 0),
+    ('jcc', 'ne', 'checkpoint_allocate'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266480, 0),
+    ('jcc', 'ne', 'checkpoint_allocate'),
+    ('call', 'release_payload'),
+    ('label', 'checkpoint_allocate'),
+    ('load', 64, 'rsi', 'rbp', None, 266272),
+    ('rr', 'test', 64, 'rsi', 'rsi'),
+    ('jcc', 'e', 'checkpoint_capture_read'),
+    ('rr', 'xor', 32, 'rdi', 'rdi'),
+    ('mov_imm', 32, 'rdx', 3),
+    ('mov_imm', 32, 'r10', 34),
+    ('mov_imm', 64, 'r8', -1),
+    ('rr', 'xor', 32, 'r9', 'r9'),
+    ('mov_imm', 32, 'rax', 9),
+    ('syscall',),
+    ('alu_imm', 'cmp', 64, 'rax', -4095),
+    ('jcc', 'ae', 'fatal_transport'),
+    ('store', 64, 'rax', 'rbx', None, 0),
+    ('load', 64, 'rsi', 'rbp', None, 266272),
+    ('store', 64, 'rsi', 'rbx', None, 8),
+    ('label', 'checkpoint_capture_read'),
+    ('load', 64, 'r10', 'rbp', None, 266736),
+    ('call', 'checkpoint_owner_slot'),
+    ('load', 64, 'rax', 'r10', None, 0),
+    ('inc', 64, 'rax'),
+    ('store', 64, 'rax', 'r10', None, 0),
+    ('rr', 'xor', 32, 'rdi', 'rdi'),
+    ('load', 64, 'rsi', 'rbx', None, 0),
+    ('load', 64, 'rdx', 'rbx', None, 8),
+    ('call', 'read_exact'),
+    ('jmp', 'observe'),
+    ('label', 'compare_checkpoint_body'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266248, 7),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266240, 81),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266736, 1),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266784, 0),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 267360, 3),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 267416, 3),
+    ('jcc', 'ne', 'internal_error'),
+    ('rr', 'test', 64, 'r15', 'r15'),
+    ('jcc', 's', 'internal_error'),
+    ('rr', 'xor', 32, 'r10', 'r10'),
+    ('call', 'checkpoint_owner_slot'),
+    ('alu_imm', 'cmp', 64, 'rdx', 67108864),
+    ('jcc', 'a', 'internal_error'),
+    ('load', 64, 'rsi', 'rbx', None, 8),
+    ('rr', 'cmp', 64, 'rsi', 'rdx'),
+    ('jcc', 'ne', 'internal_error'),
+    ('load', 64, 'rdi', 'rbx', None, 0),
+    ('rr', 'test', 64, 'rdx', 'rdx'),
+    ('jcc', 'e', 'checkpoint_empty_expected'),
+    ('rr', 'test', 64, 'rdi', 'rdi'),
+    ('jcc', 'e', 'internal_error'),
+    ('jmp', 'checkpoint_current_owner'),
+    ('label', 'checkpoint_empty_expected'),
+    ('rr', 'test', 64, 'rdi', 'rdi'),
+    ('jcc', 'ne', 'internal_error'),
+    ('label', 'checkpoint_current_owner'),
+    ('load', 64, 'rcx', 'rbp', None, 266288),
+    ('alu_imm', 'cmp', 64, 'rcx', 67108864),
+    ('jcc', 'a', 'internal_error'),
+    ('load', 64, 'rax', 'rbp', None, 266280),
+    ('rr', 'cmp', 64, 'rax', 'rcx'),
+    ('jcc', 'ne', 'internal_error'),
+    ('alu_imm', 'cmp', 64, 'r13', 67108865),
+    ('jcc', 'ne', 'internal_error'),
+    ('rr', 'test', 64, 'r12', 'r12'),
+    ('jcc', 'e', 'internal_error'),
+    ('rr', 'mov', 64, 'rdx', 'r12'),
+    ('lea', 64, 'r8', 'rbp', None, 266240),
+    ('mov_imm', 32, 'r9', 1024),
+    ('store_imm', 64, 'rbp', None, 266784, 1),
+    ('call', '_policy'),
+    ('store_imm', 64, 'rbp', None, 266784, 0),
+    ('alu_imm', 'cmp', 64, 'rax', 1),
+    ('jcc', 'a', 'internal_error'),
+    ('rr', 'mov', 64, 'rbx', 'rax'),
+    ('call', 'release_payload'),
+    ('rr', 'mov', 64, 'rax', 'rbx'),
+    ('jmp', 'observe'),
+    ('label', 'checkpoint_owner_slot'),
+    ('load', 64, 'rcx', 'rbp', None, 266480),
+    ('alu_imm', 'cmp', 64, 'rcx', 3),
+    ('jcc', 'ae', 'internal_error'),
+    ('rr', 'mov', 64, 'rax', 'rcx'),
+    ('rr', 'add', 64, 'rax', 'rax'),
+    ('rr', 'add', 64, 'rax', 'rax'),
+    ('rr', 'add', 64, 'rax', 'rax'),
+    ('rr', 'mov', 64, 'rbx', 'rax'),
+    ('rr', 'add', 64, 'rbx', 'rbx'),
+    ('rr', 'test', 64, 'r10', 'r10'),
+    ('jcc', 'e', 'checkpoint_expected_slot'),
+    ('alu_imm', 'cmp', 64, 'r10', 1),
+    ('jcc', 'ne', 'internal_error'),
+    ('load', 64, 'rdx', 'rbp', 'rax', 266712),
+    ('lea', 64, 'rbx', 'rbp', 'rbx', 267312),
+    ('lea', 64, 'r10', 'rbp', None, 267360),
+    ('ret',),
+    ('label', 'checkpoint_expected_slot'),
+    ('load', 64, 'rdx', 'rbp', 'rax', 266688),
+    ('lea', 64, 'rbx', 'rbp', 'rbx', 267368),
+    ('lea', 64, 'r10', 'rbp', None, 267416),
+    ('ret',),
+    ('label', 'read_exact'),
+    ('rr', 'xor', 32, 'r8', 'r8'),
+    ('label', 'read_exact_next'),
+    ('rr', 'test', 64, 'rdx', 'rdx'),
+    ('jcc', 'e', 'read_exact_done'),
+    ('rr', 'xor', 32, 'rax', 'rax'),
+    ('syscall',),
+    ('alu_imm', 'cmp', 64, 'rax', -4),
+    ('jcc', 'e', 'read_exact_next'),
+    ('rr', 'test', 64, 'rax', 'rax'),
+    ('jcc', 's', 'read_exact_return'),
+    ('jcc', 'e', 'read_exact_done'),
+    ('rr', 'add', 64, 'r8', 'rax'),
+    ('rr', 'add', 64, 'rsi', 'rax'),
+    ('rr', 'sub', 64, 'rdx', 'rax'),
+    ('jmp', 'read_exact_next'),
+    ('label', 'read_exact_done'),
+    ('rr', 'mov', 64, 'rax', 'r8'),
+    ('label', 'read_exact_return'),
+    ('ret',),
+    ('label', 'write_stdout'),
+    ('mov_imm', 32, 'rdi', 1),
+    ('label', 'write_stdout_next'),
+    ('rr', 'test', 64, 'rdx', 'rdx'),
+    ('jcc', 'e', 'write_stdout_done'),
+    ('mov_imm', 32, 'rax', 1),
+    ('syscall',),
+    ('alu_imm', 'cmp', 64, 'rax', -4),
+    ('jcc', 'e', 'write_stdout_next'),
+    ('rr', 'test', 64, 'rax', 'rax'),
+    ('jcc', 's', 'write_stdout_return'),
+    ('jcc', 'e', 'write_stdout_zero'),
+    ('rr', 'add', 64, 'rsi', 'rax'),
+    ('rr', 'sub', 64, 'rdx', 'rax'),
+    ('jmp', 'write_stdout_next'),
+    ('label', 'write_stdout_done'),
+    ('rr', 'xor', 32, 'rax', 'rax'),
+    ('label', 'write_stdout_return'),
+    ('ret',),
+    ('label', 'write_stdout_zero'),
+    ('mov_imm', 64, 'rax', -5),
+    ('ret',),
+    ('label', 'capture_slot'),
+    ('load', 64, 'rcx', 'rbp', None, 266480),
+    ('alu_imm', 'cmp', 64, 'rcx', 3),
+    ('jcc', 'ae', 'internal_error'),
+    ('rr', 'mov', 64, 'rax', 'rcx'),
+    ('rr', 'add', 64, 'rax', 'rax'),
+    ('rr', 'add', 64, 'rax', 'rax'),
+    ('rr', 'add', 64, 'rax', 'rax'),
+    ('load', 64, 'rdx', 'rbp', 'rax', 266456),
+    ('rr', 'mov', 64, 'rbx', 'rcx'),
+    ('rr', 'add', 64, 'rbx', 'rbx'),
+    ('rr', 'add', 64, 'rbx', 'rbx'),
+    ('rr', 'add', 64, 'rbx', 'rbx'),
+    ('rr', 'add', 64, 'rbx', 'rbx'),
+    ('lea', 64, 'rbx', 'rbp', 'rbx', 267312),
+    ('ret',),
+    ('label', 'release_payload'),
+    ('rr', 'mov', 64, 'rdi', 'r12'),
+    ('rr', 'mov', 64, 'rsi', 'r13'),
+    ('rr', 'xor', 32, 'r12', 'r12'),
+    ('rr', 'xor', 32, 'r13', 'r13'),
+    ('rr', 'test', 64, 'rsi', 'rsi'),
+    ('jcc', 'e', 'release_payload_done'),
+    ('mov_imm', 32, 'rax', 11),
+    ('syscall',),
+    ('label', 'release_payload_done'),
+    ('ret',),
+    ('label', 'release_bundle'),
+    ('call', 'release_checkpoint_expected'),
+    ('store_imm', 64, 'rbp', None, 267360, 0),
+    ('load', 64, 'rdi', 'rbp', None, 267312),
+    ('load', 64, 'rsi', 'rbp', None, 267320),
+    ('store_imm', 64, 'rbp', None, 267312, 0),
+    ('store_imm', 64, 'rbp', None, 267320, 0),
+    ('rr', 'test', 64, 'rsi', 'rsi'),
+    ('jcc', 'e', 'release_bundle_next_0'),
+    ('mov_imm', 32, 'rax', 11),
+    ('syscall',),
+    ('label', 'release_bundle_next_0'),
+    ('load', 64, 'rdi', 'rbp', None, 267328),
+    ('load', 64, 'rsi', 'rbp', None, 267336),
+    ('store_imm', 64, 'rbp', None, 267328, 0),
+    ('store_imm', 64, 'rbp', None, 267336, 0),
+    ('rr', 'test', 64, 'rsi', 'rsi'),
+    ('jcc', 'e', 'release_bundle_next_1'),
+    ('mov_imm', 32, 'rax', 11),
+    ('syscall',),
+    ('label', 'release_bundle_next_1'),
+    ('load', 64, 'rdi', 'rbp', None, 267344),
+    ('load', 64, 'rsi', 'rbp', None, 267352),
+    ('store_imm', 64, 'rbp', None, 267344, 0),
+    ('store_imm', 64, 'rbp', None, 267352, 0),
+    ('rr', 'test', 64, 'rsi', 'rsi'),
+    ('jcc', 'e', 'release_bundle_next_2'),
+    ('mov_imm', 32, 'rax', 11),
+    ('syscall',),
+    ('label', 'release_bundle_next_2'),
+    ('ret',),
+    ('label', 'release_checkpoint_expected'),
+    ('store_imm', 64, 'rbp', None, 267416, 0),
+    ('store_imm', 64, 'rbp', None, 266784, 0),
+    ('load', 64, 'rdi', 'rbp', None, 267368),
+    ('load', 64, 'rsi', 'rbp', None, 267376),
+    ('store_imm', 64, 'rbp', None, 267368, 0),
+    ('store_imm', 64, 'rbp', None, 267376, 0),
+    ('rr', 'test', 64, 'rsi', 'rsi'),
+    ('jcc', 'e', 'release_expected_next_0'),
+    ('mov_imm', 32, 'rax', 11),
+    ('syscall',),
+    ('label', 'release_expected_next_0'),
+    ('load', 64, 'rdi', 'rbp', None, 267384),
+    ('load', 64, 'rsi', 'rbp', None, 267392),
+    ('store_imm', 64, 'rbp', None, 267384, 0),
+    ('store_imm', 64, 'rbp', None, 267392, 0),
+    ('rr', 'test', 64, 'rsi', 'rsi'),
+    ('jcc', 'e', 'release_expected_next_1'),
+    ('mov_imm', 32, 'rax', 11),
+    ('syscall',),
+    ('label', 'release_expected_next_1'),
+    ('load', 64, 'rdi', 'rbp', None, 267400),
+    ('load', 64, 'rsi', 'rbp', None, 267408),
+    ('store_imm', 64, 'rbp', None, 267400, 0),
+    ('store_imm', 64, 'rbp', None, 267408, 0),
+    ('rr', 'test', 64, 'rsi', 'rsi'),
+    ('jcc', 'e', 'release_expected_next_2'),
+    ('mov_imm', 32, 'rax', 11),
+    ('syscall',),
+    ('label', 'release_expected_next_2'),
+    ('ret',),
+    ('label', 'ensure_payload'),
+    ('rr', 'cmp', 64, 'rsi', 'r13'),
+    ('jcc', 'be', 'payload_ready'),
+    ('store', 64, 'rsi', 'rbp', None, 267288),
+    ('rr', 'xor', 32, 'rdi', 'rdi'),
+    ('mov_imm', 32, 'rdx', 3),
+    ('mov_imm', 32, 'r10', 34),
+    ('mov_imm', 64, 'r8', -1),
+    ('rr', 'xor', 32, 'r9', 'r9'),
+    ('mov_imm', 32, 'rax', 9),
+    ('syscall',),
+    ('alu_imm', 'cmp', 64, 'rax', -4095),
+    ('jcc', 'ae', 'payload_return'),
+    ('store', 64, 'rax', 'rbp', None, 267296),
+    ('rr', 'test', 64, 'r12', 'r12'),
+    ('jcc', 'e', 'payload_replace'),
+    ('rr', 'mov', 64, 'rdi', 'r12'),
+    ('rr', 'mov', 64, 'rsi', 'r13'),
+    ('mov_imm', 32, 'rax', 11),
+    ('syscall',),
+    ('label', 'payload_replace'),
+    ('load', 64, 'r12', 'rbp', None, 267296),
+    ('load', 64, 'r13', 'rbp', None, 267288),
+    ('label', 'payload_ready'),
+    ('rr', 'xor', 32, 'rax', 'rax'),
+    ('label', 'payload_return'),
+    ('ret',),
+    ('label', 'internal_error'),
+    ('store_imm', 64, 'rbp', None, 266376, 70),
+    ('jmp', 'finish'),
+    ('label', 'fatal_transport'),
+    ('store_imm', 64, 'rbp', None, 266376, 74),
+    ('label', 'finish'),
+    ('load', 64, 'rdi', 'rbp', None, 267304),
+    ('rr', 'test', 64, 'rdi', 'rdi'),
+    ('jcc', 's', 'finish_file'),
+    ('store_imm', 64, 'rbp', None, 267304, -1),
+    ('mov_imm', 32, 'rax', 3),
+    ('syscall',),
+    ('label', 'finish_file'),
+    ('rr', 'test', 64, 'r15', 'r15'),
+    ('jcc', 's', 'finish_root'),
+    ('rr', 'mov', 64, 'rdi', 'r15'),
+    ('mov_imm', 32, 'rax', 3),
+    ('syscall',),
+    ('label', 'finish_root'),
+    ('rr', 'test', 64, 'r14', 'r14'),
+    ('jcc', 's', 'finish_capture'),
+    ('rr', 'mov', 64, 'rdi', 'r14'),
+    ('mov_imm', 32, 'rax', 3),
+    ('syscall',),
+    ('label', 'finish_capture'),
+    ('call', 'release_payload'),
+    ('call', 'release_bundle'),
+    ('label', 'finish_mapping'),
+    ('load', 64, 'rbx', 'rbp', None, 266376),
+    ('rr', 'mov', 64, 'rdi', 'rbp'),
+    ('mov_imm', 32, 'rsi', 270336),
+    ('mov_imm', 32, 'rax', 11),
+    ('syscall',),
+    ('rr', 'mov', 64, 'rdi', 'rbx'),
+    ('mov_imm', 32, 'rax', 60),
+    ('syscall',),
+    ('label', 'usage'),
+    ('mov_imm', 32, 'rdi', 64),
+    ('mov_imm', 32, 'rax', 60),
+    ('syscall',),
+    ('label', 'transport_exit'),
+    ('mov_imm', 32, 'rdi', 74),
+    ('mov_imm', 32, 'rax', 60),
+    ('syscall',),
+    ('label', 'slash'),
+    ('data', 47, 0),
+    ('label', 'dot'),
+    ('data', 46, 0),
 ]

@@ -1,0 +1,155 @@
+{
+  "schema": "heptabao.ci-superseded-run-recovery.v1",
+  "repository": "TrillionniumFoundation/HeptaBao",
+  "pr": 179,
+  "superseded_run": 49483868822,
+  "superseded_head": "f89113189ff6d245fc4d1f2298b2a78d0b8a0831",
+  "current_head": "485d27f0f24d4f41be6d93a495cdf18164f188e9",
+  "normal_cancel_status": {
+    "at_unix_ms": 1797320647166,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a278a84184-10ced-1caee",
+    "launch_nonce": "30f67401e1410441e00ed0c33ca0329f",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 601,
+        "stored": 601
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "force_cancel_preflight_failure": {
+    "status": {
+      "at_unix_ms": 1797320998075,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 1,
+      "job_id": "1a278ad9bbf-10ced-1cb40",
+      "launch_nonce": "e63911fece72da386ba3ff0e30970523",
+      "log_bytes": {
+        "stderr": {
+          "seen": 460,
+          "stored": 460
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "logs": {
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 16, in <module>\n  File \"<stdin>\", line 8, in api\n  File \"/usr/lib/python3.14/subprocess.py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['/usr/bin/gh', 'api', 'repos/TrillionniumFoundation/HeptaBao/actions/runs/49483868822/jobs?per_page=100']' returned non-zero exit status 1.\n"
+    }
+  },
+  "force_cancel_success": {
+    "status": {
+      "at_unix_ms": 1797321177989,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a278b08eeb-10ced-1cb5f",
+      "launch_nonce": "8214be086f7c519a2285f7ca0061b92f",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 813,
+          "stored": 813
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "logs": {
+      "stdout": "{\"action\": \"force-cancel superseded run after ineffective normal cancellation\", \"before_conclusion\": null, \"before_status\": \"queued\", \"current_head\": \"485d27f0f24d4f41be6d93a495cdf18164f188e9\", \"force_cancel_response\": {}, \"jobs\": [{\"conclusion\": \"cancelled\", \"id\": 152333754847, \"name\": \"OpenBao replacement / head\", \"runner_id\": 0, \"status\": \"completed\"}, {\"conclusion\": \"cancelled\", \"id\": 152333755335, \"name\": \"OpenBao replacement / merge\", \"runner_id\": 0, \"status\": \"completed\"}, {\"conclusion\": null, \"id\": 152342684569, \"name\": \"OpenBao replacement / exact-head-and-merge verdict\", \"runner_id\": 0, \"status\": \"queued\"}], \"normal_cancel_already_accepted_job\": \"1a278a84184-10ced-1caee\", \"normal_cancel_did_not_finish_run\": true, \"old_head\": \"f89113189ff6d245fc4d1f2298b2a78d0b8a0831\", \"old_run\": 49483868822}\n",
+      "stderr": ""
+    }
+  },
+  "readback": {
+    "old": {
+      "id": 49483868822,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "head_sha": "f89113189ff6d245fc4d1f2298b2a78d0b8a0831",
+      "updated_at": "2026-12-15T07:52:58Z",
+      "html_url": "https://github.com/TrillionniumFoundation/HeptaBao/actions/runs/49483868822"
+    },
+    "current": {
+      "id": 49486586042,
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "485d27f0f24d4f41be6d93a495cdf18164f188e9",
+      "updated_at": "2026-12-15T07:52:58Z",
+      "html_url": "https://github.com/TrillionniumFoundation/HeptaBao/actions/runs/49486586042"
+    }
+  },
+  "official_endpoint": "https://docs.github.com/en/rest/actions/workflow-runs#force-cancel-a-workflow-run",
+  "claims": {
+    "current_run_cancelled": false,
+    "ci_pass_claimed": false,
+    "old_always_job_no_longer_blocks_current_pr": true
+  }
+}

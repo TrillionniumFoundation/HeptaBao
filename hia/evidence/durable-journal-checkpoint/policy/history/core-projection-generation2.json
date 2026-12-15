@@ -1,0 +1,19 @@
+{
+  "assignment_count": 6834,
+  "changed_functions": [
+    "durable_journal_phase_10",
+    "durable_journal_step"
+  ],
+  "core_sha256": "4c8c27d3968b98813c4658fc679a22da8f7285359a5a2ab66b7fa4d9ca5fbdc2",
+  "full_toolchain_checkout_verified": false,
+  "functions": 127,
+  "generator_bytes": 114115,
+  "generator_sha256": "6b00141ce11e76f8eb7f2dfb1e068a22a7d4b112f920b1170e15713a971ac8fa",
+  "maximum_ssa_index": 459,
+  "native_executed": false,
+  "old_functions_byte_unchanged": 115,
+  "policy_bytes": 402508,
+  "policy_sha256": "ed390deb14372a24b91e5cb916be42475a4a21aaa18e8937aa11b5ab272cc0e1",
+  "schema": "heptabao.checkpoint-policy-generation2-core-projection.v1",
+  "status": "PASS"
+}

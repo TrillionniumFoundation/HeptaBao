@@ -1,0 +1,28 @@
+{
+  "checks": {
+    "both_final_snapshots_survive_all_shared_and_module_list_mutations": true,
+    "constructor_setup_resets_old_snapshot_state_and_preserves_empty_failure_observation": true,
+    "constructor_teardown_failure_freezes_partial_events_phase_rows_and_false_binding": true,
+    "journal_setup_clears_cache_lists_and_old_custody_before_early_failure": true,
+    "journal_teardown_failure_freezes_partial_records_after_cleanup": true,
+    "journal_teardown_freezes_completed_records": true,
+    "later_module_clearing_shared_events_cannot_change_prior_journal_snapshot": true,
+    "returned_snapshots_are_independent_deep_copies": true
+  },
+  "native_calls": 0,
+  "review_scope": "Synthetic Python bookkeeping controls only; no HIA, Rust, ptrace, or full-suite execution",
+  "schema": "heptabao.constructor-frozen-observation-review.v1",
+  "shared_fixture_singleton_reproduced": true,
+  "sources": {
+    "hia/tests/test_durable_journal_cli.py": {
+      "bytes": 15244,
+      "sha256": "d5b49a26fe89920d96037577a4fb89b672cf368e7dc94115af489769e20b2998"
+    },
+    "hia/tests/test_journal_constructor.py": {
+      "bytes": 6724,
+      "sha256": "0c3227456f11019e69e0a1ee72b7d7b355293187d5c958639ee550c9fa9f233f"
+    }
+  },
+  "status": "PASS",
+  "top_level_discovery_and_package_import_aliases_distinct": true
+}

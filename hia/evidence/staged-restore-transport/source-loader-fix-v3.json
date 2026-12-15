@@ -1,0 +1,12 @@
+{
+  "change": "Execute authoring Python source bytes directly; do not load cached bytecode.",
+  "generated_authoring_metadata_exact": true,
+  "generated_hia_byte_exact": true,
+  "generated_hia_sha256": "ac07a87819f35567ad5fd3d697a9c650654fed605092a6d46aba0a91aa291804",
+  "native_image_recompiled": false,
+  "native_image_reused_sha256": "8636a45a61d579e71e179c1941f6e2053af2c4138146ea62dd5cdcb1e9649d28",
+  "source_bytes": 23089,
+  "source_git_blob": "b39c2fca805068b7e0221d36e3650f278bfb02ad",
+  "source_sha256": "d5f7d9b271873ce95f88bf3922b1c0b5c896d81024b3c81ca88f12fcf3f1e597",
+  "status": "PASS"
+}

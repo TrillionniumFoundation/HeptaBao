@@ -1,0 +1,147 @@
+{
+  "candidate_bound_complete_ci_executed": false,
+  "complete_trace_and_runtime_archives": "verified by export audit on execution host; separate Git transfer pending",
+  "component_parent": "2fb85bd63d37e74bd3f4808cb3d2f3e343e51f31",
+  "compressed_reports_referenced_by_exact_existing_git_blob": {
+    "archive-manifest.json": "590d97d91e9ba45bbdfc7b6b6bf988840d7467d1",
+    "independent-audit.json": "8ba9ce94bbe688296f362866257c675242b9cd92",
+    "retained-verification.json.gz": "6ef4081af401add2927f2af95aff7da0a582c57a",
+    "verification.json.gz": "51d3534f9a342cb6b7102b0beb4a8119dc857d26"
+  },
+  "full_test_discovery_executed": false,
+  "initial_failures_and_unexecuted_draft_retained": true,
+  "original_backend_unchanged": true,
+  "permanent_combined_17_method_wrapper_executed": false,
+  "profile_counts": {
+    "actual_epipe_cases": 2,
+    "fence_checks": 310,
+    "injected_syscalls": 32,
+    "linefeed_cases": 8,
+    "malformed_cases": 42,
+    "maximum_whole_op8_exchange_seconds": 0.0003334721550345421,
+    "no_exit_retry_trace_count": 20,
+    "profile_cases": 43,
+    "raw_events": 692,
+    "terminal_cases": 10,
+    "trace_count": 190,
+    "whole_op8_exchange_count": 214
+  },
+  "retained_comparisons": {
+    "checkpoint": 295,
+    "initialize": 154,
+    "journal": 318,
+    "load": 121
+  },
+  "retained_method_counts": {
+    "checkpoint": 25,
+    "initialize": 17,
+    "journal": 23,
+    "load": 17
+  },
+  "root_compressed_report_download": "GitHub connector accepts UTF-8 only; raw JSON reports not independently redownloaded by root",
+  "schema": "heptabao.restore-profile.root-session-integration.v1",
+  "source_and_text_evidence_independently_rehashed": {
+    "hia/evidence/restore-profile-sessions/archive-manifest.json": {
+      "bytes": 538924,
+      "git_blob": "590d97d91e9ba45bbdfc7b6b6bf988840d7467d1",
+      "sha256": "5fb09c285ca2248c673134f178050c6ccf305952abf00b6af6638c4f300b1a6f"
+    },
+    "hia/evidence/restore-profile-sessions/audit_and_export_restore_profile.py": {
+      "bytes": 21221,
+      "git_blob": "0afd0599d7e1e99b948b355ce57f3a7806d155cc",
+      "sha256": "24aa3b2c948313facb046e26361e8e6c0eb92d2177b2d2228da5a45c7c74372e"
+    },
+    "hia/evidence/restore-profile-sessions/drivers/original-build-v4.py": {
+      "bytes": 3337,
+      "git_blob": "64cd40fc21c4063e53e16b324c204433a629962d",
+      "sha256": "b0be3ba7e110cbc2b66889ac62347b4fa69d15d013a8a3258da64535adbde170"
+    },
+    "hia/evidence/restore-profile-sessions/drivers/original-build-v5-unbuffered.py": {
+      "bytes": 3831,
+      "git_blob": "4ab90f0d4df08f0713cc2d4d17d03e0f8cfc8c4f",
+      "sha256": "c28deed6620bce4c527a3b56d878355bb6bd57782ba0b704198dc00bf15b4597"
+    },
+    "hia/evidence/restore-profile-sessions/drivers/paired-profile-v1-failed.py": {
+      "bytes": 3631,
+      "git_blob": "a2baac4de8770ba106327741af9af862c44d50cb",
+      "sha256": "72709f77e3d2f45b11f2f0197a965a20cb74ea83fcbd7ad4a02617af1df21f3b"
+    },
+    "hia/evidence/restore-profile-sessions/drivers/paired-profile-v2-strict.py": {
+      "bytes": 3937,
+      "git_blob": "d9e1162168d1f4fcad0fd0c713aa17bec427d5b4",
+      "sha256": "aec8b60bfd5d134b86257910654d594cb0948b038962c21b8fc406b4d3f2bd74"
+    },
+    "hia/evidence/restore-profile-sessions/drivers/retained-public-methods-v1.py": {
+      "bytes": 7265,
+      "git_blob": "ea7d4c5c0edab2edca7bcec66208a705425d39ad",
+      "sha256": "58941fc0f5c245f8f6121927c1588398d78c981c67141c18fdfa9f7dfb4926c4"
+    },
+    "hia/evidence/restore-profile-sessions/history/unused-terminal-prefix-draft.py": {
+      "bytes": 43952,
+      "git_blob": "b0952d29bc055073844980d83e8c2ec964ed222e",
+      "sha256": "75d3b988bf3311b03a2e812484e06449d7222a262bc83d9931bdf17a76ff77c4"
+    },
+    "hia/evidence/restore-profile-sessions/independent-audit.json": {
+      "bytes": 1637271,
+      "git_blob": "8ba9ce94bbe688296f362866257c675242b9cd92",
+      "sha256": "af23f9c83e23bace89d4b92d6a0ca6909a14f50711058c011ac3be2fdbe0d164"
+    },
+    "hia/journal/verify_checkpoint.py": {
+      "bytes": 77121,
+      "git_blob": "afa17ec1745993834a96e310c9604372d73d58dd",
+      "sha256": "6629baa909305dacb142c2a0dfe90777898672e72926b282b2e113466c3e3bde"
+    },
+    "hia/journal/verify_journal.py": {
+      "bytes": 30289,
+      "git_blob": "47edcba7a36d4611878ed8fcb1bfcb11e6ca8794",
+      "sha256": "284b94ea873d2c3ce705d785dfe5e22831cb8576fd60844b29b511096702e259"
+    },
+    "hia/journal/verify_load.py": {
+      "bytes": 50566,
+      "git_blob": "b322cae7795e014e3a19378ec3a512754f6cc6ca",
+      "sha256": "d3b201272095b51095457d99c733f36ac895a2f6ab4b105c33c24f1f897e86c4"
+    },
+    "hia/journal/verify_restore_profile.py": {
+      "bytes": 48150,
+      "git_blob": "026b15881a866c0c9effef02dc9fa72a74805cdb",
+      "sha256": "fb4ddacfe8223d41d457f85455918a68cde4def6eba52d7bb93a81f60d7262be"
+    },
+    "hia/tests/fixtures/journal_wire_oracle.rs": {
+      "bytes": 10716,
+      "git_blob": "abff365fbf51a31f327bac1487d42d6b0c9b0f11",
+      "sha256": "7c15b0e8c75ea6e35d4783c1673ed7c1b646fbc9dc9aaae66edf40b9bebc4e0c"
+    },
+    "hia/tests/journal_rust_oracle.py": {
+      "bytes": 21042,
+      "git_blob": "a2e20e6237b4812e8faddfe2a2b5fc173206a8e6",
+      "sha256": "38b386fbebfbdb1ff34aaf1e8f7a8cc04b250cbbc367d04e52b8e7e26573e54b"
+    },
+    "hia/tests/test_journal_restore_profile.py": {
+      "bytes": 13704,
+      "git_blob": "bb97a2f3386ccddad775659f5db4e148ff573b3a",
+      "sha256": "7e17eabf81cf477f1e4f81b900d740bc3b9e6fbde9e538d23b87b8c10793c68f"
+    }
+  },
+  "status": "PASS",
+  "successful_authoritative_process_receipts": {
+    "fresh_unbuffered_original": {
+      "exit_code": 0,
+      "job_id": "1a278bd614b-10ced-1cc20",
+      "output_complete": true,
+      "state": "succeeded"
+    },
+    "retained_public_methods": {
+      "exit_code": 0,
+      "job_id": "1a278c22748-10ced-1cc6c",
+      "output_complete": true,
+      "state": "succeeded"
+    },
+    "strict_profile": {
+      "exit_code": 0,
+      "job_id": "1a278c0bc1f-10ced-1cc54",
+      "output_complete": true,
+      "state": "succeeded"
+    }
+  },
+  "whole_rewrite_complete": false
+}
