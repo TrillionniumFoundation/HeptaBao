@@ -13,7 +13,63 @@ file or assembled code template and invokes no assembler, object copier or linke
 Python orchestrates the build; the executable needs no Python, Rust, libc, child
 process or dynamic loader.
 
-## initialize_empty component
+## Load component
+
+Operation 6 implements original `FileBackend::load`: read `state.hbs`,
+`ledger.hbl` and `journal.hbj` in order, then verify the root once more before
+returning all three opaque byte strings. Each artifact accepts zero through
+67,108,864 bytes. The transport retains separate owners for the three read
+mappings until the complete response can be emitted.
+
+HIA preserves the original guarded open, metadata and read order. Outer root
+identity changes remain InvalidRoot; nested guard failures become Io. It reads
+through `take(MAXIMUM + 1).read_to_end` and checks the captured metadata length
+only after EOF or that limit. A later read error therefore remains Io even
+after extra bytes have arrived. Only reads retry EINTR. File Drop ignores
+close errors, method errors retain the writer fence, and load mutates no files.
+
+The current policy has 117 functions: 100 of the preceding 102 functions are
+byte-identical, with only request/phase dispatch expanded. Five helpers and
+phases 62 through 71 add load. The encoder has 22 functions in six sections,
+726 instructions, 78 labels and 805 symbolic rows; all preceding 666 tuples
+remain in their original order. Compiler limits are unchanged.
+
+The load matrix actually passed 3,234 complete Core/native entry comparisons,
+448 scenarios, 529 injected observations, 271 private-ABI controls and 33
+complete old-policy comparisons. Each comparison checks the return value
+and all three caller buffers byte for byte. These injected size/errno cases
+allocate no maximum artifact and make no real-filesystem claim.
+
+The same native build passed the retained 1,811-case initialization matrix
+(1,783 native comparisons and 28 Core helper calls) and the 1,168-case
+create_new matrix (329 native comparisons, 827 original Rust Path helper
+calls and 12 Vec checks). The old 116-case matrix, 23 transport packer cases
+and complete independent instruction decoding passed as well. The
+289,466-byte ELF has SHA256
+`9e6a92c2986b63eea5952512fe76aef4355fe73433d94c2ca06e82781507783e`.
+
+All seventeen real original-Rust/native load methods passed on Desktop:
+121 paired observations and 232 writer-fence checks in 23.661177732 seconds.
+The run compared every byte of three actual 64 MiB artifacts and checked
+truncation/growth, error ordering, explicit mapping release and EPIPE exit
+74. Each exchange retained its original five-second deadline. The preceding
+AI395 attempt encountered storage quota exhaustion; its failure is retained.
+
+Permanent discovery retained all 1,022 preceding tests and added eighteen,
+for 1,040 unique methods across 88 modules. All 158 Python files compiled for
+syntax. Discovery executes no test methods; the unchanged candidate-bound
+producer gate and the complete fresh CI remain required.
+
+The permanent gate uses strict candidate-bound producer admission and the
+ordinary native builder, followed by frozen observations and source readback.
+The original Rust wire calls public `backend.load()` directly. The producer's
+method description adds load; executable build and admission rules are
+unchanged. [Complete load evidence](../evidence/durable-journal-load/README.md)
+separates component results from the new commit's required full CI. Encrypted
+recovery, whole-backend replacement and production service migration remain
+incomplete.
+
+## Historical initialize_empty component
 
 Operation 5 implements original `FileBackend::initialize_empty` for the three
 caller-sealed opaque artifacts. HIA admits each length independently up to
@@ -128,6 +184,7 @@ followed by the exact payload for append. HIA validates unused fields for
 operations 1 through 4. Operation 5 instead interprets the three u64 fields
 as snapshot, ledger and journal lengths, followed by those three exact bodies
 in the same order; no intermediate length fields or padding are present.
+Operation 6 requires all three u64 fields to be zero and has no request body.
 
 | Operation | Value | Meaning |
 | --- | ---: | --- |
@@ -136,9 +193,14 @@ in the same order; no intermediate length fields or padding are present.
 | Read | 3 | Return physical journal bytes |
 | Close | 4 | Release the directory owner before acknowledging closure |
 | Initialize | 5 | Capture all three sealed bodies, require absent active artifacts, then prepare and publish the bundle |
+| Load | 6 | Read all three existing artifacts and return the complete bundle after the final root check |
 
 Responses contain `HJR1`, a `u32` status and a `u64` observed length. Successful
-reads append that many bytes. Initialization replies have length zero. Each
+journal reads append that many bytes. A successful load sets the response length
+to `24 + snapshot_length + ledger_length + journal_length`; its body contains
+those three u64 lengths followed by the three byte strings in that order.
+The complete load response is `40 + sum(lengths)` bytes. Load errors and
+initialization replies have length zero. Each
 individual artifact limit is 64 MiB; initialization admits up to 192 MiB total. This process acquires
 its own directory lock; it must not try to reacquire a directory held by its parent
 Rust backend. Mutation failures preserve actual partial or complete disk bytes.

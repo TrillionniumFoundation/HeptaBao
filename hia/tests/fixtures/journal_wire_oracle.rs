@@ -30,6 +30,23 @@ fn reply(output: &mut impl Write, code: u32, length: u64, body: &[u8]) -> io::Re
     output.flush()
 }
 
+fn reply_bundle(output: &mut impl Write, bundle: &BackendBundle) -> io::Result<()> {
+    let lengths = [
+        bundle.snapshot.len() as u64,
+        bundle.ledger.len() as u64,
+        bundle.journal.len() as u64,
+    ];
+    let total = 24 + lengths.iter().sum::<u64>();
+    reply(output, 0, total, &[])?;
+    for length in lengths {
+        output.write_all(&length.to_le_bytes())?;
+    }
+    output.write_all(&bundle.snapshot)?;
+    output.write_all(&bundle.ledger)?;
+    output.write_all(&bundle.journal)?;
+    output.flush()
+}
+
 fn u64_at(bytes: &[u8], offset: usize) -> u64 {
     u64::from_le_bytes(bytes[offset..offset + 8].try_into().unwrap())
 }
@@ -93,6 +110,20 @@ fn session() -> io::Result<i32> {
             let bundle = BackendBundle { snapshot, ledger, journal };
             match backend.initialize_empty(&bundle) {
                 Ok(()) => reply(&mut output, 0, 0, &[])?,
+                Err(error) => reply(&mut output, status(error), 0, &[])?,
+            }
+            // Method errors retain the same backend owner and writer fence.
+            continue;
+        }
+        if &header[..4] == b"HJQ1" && op == 6 {
+            if expected != 0 || target != 0 || length != 0 {
+                reply(&mut output, MALFORMED, 0, &[])?;
+                return Ok(64);
+            }
+            // The public original method owns verification, open/read order,
+            // descriptor metadata, physical bounds and final root validation.
+            match backend.load() {
+                Ok(bundle) => reply_bundle(&mut output, &bundle)?,
                 Err(error) => reply(&mut output, status(error), 0, &[])?,
             }
             // Method errors retain the same backend owner and writer fence.

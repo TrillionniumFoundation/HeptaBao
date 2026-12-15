@@ -1063,6 +1063,196 @@ f, out, work = initialize_cleanup_phase(61)
 f.w(work, INIT_CLEAN_INDEX, f.add(f.r(work, INIT_CLEAN_INDEX), f.c(1, 'u64')))
 f.ret(f.call('initialize_cleanup_next', 'u32', out, work)); f.end()
 
+
+# FileBackend::load -> read_bundle preserves three independent read_artifact
+# calls, then one final direct verify and BackendBundle capacity validation.
+# Transport owns the mapped bytes. The policy owns admission, metadata order,
+# read progress and all BackendError choices.
+RETAIN_LOADED_BODY, EMIT_LOADED_BUNDLE = 30, 31
+LOAD_ERROR = 440
+
+f = F('load_select', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.call('initialize_names', 'u32', 'entry_out', f.r('entry_work', BUNDLE_INDEX), f.c(False, 'bool'))
+for at in (LENGTH, OFFSET, NEXT, IO_LENGTH, LOAD_ERROR): f.wc('entry_work', at, 0)
+f.go('entry_work', 62, FSTAT_ROOT); f.end()
+
+f = F('load_header', [('out', 'mutbuf'), ('work', 'mutbuf'), ('expected', 'u64'), ('target', 'u64'), ('length', 'u64')])
+valid = f.both(*(f.cmp('eq', 'entry_' + n, f.c(0, 'u64')) for n in ('expected', 'target', 'length')))
+f.branch(valid, 'begin', ('entry_out', 'entry_work'), 'bad', ('entry_out', 'entry_work'))
+out, work = f.b('begin', [('out', 'mutbuf'), ('work', 'mutbuf')])
+for at in (EXPECTED, TARGET, INIT_SNAPSHOT, INIT_LEDGER, INIT_JOURNAL, BUNDLE_INDEX): f.wc(work, at, 0)
+f.wc(work, OP, 6)
+f.ret(f.call('load_select', 'u32', out, work))
+out, work = f.b('bad', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.wc(work, EXIT, 64); f.reply(out, work, MALFORMED, end=1); f.end()
+
+f = F('load_close', [('out', 'mutbuf'), ('work', 'mutbuf'), ('status', 'u32')])
+f.w('entry_work', LOAD_ERROR, f.cast('entry_status', 'u64'))
+f.go('entry_work', 70, CLOSE_FILE); f.end()
+
+f = F('load_save_length', [('work', 'mutbuf'), ('length', 'u64')])
+index = f.r('entry_work', BUNDLE_INDEX)
+f.branch(f.both(f.cmp('lt', index, f.c(3, 'u64')), f.cmp('le', 'entry_length', f.c(MAXIMUM, 'u64'))),
+         'pick_0', ('entry_work', index, 'entry_length'), 'bad')
+for i, at in enumerate((INIT_SNAPSHOT, INIT_LEDGER, INIT_JOURNAL)):
+    work, index, length = f.b('pick_' + str(i), [('work', 'mutbuf'), ('index', 'u64'), ('length', 'u64')])
+    f.branch(f.cmp('eq', index, f.c(i, 'u64')), 'save_' + str(i), (work, length),
+             'pick_' + str(i+1) if i<2 else 'bad', (work, index, length) if i<2 else ())
+    work, length = f.b('save_' + str(i), [('work', 'mutbuf'), ('length', 'u64')])
+    f.w(work, at, length); f.retc(0)
+f.b('bad'); f.retc(0xffffffff); f.end()
+
+f = F('load_finish', [('out', 'mutbuf'), ('work', 'mutbuf')])
+total = f.c(24, 'u64')
+for i, at in enumerate((INIT_SNAPSHOT, INIT_LEDGER, INIT_JOURNAL)):
+    length = f.r('entry_work', at)
+    f.w('entry_out', COMPONENT + i*8, length)
+    total = f.add(total, length)
+for i, byte in enumerate(b'journal.hbj\0'):
+    f.unit('buffer.store', 'entry_out', f.c(LEAF+i), f.c(byte, 'u8'))
+f.call('write32', '', 'entry_out', f.c(REPLY), f.c(int.from_bytes(b'HJR1', 'little'), 'u32'))
+f.call('write32', '', 'entry_out', f.c(REPLY+4), f.c(0, 'u32'))
+f.w('entry_out', REPLY+8, total)
+f.w('entry_work', REPLYLEN, f.add(total, f.c(16, 'u64')))
+f.wc('entry_work', END, 0); f.wc('entry_work', PHASE, 9)
+f.retc(EMIT_LOADED_BUNDLE); f.end()
+
+def load_phase(number):
+    f = phase(number)
+    index, error = f.r(W, BUNDLE_INDEX), f.r(W, LOAD_ERROR)
+    valid_index = f.cmp('eq', index, f.c(2, 'u64')) if number==71 else f.cmp('lt', index, f.c(3, 'u64'))
+    valid_error = f.cmp('eq', error, f.c(0, 'u64'))
+    if number==70:
+        for code_ in (CORRUPT, IO, CAPACITY):
+            valid_error = f.v('bool', 'bool.or', valid_error, f.cmp('eq', error, f.c(code_, 'u64')))
+    valid = f.both(f.cmp('eq', f.r(W, OP), f.c(6, 'u64')), valid_index, valid_error,
+                  *(f.cmp('le', f.r(W, at), f.c(MAXIMUM, 'u64')) for at in (INIT_SNAPSHOT, INIT_LEDGER, INIT_JOURNAL)))
+    f.branch(valid, 'active', (O, W), 'bad')
+    f.b('bad'); f.retc(0xffffffff)
+    out, work = f.b('active', [('out', 'mutbuf'), ('work', 'mutbuf')])
+    return f, out, work
+
+def load_reply(f, out, work, code):
+    f.ret(f.call('initialize_reply', 'u32', out, work, f.c(code, 'u32')))
+
+def load_close(f, out, work, code):
+    f.ret(f.call('load_close', 'u32', out, work, f.c(code, 'u32')))
+
+# The first verification belongs to FileBackend itself. Its root identity/type
+# errors remain InvalidRoot; nested guard failures below are std::io::Error.
+f, out, work = load_phase(62)
+f.branch(f.cmp('eq', f.r(work, RESULT), f.c(0, 'u64')), 'identity', (out, work), 'io', (out, work))
+out, work = f.b('identity', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.branch(f.call('root_matches', 'bool', work), 'guard', (work,), 'invalid', (out, work))
+(work,) = f.b('guard', [('work', 'mutbuf')]); f.go(work, 63, FSTAT_ROOT)
+for label, code_ in (('io', IO), ('invalid', INVALID_ROOT)):
+    out, work = f.b(label, [('out', 'mutbuf'), ('work', 'mutbuf')]); load_reply(f, out, work, code_)
+f.end()
+
+f, out, work = load_phase(63)
+ok = f.both(f.cmp('eq', f.r(work, RESULT), f.c(0, 'u64')), f.call('root_matches', 'bool', work))
+f.branch(ok, 'open', (work,), 'error', (out, work))
+(work,) = f.b('open', [('work', 'mutbuf')]); f.wc(work, FLAGS, 0xA0800); f.go(work, 64, OPEN_FILE)
+out, work = f.b('error', [('out', 'mutbuf'), ('work', 'mutbuf')]); load_reply(f, out, work, IO); f.end()
+
+f, out, work = load_phase(64)
+result = f.r(work, RESULT)
+f.branch(f.cmp('lt', result, f.c(1<<63, 'u64')), 'opened', (work,), 'failed', (out, work, result))
+(work,) = f.b('opened', [('work', 'mutbuf')]); f.go(work, 65, FSTAT_FILE)
+out, work, result = f.b('failed', [('out', 'mutbuf'), ('work', 'mutbuf'), ('result', 'u64')])
+code_ = f.v('u32', 'select', f.cmp('eq', result, f.c((1<<64)-2, 'u64')), f.c(MISSING, 'u32'), f.c(IO, 'u32'))
+f.ret(f.call('initialize_reply', 'u32', out, work, code_)); f.end()
+
+f, out, work = load_phase(65)
+mode = f.v('u64', 'bit.and', f.r(work, STAT+24), f.c(0xF000, 'u64'))
+ok = f.both(f.cmp('eq', f.r(work, RESULT), f.c(0, 'u64')),
+            f.cmp('eq', mode, f.c(0x8000, 'u64')), f.cmp('eq', f.r(work, STAT+16), f.c(1, 'u64')))
+f.branch(ok, 'guard', (work,), 'error', (out, work))
+(work,) = f.b('guard', [('work', 'mutbuf')]); f.go(work, 66, FSTAT_ROOT)
+out, work = f.b('error', [('out', 'mutbuf'), ('work', 'mutbuf')]); load_close(f, out, work, IO); f.end()
+
+f, out, work = load_phase(66)
+ok = f.both(f.cmp('eq', f.r(work, RESULT), f.c(0, 'u64')), f.call('root_matches', 'bool', work))
+f.branch(ok, 'metadata', (work,), 'error', (out, work))
+(work,) = f.b('metadata', [('work', 'mutbuf')]); f.go(work, 67, FSTAT_FILE)
+out, work = f.b('error', [('out', 'mutbuf'), ('work', 'mutbuf')]); load_close(f, out, work, IO); f.end()
+
+f, out, work = load_phase(67)
+f.branch(f.cmp('eq', f.r(work, RESULT), f.c(0, 'u64')), 'type', (out, work), 'io', (out, work))
+out, work = f.b('type', [('out', 'mutbuf'), ('work', 'mutbuf')])
+mode = f.v('u64', 'bit.and', f.r(work, STAT+24), f.c(0xF000, 'u64'))
+f.branch(f.cmp('eq', mode, f.c(0x8000, 'u64')), 'capacity', (out, work), 'corrupt', (out, work))
+out, work = f.b('capacity', [('out', 'mutbuf'), ('work', 'mutbuf')])
+length = f.r(work, STAT+48)
+f.branch(f.cmp('le', length, f.c(MAXIMUM, 'u64')), 'read', (work, length), 'full', (out, work))
+work, length = f.b('read', [('work', 'mutbuf'), ('length', 'u64')])
+f.w(work, NEXT, length); f.w(work, LENGTH, length); f.wc(work, OFFSET, 0)
+f.wc(work, IO_LENGTH, MAXIMUM+1); f.go(work, 68, READ_FILE)
+for label, code_ in (('io', IO), ('corrupt', CORRUPT), ('full', CAPACITY)):
+    out, work = f.b(label, [('out', 'mutbuf'), ('work', 'mutbuf')]); load_close(f, out, work, code_)
+f.end()
+
+f, out, work = load_phase(68)
+offset, remaining, length = (f.r(work, at) for at in (OFFSET, IO_LENGTH, NEXT))
+shape = f.both(f.cmp('le', offset, f.c(MAXIMUM, 'u64')),
+               f.cmp('eq', remaining, f.sub(f.c(MAXIMUM+1, 'u64'), offset)),
+               f.cmp('le', length, f.c(MAXIMUM, 'u64')), f.cmp('eq', f.r(work, LENGTH), length))
+f.branch(shape, 'read_result', (out, work), 'bad')
+out, work = f.b('read_result', [('out', 'mutbuf'), ('work', 'mutbuf')])
+result = f.r(work, RESULT)
+f.branch(f.cmp('eq', result, f.c((1<<64)-4, 'u64')), 'again', (work,), 'sign', (out, work, result))
+(work,) = f.b('again', [('work', 'mutbuf')]); f.go(work, 68, READ_FILE)
+out, work, result = f.b('sign', [('out', 'mutbuf'), ('work', 'mutbuf'), ('result', 'u64')])
+f.branch(f.cmp('lt', result, f.c(1<<63, 'u64')), 'count', (out, work, result), 'io', (out, work))
+out, work, result = f.b('count', [('out', 'mutbuf'), ('work', 'mutbuf'), ('result', 'u64')])
+f.branch(f.cmp('le', result, f.r(work, IO_LENGTH)), 'advance', (out, work, result), 'bad')
+out, work, result = f.b('advance', [('out', 'mutbuf'), ('work', 'mutbuf'), ('result', 'u64')])
+offset = f.add(f.r(work, OFFSET), result)
+f.w(work, OFFSET, offset); f.w(work, IO_LENGTH, f.sub(f.c(MAXIMUM+1, 'u64'), offset))
+finished = f.v('bool', 'bool.or', f.cmp('eq', result, f.c(0, 'u64')), f.cmp('eq', offset, f.c(MAXIMUM+1, 'u64')))
+f.branch(finished, 'length', (out, work, offset), 'again', (work,))
+out, work, offset = f.b('length', [('out', 'mutbuf'), ('work', 'mutbuf'), ('offset', 'u64')])
+f.branch(f.cmp('eq', offset, f.r(work, NEXT)), 'retain', (work, offset), 'corrupt', (out, work))
+work, offset = f.b('retain', [('work', 'mutbuf'), ('offset', 'u64')])
+f.call('load_save_length', 'u32', work, offset); f.go(work, 69, RETAIN_LOADED_BODY)
+for label, code_ in (('io', IO), ('corrupt', CORRUPT)):
+    out, work = f.b(label, [('out', 'mutbuf'), ('work', 'mutbuf')]); load_close(f, out, work, code_)
+f.end()
+
+f, out, work = load_phase(69)
+length = f.call('initialize_length', 'u64', work, f.r(work, BUNDLE_INDEX))
+shape = f.both(f.cmp('eq', f.r(work, OFFSET), length), f.cmp('eq', f.r(work, NEXT), length),
+               f.cmp('eq', f.r(work, LENGTH), length),
+               f.cmp('eq', f.r(work, IO_LENGTH), f.sub(f.c(MAXIMUM+1, 'u64'), length)))
+f.branch(shape, 'retained', (out, work), 'bad')
+out, work = f.b('retained', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.branch(f.cmp('eq', f.r(work, RESULT), f.c(0, 'u64')), 'close', (out, work), 'io', (out, work))
+out, work = f.b('close', [('out', 'mutbuf'), ('work', 'mutbuf')]); load_close(f, out, work, 0)
+out, work = f.b('io', [('out', 'mutbuf'), ('work', 'mutbuf')]); load_close(f, out, work, IO); f.end()
+
+f, out, work = load_phase(70)
+error = f.r(work, LOAD_ERROR)
+f.branch(f.cmp('eq', error, f.c(0, 'u64')), 'following', (out, work), 'failure', (out, work, error))
+out, work, error = f.b('failure', [('out', 'mutbuf'), ('work', 'mutbuf'), ('error', 'u64')])
+f.ret(f.call('initialize_reply', 'u32', out, work, f.cast(error, 'u32')))
+out, work = f.b('following', [('out', 'mutbuf'), ('work', 'mutbuf')])
+index = f.r(work, BUNDLE_INDEX)
+f.branch(f.cmp('lt', index, f.c(2, 'u64')), 'next', (out, work, index), 'final', (work,))
+out, work, index = f.b('next', [('out', 'mutbuf'), ('work', 'mutbuf'), ('index', 'u64')])
+f.w(work, BUNDLE_INDEX, f.add(index, f.c(1, 'u64')))
+f.ret(f.call('load_select', 'u32', out, work))
+(work,) = f.b('final', [('work', 'mutbuf')]); f.go(work, 71, FSTAT_ROOT); f.end()
+
+f, out, work = load_phase(71)
+f.branch(f.cmp('eq', f.r(work, RESULT), f.c(0, 'u64')), 'identity', (out, work), 'io', (out, work))
+out, work = f.b('identity', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.branch(f.call('root_matches', 'bool', work), 'emit', (out, work), 'invalid', (out, work))
+out, work = f.b('emit', [('out', 'mutbuf'), ('work', 'mutbuf')]); f.ret(f.call('load_finish', 'u32', out, work))
+for label, code_ in (('io', IO), ('invalid', INVALID_ROOT)):
+    out, work = f.b(label, [('out', 'mutbuf'), ('work', 'mutbuf')]); load_reply(f, out, work, code_)
+f.end()
+
+
 f = phase(0)
 size = f.size(I)
 f.branch(f.both(f.cmp('gt', size, f.c(0)), f.cmp('lt', size, f.c(PATH_BYTES))), 'root', (I, O, W, size), 'error', (O, W))
@@ -1176,10 +1366,16 @@ out, work = f.b('header', [('out', 'mutbuf'), ('work', 'mutbuf')])
 magic = f.call('read32', 'u32', out, f.c(REQUEST))
 op = f.cast(f.call('read32', 'u32', out, f.c(REQUEST + 4)), 'u64')
 expected, target, length = (f.r(out, REQUEST + i) for i in (8, 16, 24))
-ok = f.both(f.cmp('eq', magic, f.c(int.from_bytes(b'HJQ1', 'little'), 'u32')), f.cmp('ge', op, f.c(1, 'u64')), f.cmp('le', op, f.c(5, 'u64')))
+ok = f.both(f.cmp('eq', magic, f.c(int.from_bytes(b'HJQ1', 'little'), 'u32')), f.cmp('ge', op, f.c(1, 'u64')), f.cmp('le', op, f.c(6, 'u64')))
 hp = [('out', 'mutbuf'), ('work', 'mutbuf'), ('op', 'u64'), ('expected', 'u64'), ('target', 'u64'), ('length', 'u64')]
 f.branch(ok, 'which_operation', (out, work, op, expected, target, length), 'bad', (out, work))
 out, work, op, expected, target, length = f.b('which_operation', hp)
+f.branch(f.cmp('eq', op, f.c(6, 'u64')), 'load', (out, work, expected, target, length),
+         'initialize_or_fields', (out, work, op, expected, target, length))
+out, work, expected, target, length = f.b('load', [('out', 'mutbuf'), ('work', 'mutbuf'),
+    ('expected', 'u64'), ('target', 'u64'), ('length', 'u64')])
+f.ret(f.call('load_header', 'u32', out, work, expected, target, length))
+out, work, op, expected, target, length = f.b('initialize_or_fields', hp)
 f.branch(f.cmp('eq', op, f.c(5, 'u64')), 'initialize', (out, work, expected, target, length),
          'fields', (out, work, op, expected, target, length))
 out, work, snapshot, ledger, journal = f.b('initialize', [('out', 'mutbuf'), ('work', 'mutbuf'),

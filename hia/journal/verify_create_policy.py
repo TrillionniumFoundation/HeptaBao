@@ -303,7 +303,7 @@ def main():
         original={f['name']:f for f in baseline['functions']};current={f['name']:f for f in document['functions']}
         changed=sorted(n for n,f in original.items() if current.get(n)!=f)
         assert changed==['durable_journal_cleanup_prepare','durable_journal_phase_10','durable_journal_phase_25','durable_journal_step'],changed
-        assert len(current)==102 and len(original)==47
+        assert len(current)==117 and len(original)==47
         fragments=lambda raw:{m[1].decode():m[0] for m in re.finditer(rb'(?ms)^fn ([^(]+).*?^end(?:\n|$)',raw)}
         oldraw,newraw=fragments(pins[directory/'baseline-policy.hepta']),fragments(pins[source])
         assert all(oldraw[n]==newraw[n] for n in original if n not in changed)
@@ -324,7 +324,7 @@ def main():
                 assert sha(pins[build/name])==receipt['artifacts'][name]['sha256']
             image=pins[build/'policy.image.bin'];native=NativeHiaJsonImage(image,sha(image))
             report['native']={'policy_image_sha256':sha(image),'build_sha256':sha(pins[build/'build.json']),
-                'complete_original_functions_verified':102,'entry':'durable_journal_step',
+                'complete_original_functions_verified':117,'entry':'durable_journal_step',
                 'build_executable_sha256':receipt['executable_sha256']}
         assert sha(pins[args.rustc.resolve()])=='3690cc576ede140504698405d5d8fa3826aaadbe71699c6c4ed0a565d6f493e2'
         version=subprocess.check_output([str(args.rustc),'--version'],text=True)

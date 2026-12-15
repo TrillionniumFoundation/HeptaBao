@@ -90,7 +90,7 @@ def main():
 
     exercise('short output atomic refusal', 0, out_size=OUT-1, action=0xffffffff, unchanged=True)
     exercise('short state atomic refusal', 0, work_size=1023, action=0xffffffff, unchanged=True)
-    for phase in (12, 62, MASK): exercise('unknown phase '+str(phase), phase, action=0xffffffff, unchanged=True)
+    for phase in (12, 72, MASK): exercise('unknown phase '+str(phase), phase, action=0xffffffff, unchanged=True)
     for root in (b'', b'relative', b'/' * 131072): exercise('root profile '+str(len(root)), 0, root=root, action=17, status=1)
     exercise('absolute root begins exists', 0, action=18, expect={0: 25})
     for errno in (2, 4, 13, 20, 36): exercise('exists negative '+str(errno), 25, result=-errno, action=17, status=1)
@@ -163,7 +163,7 @@ def main():
     exercise('full width truncate capacity before guard', 10, result=32, header=header(2, MASK), action=15, status=10)
     exercise('oversize declared payload no read or mutation', 10, result=32,
         header=header(1, length=(64 << 20)+1), action=17, status=10)
-    for raw in (b'\0' * 32, header(0), header(6), header(1, target=1),
+    for raw in (b'\0' * 32, header(0), header(7), header(1, target=1),
                 header(2, length=1), header(3, expected=1), header(4, target=1)):
         exercise('malformed fields '+sha(raw)[:12], 10, result=32, header=raw,
                  action=17, status=0x80030001, expect={136: 64})
