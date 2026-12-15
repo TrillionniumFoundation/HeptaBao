@@ -1,0 +1,20 @@
+{
+  "change": "Publish the real worker PID marker by atomic rename before the fatal-error control observes it; prevents killing the child between marker creation and PID write.",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "hia.tests.test_qualification_isolation",
+    "-v"
+  ],
+  "controls_runtime_semantics_unchanged": true,
+  "full_native_suite_pass": false,
+  "result": "PASS",
+  "returncode": 0,
+  "schema": "heptabao.qualification-cancellation-marker.v1",
+  "source_git_blob": "4c1ef79a2a93ab4120bfeb7fd81b6ff29a8680dc",
+  "source_sha256": "9b988a7fab5ea19214a3f88d22f43b149e0575f8b53d984523421b41617bce38",
+  "stderr_sha256": "87d98554b9b87f054196858582c4435259dc978454e3997ffb0c2294f84dfbae",
+  "tests": 13
+}

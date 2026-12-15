@@ -1,0 +1,28 @@
+{
+  "schema": "heptabao.checkpoint-policy-interrupted-attempts.v1",
+  "local_native_matrix": {
+    "session_id": 67242,
+    "output_expected": "checkpoint-matrix-native-v4-generation2.json.gz",
+    "observed": "Environment entered reconnecting then offline. write_stdin could not resume; unified exec reported recovery timeout after45s. After recovery, output was absent and /dev/shm had been cleared.",
+    "exit_code": null,
+    "result": "INTERRUPTED_UNQUALIFIED",
+    "replacement": "checkpoint-matrix-native-v5-generation2.json.gz ran fresh under unchanged180s/5s limits with an additional2GiB address-space ceiling."
+  },
+  "local_legacy116_dispatch": {
+    "cell_id": "g10:64",
+    "output_expected": "checkpoint-old-policy-native-v1.json",
+    "observed": "CreateProcess rejected with exec-server transport disconnected; output absent after recovery.",
+    "result": "NOT_OBSERVED",
+    "replacement": "checkpoint-old-policy-native-v2.json ran fresh."
+  },
+  "remote_generation1": {
+    "host": "ai395",
+    "idempotency_key": "bao-3e83-checkpoint-policy-generation1-core-v1",
+    "job_id": null,
+    "request_store": "Original exact request retained in session store checkpoint_gen1_request",
+    "observed": "Two identical-key process_start reconciliation requests returned MCP request timeout without a job ID. Later read-only registry/file reads could not establish completion. This attempt remains unknown; no qualification or failure result is inferred.",
+    "isolated_directory": "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-policy-integration-v1",
+    "current_generation2_directory": "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-policy-generation2-regressions-v1",
+    "new_generation2_source_pins_revalidated": true
+  }
+}

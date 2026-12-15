@@ -1,0 +1,27 @@
+{
+  "cold_reuse": {
+    "B3_sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+    "acquisition": "Previously extracted and independently hash-verified CI178 artifact members, retained across runtime restart; source manifest revalidated now.",
+    "artifact_bytes": 115886364,
+    "artifact_id": 16831461360,
+    "artifact_sha256": "896c07e33671cb71bcd3e2f254b773399a18df36dbe9c0ab1f9ab1a2a2f5123c",
+    "cold_report_sha256": "9dcedcde80ed72617d119c52d6d2e6ce3bf7d00aa74a36d23ae87f713acde26b",
+    "fresh_cold_run_claimed": false,
+    "run_id": 49432633260,
+    "source_application_commit": "8fb56da3183fb3fd7cfd82a7811fc17195135a87",
+    "whole_ci_pass_claimed": false
+  },
+  "compiler_commit": "a4b61a87fb59eaa432f2aa37f43209624c90f853",
+  "compiler_tree": "acda5cbd4f810bdc873046e64c01a0749634583b",
+  "exception": "Traceback (most recent call last):\n  File \"/workspace/scratch/3e83c36015e7/restore_profile_work/build_restore_profile_local_v1.py\", line 80, in <module>\n    executable = builder.build(ROOT / 'native-build-local-v1', toolchain=TOOLCHAIN,\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/3e83c36015e7/restore_profile_work/candidate/hia/journal/build_durable_journal_cli.py\", line 92, in build\n    policy_image, policy_receipt = compile_stage(output, 'policy', compiler, policy_source)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/3e83c36015e7/load_transport_work/local-toolchain-a4/tools/qualify_hia_selfhost.py\", line 215, in compile_stage\n    raise AssertionError({\"compile_failed\": label, \"receipt\": result})\nAssertionError: {'compile_failed': 'policy', 'receipt': {'status': 'child_failed', 'returncode': 1, 'stderr': 'Traceback (most recent call last):\\n  File \"/workspace/scratch/3e83c36015e7/load_transport_work/local-toolchain-a4/tools/hia_selfhost_child.py\", line 128, in <module>\\n    main()\\n  File \"/workspace/scratch/3e83c36015e7/load_transport_work/local-toolchain-a4/tools/hia_selfhost_child.py\", line 104, in main\\n    Path(request[\"output\"]).write_bytes(output_bytes)\\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1037, in write_bytes\\n    return f.write(view)\\n           ^^^^^^^^^^^^^\\nOSError: [Errno 28] No space left on device\\n', 'case': 'policy', 'input_sha256': 'be6bc4757ab4dc32c3623f880ca5e9f30a148678c1b5ef2c2bf5020bb98dc389', 'input_bytes': 410856, 'artifact_sha256': '31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9', 'format': 'flat-x86-64', 'runner_sha256': '1d298396e97b6d362bcd51121eff1d2f411305133fadb1c974477b2dd9052c29', 'wall_elapsed_ns': 555868033}}\n",
+  "executor": "local unified exec",
+  "full_restore_profile_qualified": false,
+  "general_restore_protocol_claimed": false,
+  "limits_changed": false,
+  "pid": 6,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "schema": "heptabao.restore-profile-ordinary-native-build.v1",
+  "status": "FAIL",
+  "wall_seconds": 5.9411343460014905
+}

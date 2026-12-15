@@ -23,6 +23,8 @@ PRODUCER = "journal-original-rust"
 CONSUMER = "native-and-original-rust"
 DIGEST_ENV = "HEPTABAO_JOURNAL_MANIFEST_SHA256"
 DIGEST = "${{ needs.journal-original-rust.outputs.manifest_sha256 }}"
+ARTIFACT_ID = "${{ needs.journal-original-rust.outputs.artifact_id }}"
+UPLOAD_ID = "${{ steps.publish.outputs.artifact-id }}"
 NAME = "heptabao-journal-rust-${{ github.run_id }}-${{ github.run_attempt }}"
 DESTINATION = "${{ runner.temp }}/heptabao-hia-reports/journal-oracle"
 PUBLICATION = "${{ runner.temp }}/heptabao-journal-rust/"
@@ -35,20 +37,22 @@ def workflow():
         "ref": "${{ github.event.pull_request.head.sha || github.sha }}",
         "fetch-depth": 1, "persist-credentials": False}}
     python = {"uses": policy.SETUP_PYTHON_ACTION, "with": {"python-version": "3.13"}}
-    upload = {"uses": policy.UPLOAD_ARTIFACT_ACTION, "with": {
+    upload = {"id": "publish", "uses": policy.UPLOAD_ARTIFACT_ACTION, "with": {
         "name": NAME, "path": PUBLICATION, "if-no-files-found": "error", "retention-days": 14}}
     reports = copy.deepcopy(upload)
+    reports.pop("id")
     reports["with"].update(name="hia-native-${{ github.sha }}-${{ github.run_attempt }}",
                            path="${{ runner.temp }}/heptabao-hia-reports/")
     producer = {"runs-on": "ubuntu-24.04", "timeout-minutes": 15,
-        "outputs": {"manifest_sha256": "${{ steps.prepare.outputs.manifest_sha256 }}"},
+        "outputs": {"manifest_sha256": "${{ steps.prepare.outputs.manifest_sha256 }}",
+                    "artifact_id": UPLOAD_ID},
         "steps": [copy.deepcopy(checkout), copy.deepcopy(python),
                   {"id": "prepare", "run": "python3 -B -m hia.tools.prepare_journal_oracle"}, upload]}
     consumer = {"runs-on": "ubuntu-24.04", "timeout-minutes": 15, "needs": PRODUCER,
         "env": {DIGEST_ENV: DIGEST},
         "steps": [copy.deepcopy(checkout), copy.deepcopy(python),
                   {"run": "python3 -B -m hia.tools.bootstrap_cli"},
-                  {"uses": NEW_DOWNLOAD, "with": {"name": NAME, "path": DESTINATION}},
+                  {"uses": NEW_DOWNLOAD, "with": {"artifact-ids": ARTIFACT_ID, "path": DESTINATION}},
                   {"run": "python3 -B -m hia.tools.qualify"},
                   {"run": "python3 -B -m hia.tools.build"}, reports]}
     return {"name": "journal oracle prerequisite", "on": {"pull_request": {}},
@@ -63,7 +67,7 @@ class JournalWorkflowTrustTests(unittest.TestCase):
         with self.assertRaises(policy.PolicyError):
             self.validate(document, filename)
 
-    def test_exact_same_run_named_download_and_digest_are_admitted(self):
+    def test_exact_same_run_producer_artifact_and_digest_are_admitted(self):
         self.validate(workflow())
         value = workflow()
         value["jobs"][CONSUMER]["needs"] = [PRODUCER]
@@ -82,8 +86,8 @@ class JournalWorkflowTrustTests(unittest.TestCase):
         policy._v2._download(expected, *key, {}, lambda *_: False, {})
 
     def test_new_pin_cannot_skip_the_download_option_validator(self):
-        for options in ({}, {"name": NAME}, {"path": DESTINATION},
-                        {"name": NAME, "path": DESTINATION, "unreviewed": "value"}):
+        for options in ({}, {"artifact-ids": ARTIFACT_ID}, {"path": DESTINATION},
+                        {"artifact-ids": ARTIFACT_ID, "path": DESTINATION, "unreviewed": "value"}):
             with self.subTest(options=options):
                 value = workflow()
                 value["jobs"][CONSUMER]["steps"][3]["with"] = options
@@ -106,16 +110,22 @@ class JournalWorkflowTrustTests(unittest.TestCase):
 
     def test_download_extra_scope_and_merge_options_are_rejected(self):
         for key, extra in (("github-token", "unused"), ("run-id", 123),
-                           ("repository", "other/repository"), ("artifact-ids", "123"),
+                           ("repository", "other/repository"), ("name", NAME),
                            ("pattern", "*"), ("merge-multiple", True), ("merge-multiple", False)):
             with self.subTest(key=key, extra=extra):
                 value = workflow()
                 value["jobs"][CONSUMER]["steps"][3]["with"][key] = extra
                 self.reject(value)
 
-    def test_download_name_and_destination_are_exact(self):
-        for key, replacement in (("name", "other"), ("name", NAME.replace("-${{ github.run_attempt }}", "")),
-                                 ("name", NAME.replace("github.run_id", "inputs.run")),
+    def test_download_producer_id_and_destination_are_exact(self):
+        for key, replacement in (("artifact-ids", ""), ("artifact-ids", "123"),
+                                 ("artifact-ids", "123,456"),
+                                 ("artifact-ids", "${{ needs.other.outputs.artifact_id }}"),
+                                 ("artifact-ids", "${{ needs.journal-original-rust.outputs.other }}"),
+                                 ("artifact-ids", "${{ github.run_attempt }}"),
+                                 ("artifact-ids", "${{ inputs.artifact_id }}"),
+                                 ("artifact-ids", "prefix-" + ARTIFACT_ID),
+                                 ("artifact-ids", ARTIFACT_ID + ",123"),
                                  ("path", DESTINATION + "/"), ("path", "${{ runner.temp }}/"),
                                  ("path", "./"), ("path", "../outside")):
             with self.subTest(key=key, replacement=replacement):
@@ -180,10 +190,82 @@ class JournalWorkflowTrustTests(unittest.TestCase):
                         {"manifest_sha256": "${{ steps.prepare.outputs.manifest_sha256 }}", "other": "value"}):
             with self.subTest(outputs=outputs):
                 value = workflow()
+                outputs["artifact_id"] = UPLOAD_ID
                 value["jobs"][PRODUCER]["outputs"] = outputs
                 self.reject(value)
         value = workflow()
         value["jobs"][PRODUCER]["steps"][2]["id"] = "other"
+        self.reject(value)
+
+    def test_consumer_rerun_cannot_recompute_the_producer_attempt_name(self):
+        document = policy.parse_workflow((ROOT / ".github/workflows" / FILE).read_text())
+        producer = document["jobs"][PRODUCER]
+        consumer = document["jobs"][CONSUMER]
+        self.assertEqual(UPLOAD_ID, producer["outputs"]["artifact_id"])
+        self.assertEqual(NAME, producer["steps"][3]["with"]["name"])
+        self.assertEqual({"artifact-ids": ARTIFACT_ID, "path": DESTINATION},
+                         consumer["steps"][3]["with"])
+        self.assertEqual(DIGEST, consumer["env"][DIGEST_ENV])
+        # Regression for a failed consumer rerun after a successful producer:
+        # its new run_attempt must not select an artifact that was never uploaded.
+        value = workflow()
+        value["jobs"][CONSUMER]["steps"][3]["with"] = {"name": NAME, "path": DESTINATION}
+        self.reject(value)
+
+    def test_artifact_output_must_forward_the_exact_upload_id(self):
+        for replacement in (None, "", "123", "${{ steps.prepare.outputs.artifact-id }}",
+                            "${{ steps.other.outputs.artifact-id }}",
+                            "${{ steps.publish.outputs.artifact-url }}", UPLOAD_ID + ",123"):
+            with self.subTest(replacement=replacement):
+                value = workflow()
+                outputs = value["jobs"][PRODUCER]["outputs"]
+                if replacement is None:
+                    outputs.pop("artifact_id")
+                else:
+                    outputs["artifact_id"] = replacement
+                self.reject(value)
+
+    def test_upload_output_identity_and_pinned_action_are_required(self):
+        for key, replacement in (("id", "other"), ("id", "prepare"),
+                                 ("uses", policy.SETUP_PYTHON_ACTION)):
+            with self.subTest(key=key, replacement=replacement):
+                value = workflow()
+                value["jobs"][PRODUCER]["steps"][3][key] = replacement
+                self.reject(value)
+        for name in ("prepare", "publish"):
+            with self.subTest(duplicate_id=name):
+                value = workflow()
+                value["jobs"][PRODUCER]["steps"].append({"id": name, "run": "true"})
+                self.reject(value)
+
+    def test_empty_artifact_output_cannot_follow_skipped_or_tolerated_failure(self):
+        for index in (None, 2, 3):
+            with self.subTest(continue_on_error=index):
+                value = workflow()
+                producer = value["jobs"][PRODUCER]
+                target = producer if index is None else producer["steps"][index]
+                target["continue-on-error"] = True
+                self.reject(value)
+        for index, condition in ((2, False), (2, "always()"), (3, False), (3, "failure()")):
+            with self.subTest(index=index, condition=condition):
+                value = workflow()
+                value["jobs"][PRODUCER]["steps"][index]["if"] = condition
+                self.reject(value)
+        for missing in ("warn", "ignore"):
+            with self.subTest(missing=missing):
+                value = workflow()
+                value["jobs"][PRODUCER]["steps"][3]["with"]["if-no-files-found"] = missing
+                self.reject(value)
+        value = workflow()
+        value["jobs"][PRODUCER]["steps"][3]["if"] = "always()"
+        self.validate(value)
+
+    def test_artifact_output_does_not_create_a_general_expression_grant(self):
+        value = workflow()
+        value["jobs"][CONSUMER]["env"]["OTHER_ARTIFACT"] = ARTIFACT_ID
+        self.reject(value)
+        value = workflow()
+        value["jobs"][PRODUCER]["steps"][3]["with"]["name"] = ARTIFACT_ID
         self.reject(value)
 
     def test_download_step_cannot_shadow_the_manifest_digest(self):
@@ -216,7 +298,7 @@ class JournalWorkflowTrustTests(unittest.TestCase):
                         installed[key] = step.get("with", {})
         self.assertEqual(policy.APPROVED_DOWNLOAD_OPTIONS, installed)
 
-    def test_registry_extra_missing_and_named_schema_grants_fail_closed(self):
+    def test_registry_extra_missing_and_artifact_id_schema_grants_fail_closed(self):
         baseline = json.loads((ROOT / "scripts/workflow_trust_action_registry_v2.json").read_text())
         variants = []
         value = copy.deepcopy(baseline)
@@ -230,7 +312,8 @@ class JournalWorkflowTrustTests(unittest.TestCase):
             "pattern": "extra", "path": "extra/", "merge-multiple": False})
         variants.append(value)
         for field, replacement in (("location", "workflow.jobs.other.steps[3]"),
-                                   ("merge-multiple", False), ("github-token", "unused")):
+                                   ("merge-multiple", False), ("github-token", "unused"),
+                                   ("name", NAME), ("artifact-ids", "123")):
             value = copy.deepcopy(baseline)
             entry = next(row for row in value["downloads"] if row["file"] == FILE)
             entry[field] = replacement

@@ -1,0 +1,350 @@
+{
+  "schema": "heptabao.load-policy-source-matrix-design.v1",
+  "status": "SOURCE_REVIEWED_AWAITING_CANDIDATE_SYMBOLS",
+  "operation": 6,
+  "unknown_operation": 7,
+  "baseline": {
+    "functions": 102,
+    "git_blob": "c50740376cc51d20f069a713356aa15f42bab8a0",
+    "sha256": "c46fc4ca2728573ace6d12b9f8302b8aae53050643d607293fc3e7d56428e6d0",
+    "allowed_changed_functions": [
+      "durable_journal_phase_10",
+      "durable_journal_step"
+    ]
+  },
+  "original_sources": [
+    {
+      "path": "crates/heptabao-durable-service/src/backend.rs",
+      "git_blob": "93524a2ea376b1b4c393193c4a43cbd04090ae32"
+    },
+    {
+      "path": "crates/heptabao-filesystem-guard/src/lib.rs",
+      "git_blob": "7796e794cf3bbb598635af1f40c5dba83006c1c8"
+    },
+    {
+      "path": "crates/heptabao-filesystem-guard/src/relative.rs",
+      "git_blob": "f7781f8b936129723bdd5b7e2cbf61a44a5a8860"
+    }
+  ],
+  "scope": {
+    "syscall_results_and_metadata": "injected",
+    "real_filesystem_operations": false,
+    "maximum_payload_cases": "length observations only",
+    "direct_helper_native_execution": false,
+    "native_entry": "durable_journal_step",
+    "native_comparison": "complete return value and all three caller buffers",
+    "full_backend_replacement": false
+  },
+  "budgets": {
+    "core_steps_per_call": 8000000,
+    "core_memory_bytes": 16777216,
+    "core_call_depth": 256,
+    "module_runtime_seconds": 180,
+    "real_session_runtime_seconds": 5
+  },
+  "phase_contract": [
+    {
+      "phase": 62,
+      "operation": "outer FileBackend::verify before each artifact",
+      "negative_result": "Io",
+      "root_identity_or_type_change": "InvalidRoot"
+    },
+    {
+      "phase": 63,
+      "operation": "ExclusiveDirectory::open_file internal pre-verify",
+      "negative_result": "Io",
+      "root_identity_or_type_change": "Io"
+    },
+    {
+      "phase": 64,
+      "operation": "openat RDONLY|NOFOLLOW|CLOEXEC|NONBLOCK",
+      "enoent": "MissingArtifact",
+      "other_negative_result": "Io"
+    },
+    {
+      "phase": 65,
+      "operation": "guard fstat",
+      "negative_result": "Io",
+      "non_regular_or_nlink_not_one": "Io",
+      "ignored_for_guard": [
+        "size",
+        "file device",
+        "file inode"
+      ]
+    },
+    {
+      "phase": 66,
+      "operation": "guard post-open root verify",
+      "negative_result": "Io",
+      "root_identity_or_type_change": "Io"
+    },
+    {
+      "phase": 67,
+      "operation": "FileBackend::open_artifact descriptor metadata",
+      "negative_result": "Io",
+      "non_regular": "Corrupt",
+      "length_above_64MiB": "Capacity",
+      "nlink_after_guard": "not checked again by original"
+    },
+    {
+      "phase": 68,
+      "operation": "Take(MAX+1).read_to_end",
+      "eintr": "retry without advancing bytes",
+      "other_negative_result": "Io",
+      "eof_before_metadata_length": "Corrupt",
+      "bytes_above_metadata_length": "Corrupt",
+      "read_limit": "MAX+1, independent of recorded length",
+      "zero_length": "must still observe EOF",
+      "exact_MAX": "must allow one extra-byte probe"
+    },
+    {
+      "phase": 69,
+      "operation": "retain one completed native buffer",
+      "candidate_private_abi": "exact behavior pending candidate source, not asserted as Rust allocation semantics"
+    },
+    {
+      "phase": 70,
+      "operation": "File Drop close",
+      "negative_result": "ignored; never replaces earlier error",
+      "continue": "next artifact or final root verify"
+    },
+    {
+      "phase": 71,
+      "operation": "final FileBackend::verify, BackendBundle::validate, emit three retained buffers",
+      "negative_result": "Io",
+      "root_identity_or_type_change": "InvalidRoot",
+      "success": "action 31, three exact lengths and bodies"
+    }
+  ],
+  "scenario_groups": [
+    {
+      "group": "successful_three_artifact_reads",
+      "length_sets": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4095,
+          4096,
+          4097
+        ],
+        [
+          67108864,
+          0,
+          1
+        ],
+        [
+          0,
+          67108864,
+          1
+        ],
+        [
+          1,
+          0,
+          67108864
+        ],
+        [
+          67108864,
+          67108864,
+          67108864
+        ]
+      ],
+      "read_patterns": [
+        "all then EOF",
+        "one-byte fragments",
+        "mixed fragments",
+        "EINTR then progress",
+        "repeated EINTR then EOF"
+      ],
+      "artifact_order": [
+        "state.hbs",
+        "ledger.hbl",
+        "journal.hbj"
+      ]
+    },
+    {
+      "group": "each_root_verification_boundary",
+      "phases": [
+        62,
+        63,
+        66,
+        71
+      ],
+      "artifact_indices": [
+        0,
+        1,
+        2
+      ],
+      "negative_errnos": [
+        1,
+        4,
+        5,
+        9,
+        75
+      ],
+      "changes": [
+        "directory type",
+        "device",
+        "inode"
+      ],
+      "note": "phase71 occurs after complete third artifact only; verify nlink/permissions are not extra rejection predicates"
+    },
+    {
+      "group": "each_open_boundary",
+      "phases": [
+        64
+      ],
+      "artifact_indices": [
+        0,
+        1,
+        2
+      ],
+      "negative_errnos": [
+        2,
+        1,
+        4,
+        5,
+        9,
+        13,
+        20,
+        21,
+        40
+      ],
+      "assertions": [
+        "ENOENT only maps MissingArtifact",
+        "no next artifact after error",
+        "writer owner retained"
+      ]
+    },
+    {
+      "group": "guard_descriptor_shape",
+      "phases": [
+        65
+      ],
+      "artifact_indices": [
+        0,
+        1,
+        2
+      ],
+      "file_types": [
+        "regular",
+        "directory",
+        "fifo",
+        "socket",
+        "symlink",
+        "character"
+      ],
+      "link_counts": [
+        0,
+        1,
+        2,
+        "18446744073709551615"
+      ],
+      "assertions": [
+        "non-regular or link count !=1 => Io",
+        "length ignored at guard step"
+      ]
+    },
+    {
+      "group": "outer_metadata",
+      "phases": [
+        67
+      ],
+      "artifact_indices": [
+        0,
+        1,
+        2
+      ],
+      "lengths": [
+        0,
+        1,
+        67108864,
+        67108865,
+        "9223372036854775808",
+        "18446744073709551615"
+      ],
+      "assertions": [
+        "non-regular => Corrupt",
+        "metadata error => Io",
+        "oversize => Capacity",
+        "nlink not rechecked"
+      ]
+    },
+    {
+      "group": "read_to_end_length_and_errno",
+      "phases": [
+        68
+      ],
+      "artifact_indices": [
+        0,
+        1,
+        2
+      ],
+      "cases": [
+        "zero metadata/zero EOF success",
+        "zero metadata/one byte Corrupt",
+        "short EOF Corrupt",
+        "exact read then EOF success",
+        "one additional byte Corrupt",
+        "MAX+1 read stops without further syscall",
+        "read error after prefix => Io",
+        "EINTR preserves pending read",
+        "private impossible result outside requested span rejected without claiming original Rust behavior"
+      ]
+    },
+    {
+      "group": "close_and_final_verify_precedence",
+      "phases": [
+        70,
+        71
+      ],
+      "close_results": [
+        0,
+        -1,
+        -4,
+        -5,
+        -9
+      ],
+      "assertions": [
+        "close error ignored",
+        "final verification still happens",
+        "final verification failure overrides only successful read result",
+        "no write/rename/unlink/fsync side effects"
+      ]
+    },
+    {
+      "group": "retained_baseline_full_state",
+      "operations": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "assertions": [
+        "old known header cases full three-buffer equality",
+        "unknown op7 still malformed",
+        "all 102 baseline functions retained, exactly two dispatch bodies permitted to differ",
+        "all old1022 IDs retained",
+        "old create1168 and initialize1811 matrices reexecuted using same new native source"
+      ]
+    }
+  ],
+  "open_inputs": [
+    "final added HIA function names/count",
+    "new work-buffer state offsets",
+    "action30 retain result and private rejection contract",
+    "terminal action31 continuation semantics",
+    "exact real fixture method list for permanent wrapper"
+  ],
+  "numeric_encoding": "u64 values above JavaScript exact integer range are decimal strings"
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "heptabao.load-original-rust-wire-build-binding-review.v1",
+  "status": "PASS",
+  "base_commit": "1d141263d7d7787344e1c01618e1699688daab48",
+  "source_files": {
+    "helper": {
+      "path": "hia/tests/journal_rust_oracle.py",
+      "git_blob": "599a88ead349772ea5b1e80af7e073d4036be0e7",
+      "bytes": 20867,
+      "sha256": "da1de6aefb4fccd19eeafe5305faa3d0eefac1b04a7b153e262ae7a2857fa35c"
+    },
+    "preparer": {
+      "path": "hia/tools/prepare_journal_oracle.py",
+      "git_blob": "e9bec465154b5b5f8c588e93743e960bc7e16d56",
+      "bytes": 9628,
+      "sha256": "a5ad5c8f8fca162444b5b5b1cd848b50e6f7c59b338be09ec73bedb35b19549c"
+    },
+    "candidate_wire": {
+      "path": "hia/tests/fixtures/journal_wire_oracle.rs",
+      "git_blob": "7b41cbbf27fb173308dabd8f6230e9068927c7c8",
+      "bytes": 6749,
+      "sha256": "9fa9ba2aeeb8e682909f9af492a10274b4775dc9a709b187022cc79183589999"
+    }
+  },
+  "evidence_lines": {
+    "preparer_selects_independent_fixture": 84,
+    "preparer_copies_wire_bytes": 88,
+    "preparer_verifies_helper_and_wire_unchanged": 112,
+    "helper_selects_copied_wire": 253,
+    "helper_rustc_compiles_wire": 314,
+    "helper_checks_wire_after_compilation": 326,
+    "helper_dynamic_wire_identity": 340,
+    "helper_methods_description": 345,
+    "wire_op6_branch": 118,
+    "wire_original_public_load_call": 125,
+    "wire_later_old_dispatch_range": 132
+  },
+  "conclusions": {
+    "independent_wire_source_is_copied_and_compiled": true,
+    "wire_digest_is_dynamically_bound_and_rechecked": true,
+    "fixed_wire_sha256_literals_found": [],
+    "helper_or_preparer_operation_whitelist": false,
+    "new_wire_handles_op6_before_legacy_1_to_4_dispatch": true,
+    "new_wire_uses_original_public_backend_load": true,
+    "additional_load_backend_bridge_needed": false,
+    "original_backend_body_replaced": false
+  },
+  "metadata_followup": {
+    "helper_methods_description_missing_FileBackend_load": true,
+    "scope": "Description in the newly generated producer report, not an executable operation gate. Update source before a future producer build if desired; never rewrite an existing producer identity."
+  },
+  "scope": "Read-only review of the exact helper/preparer source and separately supplied final wire. Not a claim that a new GitHub producer/consumer workflow has already run."
+}

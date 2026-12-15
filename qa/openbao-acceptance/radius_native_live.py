@@ -21,7 +21,7 @@ import time
 
 from bao_http import Client, SafeArgumentParser, private_read, private_write
 from core_isolation import ROOT, ScenarioFailure, file_hash
-from official_openbao_launcher import start_oracle, stop_oracle, restart_oracle, BINARY_SHA256
+from official_openbao_launcher import start_oracle, stop_oracle, restart_oracle, crash_oracle_for_restart, BINARY_SHA256
 from online_evidence import admit_output, source_identity
 from radius_renewal_live import RADIUS_MATERIAL, PAP_VALUE, md5, radius_md5, renewal_token_shape, wrapped_renewal_shape
 from remote_jwks_live import Instance
@@ -461,7 +461,7 @@ def main():
         with socket.socket() as s:s.bind(('127.0.0.1',0));port=s.getsockname()[1]
         oracle=start_oracle(port);reference=Client(oracle['address'],oracle['ca_file'],private_read(oracle['token_file']).decode().strip())
         def restart_reference():
-            oracle['process'].kill();oracle['process'].wait(timeout=5);stop_oracle(oracle);restart_oracle(oracle)
+            crash_oracle_for_restart(oracle);restart_oracle(oracle)
         sides=[]
         if not args.oracle_only:
             instance=Instance(binary,root/'candidate');provider=NativeRadius(require_ma=True);providers.append(provider)

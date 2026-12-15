@@ -1,0 +1,13 @@
+..F.
+======================================================================
+FAIL: test_requests_are_paced_before_submission_without_catchup_bursts (__main__.DerivedFixtureTests.test_requests_are_paced_before_submission_without_catchup_bursts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/3e83c36015e7/root_product_work/HeptaBao/qa/openbao-acceptance/test_transit_derived_live.py", line 39, in test_requests_are_paced_before_submission_without_catchup_bursts
+    self.assertTrue(all(right - left >= 1 / 100 - 1e-12
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.004s
+
+FAILED (failures=1)

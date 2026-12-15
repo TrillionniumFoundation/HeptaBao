@@ -1,0 +1,4330 @@
+{
+  "all_buffers_compared_byte_for_byte": true,
+  "case_count": 116,
+  "cases": [
+    {
+      "action": 4294967295,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "62f910c08b28e88995c4abc48452e6348a5749016b138f3f07af171e2330e126",
+        "95cb0092a983c6b73a167679cfddc1a4229ba627fcb8fe22815d4424a39e9abe"
+      ],
+      "label": "short output atomic refusal",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "62f910c08b28e88995c4abc48452e6348a5749016b138f3f07af171e2330e126",
+        "95cb0092a983c6b73a167679cfddc1a4229ba627fcb8fe22815d4424a39e9abe"
+      ],
+      "phase": 0,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 0,
+        "loans_started": 0,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 4294967295,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "a14a4d096510caec58c368baa0cf5b027b76f20cfcafbd9884e686edcc71d951"
+      ],
+      "label": "short state atomic refusal",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "a14a4d096510caec58c368baa0cf5b027b76f20cfcafbd9884e686edcc71d951"
+      ],
+      "phase": 0,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 0,
+        "loans_started": 0,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 4294967295,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "dad25cd0b57a88fdb17f6125a0a565bd9daf66af30191f4a5ae427b7fc83a9cd"
+      ],
+      "label": "unknown phase 12",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "dad25cd0b57a88fdb17f6125a0a565bd9daf66af30191f4a5ae427b7fc83a9cd"
+      ],
+      "phase": 12,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 62,
+        "loans_started": 62,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 4294967295,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "b25e474fedec8150e5504cf136315690fe6013eead2a79875be030ad271e66c7"
+      ],
+      "label": "unknown phase 62",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "b25e474fedec8150e5504cf136315690fe6013eead2a79875be030ad271e66c7"
+      ],
+      "phase": 62,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 62,
+        "loans_started": 62,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 4294967295,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "50919b003b60a9c7ddd783d3bf56ae0764b54c8f6a407fb43ee4be19b23e8abd"
+      ],
+      "label": "unknown phase 18446744073709551615",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "50919b003b60a9c7ddd783d3bf56ae0764b54c8f6a407fb43ee4be19b23e8abd"
+      ],
+      "phase": 18446744073709551615,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 62,
+        "loans_started": 62,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "c3f6e5e0035cd44ebaa45e325d75faf727105af2c6bd0c20bfdee15ee820c856"
+      ],
+      "label": "root profile 0",
+      "output_sha256": [
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "e19b40f903018461d1466c1dd51bbcfbb38dcbe2eb2ea48ab4d77f565b0be74e",
+        "bb9edf825cdac88a815735ac27e34fe2f0d3aa201853cbf63f4b3e0c2408bd60"
+      ],
+      "phase": 0,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 2,
+        "loans_started": 2,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 1
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "d2d9e1f13413d3e07064d629ac3341a6e1d6a5eb0895e76a3c66df19307a56f0",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "5e9105fc52417d666dc37776a0271b45d5ff208b2fbb15e15bd3c229c44fbc4e"
+      ],
+      "label": "root profile 8",
+      "output_sha256": [
+        "d2d9e1f13413d3e07064d629ac3341a6e1d6a5eb0895e76a3c66df19307a56f0",
+        "e19b40f903018461d1466c1dd51bbcfbb38dcbe2eb2ea48ab4d77f565b0be74e",
+        "ce3c641646ae35807015f228f23b00fcccfcd342e7f891d5565fdc17305cb43e"
+      ],
+      "phase": 0,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 2,
+        "loans_started": 2,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 1
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "58b7d7e404f5cf8bbe6aef46c7262213e218d0c84d21d951389f81f06dd8e539",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "d3c05a55033919e569227b69154cdc5ddcd14e4c80b97d83dfbd9b688ef85145"
+      ],
+      "label": "root profile 131072",
+      "output_sha256": [
+        "58b7d7e404f5cf8bbe6aef46c7262213e218d0c84d21d951389f81f06dd8e539",
+        "e19b40f903018461d1466c1dd51bbcfbb38dcbe2eb2ea48ab4d77f565b0be74e",
+        "62e90414bb93f2040ac978e7d41bb614d6c16f4b1fc50c6a2ee3d9bca6aaf824"
+      ],
+      "phase": 0,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 2,
+        "loans_started": 2,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 1
+    },
+    {
+      "action": 18,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "95cb0092a983c6b73a167679cfddc1a4229ba627fcb8fe22815d4424a39e9abe"
+      ],
+      "label": "absolute root begins exists",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "4c9468e39df83cbd8df28b89352cc988e164f72761c6df6814f27c80ae07c7fc",
+        "b8b3fdcb6bcad91e70165117f836be0599e6e3e4ac09d59be47168578ffea6d7"
+      ],
+      "phase": 0,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 2,
+        "loans_started": 2,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -2,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "1d1bed14b5ffec0925996ca2b687d3b9161257d44176941c0ff58f22be9ed41d"
+      ],
+      "label": "exists negative 2",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "e19b40f903018461d1466c1dd51bbcfbb38dcbe2eb2ea48ab4d77f565b0be74e",
+        "6fe917b35d6e5e19da13ad454fcda169d3bb1740256f75e25e9fcff179143caf"
+      ],
+      "phase": 25,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 28,
+        "loans_started": 28,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 1
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -4,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "ea4431398e6db4dbcb8f2bc1156aef1daf9654f3b9534f5a4599e8a6b5c3ae0d"
+      ],
+      "label": "exists negative 4",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "e19b40f903018461d1466c1dd51bbcfbb38dcbe2eb2ea48ab4d77f565b0be74e",
+        "499fc7fd26aa84cbaffe10cd8220f50fb68f14f7b04b38a28e23835089894860"
+      ],
+      "phase": 25,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 28,
+        "loans_started": 28,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 1
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -13,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "42498a6169a5cd7cd15e0c5ded318b700a5c2b0f41cb3704e2eb9ac7d7e31dea"
+      ],
+      "label": "exists negative 13",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "e19b40f903018461d1466c1dd51bbcfbb38dcbe2eb2ea48ab4d77f565b0be74e",
+        "852e530b3345e60ac3efc39f07d40e81c295e3528471b314ba3dff4c38656d40"
+      ],
+      "phase": 25,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 28,
+        "loans_started": 28,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 1
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -20,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "c5a0f16370cf57ac45b67f5ef9791297eda7567d8245e0baee39179b49500816"
+      ],
+      "label": "exists negative 20",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "e19b40f903018461d1466c1dd51bbcfbb38dcbe2eb2ea48ab4d77f565b0be74e",
+        "047940f4be592196e7f7b5102b91d30561dd6a7b1ab03532371c81173c6d6ad0"
+      ],
+      "phase": 25,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 28,
+        "loans_started": 28,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 1
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -36,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "c351f17c1ed57d46f0f23bd51f248bd0d80e619e55c4bb807ca2f3dbe94e45f7"
+      ],
+      "label": "exists negative 36",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "e19b40f903018461d1466c1dd51bbcfbb38dcbe2eb2ea48ab4d77f565b0be74e",
+        "8417b65f86f9db40147e08ee5d2418d47fd839e81cece996b202ae9618a92cd3"
+      ],
+      "phase": 25,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 28,
+        "loans_started": 28,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 1
+    },
+    {
+      "action": 1,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "b5b853cf2e361f5a69812d8c0d016b3901eaf35144a57395854b155585fc7103"
+      ],
+      "label": "exists success",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "0a85abdfff19b2465dd473fe10f1bbbbb46bfc29eedb2b89fc8fc7f48c6d11bb"
+      ],
+      "phase": 25,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 27,
+        "loans_started": 27,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -2,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "fa5d610e830dab638e6fab4d8fc7e47540e6809f28f08eda4d3f28d8078e4801"
+      ],
+      "label": "lstat error (1, 2)",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "31ebe737117a55ecae3230fcdb6393c04f6425c605fd2181d31b1facc7925512"
+      ],
+      "phase": 1,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 4,
+        "loans_started": 4,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -4,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "5d8c539b8fbc128c624f0a0eebddecc910e9557b250c07b6053e0639a3afb805"
+      ],
+      "label": "lstat error (1, 4)",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "b1761f94e20e85015a5b101d8fc1e0d861558ae4bcbf791f4178635c292c67e1"
+      ],
+      "phase": 1,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 4,
+        "loans_started": 4,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -13,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "b11072e6bcbe5e375aaefc94f8c0dbd351bc690b0465f8524e0f9eb1eea957b6"
+      ],
+      "label": "lstat error (1, 13)",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "986157bc26207f1433860328343d523610c4379c8e8b7d5c0ca5327a9413f087"
+      ],
+      "phase": 1,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 4,
+        "loans_started": 4,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "42f5c796f272ae99fc07c8d42365bec2404c9955b6f887595ad2726eb676347e"
+      ],
+      "label": "lstat non-directory 1",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "e19b40f903018461d1466c1dd51bbcfbb38dcbe2eb2ea48ab4d77f565b0be74e",
+        "6407538d788d75600f5fe2fa8d3d1b3c96dab76c0424a9e4bf9177c261b62999"
+      ],
+      "phase": 1,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 5,
+        "loans_started": 5,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 1
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -2,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "e2d7e008d4da6bdaadc5b0d94ca3e4703e061a81f2f642581e5cc327ccfa8124"
+      ],
+      "label": "lstat error (26, 2)",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "31ebe737117a55ecae3230fcdb6393c04f6425c605fd2181d31b1facc7925512"
+      ],
+      "phase": 26,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 28,
+        "loans_started": 28,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -4,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "d77da9a9a3c218533d2cb104601a949bbcbc8828001f3cde2b02dc2c3e7d12f8"
+      ],
+      "label": "lstat error (26, 4)",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "b1761f94e20e85015a5b101d8fc1e0d861558ae4bcbf791f4178635c292c67e1"
+      ],
+      "phase": 26,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 28,
+        "loans_started": 28,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -13,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "2f2bd441a0b30846d69128214271ca4667f23e8832ec9c43f2c805aef670e60b"
+      ],
+      "label": "lstat error (26, 13)",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "986157bc26207f1433860328343d523610c4379c8e8b7d5c0ca5327a9413f087"
+      ],
+      "phase": 26,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 28,
+        "loans_started": 28,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "f6dd306e5886763e54774a1aee1e2102c6e3cc3621a83a30d7b836e2485e45e2"
+      ],
+      "label": "lstat non-directory 26",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "e19b40f903018461d1466c1dd51bbcfbb38dcbe2eb2ea48ab4d77f565b0be74e",
+        "6407538d788d75600f5fe2fa8d3d1b3c96dab76c0424a9e4bf9177c261b62999"
+      ],
+      "phase": 26,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 29,
+        "loans_started": 29,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 1
+    },
+    {
+      "action": 1,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "756e54d9a7d6dd746a4a52617a2866a5eeb2d32d392f352f7c4a5c17b62d48d6"
+      ],
+      "label": "validate root then independent guard lstat",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "2f0609e9ca2e8199c9151c9a1ac727981fdeb2e21c7a92e8f70f661063668783"
+      ],
+      "phase": 26,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 29,
+        "loans_started": 29,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 2,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "2f0609e9ca2e8199c9151c9a1ac727981fdeb2e21c7a92e8f70f661063668783"
+      ],
+      "label": "guard records identity",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "6a0d528c93cd3ede2622f151974c15d8e9adf04575d3ab9f889692ae1afe237c"
+      ],
+      "phase": 1,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 7,
+        "loans_started": 7,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -20,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "37e03f7d6e7254810372c0d20df670589c5209f2ac7cc1ea0df2bb0669201bf4"
+      ],
+      "label": "walk unsafe (2, 20)",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "e19b40f903018461d1466c1dd51bbcfbb38dcbe2eb2ea48ab4d77f565b0be74e",
+        "047940f4be592196e7f7b5102b91d30561dd6a7b1ab03532371c81173c6d6ad0"
+      ],
+      "phase": 2,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 5,
+        "loans_started": 5,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 1
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -40,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "bad885c2e398f431cbdef83c5bc7847ae1f88d286599aefa6e048fce86d51a8e"
+      ],
+      "label": "walk unsafe (2, 40)",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "e19b40f903018461d1466c1dd51bbcfbb38dcbe2eb2ea48ab4d77f565b0be74e",
+        "de38b902df0206d5a2a87ac65ea5b727768776d96eca6061a4c15e4f8c1813ae"
+      ],
+      "phase": 2,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 5,
+        "loans_started": 5,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 1
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -2,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "8fb13bf19b396184b2542e32e824382179779f79c0c9820fe01933a578fe2400"
+      ],
+      "label": "walk IO (2, 2)",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "6fe917b35d6e5e19da13ad454fcda169d3bb1740256f75e25e9fcff179143caf"
+      ],
+      "phase": 2,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 5,
+        "loans_started": 5,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -13,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "193868f3a615a8d68dad0d17d1b11e40b7cd24d6621d9900054fe7511f79697a"
+      ],
+      "label": "walk IO (2, 13)",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "852e530b3345e60ac3efc39f07d40e81c295e3528471b314ba3dff4c38656d40"
+      ],
+      "phase": 2,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 5,
+        "loans_started": 5,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -20,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "a8652966d41d79e400217ef4de105d8afb8257ef9f8dce1101f08652317af184"
+      ],
+      "label": "walk unsafe (3, 20)",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "e19b40f903018461d1466c1dd51bbcfbb38dcbe2eb2ea48ab4d77f565b0be74e",
+        "047940f4be592196e7f7b5102b91d30561dd6a7b1ab03532371c81173c6d6ad0"
+      ],
+      "phase": 3,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 6,
+        "loans_started": 6,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 1
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -40,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "df7255e15f3d896ffa8a3185b4d2debda726fb20521d5ed67fd96afe0e4fc1ac"
+      ],
+      "label": "walk unsafe (3, 40)",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "e19b40f903018461d1466c1dd51bbcfbb38dcbe2eb2ea48ab4d77f565b0be74e",
+        "de38b902df0206d5a2a87ac65ea5b727768776d96eca6061a4c15e4f8c1813ae"
+      ],
+      "phase": 3,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 6,
+        "loans_started": 6,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 1
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -2,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "eee8005151d4c84d3de5c27225defb46b2975aac991a282e39010e5e50da27e4"
+      ],
+      "label": "walk IO (3, 2)",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "6fe917b35d6e5e19da13ad454fcda169d3bb1740256f75e25e9fcff179143caf"
+      ],
+      "phase": 3,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 6,
+        "loans_started": 6,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -13,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "fa7a75fcc421c8587d80f414c6cc24ac53ab8c0fb05c279e9e7a7022cd8feaaa"
+      ],
+      "label": "walk IO (3, 13)",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "852e530b3345e60ac3efc39f07d40e81c295e3528471b314ba3dff4c38656d40"
+      ],
+      "phase": 3,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 6,
+        "loans_started": 6,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 1,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "a587c8b7a2d8679a59113ee3b4ee9c3d8d4951c0456a1490d315c4091669d87a"
+      ],
+      "label": "opened mismatch still reads after path",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "af924fe9ba0e97414d68dfffc8558c702d0aae3481889d84824661b054315491"
+      ],
+      "phase": 4,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 8,
+        "loans_started": 8,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -5,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "93521f834e791add50bc9d4976acd50465fea9da836381ea42aa41a3d2abb616"
+      ],
+      "label": "after path IO before identity mismatch",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "6536075a7cb1b2c5705acb3534f2f598719a37d9628902889dd5443a6b6175b0"
+      ],
+      "phase": 5,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 8,
+        "loans_started": 8,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "5dfe68cad9ebb65f0ff30b34f150be3c3410fd8444ce316e9a3be313335e334b"
+      ],
+      "label": "after path confirms changed identity",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "e19b40f903018461d1466c1dd51bbcfbb38dcbe2eb2ea48ab4d77f565b0be74e",
+        "83fdce0a64d429e5bad07185da0e719b5b71ac6aaa5668463472c2e47d2ead31"
+      ],
+      "phase": 5,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 10,
+        "loans_started": 10,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 1
+    },
+    {
+      "action": 5,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "82f1017097f2f8a43348dba08e8c73c451791008fe7d476e0020498b84abbd54"
+      ],
+      "label": "matching before/opened/after identities",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "8c5247558fc74605e5f03d1304f9607c02250485aceb1fefaa551c0bbf26002c"
+      ],
+      "phase": 5,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 10,
+        "loans_started": 10,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 4,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "37811a36f6cf33040769d216b8c3f68c7ab7106681250584efa5a3f54cf3d6bd"
+      ],
+      "label": "writer lock acquired",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "162771950f30acdd3ef6b7640d9a269a0d9512d23776e9ba0573d7b2f07491ed"
+      ],
+      "phase": 6,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 9,
+        "loans_started": 9,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 6,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -11,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "9f79c1b8474ac214ef54a66ba6138d438fc43c3285d47238321d621f67146b3e"
+      ],
+      "label": "writer lock first bounded retry",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "618d959f92240bb318f50ce16e8965ef787cc2652739bf72f65dbfb334a3c655"
+      ],
+      "phase": 6,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 10,
+        "loans_started": 10,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -11,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "477ca44177b6e353baf534253331816324c577f4de5ef2c146861b8326088a0e"
+      ],
+      "label": "writer lock exhausted",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "5167d805b3ee0792622aef28584a000cff20499dafa728b210da487f63292ef5",
+        "b887c3c702bf6d61b587e26666db3f870ffa49573e4e8e91704440e795a3d597"
+      ],
+      "phase": 6,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 10,
+        "loans_started": 10,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 8
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -5,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "4fc19b26d6e964a2366ab5bd0ab9fc4398bfbc95d95e54a7001f630d1fe1053b"
+      ],
+      "label": "writer lock other error",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "e62e97cc29f933bd25c2d1d667d3e339da7f0c17a6f06eb2424fdfceb8e5a29f"
+      ],
+      "phase": 6,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 9,
+        "loans_started": 9,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 4,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "4106360f77585c86723ed5848363adaac5596a95d8d198da4793c1361e1ee4b2"
+      ],
+      "label": "root verify valid 13",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "a49f61468bbf0059631972e3f26d7623c6681af3901cd888b264a448665dff1c"
+      ],
+      "phase": 13,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 17,
+        "loans_started": 17,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -5,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "7f7ca9ddfe578a1e0a021550a87a829e35f362fd2dbe301d4e6ed773ece4f355"
+      ],
+      "label": "root verify raw IO 13",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "7a01d425b7ec88c763c477690e289ebe285ecb336a908acc141058ecea7d23e1"
+      ],
+      "phase": 13,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 17,
+        "loans_started": 17,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "98c0f61d862fd4b28d7deb703baa2fd220aa5110caf3ab4252f7db181a57980c"
+      ],
+      "label": "root verify identity layer (13, {0: 18})",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "e19b40f903018461d1466c1dd51bbcfbb38dcbe2eb2ea48ab4d77f565b0be74e",
+        "6d354cf5683a494eca710ef3a750dd444b8d29855d22a920b5fdbc728fa3a5f8"
+      ],
+      "phase": 13,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 17,
+        "loans_started": 17,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 1
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "d4a0f93d24ae944ff163e47dd903b5eadb89033001bd68917816e0dae27aabe5"
+      ],
+      "label": "root verify identity layer (13, {8: 20})",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "e19b40f903018461d1466c1dd51bbcfbb38dcbe2eb2ea48ab4d77f565b0be74e",
+        "53f80e5f8e99fb4a420327563f2aff4b447a252b23fe9a2f20a13bcc48ee04cd"
+      ],
+      "phase": 13,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 17,
+        "loans_started": 17,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 1
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "60de3e6106d7cebdd3551e54b40aa79a272e9cc20f59598dda06653dee750e21"
+      ],
+      "label": "root verify identity layer (13, {24: 32768})",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "e19b40f903018461d1466c1dd51bbcfbb38dcbe2eb2ea48ab4d77f565b0be74e",
+        "14d9b5832ade4fc33ca4b509612e869c5a8bf8f1cad4e61b10986debfae90638"
+      ],
+      "phase": 13,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 17,
+        "loans_started": 17,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 1
+    },
+    {
+      "action": 7,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "a49f61468bbf0059631972e3f26d7623c6681af3901cd888b264a448665dff1c"
+      ],
+      "label": "root verify valid 14",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "ab874f2fed6a5a1e5a0bfa8d9a47c4bae57c97c94a577c8657b7d3f5714e3578"
+      ],
+      "phase": 14,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 19,
+        "loans_started": 19,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -5,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "fcf1c3d52980879d254111bcba4aa65520a02e11bd2cff91c6f00d37b563144a"
+      ],
+      "label": "root verify raw IO 14",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "7a01d425b7ec88c763c477690e289ebe285ecb336a908acc141058ecea7d23e1"
+      ],
+      "phase": 14,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 18,
+        "loans_started": 18,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "2764372d915042c366e40bec2dc1ff5d2ed2b021b0afcd50f19b6c2ba361d955"
+      ],
+      "label": "root verify identity layer (14, {0: 18})",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "6d354cf5683a494eca710ef3a750dd444b8d29855d22a920b5fdbc728fa3a5f8"
+      ],
+      "phase": 14,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 18,
+        "loans_started": 18,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "10e5a415f2187a5ef662a3d37b506bbd29ae6e9cc854f648be73c820cc74f85e"
+      ],
+      "label": "root verify identity layer (14, {8: 20})",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "53f80e5f8e99fb4a420327563f2aff4b447a252b23fe9a2f20a13bcc48ee04cd"
+      ],
+      "phase": 14,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 18,
+        "loans_started": 18,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "e55a6fdfb63bef9c5b6c757ecb940df3acaf37e6f6d10f2d2666d6bbefcb034b"
+      ],
+      "label": "root verify identity layer (14, {24: 32768})",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "14d9b5832ade4fc33ca4b509612e869c5a8bf8f1cad4e61b10986debfae90638"
+      ],
+      "phase": 14,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 18,
+        "loans_started": 18,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 8,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "6d22942180dbbf2c5334fe1333ef4f937d810c8129fe5efa6fbba34c1e13cd28"
+      ],
+      "label": "root verify valid 17",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "46bf8897c049e70e5e5d4f99d4ab741b3984c7acf920d890a89a46991595f2f1"
+      ],
+      "phase": 17,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 21,
+        "loans_started": 21,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -5,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "d11f59382fc221531ddaf5312e05641350ac79fb3c8919537066aa590d081540"
+      ],
+      "label": "root verify raw IO 17",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "7a01d425b7ec88c763c477690e289ebe285ecb336a908acc141058ecea7d23e1"
+      ],
+      "phase": 17,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 21,
+        "loans_started": 21,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "f8e2abf6a9238e47b817b4d7269b902c8264b8dae6cbebc350381a627c507d67"
+      ],
+      "label": "root verify identity layer (17, {0: 18})",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "6d354cf5683a494eca710ef3a750dd444b8d29855d22a920b5fdbc728fa3a5f8"
+      ],
+      "phase": 17,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 21,
+        "loans_started": 21,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "926be93d355162944c7a0e7d3729c04c77e36c5274f9896a08e1950994111ceb"
+      ],
+      "label": "root verify identity layer (17, {8: 20})",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "53f80e5f8e99fb4a420327563f2aff4b447a252b23fe9a2f20a13bcc48ee04cd"
+      ],
+      "phase": 17,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 21,
+        "loans_started": 21,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "7b68a9f65bdd779f3838d8f10f7fe2ccbf8301c0dd4232485c62516dc98549f1"
+      ],
+      "label": "root verify identity layer (17, {24: 32768})",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "14d9b5832ade4fc33ca4b509612e869c5a8bf8f1cad4e61b10986debfae90638"
+      ],
+      "phase": 17,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 21,
+        "loans_started": 21,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -2,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "9662f5773031eda46c63ff1e7866ccb501e820dd0cd71a16567361ed385fc2ee"
+      ],
+      "label": "missing journal",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "78e8042c1455e20464ac5835a4621861ff8789ef76ad974f98559b05c0a232ce",
+        "f3a74c024df27e30c4d141e91fac1e828217e70e1ff93ce1e9e4680f77ac52d9"
+      ],
+      "phase": 15,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 17,
+        "loans_started": 17,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 3
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -4,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "7fefe8e21b3a8d017dd21a2822b796e20e8862c5add01d110750b1d55eb06be1"
+      ],
+      "label": "journal open IO 4",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "214f3655bbfc246893f7737f3536fe54b022d46c2a6f541606da276e69ddb17c"
+      ],
+      "phase": 15,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 17,
+        "loans_started": 17,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -5,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "8632c4de51ae967ebbcd09ee4292de64358f54d11001b34e41af8777f1182245"
+      ],
+      "label": "journal open IO 5",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "27e73659b5bbb7842df7017e4d0288f44fa854a97d33a3ec04023e10ad1c4464"
+      ],
+      "phase": 15,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 17,
+        "loans_started": 17,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -13,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "ab50de8b69b992ab9949f63eddc44958699cd9f259fbb8499f5a147fe66f6aa5"
+      ],
+      "label": "journal open IO 13",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "27ae9ca84e47f4d3def22952dc5d91668a825d67a10c3a9423a6867ccffb93f0"
+      ],
+      "phase": 15,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 17,
+        "loans_started": 17,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 8,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "e99e9cf0d5764978b3423f29633834cff06852a2c60738faab82655e9fd8777f"
+      ],
+      "label": "opened journal descriptor zero valid",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "9023a31788bea0396ac2f8f898876bc45714efa6a05da3617bb98a63a63a3298"
+      ],
+      "phase": 15,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 17,
+        "loans_started": 17,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 4,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "9023a31788bea0396ac2f8f898876bc45714efa6a05da3617bb98a63a63a3298"
+      ],
+      "label": "regular single-link guard",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "7b68a9f65bdd779f3838d8f10f7fe2ccbf8301c0dd4232485c62516dc98549f1"
+      ],
+      "phase": 16,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 20,
+        "loans_started": 20,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "04bd180d521cf2b66e325de2b945f5a37568df344e1420dabe291fadd6deeef5"
+      ],
+      "label": "guard rejects leaf {16: 0}",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "c0ef2f9c467ac1adf6a15b791bc26eb027b1262ab3344a93c578ec6cb6914311"
+      ],
+      "phase": 16,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 20,
+        "loans_started": 20,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "0f37c9c342a5680a76d4dc8e69e197c59e8ad9f898e2de91c957eae381495bf3"
+      ],
+      "label": "guard rejects leaf {16: 2}",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "a92ac708f657c888622eef0f659296107c21b743f113680f3ab81d192cf7336b"
+      ],
+      "phase": 16,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 20,
+        "loans_started": 20,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "8f3a00c19c59c33f2f4198c1f1347177335989a80fcf0447f7db2e56ef8c1c5a"
+      ],
+      "label": "guard rejects leaf {24: 16384}",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "ad49ed343c4f75027e67d193c9e3b975cf753edf6237a5159e38d260daa77271"
+      ],
+      "phase": 16,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 20,
+        "loans_started": 20,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "5222be6757e24d47f7c5e26da9d934adb1a8a80c74e054546f40eb62966ef58f"
+      ],
+      "label": "guard rejects leaf {24: 4096}",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "d9652b770bf83fbe53b814299174c9a8d63b2d2308e4ca2ae7bdb6e8668c181b"
+      ],
+      "phase": 16,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 20,
+        "loans_started": 20,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -5,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "3a4c9a2573aec7e5cc573dc056ca5e3d156274f69685ef8951f6e43bed700865"
+      ],
+      "label": "outer file metadata IO",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "27e73659b5bbb7842df7017e4d0288f44fa854a97d33a3ec04023e10ad1c4464"
+      ],
+      "phase": 18,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 20,
+        "loans_started": 20,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "46bf8897c049e70e5e5d4f99d4ab741b3984c7acf920d890a89a46991595f2f1"
+      ],
+      "label": "outer file type corrupt",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dbb55f46046f9d699c0c1dfaa909510cd5ec7487ddac655d3d71dc835ba96da7",
+        "ad49ed343c4f75027e67d193c9e3b975cf753edf6237a5159e38d260daa77271"
+      ],
+      "phase": 18,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 21,
+        "loans_started": 21,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 4
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "685e0a21e3dd0bc8815bfe1765e3f03ac5c388c3e94e65e3f3d5768d199b7ce9"
+      ],
+      "label": "physical capacity precedes expected offset",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "31e74a7d6dca4e83ffce847b132f434e5b58da2cc798ec07adc726fb82f19261",
+        "2a821964c0419c86f4e286ac385883690731928e6e44a21300815769af1bdcf1"
+      ],
+      "phase": 18,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 22,
+        "loans_started": 22,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 10
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "3e014d399af2474c6c57d996f3cd75865a59e9719c93d4ff8e56fa26cc15239a"
+      ],
+      "label": "stale writer exact byte length",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "c5892f101878684c4fb0f5c2ea8396376c6d834ac5f62b94c5a5da5daf0bd09d",
+        "c4041c99be7bd44f514081f2f662c7290fd653f79b3d7e83255046d233d4ff5d"
+      ],
+      "phase": 18,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 24,
+        "loans_started": 24,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 9
+    },
+    {
+      "action": 11,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "7b8d0a6b85fe8768423fdf4b8aeec957da5fa53d8fa5d5f3575ddf62894331f3"
+      ],
+      "label": "append admitted only after guards",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "f55e5a3346390c9116fcae732a728e046c0170cc4a7da22c8a29bcbb5c9f3c0e"
+      ],
+      "phase": 18,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 25,
+        "loans_started": 25,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 14,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "d47dd8bbae0b407c99ac4088c3c458d17657dd81030b58f3108a8d3eee4f5b5a"
+      ],
+      "label": "truncate admitted only after guards",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "12404c2202c5d8e5ca6c709caea54fe68b33c9ce612092d7b4d08a8cacb563c8"
+      ],
+      "phase": 18,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 25,
+        "loans_started": 25,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 13,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "0df87dacda7616bd3290c4f45a1dd0f965817bac9f9086e3a21668a7db4950fd"
+      ],
+      "label": "bounded read prepared",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "a54af6e8f03a0ab8644ecf9df7f1f0f9eeae52ac1c6875a6e3f77d82ac2ab4f7"
+      ],
+      "phase": 18,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 23,
+        "loans_started": 23,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "f55e5a3346390c9116fcae732a728e046c0170cc4a7da22c8a29bcbb5c9f3c0e"
+      ],
+      "label": "write unknown 0",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "7cf4a98869ff899d1891199692a465358ddfb1191a3e90474db1a160b091412a",
+        "14d9b5832ade4fc33ca4b509612e869c5a8bf8f1cad4e61b10986debfae90638"
+      ],
+      "phase": 19,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 22,
+        "loans_started": 22,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 11
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -5,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "e1dd6807f1079ce2d5a8f1730d20eb8b0ca9e8576e30e9066bca1eed51cea53c"
+      ],
+      "label": "write unknown -5",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "7cf4a98869ff899d1891199692a465358ddfb1191a3e90474db1a160b091412a",
+        "27e73659b5bbb7842df7017e4d0288f44fa854a97d33a3ec04023e10ad1c4464"
+      ],
+      "phase": 19,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 22,
+        "loans_started": 22,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 11
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 4,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "dd526f8bedb91b71837f14a687a087608e26eef8c0c00b23e9e9429fd52971f2"
+      ],
+      "label": "write unknown 4",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "7cf4a98869ff899d1891199692a465358ddfb1191a3e90474db1a160b091412a",
+        "0e294f03a63eb57efc3b0f7ddcbe3449c9b088600dc13d50dbccbcdbd77316ea"
+      ],
+      "phase": 19,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 22,
+        "loans_started": 22,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 11
+    },
+    {
+      "action": 11,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -4,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "e0e20a916769cb30573a858e16d952d7c2eb8e0edec2854bc8245e3b7d56aa73"
+      ],
+      "label": "write EINTR retry unchanged progress",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "e0e20a916769cb30573a858e16d952d7c2eb8e0edec2854bc8245e3b7d56aa73"
+      ],
+      "phase": 19,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 21,
+        "loans_started": 21,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 11,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 1,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "f71cec676864a7c4bcf9e461711f55b1acf9ba23f100bc5bd7f60e2e133410db"
+      ],
+      "label": "write real short progress",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "134cc037a399257e560fb5f986a4b3fe19c1b2d6dc870aea122cbc21cbf46b62"
+      ],
+      "phase": 19,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 23,
+        "loans_started": 23,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 12,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 3,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "fdc3e1ad2a649937cc13611ba9442307d10ba832cdbb1fa9046f671dd237d762"
+      ],
+      "label": "write completed then fsync",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "e0f765e2c1def9b4183739e4c7e46455608b29cc4a7bebda80ae22d8b6324cb7"
+      ],
+      "phase": 19,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 23,
+        "loans_started": 23,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 12,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -4,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "c0e04500084e77ac72466b1d7f4cab3ba3f570137a3a614e211c07d2998b8d96"
+      ],
+      "label": "sync/truncate EINTR 20",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "c0e04500084e77ac72466b1d7f4cab3ba3f570137a3a614e211c07d2998b8d96"
+      ],
+      "phase": 20,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 22,
+        "loans_started": 22,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -5,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "cf75a4a341b7a982e01b5dc0f8f96db9b101e64fcd0082edf5e39aca06138497"
+      ],
+      "label": "sync/truncate unknown 20",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "7cf4a98869ff899d1891199692a465358ddfb1191a3e90474db1a160b091412a",
+        "27e73659b5bbb7842df7017e4d0288f44fa854a97d33a3ec04023e10ad1c4464"
+      ],
+      "phase": 20,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 22,
+        "loans_started": 22,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 11
+    },
+    {
+      "action": 8,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "140a33fb0d84cd6a592c0526879ce776c8de49d81caeac90ee0ab72402a4cbf6"
+      ],
+      "label": "sync/truncate success 20",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "b46f1335a7e67996fd97142e33cbbf083ae23306297d31ff1128a2a1f0bf4bc2"
+      ],
+      "phase": 20,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 22,
+        "loans_started": 22,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 14,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -4,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "c391f87d60ef0aa5c09a33a74732abbbf407992e60d6a22a69d758b28eee4dfa"
+      ],
+      "label": "sync/truncate EINTR 23",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "c391f87d60ef0aa5c09a33a74732abbbf407992e60d6a22a69d758b28eee4dfa"
+      ],
+      "phase": 23,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 25,
+        "loans_started": 25,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -5,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "d42451927a688db52997ad4781666ec86b2b7312c6acace284d8b6846a708e75"
+      ],
+      "label": "sync/truncate unknown 23",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "7cf4a98869ff899d1891199692a465358ddfb1191a3e90474db1a160b091412a",
+        "27e73659b5bbb7842df7017e4d0288f44fa854a97d33a3ec04023e10ad1c4464"
+      ],
+      "phase": 23,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 25,
+        "loans_started": 25,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 11
+    },
+    {
+      "action": 12,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "f486883676de05bfdbfb19843e9928b14615fe98a8a6780e01322f0bbce06c9e"
+      ],
+      "label": "sync/truncate success 23",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "140a33fb0d84cd6a592c0526879ce776c8de49d81caeac90ee0ab72402a4cbf6"
+      ],
+      "phase": 23,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 25,
+        "loans_started": 25,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "f153b777819a3c5d058b291a3c2265ebe5d9c694dd60df1732a8c1b5029b19d9"
+      ],
+      "label": "post-write unexpected length 6",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "7cf4a98869ff899d1891199692a465358ddfb1191a3e90474db1a160b091412a",
+        "381bce4a0be6dc7550a01a0caede2be210af4e96ad5d00282317714e94823d4a"
+      ],
+      "phase": 21,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 25,
+        "loans_started": 25,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 11
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "7263d97fc1bb1dd8f54a77055ef913f691c5bb96a31fa8cce1d9977e2848d5f7"
+      ],
+      "label": "post-write unexpected length 8",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "7cf4a98869ff899d1891199692a465358ddfb1191a3e90474db1a160b091412a",
+        "4191af7b3fee8414dcd1d6214a421c214d6f99244a5331a21d730770fbe7ab98"
+      ],
+      "phase": 21,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 25,
+        "loans_started": 25,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 11
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -5,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "5dc52f5056921b287104f3ebb0fbf85c91c47358b678466fa6f82778a1740981"
+      ],
+      "label": "post-write metadata IO",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "7cf4a98869ff899d1891199692a465358ddfb1191a3e90474db1a160b091412a",
+        "27e73659b5bbb7842df7017e4d0288f44fa854a97d33a3ec04023e10ad1c4464"
+      ],
+      "phase": 21,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 25,
+        "loans_started": 25,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 11
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "c97254b2f7d7f06c36fcdc759e4d1f065f101bf84030a310234b7457eeb5df5f"
+      ],
+      "label": "post-write length confirmed",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "2b876e0994b7439f0ebd8124525568a583ea400165e1c91fc37131a34e07c21c",
+        "8481ca3464c12eec043302634cac3844d2a9192f0f08fdfd5615005e907b054a"
+      ],
+      "phase": 21,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 26,
+        "loans_started": 26,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 0
+    },
+    {
+      "action": 13,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -4,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "86c4dfa21956db8094b5318e9b68e3757905d7b1af7bb08aa12cd9d1a202e8ef"
+      ],
+      "label": "read EINTR retry",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "86c4dfa21956db8094b5318e9b68e3757905d7b1af7bb08aa12cd9d1a202e8ef"
+      ],
+      "phase": 22,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 24,
+        "loans_started": 24,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -5,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "ede7a3a78182b54cb3d5d46bd1987ab025ceb1fa7458d355c4a6658a0eab5b7a"
+      ],
+      "label": "read error IO",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "fef8d623b058eb6c1cef7bf616d6e40511dca4f8af4ca8dfbca2621fd5eb17d2",
+        "27e73659b5bbb7842df7017e4d0288f44fa854a97d33a3ec04023e10ad1c4464"
+      ],
+      "phase": 22,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 24,
+        "loans_started": 24,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 5
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "675c63000ed1cd8b3d3e381aaf85dc814b73bd45fb5ee54624dee5f3159091ac"
+      ],
+      "label": "read mismatched EOF corrupt",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dbb55f46046f9d699c0c1dfaa909510cd5ec7487ddac655d3d71dc835ba96da7",
+        "44dd2aacb0d4f628f8b3566f08f20b3c9fc684fa30ce9560a5074107a335d3c8"
+      ],
+      "phase": 22,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 27,
+        "loans_started": 27,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 4
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 4,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "bbebe572dee62568f04e7c73bdff0a35c4af7ba062d0f038fc91231d7386c490"
+      ],
+      "label": "read exceeds announced read budget corrupt",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dbb55f46046f9d699c0c1dfaa909510cd5ec7487ddac655d3d71dc835ba96da7",
+        "0e294f03a63eb57efc3b0f7ddcbe3449c9b088600dc13d50dbccbcdbd77316ea"
+      ],
+      "phase": 22,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 25,
+        "loans_started": 25,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 4
+    },
+    {
+      "action": 13,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 3,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "5b13673d323bb08fb3614120d432f2c993636a0cd68d070bfa8f3064603c31a3"
+      ],
+      "label": "read partial accumulation",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "d821779a6b0bed15fd784628886eb17888e95e53b597e7988f500ba38e210c92"
+      ],
+      "phase": 22,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 26,
+        "loans_started": 26,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "1da23635628d0bc9e799b86f01fb5aa57f5d4effb9f78ee2597ffd6c333cd467"
+      ],
+      "label": "read exact captured length EOF",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "2b876e0994b7439f0ebd8124525568a583ea400165e1c91fc37131a34e07c21c",
+        "0bbc5de3e4b31d449022aca7b19084f48d667898a692db0afe75ff42bb0536e9"
+      ],
+      "phase": 22,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 27,
+        "loans_started": 27,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 0
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 1,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "7defa8e975636b5550b73fdb0e7933d2a595b615e8cfbed69f19094fc839e78f"
+      ],
+      "label": "read bound plus one corrupt",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dbb55f46046f9d699c0c1dfaa909510cd5ec7487ddac655d3d71dc835ba96da7",
+        "097377d67ada7cd74d79d48d986a19ecd6e38f7a400fb3bc0a4e97cd28bafaa3"
+      ],
+      "phase": 22,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 27,
+        "loans_started": 27,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 4
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "0b61293f9d6bf9a7a24348560ab3b014de1bf4f8b25bec8455e823498c11ab30"
+      ],
+      "label": "close errors ignored after release 0",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "4bbdbe5c2d0a9affdd01a9b6de8ecbf6f5f7621299d497d96d7254b03b07eba2"
+      ],
+      "phase": 24,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 25,
+        "loans_started": 25,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -4,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "53f8ae9353a9c862e88a98271b6ad97e291c017d1a1ed3c9a61694b017c0e755"
+      ],
+      "label": "close errors ignored after release -4",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "b87add62e4c99bb0a6f5975e51323003fb9bd4f45b520a57510caa510d3cc61d"
+      ],
+      "phase": 24,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 25,
+        "loans_started": 25,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -5,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "ec932135fad08699ac03182ce297d4b0c63e9454f569f1ccf85341ebb3a6e803"
+      ],
+      "label": "close errors ignored after release -5",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "5215f930726847a76a4c483cd3138c9fd41e6721e250f53060ef7310e6649106"
+      ],
+      "phase": 24,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 25,
+        "loans_started": 25,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 16,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": -32,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "2ec8da49f08f277f5f5473a30b0ed22c9941acd73928b520dd9fef74e6338fc2"
+      ],
+      "label": "stdout failure finishes with transport error",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "f5399b0e7cfc582419d4e039a3cae3bb721e53451dc9e1c33724fdfc178b2ee2"
+      ],
+      "phase": 9,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 12,
+        "loans_started": 12,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 16,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 0,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "4b20f68cc74971472213ec084bc5952d67ff3ccf56f8a067524b59d8d934dc5d"
+      ],
+      "label": "terminal ACK then finish",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "4b20f68cc74971472213ec084bc5952d67ff3ccf56f8a067524b59d8d934dc5d"
+      ],
+      "phase": 9,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 13,
+        "loans_started": 13,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 10,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 32,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "38135477c3bb794a94068272229492d6ba85346db03df6583d1d2f22b0920355",
+        "c6b52fa6ecee14b1de7d2f78137a04278dbc1748a299b3345b506567b7ead43b"
+      ],
+      "label": "capture payload before any method action",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "38135477c3bb794a94068272229492d6ba85346db03df6583d1d2f22b0920355",
+        "3378eca30811bb8ae6c4d179c0bdbed77075f8f41840739e43d888cfcd4cf969"
+      ],
+      "phase": 10,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 18,
+        "loans_started": 18,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 4,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 3,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "a8e9bd5d7fb3d525e301326fcfc484e25fa7082859dfb81f9cef85c5f6eae58b"
+      ],
+      "label": "capture complete then root verify",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "69f3e5276c5ca136de257c7b32439f3af3c088b04553ebe8c57bf26c89045ab2"
+      ],
+      "phase": 11,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 18,
+        "loans_started": 18,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": null
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 2,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "875d74c4fb23a5373d691dc22b2870ce702ab6572a5b6f3c179cf789998f5d65"
+      ],
+      "label": "partial capture malformed before method",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "de1b769bc731592945620d89ecd21c4d723634f12007e06ef7f76322dd44cbae",
+        "e53de75de10c8a38a08e35144690a904a923ed0708fdba1ec9dac93e6617aed4"
+      ],
+      "phase": 11,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 15,
+        "loans_started": 15,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 2147680257
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 32,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "9dee275b592d0a69cf6bd52da9126232e400c5a93484f02760e7c04721dd9021",
+        "c6b52fa6ecee14b1de7d2f78137a04278dbc1748a299b3345b506567b7ead43b"
+      ],
+      "label": "zero append capacity before guard",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "f41ceb5f0c80d2426bb1319d237b172297885db522418469904c1b494c70edde",
+        "74fa45d5049cbf96f3ea257ad10635d23585f8e8ee3725e055f08ffe49e93e68"
+      ],
+      "phase": 10,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 21,
+        "loans_started": 21,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 10
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 3,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "dc618f8357d5a05f2714e772492d72f773c663ac1537d04d19981cc586144c29",
+        "645c5ebed24938854f0f1e7745d62a7d59cd98a8659122abbeaf874b9ed73932"
+      ],
+      "label": "full width append capacity before guard",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "31e74a7d6dca4e83ffce847b132f434e5b58da2cc798ec07adc726fb82f19261",
+        "8d32e3d64f98ae13caa81aa6da585c6906bace1f3887985dcae159557968501d"
+      ],
+      "phase": 11,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 18,
+        "loans_started": 18,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 10
+    },
+    {
+      "action": 15,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 32,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "ded50a78d877f2c254258b020e0ab3d8280649c1e6984d4ca14e46e09a30b638",
+        "c6b52fa6ecee14b1de7d2f78137a04278dbc1748a299b3345b506567b7ead43b"
+      ],
+      "label": "full width truncate capacity before guard",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "6703de9d3847e8c074498d4d50fc7a6c85ed4b69767b72001cfb3de78d48ca07",
+        "601a061b43b153f061d2fa5639351f4700a2d1be8639c1f8f408797f9c3af1b8"
+      ],
+      "phase": 10,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 21,
+        "loans_started": 21,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 10
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 32,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "4f91e44fef93976d44d414b8341875747f8ff87680c04e1677ccb04fc662aa85",
+        "c6b52fa6ecee14b1de7d2f78137a04278dbc1748a299b3345b506567b7ead43b"
+      ],
+      "label": "oversize declared payload no read or mutation",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "3c81e0237f371831efafc4fb0d0169d34c5230cc53fe637c8b86a842a413cf97",
+        "4e55b4a79badb595fb428c8787d7dda70e372e31dae3eee6293d91475127eaad"
+      ],
+      "phase": 10,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 18,
+        "loans_started": 18,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 10
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 32,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "92883b881ef4d118b6a11d41d23d2547411db934b1ccc366813a559523a8a24a",
+        "c6b52fa6ecee14b1de7d2f78137a04278dbc1748a299b3345b506567b7ead43b"
+      ],
+      "label": "malformed fields 66687aadf862",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "49d71d5bd00d4fc62bad5558d7f4f25b8bafecce5f3bef013ca3f38923cbd143",
+        "94cc1f4c0cbef856afcce8cc809ef6492cf4287ee35797f5853f72d3c24930c5"
+      ],
+      "phase": 10,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 18,
+        "loans_started": 18,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 2147680257
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 32,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "55144fc77797889863f724d8fd1524b7db83cd2a866d324feac38ef5f6b7e2c6",
+        "c6b52fa6ecee14b1de7d2f78137a04278dbc1748a299b3345b506567b7ead43b"
+      ],
+      "label": "malformed fields 889999573aca",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "3faaf0f39a2dbcc2b86403c141947fdb51e97408b395e25028def942401a59e7",
+        "94cc1f4c0cbef856afcce8cc809ef6492cf4287ee35797f5853f72d3c24930c5"
+      ],
+      "phase": 10,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 18,
+        "loans_started": 18,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 2147680257
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 32,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "d98f1e4f3aa84b58d875623d78453f0f7fd58b6d75e89359c9caa31be86677ae",
+        "c6b52fa6ecee14b1de7d2f78137a04278dbc1748a299b3345b506567b7ead43b"
+      ],
+      "label": "malformed fields 8a3bd928dc38",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "5e35a9b4a3473925a5f3c398fd154959ffbe44a46c8e398521c9c7c7f9dce4de",
+        "94cc1f4c0cbef856afcce8cc809ef6492cf4287ee35797f5853f72d3c24930c5"
+      ],
+      "phase": 10,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 18,
+        "loans_started": 18,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 2147680257
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 32,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "8f176f5bbb4a83d7bed043b787248b9e11161670d2ec3a15136f0c764b11b198",
+        "c6b52fa6ecee14b1de7d2f78137a04278dbc1748a299b3345b506567b7ead43b"
+      ],
+      "label": "malformed fields 3568daee6714",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "42eb3bf2bc6e850b3080b3333f5aa020994fbdc8e4cc7468cde27059a5d9dbb7",
+        "94cc1f4c0cbef856afcce8cc809ef6492cf4287ee35797f5853f72d3c24930c5"
+      ],
+      "phase": 10,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 18,
+        "loans_started": 18,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 2147680257
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 32,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "3d58ba12b56f072045ea605aa80281e3a0e1eeabbda12a355c03dd5050d53e0b",
+        "c6b52fa6ecee14b1de7d2f78137a04278dbc1748a299b3345b506567b7ead43b"
+      ],
+      "label": "malformed fields 21a5851d8af3",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "ec3269c93bb8b93471589d1ab9482ca92b174e059f483ce74ba1874ba9f0af04",
+        "94cc1f4c0cbef856afcce8cc809ef6492cf4287ee35797f5853f72d3c24930c5"
+      ],
+      "phase": 10,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 18,
+        "loans_started": 18,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 2147680257
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 32,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "1b4f5aa826f9034800657065ebf710b4e78fa07cd81b9dd767d9c7981e8aff63",
+        "c6b52fa6ecee14b1de7d2f78137a04278dbc1748a299b3345b506567b7ead43b"
+      ],
+      "label": "malformed fields 45cda64b4a4e",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "28360d2403fdce58779564dc5b383a830ab0af31229c8eef48383df9217f1c48",
+        "94cc1f4c0cbef856afcce8cc809ef6492cf4287ee35797f5853f72d3c24930c5"
+      ],
+      "phase": 10,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 18,
+        "loans_started": 18,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 2147680257
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 32,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "913ea1252e0fa3037cb920a664d1cd6cd0689861244f60ca015c158b95858124",
+        "c6b52fa6ecee14b1de7d2f78137a04278dbc1748a299b3345b506567b7ead43b"
+      ],
+      "label": "malformed fields f5a9c9dab5cc",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "34e49b2839fdf08e07aae5499bfa523ef8304b0827b702b745aa785f40fe4afd",
+        "94cc1f4c0cbef856afcce8cc809ef6492cf4287ee35797f5853f72d3c24930c5"
+      ],
+      "phase": 10,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 18,
+        "loans_started": 18,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 2147680257
+    },
+    {
+      "action": 17,
+      "complete_native_core_buffers_equal": true,
+      "injected_syscall_result": 32,
+      "input_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "cacd9c67dedd3ae0c713572936a167fabfee8a6ae2fe4311bd5f24327dd0fe62",
+        "c6b52fa6ecee14b1de7d2f78137a04278dbc1748a299b3345b506567b7ead43b"
+      ],
+      "label": "close command releases root before reply",
+      "output_sha256": [
+        "2af5f76b03a5abd1f8a229dc72b81655c4463952fd55388b43394c2e946e2eee",
+        "8735832e4ec1d50cc6835584449ca6ca3a3602a99bb76cd5e2ad0ae68c8a612a",
+        "5fca236f87bfbf87fd9ef148c9641cb91a8421f6bcfd5e3998bb84ec39e5e398"
+      ],
+      "phase": 10,
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 19,
+        "loans_started": 19,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "status_checked": 0
+    }
+  ],
+  "compiled_core_sha256": "4c6baa64673e602ae83394cc89a8ad7706d9feba2f5d6663485ffd624b71239c",
+  "core_step_budget": 8000000,
+  "full_original_core_sha256": "93131f640eb0c9492ea23dfe105e93d7549ac9e65c33de2ea7a1b0bda6970689",
+  "function_bodies_exact_only_entry_order_changed": true,
+  "functions_retained": 102,
+  "generic_linear_fd_ownership_claimed": false,
+  "schema": "heptabao.journal.policy-core-native.v1",
+  "scope": "injected policy phase observations, not real kernel faults",
+  "source_and_build": {
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-initializer-transport-v3/hia/journal/durable_journal_policy.hepta": {
+      "bytes": 277642,
+      "sha256": "c46fc4ca2728573ace6d12b9f8302b8aae53050643d607293fc3e7d56428e6d0"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-initializer-transport-v3/native-build-v2/build.json": {
+      "bytes": 146811,
+      "sha256": "160671d519c20bd942aeee0c015642bd09721e8d0be1b6c5fee25552af7d1479"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-initializer-transport-v3/native-build-v2/policy-input.hepta": {
+      "bytes": 277538,
+      "sha256": "d41ed50a75bfa66f40d958a9be1dcb80fb721a3da2fffd70ef014519b3aa34e6"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-initializer-transport-v3/native-build-v2/policy.image.bin": {
+      "bytes": 241429,
+      "sha256": "d7d95207b4c647b100049a9322d752c439929168c14854512f9855877b1188d5"
+    }
+  },
+  "status": "PASS",
+  "toolchain": {
+    "commit": "a4b61a87fb59eaa432f2aa37f43209624c90f853",
+    "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/typed-feature-qualified/Hepta",
+    "repository": "https://github.com/TrillionniumFoundation/Hepta.git"
+  }
+}

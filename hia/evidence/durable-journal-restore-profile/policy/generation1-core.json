@@ -1,0 +1,31 @@
+{
+  "added_functions": [
+    "durable_journal_restore_profile"
+  ],
+  "baseline_core_sha256": "4c8c27d3968b98813c4658fc679a22da8f7285359a5a2ab66b7fa4d9ca5fbdc2",
+  "baseline_functions_byte_identical": 125,
+  "changed_baseline_functions": [
+    "durable_journal_phase_10",
+    "durable_journal_step"
+  ],
+  "core_sha256": "7995a274aaa75b16ea5e19f0b3f37bc49db4af32165a9a38fe76ae31702c6c4f",
+  "functions": 128,
+  "generator": {
+    "bytes": 116743,
+    "sha256": "087008684538f6ca961bac9b0d36ad533ef2925234c8bdec5d016926aff058c2"
+  },
+  "instructions": 6979,
+  "ordinary_native_build_observed": false,
+  "schema": "heptabao.restore-profile-full-core.v1",
+  "source": {
+    "bytes": 410986,
+    "git_blob_sha": "c1e84fc6112a203aa481e37603ebb9106cb647a7",
+    "sha256": "b79c5ec25f0527231bb242e1dd846911fe92dc2f6d6ef6ad416189a87215dac8"
+  },
+  "status": "PASS",
+  "toolchain": {
+    "commit": "a4b61a87fb59eaa432f2aa37f43209624c90f853",
+    "path": "/workspace/scratch/3e83c36015e7/load_transport_work/local-toolchain-a4",
+    "repository": "https://github.com/TrillionniumFoundation/Hepta.git"
+  }
+}

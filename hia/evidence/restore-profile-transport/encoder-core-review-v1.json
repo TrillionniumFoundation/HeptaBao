@@ -1,0 +1,10 @@
+{
+  "status": "CORE_AND_SEPARATE_REVIEW_PASS",
+  "core_sha256": "4725312e5f142b3b7b045e7cb2e5b61ee3f9ba35b7b70bb64545babb96770bb2",
+  "functions": 24,
+  "instructions": 941,
+  "labels": 93,
+  "symbolic_rows": 1035,
+  "operations": 6628,
+  "scope": "Core verification and independent review assembly semantics; native execution not yet performed."
+}

@@ -1,0 +1,191 @@
+{
+  "schema": "heptabao.original-rust-lookup-regression-repair.v1",
+  "status": "SOURCE_AND_FORMAT_REVIEWED_BEHAVIOR_PENDING",
+  "base_commit": "79b533f09156fccae5c84d5880c50c1f55ad1e45",
+  "scope": {
+    "exact_old_ci_failures": 4,
+    "original_tests_removed": 0,
+    "production_admission_checks_changed": false,
+    "production_state_format_changed": false,
+    "original_failed_tests_reexecuted": false,
+    "whole_product_qualified": false,
+    "new_upstream_oracle_execution": false
+  },
+  "changes": [
+    {
+      "new_bytes": 399818,
+      "new_git_blob": "0a70bd8c9fe7aee43b9e8edd9723a972adbd30ac",
+      "new_sha256": "e46dc0b1bd9c0cbcc0fa17d3c01da87d958b4314e8454dfcf559bded4a63112f",
+      "old_bytes": 399694,
+      "old_git_blob": "b0c9913c68c220965302f2571d203302f0f26984",
+      "old_sha256": "a7db62ea92306023ba7d3c633144ef52d48e66e9b53a2ea219d7c6ac4289be46",
+      "path": "crates/heptabao-server/src/auth.rs"
+    },
+    {
+      "new_bytes": 18190,
+      "new_git_blob": "abe3f3142ae90c7d8556b33c4c1a901d47850013",
+      "new_sha256": "53dcffcbcae8165d4b88300f137d9f0393adcc9f481d760a3d535983714ee79a",
+      "old_bytes": 18190,
+      "old_git_blob": "98a49d9eba86a7554add24204f18465ce22c43c4",
+      "old_sha256": "9a6f4157bc9787f699b35d2a20e529166df8ba2b4c83906bf0a32c623796df2f",
+      "path": "crates/heptabao-server/src/engine_batch_lease_tests.rs"
+    },
+    {
+      "new_bytes": 21794,
+      "new_git_blob": "15a8fcb9c016c987b33a1eb2f06f2de1f1a2528f",
+      "new_sha256": "33cb027f294f3264364a1fbc5aa3c7e95614a277455211ff8e5ad50d3234b57b",
+      "old_bytes": 21568,
+      "old_git_blob": "d1b5fffa8940b2c1267cf7de27e6be4e4dfe4f67",
+      "old_sha256": "4c150ea90a1ba55e8e9244ce788465614cd4812b3fca2f8f8307f10e3fd684e2",
+      "path": "crates/heptabao-server/src/service_jwt_policy_tests.rs"
+    },
+    {
+      "new_bytes": 66192,
+      "new_git_blob": "4b420719a72b003a0bb6f139deb0e609d7b33bc3",
+      "new_sha256": "8d33affa52aa2f6462a5831228ac4900f0b89a508e701e91143522cc638ca285",
+      "old_bytes": 66095,
+      "old_git_blob": "7d17cbf98e6976c8cb04c549323f00d638b35b63",
+      "old_sha256": "d3fed9248ce0af547a263f65e9d9c1a26e8431e8fde3029fd86c94ceb7e1bfa6",
+      "path": "crates/heptabao-server/src/service_native_jwt_tests.rs"
+    }
+  ],
+  "format": {
+    "available": true,
+    "command": [
+      "/home/qq/.rustup/toolchains/1.98.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+      "--check",
+      "--edition",
+      "2024",
+      "--config",
+      "skip_children=true",
+      "/home/qq/heptabao-hia-3e83c36015e7-20261214/rust-product-lookup-repair-v1/HeptaBao/crates/heptabao-server/src/auth.rs",
+      "/home/qq/heptabao-hia-3e83c36015e7-20261214/rust-product-lookup-repair-v1/HeptaBao/crates/heptabao-server/src/engine_batch_lease_tests.rs",
+      "/home/qq/heptabao-hia-3e83c36015e7-20261214/rust-product-lookup-repair-v1/HeptaBao/crates/heptabao-server/src/service_jwt_policy_tests.rs",
+      "/home/qq/heptabao-hia-3e83c36015e7-20261214/rust-product-lookup-repair-v1/HeptaBao/crates/heptabao-server/src/service_native_jwt_tests.rs"
+    ],
+    "executable": "/home/qq/.rustup/toolchains/1.98.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+    "returncode": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "version": "rustfmt 1.9.0-stable (88d9e12ae1 2026-08-18)\n"
+  },
+  "original_assertions": [
+    {
+      "path": "crates/heptabao-server/src/engine_batch_lease_tests.rs",
+      "tests_before": 5,
+      "tests_after": 5,
+      "assertions_before": 46,
+      "assertions_after": 46
+    },
+    {
+      "path": "crates/heptabao-server/src/service_jwt_policy_tests.rs",
+      "tests_before": 4,
+      "tests_after": 4,
+      "assertions_before": 53,
+      "assertions_after": 53
+    },
+    {
+      "path": "crates/heptabao-server/src/service_native_jwt_tests.rs",
+      "tests_before": 26,
+      "tests_after": 26,
+      "assertions_before": 154,
+      "assertions_after": 154
+    }
+  ],
+  "evidence": {
+    "source_refs": {
+      "log_job_id": 152027085358,
+      "source_commit": "79b533f09156fccae5c84d5880c50c1f55ad1e45",
+      "pki_exact_commit": "33b814c7034ec853151b1ff13e7529c83f65ea70"
+    },
+    "pki_unchanged_cold_passes": [
+      "2026-12-14T22:36:44.5759176Z test service::native_auth::pki_tests::native_pki_formal_expired_lease_lookup_matches_openbao_271_400_and_cold ... ok",
+      "2026-12-14T22:36:51.4731538Z test service::native_auth::pki_tests::native_pki_formal_revoked_lease_lookup_matches_openbao_271_400_and_cold ... ok"
+    ],
+    "batch_unchanged_compat_passes": [
+      "2026-12-14T22:21:07.1691664Z test auth::approle_no_default_tests::approle135_no_default_and_explicit_default_cover_service_and_batch_on_custom_mounts ... ok"
+    ],
+    "original_failures": [
+      "2026-12-14T22:58:26.5336531Z thread 'engines::batch_lease_tests::retained_revoked_and_nonleased_pki_owners_stay_visible_to_format_validation' (35528) panicked at crates/heptabao-server/src/engine_batch_lease_tests.rs:290:13:\n2026-12-14T22:58:26.5337301Z assertion `left == right` failed\n2026-12-14T22:58:26.5337515Z   left: 400\n2026-12-14T22:58:26.5337678Z  right: 404\n2026-12-14T22:58:26.5337770Z ",
+      "2026-12-14T22:58:26.5358314Z thread 'service::native_auth::jwt_tests::native_jwt_batch_no_default_policy_and_root_rejection_survive_cold_reopen' (59861) panicked at crates/heptabao-server/src/service_native_jwt_tests.rs:1753:9:\n2026-12-14T22:58:26.5359649Z assertion `left == right` failed\n2026-12-14T22:58:26.5361089Z   left: Null\n2026-12-14T22:58:26.5361264Z  right: Array []\n2026-12-14T22:58:26.5361380Z ",
+      "2026-12-14T22:58:26.5364760Z thread 'service::native_auth::jwt_tests::native_jwt_batch_type_matrix_keeps_identity_and_stateless_grants_across_cold_reopen' (59863) panicked at crates/heptabao-server/src/service_native_jwt_tests.rs:1572:17:\n2026-12-14T22:58:26.5365551Z assertion `left == right` failed\n2026-12-14T22:58:26.5365769Z   left: Null\n2026-12-14T22:58:26.5365953Z  right: \"auth/native-jwt/login\"\n2026-12-14T22:58:26.5366093Z ",
+      "2026-12-14T22:58:26.5340347Z ---- service::jwt_policy_tests::jwt_legacy_service_and_batch_issue_defaults_from_saved_raw_policies stdout ----\n2026-12-14T22:58:26.5354903Z Error: \"policy array missing\""
+    ],
+    "pki_reference": {
+      "commit": "33b814c7034ec853151b1ff13e7529c83f65ea70",
+      "existing_source": "crates/heptabao-server/src/engines/pki.rs",
+      "source_blob": "3c6fd86dcd641eb16af64b835d2252163dd1488e",
+      "precise_contract": "Expired and revoked PKI lease lookup is exactly 400; retained certificate remains readable; cold regressions actually passed in old full CI.",
+      "excluded_receipt": {
+        "git_blob": "4928a96d8ce472d10324eb29a9c52b9357e112e8",
+        "reason": "This older comparison normalizes 400/404 to rejection labels and cannot prove an exact HTTP 400 contract."
+      }
+    },
+    "batch_reference": {
+      "production_source_blob": "4f189b0c73eb78fa0176a92a6023915d1894e753",
+      "public_rule": "CheckedCredential::Batch serializes an empty verified policy set as explicit JSON null for every issuer.",
+      "existing_exact_test": "auth_approle_no_default_tests::approle135_no_default_and_explicit_default_cover_service_and_batch_on_custom_mounts",
+      "comparison_harness": {
+        "path": "qa/openbao-acceptance/approle_no_default_271_live.py",
+        "git_blob": "47ecb25a978498aaa5f8189644aa0c0f75e6cac9",
+        "rule": "Policies field must exist; batch+empty exactly null, other grants exactly arrays.",
+        "execution_in_this_turn": false
+      },
+      "new_assertions": "get(\"policies\") == Some(&expected_lookup) distinguishes absent fields from explicit null; login auth policy arrays remain checked by the unchanged strict policies helper."
+    },
+    "jwt_path": {
+      "source": "auth.rs original JWT issuer branches",
+      "source_blob": "b0c9913c68c220965302f2571d203302f0f26984",
+      "facts": [
+        "JWT service issuer stores auth_mount=Some(mount) and TokenAuthProvenance::Jwt.",
+        "JWT batch issuer already captures path=format!(\"auth/{mount}/login\").",
+        "Service lookup now projects the same path from the token's stored issuer mount.",
+        "Native accepted remount revokes original issuer service tokens before relocating the mount."
+      ],
+      "no_dynamic_mount_label_authority_added": true
+    }
+  },
+  "validation_limits": {
+    "rustfmt_only": true,
+    "local_free_bytes": 533483520,
+    "source_bound_fresh_ci_required": true
+  },
+  "diff_sha256": "eb339fffd3ae6c8f83eb3cf4ca7e2d571691dbc67d093de4f77e44c21b26ff8f",
+  "source_and_format_job": {
+    "at_unix_ms": 1797291286499,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a276e89a58-10ced-1b78e",
+    "launch_nonce": "308a1331b0b5dd213efa569894803caf",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 3364,
+        "stored": 3364
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  }
+}

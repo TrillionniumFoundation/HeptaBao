@@ -1,0 +1,76 @@
+{
+  "base_commit": "79b533f09156fccae5c84d5880c50c1f55ad1e45",
+  "changes": [
+    {
+      "new_bytes": 399818,
+      "new_git_blob": "0a70bd8c9fe7aee43b9e8edd9723a972adbd30ac",
+      "new_sha256": "e46dc0b1bd9c0cbcc0fa17d3c01da87d958b4314e8454dfcf559bded4a63112f",
+      "old_bytes": 399694,
+      "old_git_blob": "b0c9913c68c220965302f2571d203302f0f26984",
+      "old_sha256": "a7db62ea92306023ba7d3c633144ef52d48e66e9b53a2ea219d7c6ac4289be46",
+      "path": "crates/heptabao-server/src/auth.rs"
+    },
+    {
+      "new_bytes": 18190,
+      "new_git_blob": "abe3f3142ae90c7d8556b33c4c1a901d47850013",
+      "new_sha256": "53dcffcbcae8165d4b88300f137d9f0393adcc9f481d760a3d535983714ee79a",
+      "old_bytes": 18190,
+      "old_git_blob": "98a49d9eba86a7554add24204f18465ce22c43c4",
+      "old_sha256": "9a6f4157bc9787f699b35d2a20e529166df8ba2b4c83906bf0a32c623796df2f",
+      "path": "crates/heptabao-server/src/engine_batch_lease_tests.rs"
+    },
+    {
+      "new_bytes": 21794,
+      "new_git_blob": "15a8fcb9c016c987b33a1eb2f06f2de1f1a2528f",
+      "new_sha256": "33cb027f294f3264364a1fbc5aa3c7e95614a277455211ff8e5ad50d3234b57b",
+      "old_bytes": 21568,
+      "old_git_blob": "d1b5fffa8940b2c1267cf7de27e6be4e4dfe4f67",
+      "old_sha256": "4c150ea90a1ba55e8e9244ce788465614cd4812b3fca2f8f8307f10e3fd684e2",
+      "path": "crates/heptabao-server/src/service_jwt_policy_tests.rs"
+    },
+    {
+      "new_bytes": 66192,
+      "new_git_blob": "4b420719a72b003a0bb6f139deb0e609d7b33bc3",
+      "new_sha256": "8d33affa52aa2f6462a5831228ac4900f0b89a508e701e91143522cc638ca285",
+      "old_bytes": 66095,
+      "old_git_blob": "7d17cbf98e6976c8cb04c549323f00d638b35b63",
+      "old_sha256": "d3fed9248ce0af547a263f65e9d9c1a26e8431e8fde3029fd86c94ceb7e1bfa6",
+      "path": "crates/heptabao-server/src/service_native_jwt_tests.rs"
+    }
+  ],
+  "diff_sha256": "eb339fffd3ae6c8f83eb3cf4ca7e2d571691dbc67d093de4f77e44c21b26ff8f",
+  "format": {
+    "available": true,
+    "command": [
+      "/home/qq/.rustup/toolchains/1.98.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+      "--check",
+      "--edition",
+      "2024",
+      "--config",
+      "skip_children=true",
+      "/home/qq/heptabao-hia-3e83c36015e7-20261214/rust-product-lookup-repair-v1/HeptaBao/crates/heptabao-server/src/auth.rs",
+      "/home/qq/heptabao-hia-3e83c36015e7-20261214/rust-product-lookup-repair-v1/HeptaBao/crates/heptabao-server/src/engine_batch_lease_tests.rs",
+      "/home/qq/heptabao-hia-3e83c36015e7-20261214/rust-product-lookup-repair-v1/HeptaBao/crates/heptabao-server/src/service_jwt_policy_tests.rs",
+      "/home/qq/heptabao-hia-3e83c36015e7-20261214/rust-product-lookup-repair-v1/HeptaBao/crates/heptabao-server/src/service_native_jwt_tests.rs"
+    ],
+    "executable": "/home/qq/.rustup/toolchains/1.98.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+    "returncode": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "version": "rustfmt 1.9.0-stable (88d9e12ae1 2026-08-18)\n"
+  },
+  "schema": "heptabao.original-product-lookup-repair-source.v1",
+  "status": "SOURCE_PREPARED",
+  "unmodified_contracts": [
+    "batch null policy projection",
+    "PKI invalid lease 400 implementation",
+    "JWT signature/Identity/namespace admission",
+    "cold restore assertions and no token backing rows",
+    "root-policy rejection and state equality"
+  ],
+  "validation": {
+    "full_product_qualified": false,
+    "original_failed_tests_reexecuted": false,
+    "rust_compilation_performed": false
+  }
+}

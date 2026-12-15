@@ -236,10 +236,15 @@ fn jwt_legacy_service_and_batch_issue_defaults_from_saved_raw_policies() -> Test
                         .to_owned(),
                 );
                 erase_json(&mut issued.body);
+                let expected_lookup = if token_type == "batch" && expected.is_empty() {
+                    Value::Null
+                } else {
+                    json!(expected)
+                };
                 let mut looked =
                     f.admin("POST", "auth/token/lookup", json!({"token":token.as_str()}))?;
                 status(&looked, 200);
-                assert_eq!(policies(&looked, "/data/policies")?, expected);
+                assert_eq!(looked.body["data"].get("policies"), Some(&expected_lookup));
                 assert_eq!(looked.body["data"]["type"], token_type);
                 assert_eq!(looked.body["data"]["entity_id"], entity);
                 erase_json(&mut looked.body);
@@ -256,7 +261,7 @@ fn jwt_legacy_service_and_batch_issue_defaults_from_saved_raw_policies() -> Test
                 let mut looked =
                     f.admin("POST", "auth/token/lookup", json!({"token":token.as_str()}))?;
                 status(&looked, 200);
-                assert_eq!(policies(&looked, "/data/policies")?, expected);
+                assert_eq!(looked.body["data"].get("policies"), Some(&expected_lookup));
                 assert_eq!(looked.body["data"]["entity_id"], entity);
                 erase_json(&mut looked.body);
             }

@@ -1,0 +1,209 @@
+{
+  "claims": {
+    "all_policy_functions_retained": true,
+    "assembler_used": false,
+    "compiler_caps_changed": false,
+    "exchange_deadline_changed": false,
+    "fresh_cold_run": false,
+    "full_checkpoint_method_qualified_by_this_report": false,
+    "full_rewrite_complete": false,
+    "linker_used": false,
+    "native_transport_component_pass": true,
+    "production_backend_activated": false,
+    "remote_refs_mutated_by_transport_agent": false,
+    "test_cases_reduced": false,
+    "whole_prior_ci_pass": false
+  },
+  "cold_reuse": {
+    "B3_sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+    "acquisition": "Previously extracted and independently hash-verified CI178 artifact members, retained across runtime restart; source manifest revalidated now.",
+    "artifact_bytes": 115886364,
+    "artifact_id": 16831461360,
+    "artifact_sha256": "896c07e33671cb71bcd3e2f254b773399a18df36dbe9c0ab1f9ab1a2a2f5123c",
+    "cold_report_sha256": "9dcedcde80ed72617d119c52d6d2e6ce3bf7d00aa74a36d23ae87f713acde26b",
+    "fresh_cold_run_claimed": false,
+    "run_id": 49432633260,
+    "source_application_commit": "8fb56da3183fb3fd7cfd82a7811fc17195135a87",
+    "whole_ci_pass_claimed": false
+  },
+  "compiler": {
+    "commit": "a4b61a87fb59eaa432f2aa37f43209624c90f853",
+    "complete_cold_source_count": 1151,
+    "full_git_checkout_verified": true,
+    "limits_changed": false,
+    "tree": "acda5cbd4f810bdc873046e64c01a0749634583b"
+  },
+  "evidence": {
+    "hia/evidence/checkpoint-transport/disassembly-local-v2.json": {
+      "bytes": 350808,
+      "git_blob": "e7278764a417dcf46296ee64e44b383b13a16886",
+      "sha256": "298ec9cb94ae88b5fdd950744b254662ac08ce7e75f9a25111e3b65e26ae5347"
+    },
+    "hia/evidence/checkpoint-transport/generation1-native-failure.json": {
+      "bytes": 3242,
+      "git_blob": "1fa4e4fb552a896acbc719a7aee12b75d053fcc1",
+      "sha256": "02879092587141b04a81fe96cb4bbf06dc835d171d425094aee7662606ce9a36"
+    },
+    "hia/evidence/checkpoint-transport/generation1-policy-receipt.json": {
+      "bytes": 1466,
+      "git_blob": "6041607ef496433157c215b6125e41d2cfb2f5e6",
+      "sha256": "487594eeff258d7fe43fd3f7eff6b2fb9468c4066f13448aec490f12134a15e3"
+    },
+    "hia/evidence/checkpoint-transport/native-build-local-v2.json": {
+      "bytes": 3904,
+      "git_blob": "409cc3e74ccb9dc7d3c17793bc22cf86004c17cc",
+      "sha256": "72bb278d2ee0b3fb8c3f4141cc0fc27572e8aaf759a5f41cfd1100d0fe75634c"
+    },
+    "hia/evidence/checkpoint-transport/ordinary-build-local-v2.json": {
+      "bytes": 147305,
+      "git_blob": "39d9dcae2a5127524759d2dc1f1a10b0f2180212",
+      "sha256": "211dca8dc7dd3e6f4c188d29211f0cb91102c4b397d06a83606eaddc1367aae7"
+    },
+    "hia/evidence/checkpoint-transport/source-extension-v2.json": {
+      "bytes": 1306,
+      "git_blob": "cfaba3a737397937afab83761b920d8ad72d166e",
+      "sha256": "5e4a6ec4b99bc3bb4ed9a2dd8f0652e130260a65a3e8028ccd15c23750c403f6"
+    },
+    "hia/evidence/checkpoint-transport/toolchain-recovery-v2.json": {
+      "bytes": 1830,
+      "git_blob": "f78d6297dae3fb968c35a51d4cf25aa18e476049",
+      "sha256": "8d905c3546f94e1d5ec09809ffa3f5a75ea9e325db35cecbb7577258d71c67d1"
+    },
+    "hia/evidence/checkpoint-transport/transport-regression-local-v2.json": {
+      "bytes": 236168,
+      "git_blob": "ad79dadbe82afa1f145b303538e4b51ccfcfe3c7",
+      "sha256": "c3f9fb4b20399df86eb1663f104bef69fe01833462c826cce348c5bdb0ad8171"
+    }
+  },
+  "executable": {
+    "bytes": 349608,
+    "path": "/workspace/scratch/3e83c36015e7/load_transport_work/native-build-local-v2/heptabao-journal",
+    "sha256": "2bc28fa311feff376c8395a5c277cd5b13778b2fc423be3296de097bd32a123a"
+  },
+  "infrastructure_observations": [
+    {
+      "event": "Local runtime restarts cleared tmpfs content; persistent workspace source, results, B3 and cold report survived. Full compiler checkout was reacquired and independently verified under persistent workspace. No claim about restart cause."
+    },
+    {
+      "event": "First post-regression receipt read failed during exec disconnection; after reconnect all three passing test names and exit0 were observed in the saved log, and the complete23-call observation was read."
+    },
+    {
+      "event": "Local ptrace denial observed by the session fixture owner prevents claiming local fault-injection qualification; no test/deadline/cap was reduced."
+    },
+    {
+      "event": "Earlier h staged-transport call attempts were aborted before dispatch; no native remote build or job completion is inferred from those attempts."
+    },
+    {
+      "event": "Policy owner h key bao-3e83-checkpoint-policy-generation1-core-v1 timed out without a returned job ID; no success or nonexecution is inferred and its private directory was not modified."
+    },
+    {
+      "event": "Read-only ai395 recovery probe job1a27889b00a-10ced-1c9ce succeeded exit0 with complete durable output; this establishes probe availability only."
+    }
+  ],
+  "integration_lineage": "d9c73050b9c1298987a5decd527376de146636d8",
+  "observed_local_processes": [
+    {
+      "cause": "Unchanged B3 compiler returned 0xffffffff, workspace error54 at fixed global8192 instruction limit. This was an actual source-capacity failure, not a timeout. Preserved and fixed by policy refactoring.",
+      "exit_code": 1,
+      "scope": "generation1 full native build",
+      "session_id": 1135,
+      "state": "completed"
+    },
+    {
+      "exit_code": 0,
+      "image_bytes": 299491,
+      "image_sha256": "89801c1b418c8430457e9e1727f2850930efb620aa5e2da57f0fcd64da6dfa5c",
+      "scope": "encoder-only native compile",
+      "session_id": 57265,
+      "state": "completed"
+    },
+    {
+      "exit_code": 0,
+      "scope": "generation2 full ordinary native build and independent decode",
+      "session_id": 78215,
+      "state": "completed",
+      "wall_seconds": 7.224913353999
+    },
+    {
+      "capacity_refusals": 11,
+      "exit_code": 0,
+      "malformed_refusals": 9,
+      "native_packer_calls": 23,
+      "scope": "all three permanent transport tests",
+      "session_id": 77801,
+      "state": "completed",
+      "successful_exact_elf_emissions": 3,
+      "tests": 3,
+      "wall_seconds": 13.737575660998118
+    }
+  ],
+  "policy_dependency": {
+    "functions": 127,
+    "generator_bytes": 114115,
+    "generator_sha256": "6b00141ce11e76f8eb7f2dfb1e068a22a7d4b112f920b1170e15713a971ac8fa",
+    "original_core_sha256": "4c8c27d3968b98813c4658fc679a22da8f7285359a5a2ab66b7fa4d9ca5fbdc2",
+    "source_bytes": 402508,
+    "source_sha256": "ed390deb14372a24b91e5cb916be42475a4a21aaa18e8937aa11b5ab272cc0e1"
+  },
+  "schema": "heptabao.checkpoint-transport-development-provenance.v2",
+  "scope": "Checkpoint transport and actual unchanged ordinary-builder native compilation, independent decode, original three permanent transport tests. Real checkpoint filesystem paired qualification is supplied separately by its fixture owner.",
+  "source_baseline_commit": "8fb56da3183fb3fd7cfd82a7811fc17195135a87",
+  "sources": {
+    "hia/journal/durable_journal_transport.authoring.json": {
+      "bytes": 2850,
+      "git_blob": "d52faf537b6ff69fbc00c0bab36b65a9f33d65bf",
+      "sha256": "8ea508c01d171cb41cef7aad3c33a5e927a41a89f4a47a17c105a1c25ddfea40"
+    },
+    "hia/journal/durable_journal_transport.hepta": {
+      "bytes": 350336,
+      "git_blob": "908cf1739e45b6e9f247ee4a4c283828ab084f95",
+      "sha256": "9234c59d7d10275ab63b9d5d29dc2039373b614b9d141e04ed42c4ce4a82dc7a"
+    },
+    "hia/journal/durable_journal_transport_program.py": {
+      "bytes": 39268,
+      "git_blob": "99b1f03885145d439411f0f3c0eefd18ea24e42a",
+      "sha256": "0ef47984d0e06876a578ae37a9506fcb6b570675fc3a7309c3c11906d130653e"
+    },
+    "hia/journal/generate_durable_journal_transport.py": {
+      "bytes": 20770,
+      "git_blob": "949fedfa1177479e4eb32e24f4ed11e8dfacc912",
+      "sha256": "4df95f46c2f54d7cac4de9d735569b30bd4ff67d9eeab9715d03e4102f3061a0"
+    },
+    "hia/tests/fixtures/journal_transport_oracle.S": {
+      "bytes": 19772,
+      "git_blob": "018cbbfc866b2a107ad3e92633d83c6863464fbc",
+      "sha256": "7dad768783c2c020fcb229eff3243b8b5d304d39c4c5265306ebb20b34653699"
+    },
+    "hia/tests/test_journal_transport.py": {
+      "bytes": 8086,
+      "git_blob": "7dc7d79cf158c32406ec67c5783a1e2fe83c09d7",
+      "sha256": "0acbd400b7329b8ca31a372f5136cc8a5fd34ea692962e20126e0ecc7a421e5a"
+    }
+  },
+  "test_evidence_archive": {
+    "bytes": 2140199,
+    "path": "/workspace/scratch/3e83c36015e7/load_transport_work/transport-regression-local-v2/test-evidence.zip",
+    "sha256": "c101bd9c156b969e4cc2298d758ce923c0b54efa3d7a193ba7657ecdb827fde3"
+  },
+  "transport": {
+    "borrowed_call_flag_offset": 544,
+    "encoder_core_operations": 6384,
+    "encoder_core_sha256": "4e68f201e48c01b35cfe8ee4b1f36d986a2ba86446560a322afced604e7b2742",
+    "encoder_functions": 24,
+    "instructions": 908,
+    "labels": 92,
+    "new_actions": [
+      32,
+      33,
+      34
+    ],
+    "prior_805_tuples_retained_in_order": true,
+    "prior_read_journal_block_unchanged": true,
+    "references": 269,
+    "symbolic_rows": 1001,
+    "virtual_phases": [
+      72,
+      100
+    ]
+  }
+}
