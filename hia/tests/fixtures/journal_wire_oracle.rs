@@ -234,6 +234,45 @@ fn session() -> io::Result<i32> {
             }
             continue;
         }
+        if &header[..4] == b"HJQ1" && op == 11 {
+            let replacement_lengths = [expected, target, length];
+            if replacement_lengths.iter().any(|&value| value > MAXIMUM) {
+                reply(&mut output, status(BackendError::Capacity), 0, &[])?;
+                return Ok(0);
+            }
+            let mut extra = [0u8; 8];
+            if input.read_exact(&mut extra).is_err() {
+                reply(&mut output, MALFORMED, 0, &[])?;
+                return Ok(64);
+            }
+            let intent_length = u64_at(&extra, 0);
+            if intent_length > MAXIMUM {
+                reply(&mut output, status(BackendError::Capacity), 0, &[])?;
+                return Ok(0);
+            }
+            // This is only bounded wire capture. The original method decides
+            // intent prefix/8192-byte validity after its root verification.
+            // All four caller-sealed inputs arrive before that method starts.
+            let mut intent = vec![0u8; intent_length as usize];
+            let mut snapshot = vec![0u8; replacement_lengths[0] as usize];
+            let mut ledger = vec![0u8; replacement_lengths[1] as usize];
+            let mut journal = vec![0u8; replacement_lengths[2] as usize];
+            if input.read_exact(&mut intent).is_err()
+                || input.read_exact(&mut snapshot).is_err()
+                || input.read_exact(&mut ledger).is_err()
+                || input.read_exact(&mut journal).is_err()
+            {
+                reply(&mut output, MALFORMED, 0, &[])?;
+                return Ok(64);
+            }
+            let replacement = BackendBundle { snapshot, ledger, journal };
+            match backend.finish_restore(&intent, &replacement) {
+                Ok(()) => reply(&mut output, 0, 0, &[])?,
+                Err(error) => reply(&mut output, status(error), 0, &[])?,
+            }
+            // All method results retain this same backend and writer fence.
+            continue;
+        }
         let valid = &header[..4] == b"HJQ1" && (1..=4).contains(&op)
             && (op != 1 || target == 0)
             && (op == 1 || length == 0)

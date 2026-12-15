@@ -955,7 +955,7 @@ class CheckpointTests(unittest.TestCase):
             cases.append(('short-body-'+str(index),prefix+raw[:-1],MALFORMED,64))
             prefix+=raw
         cases.append(('bad-magic',packet(magic=b'BAD1'),MALFORMED,64))
-        cases.append(('unknown-op11',packet(11),MALFORMED,64))
+        cases.append(('unknown-op12',packet(12),MALFORMED,64))
         for label,raw,status,exit_code in cases:
             with self.subTest(case=label): self.framing_case(label,raw,status,exit_code)
 

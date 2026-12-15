@@ -895,7 +895,7 @@ class StagedRestoreTests(unittest.TestCase):
                         self.framing_case('unused-' + str(op) + '-' + str(field) + '-' + str(value),
                                           op, packet(op, fields))
             self.framing_case('bad-magic-' + str(op), op, packet(op, magic=b'BAD!'))
-        self.framing_case('unknown-eleven', 9, packet(11))
+        self.framing_case('unknown-twelve', 9, packet(12))
 
     def test_22_every_truncated_header_and_clean_eof(self):
         for op in (9, 10):

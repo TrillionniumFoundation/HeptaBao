@@ -509,7 +509,7 @@ class RestoreProfileTests(unittest.TestCase):
                 with self.subTest(field=index, value=value):
                     self.framing_case(f'nonzero-{index}-{value}', packet(fields))
         self.framing_case('bad-magic', packet(magic=b'BAD1'))
-        self.framing_case('unknown-op11', packet(op=11))
+        self.framing_case('unknown-op12', packet(op=12))
 
     def test_11_every_truncated_header_length_is_malformed(self):
         for length in range(1, 32):

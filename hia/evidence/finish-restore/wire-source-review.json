@@ -1,0 +1,53 @@
+{
+  "status": "SOURCE_REVIEW_PASS",
+  "old_wire_operations_1_to_10_byte_exact_after_removing_new_branch": true,
+  "original_backend_source_changed": false,
+  "new_method": "FileBackend::finish_restore",
+  "new_wire_operation": 11,
+  "unknown_controls": 12,
+  "fresh_original_compile": "pending",
+  "rows": [
+    {
+      "path": "hia/tests/fixtures/journal_wire_oracle.rs",
+      "bytes": 14129,
+      "sha256": "21f8154e9868274b45c597bdb2cc35d3b196516d7d104a74835fdce2ba9b8df1",
+      "git_blob": "bc63f563b26c5975bc063ad8b45de12775ed5baa"
+    },
+    {
+      "path": "hia/tests/journal_rust_oracle.py",
+      "bytes": 21222,
+      "sha256": "aa132d1ca8e886376b0aea65ab48b1239230a8efaeecde486116596e7eea9489",
+      "git_blob": "e63d0c91bf6ac7a488837a782b2c4c33832af7b4"
+    },
+    {
+      "path": "hia/journal/verify_journal.py",
+      "bytes": 30290,
+      "sha256": "e174e1a9bac652427e7026e3fc2702517f58b9d470cb17ffbeea81398a74dbc0",
+      "git_blob": "50925c0d28af61b1857ae17ed31036736d83222b"
+    },
+    {
+      "path": "hia/journal/verify_load.py",
+      "bytes": 50567,
+      "sha256": "7b869732bb30821ec5852a5e06a0591809b00135c537fbe945da08a23d213b31",
+      "git_blob": "fc2118f64b8396c36039319b01129f575e7ec2ea"
+    },
+    {
+      "path": "hia/journal/verify_checkpoint.py",
+      "bytes": 77123,
+      "sha256": "e765df0e06ea1eeda6f6812990952a25d3d85cafbfdac02e870cabb57ebd956b",
+      "git_blob": "bb7403a53d35561a96dcf5178517dad939d0b07f"
+    },
+    {
+      "path": "hia/journal/verify_restore_profile.py",
+      "bytes": 48152,
+      "sha256": "caa1d068db2c87957982746713f1b637b0dd7090a6d28f403a92f581026de6e9",
+      "git_blob": "ff468570ea0df3fd788ea95ba5533dba59e60e40"
+    },
+    {
+      "path": "hia/journal/verify_staged_restore.py",
+      "bytes": 65387,
+      "sha256": "3770bffa5495a421dea52cdad6bd3f38f6f09804d59ad83cef37c6eac0aa6e36",
+      "git_blob": "9a1330fc70257f512bcf6321eefd8344fc1e5ce6"
+    }
+  ]
+}
