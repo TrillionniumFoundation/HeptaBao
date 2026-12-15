@@ -1,0 +1,456 @@
+{
+  "artifacts": [
+    {
+      "bytes": 30306,
+      "decoded_bytes": 30306,
+      "git_blob": "c895adb61a07390d0fd7419463973b5fd68a5fd6",
+      "json_parsed": true,
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/three-native-matrices-v1.json",
+      "schema": "heptabao.load-complete-component-matrices.v1",
+      "sha256": "9978e38ab2a04d968504471951b4951659f4060d86ae72d84f4de89fae4fd4e9",
+      "status": "PASS"
+    },
+    {
+      "bytes": 258464,
+      "decoded_bytes": 5261405,
+      "git_blob": "bf414f28fd1d667713e300da5a5f21bafef1969d",
+      "json_parsed": true,
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/load-native-complete-v1.json.gz",
+      "schema": "heptabao.load-injected-phases.v1",
+      "sha256": "2abe5041fba768bf569dc698c5cbb95b5e80aaa6f7e1dfbdb68d073e33d3764f",
+      "status": "PASS"
+    },
+    {
+      "bytes": 129369,
+      "decoded_bytes": 3055857,
+      "git_blob": "2be8af8e63a1e2059c2c7a2e25ea8932d4110068",
+      "json_parsed": true,
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/initialize-native-complete-v1.json.gz",
+      "schema": "heptabao.initialize-empty-injected-phases.v1",
+      "sha256": "eafe9cd082942d329f4ed6e1624893c3592c6b698f33841e8034cd4553ccf49d",
+      "status": "PASS"
+    },
+    {
+      "bytes": 46286,
+      "decoded_bytes": 1245858,
+      "git_blob": "182a84cd6681f3114b9fd0661b04f810febf8c23",
+      "json_parsed": true,
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/create-native-complete-v1.json.gz",
+      "schema": "heptabao.create-new-injected-phases.v1",
+      "sha256": "93235f3b9a9ba6fdda63d7441de83bceb96357918e5b608b2df96cb60216f0dc",
+      "status": "PASS"
+    },
+    {
+      "bytes": 258131,
+      "decoded_bytes": 5263546,
+      "git_blob": "29f08b6aa7d95e69955f0cd782a3e0054ccf6926",
+      "json_parsed": true,
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/load-core-first-v1.json.gz",
+      "schema": "heptabao.load-injected-phases.v1",
+      "sha256": "7d8006968348430a8832154bf959053ae7967959be19b36273b2bee7289f6dc9",
+      "status": "PASS"
+    },
+    {
+      "bytes": 20411,
+      "decoded_bytes": 119611,
+      "git_blob": "abfd65550ea1fda315862dce0c0e3aee2d07e72d",
+      "json_parsed": true,
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/baseline-1022-tests.json.gz",
+      "schema": "heptabao.load-retained-initialize-test-baseline.v1",
+      "sha256": "47d563dbedf6b8f0b850e7383ed86a7b0647f56551a62a1d9ae583ab9ee8db4b",
+      "status": "PASS"
+    },
+    {
+      "bytes": 438,
+      "decoded_bytes": 438,
+      "git_blob": "68203e227bb4686f17ff3df37d1663477ffcee43",
+      "json_parsed": true,
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/baseline-discovery-summary.json",
+      "schema": "heptabao.load-retained-initialize-test-baseline.v1",
+      "sha256": "cf164df2c02933ab683fa5db1d29bfb7b326e9a480e7b0bf69097a657d9ea244",
+      "status": "PASS"
+    },
+    {
+      "bytes": 5733,
+      "decoded_bytes": 5733,
+      "git_blob": "81147842ff00bdc5693d4de03208c554f414da4a",
+      "json_parsed": true,
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/load-permanent-discovery-v1.json",
+      "schema": "heptabao.load-permanent-discovery.v1",
+      "sha256": "530e6dd8c4ba7fc5a2bf14c654ff1f87d77019d7f309cee8ca4e3a82f52917ce",
+      "status": "PASS"
+    },
+    {
+      "bytes": 43241,
+      "decoded_bytes": 253558,
+      "git_blob": "f8dfa8ccb1b62748038fc9e054734efe64a9ade7",
+      "json_parsed": true,
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/load-complete-discovery-v1.json.gz",
+      "schema": null,
+      "sha256": "884072d444188c77978579a1e2a31581f784e4f14270da8e61fcd343d28d95e0",
+      "status": "PASS"
+    },
+    {
+      "bytes": 2268,
+      "decoded_bytes": 2268,
+      "git_blob": "66f8818ea2b2e3f2560302f27264903b23c8401d",
+      "json_parsed": true,
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/load-wrapper-lifecycle-review-v2.json",
+      "schema": "heptabao.load-wrapper-lifecycle-review.v1",
+      "sha256": "e1aae3c4a7133642a93a2a8972046085950ff65bd681ddb9ad9292736111f153",
+      "status": "PASS"
+    },
+    {
+      "bytes": 3099,
+      "decoded_bytes": 3099,
+      "git_blob": "ce9e4ed3c68a83735c6b42f6385620f2a4e429e0",
+      "json_parsed": true,
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/permanent-load-source-staging-v1.json",
+      "schema": null,
+      "sha256": "cffbfd98f1ca8fc509d00a462405585f02715ac7ada99cd5893bc139a9b57b79",
+      "status": null
+    }
+  ],
+  "authoritative_process_observations": {
+    "component_matrices": {
+      "at_unix_ms": 1797293780684,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2770dbbb2-10ced-1ba55",
+      "launch_nonce": "96b2e7717829d43efb5ec3f9681125f8",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 782,
+          "stored": 782
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "permanent_discovery": {
+      "at_unix_ms": 1797295181776,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a277240a00-10ced-1bbec",
+      "launch_nonce": "5682468bb9551f586dd78359e4478cc4",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 734,
+          "stored": 734
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "prior_export_format_failure": {
+      "at_unix_ms": 1797295402385,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 1,
+      "job_id": "1a277276a05-10ced-1bc41",
+      "launch_nonce": "ed559c9c65eca668eff6034526c14f02",
+      "log_bytes": {
+        "stderr": {
+          "seen": 285,
+          "stored": 285
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "wrapper_review": {
+      "at_unix_ms": 1797295313668,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a277260f0a-10ced-1bc22",
+      "launch_nonce": "3f4b867b7eef8050dce6222108e48ef9",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 2008,
+          "stored": 2008
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "base_commit": "1d141263d7d7787344e1c01618e1699688daab48",
+  "base_tree": "1aaddf0c30f5c9f20efad32fd40a6802aa878fe7",
+  "qualification_boundaries": {
+    "fresh_candidate_producer_admitted": false,
+    "full_hia_rewrite_complete": false,
+    "full_permanent_candidate_suite_executed": false,
+    "production_server_activated": false,
+    "source_readback_and_complete_evidence_only": true
+  },
+  "schema": "heptabao.load-final-source-custody.v1",
+  "source_count": 22,
+  "source_map": {
+    "hia/README.md": "c3bab8821f392d277b9fea8a60aea3f4d1afcb51",
+    "hia/journal/README.md": "1221816398c9dcdf818a202d6befa775978ec404",
+    "hia/journal/baseline-initialize-policy.hepta": "c50740376cc51d20f069a713356aa15f42bab8a0",
+    "hia/journal/durable_journal_policy.hepta": "d8b323405bca646c902c4b184df8ab521f20600c",
+    "hia/journal/durable_journal_transport.authoring.json": "8826957e5cadc0f4f2edceac771c14e9a1b07331",
+    "hia/journal/durable_journal_transport.hepta": "c61df995f47d7ed2d3b740259f2d1fe2caba05bf",
+    "hia/journal/durable_journal_transport_program.py": "937015e5e9c2a5936805ac114ac0efd55b77b222",
+    "hia/journal/generate_durable_journal.py": "ed928b7fff785feddff3155d87db5c3069d7fac8",
+    "hia/journal/generate_durable_journal_transport.py": "358f293d4a1cf0fec82734624705c39d3c4db255",
+    "hia/journal/verify_create_policy.py": "0c29966de21e67692b6c45eae11e62dbdeb58e36",
+    "hia/journal/verify_initialize_policy.py": "8ff94a73f77b233325603fa947c7dcad2ab8f86a",
+    "hia/journal/verify_journal.py": "164542c96bdf759d794393258fafe06e490fc340",
+    "hia/journal/verify_load.py": "1361734b15900c0e3e38a0a38704f4931fd324da",
+    "hia/journal/verify_load_policy.py": "14be5df2dbc360c933342ca9ae4d582049f37101",
+    "hia/journal/verify_policy.py": "122517bb035e97a0db1ebd3b3e561cff13e0e158",
+    "hia/project.json": "1ca85da857257085fb08b7bf267d9a9f52410d73",
+    "hia/tests/fixtures/journal_transport_oracle.S": "8978d94e1f715c4f92999b1c7c0f9aa9b07e1a47",
+    "hia/tests/fixtures/journal_wire_oracle.rs": "7b41cbbf27fb173308dabd8f6230e9068927c7c8",
+    "hia/tests/journal_rust_oracle.py": "445ce7fba50f0b4e6094fb57dcf11bdec430a413",
+    "hia/tests/test_journal_load.py": "8892b9040774cf4fad8af23a9ad0ffa3eb7d76d8",
+    "hia/tests/test_journal_transport.py": "e15e35f0d86f9d2a48e5444521e778411a6abffa",
+    "hia/tools/qualify.py": "fad37de61bccabcbf7b6409a2559a5d6ea06c855"
+  },
+  "sources": [
+    {
+      "bytes": 85508,
+      "git_blob": "c3bab8821f392d277b9fea8a60aea3f4d1afcb51",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/HeptaBao/hia/README.md",
+      "repository_path": "hia/README.md",
+      "sha256": "27486463492d05098c154476c731186238a94fc0f3eb66fbca69cf2e6fcc77fb"
+    },
+    {
+      "bytes": 17178,
+      "git_blob": "1221816398c9dcdf818a202d6befa775978ec404",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/HeptaBao/hia/journal/README.md",
+      "repository_path": "hia/journal/README.md",
+      "sha256": "50cb6073c7b29b33b829f0392bae329416463f798896513513a12a1127d4f9bc"
+    },
+    {
+      "bytes": 277642,
+      "git_blob": "c50740376cc51d20f069a713356aa15f42bab8a0",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/HeptaBao/hia/journal/baseline-initialize-policy.hepta",
+      "repository_path": "hia/journal/baseline-initialize-policy.hepta",
+      "sha256": "c46fc4ca2728573ace6d12b9f8302b8aae53050643d607293fc3e7d56428e6d0"
+    },
+    {
+      "bytes": 329174,
+      "git_blob": "d8b323405bca646c902c4b184df8ab521f20600c",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/HeptaBao/hia/journal/durable_journal_policy.hepta",
+      "repository_path": "hia/journal/durable_journal_policy.hepta",
+      "sha256": "25078b74706ca6404a3232229bb6e0f15610c9802a1681ed159101d27092b054"
+    },
+    {
+      "bytes": 2365,
+      "git_blob": "8826957e5cadc0f4f2edceac771c14e9a1b07331",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/HeptaBao/hia/journal/durable_journal_transport.authoring.json",
+      "repository_path": "hia/journal/durable_journal_transport.authoring.json",
+      "sha256": "8cfa265c2380f74be741d4729f615fc8ffdf57344508c3ea5c659337cf035ccf"
+    },
+    {
+      "bytes": 280074,
+      "git_blob": "c61df995f47d7ed2d3b740259f2d1fe2caba05bf",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/HeptaBao/hia/journal/durable_journal_transport.hepta",
+      "repository_path": "hia/journal/durable_journal_transport.hepta",
+      "sha256": "a68dd19c265ae3789a5967c10b8908e09058e569f6a56d91ae09aa2e0ac0be8a"
+    },
+    {
+      "bytes": 30376,
+      "git_blob": "937015e5e9c2a5936805ac114ac0efd55b77b222",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/HeptaBao/hia/journal/durable_journal_transport_program.py",
+      "repository_path": "hia/journal/durable_journal_transport_program.py",
+      "sha256": "0b2ecafcb68217abdaa9478cdecc9f3052457183d33f7a3edcb5130a685f115f"
+    },
+    {
+      "bytes": 94197,
+      "git_blob": "ed928b7fff785feddff3155d87db5c3069d7fac8",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/HeptaBao/hia/journal/generate_durable_journal.py",
+      "repository_path": "hia/journal/generate_durable_journal.py",
+      "sha256": "e526c4b1cad9c3b4369e31d5d7d66bbc846164ab5b81483e509b2884b46058ca"
+    },
+    {
+      "bytes": 20621,
+      "git_blob": "358f293d4a1cf0fec82734624705c39d3c4db255",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/HeptaBao/hia/journal/generate_durable_journal_transport.py",
+      "repository_path": "hia/journal/generate_durable_journal_transport.py",
+      "sha256": "188cc827c164d5938fff4c6cdab3adea882bd1fb4872265597e312be08c8d91f"
+    },
+    {
+      "bytes": 24970,
+      "git_blob": "0c29966de21e67692b6c45eae11e62dbdeb58e36",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/HeptaBao/hia/journal/verify_create_policy.py",
+      "repository_path": "hia/journal/verify_create_policy.py",
+      "sha256": "48062b00c59b1062ec7fdb79c6798f1a980598dafbdd9368b317415a7e182fd7"
+    },
+    {
+      "bytes": 29330,
+      "git_blob": "8ff94a73f77b233325603fa947c7dcad2ab8f86a",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/HeptaBao/hia/journal/verify_initialize_policy.py",
+      "repository_path": "hia/journal/verify_initialize_policy.py",
+      "sha256": "d1977088c5b3ffa7071ae21e7628c7af87661d87949eef3d53505ba76b33a3e0"
+    },
+    {
+      "bytes": 30289,
+      "git_blob": "164542c96bdf759d794393258fafe06e490fc340",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/HeptaBao/hia/journal/verify_journal.py",
+      "repository_path": "hia/journal/verify_journal.py",
+      "sha256": "1633d330792556ce6f5bb056d6dbb5f39d0b3010fd63a65d0d91fc0b803df868"
+    },
+    {
+      "bytes": 50566,
+      "git_blob": "1361734b15900c0e3e38a0a38704f4931fd324da",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/HeptaBao/hia/journal/verify_load.py",
+      "repository_path": "hia/journal/verify_load.py",
+      "sha256": "e365bb1fd9cbe00b1b75ca779d4be634402174fe84a5655102545c2b156e7c1e"
+    },
+    {
+      "bytes": 30646,
+      "git_blob": "14be5df2dbc360c933342ca9ae4d582049f37101",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/HeptaBao/hia/journal/verify_load_policy.py",
+      "repository_path": "hia/journal/verify_load_policy.py",
+      "sha256": "8a6798fda4f611f2426116db5b53324cf64dadceb7ebb4eab21eb09c0f93bc72"
+    },
+    {
+      "bytes": 13528,
+      "git_blob": "122517bb035e97a0db1ebd3b3e561cff13e0e158",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/HeptaBao/hia/journal/verify_policy.py",
+      "repository_path": "hia/journal/verify_policy.py",
+      "sha256": "00c79fd8aae2560a8a14ba0bbe8d0430159f4cfeead10bd71130be8c6dcd5d24"
+    },
+    {
+      "bytes": 36541,
+      "git_blob": "1ca85da857257085fb08b7bf267d9a9f52410d73",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/HeptaBao/hia/project.json",
+      "repository_path": "hia/project.json",
+      "sha256": "e4fd291a0bb225227a5c99718a0e05afa6ccfc6cc272ff7684a48f6cb4f08adf"
+    },
+    {
+      "bytes": 14936,
+      "git_blob": "8978d94e1f715c4f92999b1c7c0f9aa9b07e1a47",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/HeptaBao/hia/tests/fixtures/journal_transport_oracle.S",
+      "repository_path": "hia/tests/fixtures/journal_transport_oracle.S",
+      "sha256": "79d252c10a85a51054a46aff370c1cb5c98a69f4e0e6e23dd6c10343862aaeb3"
+    },
+    {
+      "bytes": 6749,
+      "git_blob": "7b41cbbf27fb173308dabd8f6230e9068927c7c8",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/HeptaBao/hia/tests/fixtures/journal_wire_oracle.rs",
+      "repository_path": "hia/tests/fixtures/journal_wire_oracle.rs",
+      "sha256": "9fa9ba2aeeb8e682909f9af492a10274b4775dc9a709b187022cc79183589999"
+    },
+    {
+      "bytes": 20897,
+      "git_blob": "445ce7fba50f0b4e6094fb57dcf11bdec430a413",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/HeptaBao/hia/tests/journal_rust_oracle.py",
+      "repository_path": "hia/tests/journal_rust_oracle.py",
+      "sha256": "0dc278db055121304a6d4e251bcfdd0d3091fbfba5f18f3c67872d22e230d922"
+    },
+    {
+      "bytes": 11338,
+      "git_blob": "8892b9040774cf4fad8af23a9ad0ffa3eb7d76d8",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/HeptaBao/hia/tests/test_journal_load.py",
+      "repository_path": "hia/tests/test_journal_load.py",
+      "sha256": "1bcf3c1c962cfc0fdd54e54b4f15f99b86916fefd8e24fe0640705f966e7ba72"
+    },
+    {
+      "bytes": 8085,
+      "git_blob": "e15e35f0d86f9d2a48e5444521e778411a6abffa",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/HeptaBao/hia/tests/test_journal_transport.py",
+      "repository_path": "hia/tests/test_journal_transport.py",
+      "sha256": "3dc6dd65ab2bc0072d3c85bc7d9993788f7469130c3ecc0aca40d7797685b9db"
+    },
+    {
+      "bytes": 13647,
+      "git_blob": "fad37de61bccabcbf7b6409a2559a5d6ea06c855",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/HeptaBao/hia/tools/qualify.py",
+      "repository_path": "hia/tools/qualify.py",
+      "sha256": "3b5ed21fc47885fb3986c32301ada99143eaddabeb0f473e2cbace76fba88615"
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,61 @@
+{
+  "complete_suite_pass_claimed": false,
+  "control_methods_use_mocks": true,
+  "controlled_checks": [
+    "strict_producer_denial_propagates_before_any_selected_method_or_admission",
+    "normal_teardown_cleans_once_and_freezes_independent_deep_copies",
+    "pin_failure_still_cleans_once_freezes_failure_and_propagates",
+    "final_binding_failure_freezes_failure_and_propagates"
+  ],
+  "fresh_candidate_producer_admission_claimed": false,
+  "native_execution_claimed": false,
+  "original_rust_execution_claimed": false,
+  "permanent_test_methods_executed": 0,
+  "prior_unknown_launch": {
+    "exact_unit": {
+      "ActiveState": "inactive",
+      "LoadState": "not-found",
+      "SubState": "dead"
+    },
+    "fence_sha256": "c17fcbe6fbf2cafc645885b3c8056006af1e7e804557753f69bb2b657e3333df",
+    "future_launch_fenced": true,
+    "historical_outcome": "unknown",
+    "job_id": "1a277258471-10ced-1bc15",
+    "original_result_absent": true
+  },
+  "producer_change_exactly_two_metadata_literals": true,
+  "schema": "heptabao.load-wrapper-lifecycle-review.v1",
+  "sources": [
+    {
+      "bytes": 11338,
+      "git_blob": "8892b9040774cf4fad8af23a9ad0ffa3eb7d76d8",
+      "path": "hia/tests/test_journal_load.py",
+      "sha256": "1bcf3c1c962cfc0fdd54e54b4f15f99b86916fefd8e24fe0640705f966e7ba72"
+    },
+    {
+      "bytes": 20897,
+      "git_blob": "445ce7fba50f0b4e6094fb57dcf11bdec430a413",
+      "path": "hia/tests/journal_rust_oracle.py",
+      "sha256": "0dc278db055121304a6d4e251bcfdd0d3091fbfba5f18f3c67872d22e230d922"
+    },
+    {
+      "bytes": 50566,
+      "git_blob": "1361734b15900c0e3e38a0a38704f4931fd324da",
+      "path": "hia/journal/verify_load.py",
+      "sha256": "e365bb1fd9cbe00b1b75ca779d4be634402174fe84a5655102545c2b156e7c1e"
+    },
+    {
+      "bytes": 13647,
+      "git_blob": "fad37de61bccabcbf7b6409a2559a5d6ea06c855",
+      "path": "hia/tools/qualify.py",
+      "sha256": "3b5ed21fc47885fb3986c32301ada99143eaddabeb0f473e2cbace76fba88615"
+    }
+  ],
+  "status": "PASS",
+  "strict_candidate_gate_source_unchanged": {
+    "bytes": 15244,
+    "git_blob": "8e6a8ffb9c0e18c2139aab4cdc07dd481d2b5c6d",
+    "path": "hia/tests/test_durable_journal_cli.py",
+    "sha256": "d5b49a26fe89920d96037577a4fb89b672cf368e7dc94115af489769e20b2998"
+  }
+}

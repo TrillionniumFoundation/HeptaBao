@@ -40,6 +40,19 @@ def generate(policy_generator, program_path):
     assert '_policy' not in labels
     labels.append('_policy')
     label_ids = {name: i for i, name in enumerate(labels)}
+    # Keep natural transport sections inside the original per-function limits.
+    boundaries = [('program_startup', '_start'), ('program_actions', 'dispatch'),
+                  ('program_requests', 'read_request'),
+                  ('program_load', 'retain_loaded_body'),
+                  ('program_streams', 'read_exact'), ('program_exit', 'internal_error')]
+    offsets = [next(i for i, row in enumerate(program) if row == ('label', label))
+               for _, label in boundaries]
+    if offsets != sorted(set(offsets)) or offsets[0] != 0:
+        raise ValueError('Transport section boundaries changed order')
+    sections = [(name, program[start:end]) for (name, _), start, end in zip(
+        boundaries, offsets, [*offsets[1:], len(program)])]
+    if [row for _, rows in sections for row in rows] != program:
+        raise ValueError('Transport sectioning changed the symbolic instruction program')
     # Every supported instruction is at most 32 bytes, including immediate and
     # displacement fields.  This conservative bound admits the first layout
     # pass before any output stores; no instruction-specific host bytes exist.
@@ -50,6 +63,7 @@ def generate(policy_generator, program_path):
     gen.code = ['hia-asm.v1 hepta.hia.program.v8 heptabao_durable_journal_transport', '']
     emitters = {'byte', 'imm32', 'imm64', 'rex', 'rr', 'mem', 'mov_imm',
                 'stack', 'mark', 'reference', 'program'}
+    emitters.update(name for name, _ in sections)
 
     class F(gen.F):
         """Thread the HIA emission flag through every instruction helper."""
@@ -191,86 +205,93 @@ def generate(policy_generator, program_path):
     delta = f.cast(f.sub(target, after), 'u32')
     f.ret(f.call('imm32', 'usize', out, pos, delta, f.c(1, 'u32'))); f.end()
 
+    for name, rows in sections:
+        f = F(name, [('out', 'mutbuf'), ('work', 'mutbuf'), ('position', 'usize')], 'usize')
+        pos = 'entry_position'
+        out, work = 'entry_out', 'entry_work'
+
+        def c(value, typ='usize'):
+            if typ.startswith('u') and typ[1:].isdigit():
+                value &= (1 << int(typ[1:])) - 1
+            return f.c(value, typ)
+
+        def reg(name):
+            return REGISTERS[name]
+
+        def byte(value):
+            nonlocal pos
+            pos = f.call('byte', 'usize', out, pos, c(value, 'u8'))
+
+        def reference(name):
+            nonlocal pos
+            pos = f.call('reference', 'usize', out, pos, work, c(label_ids[name]))
+
+        def memory(opcode, width, register, base, index, disp):
+            nonlocal pos
+            pos = f.call('mem', 'usize', out, pos, c(opcode, 'u8'), c(int(width == 64)),
+                         c(register), c(reg(base)), c(4 if index is None else reg(index)), c(disp, 'u32'))
+
+        for row in rows:
+            op, *args = row
+            if op == 'label':
+                pos = f.call('mark', 'usize', work, pos, c(label_ids[args[0]]))
+            elif op == 'rr':
+                instruction, width, dest, source = args
+                pos = f.call('rr', 'usize', out, pos, c(RR_OPCODES[instruction], 'u8'),
+                             c(int(width == 64)), c(reg(source)), c(reg(dest)))
+            elif op == 'mov_imm':
+                width, dest, value = args
+                pos = f.call('mov_imm', 'usize', out, pos, c(int(width == 64)), c(reg(dest)), c(value, 'u64'))
+            elif op == 'alu_imm':
+                instruction, width, dest, value = args
+                group = {'add': 0, 'or': 1, 'sub': 5, 'cmp': 7}[instruction]
+                pos = f.call('rr', 'usize', out, pos, c(0x81, 'u8'), c(int(width == 64)), c(group), c(reg(dest)))
+                pos = f.call('imm32', 'usize', out, pos, c(value, 'u32'))
+            elif op == 'inc':
+                width, dest = args
+                pos = f.call('rr', 'usize', out, pos, c(0xff, 'u8'), c(int(width == 64)), c(0), c(reg(dest)))
+            elif op in ('load', 'store', 'lea'):
+                width, register, base, index, disp = args
+                memory({'load': 0x8b, 'store': 0x89, 'lea': 0x8d}[op], width, reg(register), base, index, disp)
+            elif op in ('store_imm', 'cmp_mem_imm'):
+                width, base, index, disp, value = args
+                assert width in (8, 32, 64)
+                opcode = 0xc7 if op == 'store_imm' else (0x80 if width == 8 else 0x81)
+                assert op != 'store_imm' or width != 8
+                memory(opcode, width, 0 if op == 'store_imm' else 7, base, index, disp)
+                if width == 8:
+                    byte(value)
+                else:
+                    assert -(1 << 31) <= value < (1 << 31)
+                    pos = f.call('imm32', 'usize', out, pos, c(value, 'u32'))
+            elif op == 'lea_label':
+                dest, label = args
+                pos = f.call('rex', 'usize', out, pos, c(1), c(reg(dest)), c(0), c(0))
+                byte(0x8d)
+                byte(5 | ((reg(dest) & 7) << 3))
+                reference(label)
+            elif op in ('push', 'pop'):
+                pos = f.call('stack', 'usize', out, pos, c(0x50 if op == 'push' else 0x58, 'u8'), c(reg(args[0])))
+            elif op == 'jcc':
+                condition, label = args
+                byte(0x0f); byte(0x80 | CONDITIONS[condition]); reference(label)
+            elif op in ('jmp', 'call'):
+                byte(0xe9 if op == 'jmp' else 0xe8); reference(args[0])
+            elif op == 'syscall':
+                byte(0x0f); byte(0x05)
+            elif op == 'ret':
+                byte(0xc3)
+            elif op == 'data':
+                for value in args:
+                    byte(value)
+            else:
+                raise ValueError('Unsupported symbolic instruction: ' + repr(row))
+        f.ret(pos); f.end()
+
     f = F('program', [('out', 'mutbuf'), ('work', 'mutbuf')], 'usize')
     pos = f.c(HEADER_BYTES)
-    out, work = 'entry_out', 'entry_work'
-
-    def c(value, typ='usize'):
-        if typ.startswith('u') and typ[1:].isdigit():
-            value &= (1 << int(typ[1:])) - 1
-        return f.c(value, typ)
-
-    def reg(name):
-        return REGISTERS[name]
-
-    def byte(value):
-        nonlocal pos
-        pos = f.call('byte', 'usize', out, pos, c(value, 'u8'))
-
-    def reference(name):
-        nonlocal pos
-        pos = f.call('reference', 'usize', out, pos, work, c(label_ids[name]))
-
-    def memory(opcode, width, register, base, index, disp):
-        nonlocal pos
-        pos = f.call('mem', 'usize', out, pos, c(opcode, 'u8'), c(int(width == 64)),
-                     c(register), c(reg(base)), c(4 if index is None else reg(index)), c(disp, 'u32'))
-
-    for row in program:
-        op, *args = row
-        if op == 'label':
-            pos = f.call('mark', 'usize', work, pos, c(label_ids[args[0]]))
-        elif op == 'rr':
-            instruction, width, dest, source = args
-            pos = f.call('rr', 'usize', out, pos, c(RR_OPCODES[instruction], 'u8'),
-                         c(int(width == 64)), c(reg(source)), c(reg(dest)))
-        elif op == 'mov_imm':
-            width, dest, value = args
-            pos = f.call('mov_imm', 'usize', out, pos, c(int(width == 64)), c(reg(dest)), c(value, 'u64'))
-        elif op == 'alu_imm':
-            instruction, width, dest, value = args
-            group = {'add': 0, 'sub': 5, 'cmp': 7}[instruction]
-            pos = f.call('rr', 'usize', out, pos, c(0x81, 'u8'), c(int(width == 64)), c(group), c(reg(dest)))
-            pos = f.call('imm32', 'usize', out, pos, c(value, 'u32'))
-        elif op == 'inc':
-            width, dest = args
-            pos = f.call('rr', 'usize', out, pos, c(0xff, 'u8'), c(int(width == 64)), c(0), c(reg(dest)))
-        elif op in ('load', 'store', 'lea'):
-            width, register, base, index, disp = args
-            memory({'load': 0x8b, 'store': 0x89, 'lea': 0x8d}[op], width, reg(register), base, index, disp)
-        elif op in ('store_imm', 'cmp_mem_imm'):
-            width, base, index, disp, value = args
-            assert width in (8, 32, 64)
-            opcode = 0xc7 if op == 'store_imm' else (0x80 if width == 8 else 0x81)
-            assert op != 'store_imm' or width != 8
-            memory(opcode, width, 0 if op == 'store_imm' else 7, base, index, disp)
-            if width == 8:
-                byte(value)
-            else:
-                assert -(1 << 31) <= value < (1 << 31)
-                pos = f.call('imm32', 'usize', out, pos, c(value, 'u32'))
-        elif op == 'lea_label':
-            dest, label = args
-            pos = f.call('rex', 'usize', out, pos, c(1), c(reg(dest)), c(0), c(0))
-            byte(0x8d)
-            byte(5 | ((reg(dest) & 7) << 3))
-            reference(label)
-        elif op in ('push', 'pop'):
-            pos = f.call('stack', 'usize', out, pos, c(0x50 if op == 'push' else 0x58, 'u8'), c(reg(args[0])))
-        elif op == 'jcc':
-            condition, label = args
-            byte(0x0f); byte(0x80 | CONDITIONS[condition]); reference(label)
-        elif op in ('jmp', 'call'):
-            byte(0xe9 if op == 'jmp' else 0xe8); reference(args[0])
-        elif op == 'syscall':
-            byte(0x0f); byte(0x05)
-        elif op == 'ret':
-            byte(0xc3)
-        elif op == 'data':
-            for value in args:
-                byte(value)
-        else:
-            raise ValueError('Unsupported symbolic instruction: ' + repr(row))
+    for name, _ in sections:
+        pos = f.call(name, 'usize', 'entry_out', 'entry_work', pos)
     f.ret(pos); f.end()
 
     f = F('pack', [('input', 'readbuf'), ('output', 'mutbuf'), ('work', 'mutbuf')])

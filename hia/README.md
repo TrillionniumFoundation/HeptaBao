@@ -7,6 +7,22 @@ HeptaBao rewrite and the production entrypoint migration are incomplete.**
 The Rust service remains the product entrypoint. No legacy implementation or
 historical acceptance evidence has been removed by this migration.
 
+The [native journal session](journal/README.md) now includes explicit
+`initialize_empty` and `load` alongside open/create_new, append, truncate,
+read and close. HIA controls three-artifact preparation, guarded loading,
+ordered rename and directory sync, error cleanup and the retained writer
+fence. The transport owns three independently bounded 64 MiB bodies.
+The new load component passed all seventeen original-Rust/native methods:
+121 paired observations, 232 writer-fence checks, and complete byte comparison
+of three actual 64 MiB artifacts. Native mapping release and output failure
+were observed directly. Its 3,234-case Core/native matrix and the retained
+initialization, create_new and transport matrices passed against one native
+build. Permanent discovery retains all 1,022 earlier tests and adds eighteen,
+for 1,040 methods in 88 modules. These component and discovery results are
+recorded separately from the new commit's required complete CI and final
+artifact publication. All Rust crates and the original production entrypoint
+remain in place.
+
 ## Build and execute
 
 Prerequisites: Linux x86-64, Python 3.11 or newer for compilation and tests,
@@ -14,7 +30,7 @@ Git, and the GNU `ld` linker. The runtime artifacts contain native code for the
 HIA operations; Python is a declared compiler/test transport dependency.
 
 The compiler is pinned to Hepta commit
-[`29ce89eda8ecfaf914f458db23f361bee2314cf7`](https://github.com/TrillionniumFoundation/Hepta/commit/29ce89eda8ecfaf914f458db23f361bee2314cf7).
+[`a4b61a87fb59eaa432f2aa37f43209624c90f853`](https://github.com/TrillionniumFoundation/Hepta/commit/a4b61a87fb59eaa432f2aa37f43209624c90f853).
 Loading checks the exact commit, tracked source and importable untracked files.
 No alternative compiler is selected after a refusal. Use `-B` to avoid adding
 Python bytecode to the compiler checkout.
