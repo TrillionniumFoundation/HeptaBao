@@ -1,0 +1,17 @@
+{
+  "baseline_program_blob": "99b1f03885145d439411f0f3c0eefd18ea24e42a",
+  "baseline_rows": 1001,
+  "general_restore_protocol_claimed": false,
+  "identity_bytes_authored_by": "HIA policy",
+  "inserted_rows": 34,
+  "instructions": 941,
+  "labels": 93,
+  "new_action": {
+    "35": "emit_restore_profile"
+  },
+  "new_allocation_owners": 0,
+  "payload_output_offset": 131072,
+  "prior_tuples_preserved_in_order": true,
+  "schema": "heptabao.restore-profile-transport-source-extension.v1",
+  "symbolic_rows": 1035
+}

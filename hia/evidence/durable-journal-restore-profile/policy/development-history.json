@@ -1,0 +1,50 @@
+{
+  "caps_changed": false,
+  "cases_skipped": false,
+  "events": [
+    {
+      "kind": "local_environment_interruption",
+      "phase": "fixture file creation before qualification",
+      "result": "No completed file or launched test from the interrupted write; final fixture was reconstructed from frozen sources, hashed, then staged on ai395. No qualification claimed for the interrupted operation."
+    },
+    {
+      "git_blob_sha_prefix": "2562697b",
+      "kind": "unexecuted_fixture_draft",
+      "scope": "Draft existed before the final 17864-byte fixture; not an executed test failure and not qualification evidence."
+    },
+    {
+      "kind": "compatibility_editor_assertion",
+      "result": "An editor assertion expected a different generic-control source string. Corrected the literal unknown op to9 and phase to102 before running any matrix. No case removed or weakened."
+    },
+    {
+      "exit_code": 1,
+      "kind": "ordinary_native_build_storage_failure",
+      "observed_error": "OSError 28 ENOSPC",
+      "owner": "load_transport",
+      "receipt_local": "/workspace/scratch/3e83c36015e7/restore_profile_work/native-build-local-v1.result.json",
+      "scope": "Not a compiler capacity rejection.",
+      "session_id": 6294,
+      "source_unchanged_on_successful_retry": true
+    },
+    {
+      "build_sha256": "67fcb337a67cca639359e1d276f59437314816b7bb3974f09b7e9345f4faa222",
+      "exit_code": 0,
+      "kind": "ordinary_native_build_retry",
+      "owner": "load_transport",
+      "scope": "Unchanged compiler/source/limits; built in available tmpfs.",
+      "session_id": 66687
+    },
+    {
+      "exit_code": 0,
+      "job_id": "1a278a3ea77-10ced-1ca9f",
+      "kind": "durable_native_build_recovery",
+      "scope": "Verified archive recovery of the same ordinary native build, not a fresh compilation.",
+      "status": "succeeded"
+    }
+  ],
+  "final_profile_job": "1a278abf061-10ced-1cb1f",
+  "final_retained_job": "1a278b08eeb-10ced-1cb60",
+  "fixture_final_git_blob_sha": "7c242f7541d1361fc7cb139ba3e33987c7594713",
+  "schema": "heptabao.restore-profile-policy-development-history.v1",
+  "status": "PRESERVED"
+}

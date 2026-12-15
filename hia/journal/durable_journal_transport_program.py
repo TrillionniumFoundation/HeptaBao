@@ -20,9 +20,15 @@ borrowed call. All three reads and final root verification precede a stale
 reply. Existing write_bundle borrows the replacement captures only. Every
 response, transport failure, next request and exit retires all captured owners.
 The comparison borrow flag uses WORK+544, separate from the sleep timespecs.
+
+Operation 8 carries a restore-profile response authored entirely by HIA. Its
+success action checks the fixed frame and owner shape, retires prior payload
+and bundle owners, then writes the header and sixteen COMPONENT bytes. It
+never constructs or interprets the device/inode identity. Method errors use
+the prior response path with payload retirement and retain the writer fence.
 """
 
-ASSEMBLY_ORACLE_SHA256 = '7dad768783c2c020fcb229eff3243b8b5d304d39c4c5265306ebb20b34653699'
+ASSEMBLY_ORACLE_SHA256 = 'f6f9d931886d36430a9bd6d65c44d63b725ad597bb11b17f67fa85df1b4abde8'
 
 ABI_CONSTANTS = {'COMPONENT': 131072, 'REQUEST': 262144, 'REPLY': 262176, 'LEAF': 262192, 'OUTPUT_BYTES': 262208, 'WORK': 266240, 'CFG': 267264, 'MAPSIZE': 270336, 'RESULT': 96, 'FLAGS': 104, 'REPLYLEN': 112, 'IO_LENGTH': 128, 'EXIT_STATUS': 136, 'STAT': 256, 'MODE': 160, 'CREATE_CURSOR': 168, 'CREATE_MISSING': 176, 'ENUM_REQUEST': 184, 'ENUM_LEN': 192, 'ENUM_POS': 200, 'ENUM_STATUS': 208, 'INIT_SNAPSHOT': 216, 'INIT_LEDGER': 224, 'INIT_JOURNAL': 232, 'BUNDLE_INDEX': 240, 'PUBLISHED': 248, 'INIT_ERROR': 400, 'INIT_CLEAN_INDEX': 408, 'INIT_CLEAN_END': 416, 'INIT_CLEAN_NEXT': 424, 'INIT_CLOSE_NEXT': 432, 'CAPTURE_SNAPSHOT_PTR': 48, 'CAPTURE_SNAPSHOT_LEN': 56, 'CAPTURE_LEDGER_PTR': 64, 'CAPTURE_LEDGER_LEN': 72, 'CAPTURE_JOURNAL_PTR': 80, 'CAPTURE_JOURNAL_LEN': 88, 'CAPTURE_COUNT': 96, 'CHECKPOINT_EXPECTED_SNAPSHOT': 448, 'CHECKPOINT_EXPECTED_LEDGER': 456, 'CHECKPOINT_EXPECTED_JOURNAL': 464, 'CHECKPOINT_REPLACEMENT_SNAPSHOT': 472, 'CHECKPOINT_REPLACEMENT_LEDGER': 480, 'CHECKPOINT_REPLACEMENT_JOURNAL': 488, 'CHECKPOINT_CAPTURE_GROUP': 496, 'CHECKPOINT_EQUAL': 504, 'CHECKPOINT_BORROWED_CALL': 544, 'EXPECTED_SNAPSHOT_PTR': 104, 'EXPECTED_SNAPSHOT_LEN': 112, 'EXPECTED_LEDGER_PTR': 120, 'EXPECTED_LEDGER_LEN': 128, 'EXPECTED_JOURNAL_PTR': 136, 'EXPECTED_JOURNAL_LEN': 144, 'EXPECTED_COUNT': 152}
 
@@ -185,6 +191,8 @@ PROGRAM = [
     ('jcc', 'e', 'read_checkpoint_payload'),
     ('alu_imm', 'cmp', 32, 'rax', 34),
     ('jcc', 'e', 'compare_checkpoint_body'),
+    ('alu_imm', 'cmp', 32, 'rax', 35),
+    ('jcc', 'e', 'emit_restore_profile'),
     ('jmp', 'internal_error'),
     ('label', 'observe'),
     ('store', 64, 'rax', 'rbp', None, 266336),
@@ -514,6 +522,8 @@ PROGRAM = [
     ('syscall',),
     ('mov_imm', 64, 'r15', -1),
     ('label', 'emit_header'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266248, 8),
+    ('jcc', 'e', 'emit_read_owner'),
     ('cmp_mem_imm', 64, 'rbp', None, 266248, 7),
     ('jcc', 'e', 'emit_read_owner'),
     ('cmp_mem_imm', 64, 'rbp', None, 266248, 6),
@@ -536,6 +546,36 @@ PROGRAM = [
     ('rr', 'test', 64, 'rdx', 'rdx'),
     ('jcc', 'e', 'observe'),
     ('rr', 'mov', 64, 'rsi', 'r12'),
+    ('call', 'write_stdout'),
+    ('jmp', 'observe'),
+    ('label', 'emit_restore_profile'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266248, 8),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266240, 9),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266352, 32),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 266360, 0),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 32, 'rbp', None, 262176, 827476552),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 32, 'rbp', None, 262180, 0),
+    ('jcc', 'ne', 'internal_error'),
+    ('cmp_mem_imm', 64, 'rbp', None, 262184, 16),
+    ('jcc', 'ne', 'internal_error'),
+    ('rr', 'test', 64, 'r14', 'r14'),
+    ('jcc', 's', 'internal_error'),
+    ('rr', 'test', 64, 'r15', 'r15'),
+    ('jcc', 'ns', 'internal_error'),
+    ('call', 'release_payload'),
+    ('call', 'release_bundle'),
+    ('lea', 64, 'rsi', 'rbp', None, 262176),
+    ('mov_imm', 32, 'rdx', 16),
+    ('call', 'write_stdout'),
+    ('rr', 'test', 64, 'rax', 'rax'),
+    ('jcc', 's', 'observe'),
+    ('lea', 64, 'rsi', 'rbp', None, 131072),
+    ('mov_imm', 32, 'rdx', 16),
     ('call', 'write_stdout'),
     ('jmp', 'observe'),
     ('label', 'retain_loaded_body'),

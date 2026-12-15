@@ -1532,6 +1532,35 @@ f.wc(work, EXIT, 64); f.reply(out, work, MALFORMED, end=1)
 f.b('bad'); f.retc(0xffffffff); f.end()
 
 
+# The original method verifies the descriptor, then returns its stored identity.
+# One helper consumes the remaining function slot in the fixed native profile.
+EMIT_RESTORE_PROFILE = 35
+RESTORE_PROFILE_PHASE = 101
+f = F('restore_profile', P)
+valid = f.both(f.cmp('eq', f.r(W, OP), f.c(8, 'u64')),
+    f.cmp('eq', f.r(W, PHASE), f.c(RESTORE_PROFILE_PHASE, 'u64')),
+    *(f.cmp('eq', f.r(W, at), f.c(0, 'u64'))
+      for at in (EXPECTED, TARGET, LENGTH, OFFSET, NEXT, END, CHECKPOINT_BORROWED)))
+f.branch(valid, 'stat_result', (O, W), 'bad')
+out, work = f.b('stat_result', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.branch(f.cmp('eq', f.r(work, RESULT), f.c(0, 'u64')),
+         'identity_guard', (out, work), 'io', (out, work))
+out, work = f.b('identity_guard', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.branch(f.call('root_matches', 'bool', work), 'identity_bytes', (out, work),
+         'invalid', (out, work))
+out, work = f.b('identity_bytes', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.w(out, COMPONENT, f.r(work, ROOTDEV))
+f.w(out, COMPONENT + 8, f.r(work, ROOTINO))
+f.call('reply', 'u32', out, work, f.c(0, 'u32'), f.c(16, 'u64'),
+       f.c(16, 'u64'), f.c(0, 'u64'))
+f.retc(EMIT_RESTORE_PROFILE)
+out, work = f.b('io', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.reply(out, work, IO)
+out, work = f.b('invalid', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.reply(out, work, INVALID_ROOT)
+f.b('bad'); f.retc(0xffffffff); f.end()
+
+
 f = phase(0)
 size = f.size(I)
 f.branch(f.both(f.cmp('gt', size, f.c(0)), f.cmp('lt', size, f.c(PATH_BYTES))), 'root', (I, O, W, size), 'error', (O, W))
@@ -1645,10 +1674,22 @@ out, work = f.b('header', [('out', 'mutbuf'), ('work', 'mutbuf')])
 magic = f.call('read32', 'u32', out, f.c(REQUEST))
 op = f.cast(f.call('read32', 'u32', out, f.c(REQUEST + 4)), 'u64')
 expected, target, length = (f.r(out, REQUEST + i) for i in (8, 16, 24))
-ok = f.both(f.cmp('eq', magic, f.c(int.from_bytes(b'HJQ1', 'little'), 'u32')), f.cmp('ge', op, f.c(1, 'u64')), f.cmp('le', op, f.c(7, 'u64')))
+ok = f.both(f.cmp('eq', magic, f.c(int.from_bytes(b'HJQ1', 'little'), 'u32')), f.cmp('ge', op, f.c(1, 'u64')), f.cmp('le', op, f.c(8, 'u64')))
 hp = [('out', 'mutbuf'), ('work', 'mutbuf'), ('op', 'u64'), ('expected', 'u64'), ('target', 'u64'), ('length', 'u64')]
 f.branch(ok, 'which_operation', (out, work, op, expected, target, length), 'bad', (out, work))
 out, work, op, expected, target, length = f.b('which_operation', hp)
+f.branch(f.cmp('eq', op, f.c(8, 'u64')), 'restore_profile_fields',
+         (out, work, expected, target, length), 'checkpoint_or_load',
+         (out, work, op, expected, target, length))
+out, work, expected, target, length = f.b('restore_profile_fields',
+    [('out', 'mutbuf'), ('work', 'mutbuf'), ('expected', 'u64'), ('target', 'u64'), ('length', 'u64')])
+valid = f.both(*(f.cmp('eq', value, f.c(0, 'u64')) for value in (expected, target, length)))
+f.branch(valid, 'restore_profile_verify', (work,), 'bad', (out, work))
+(work,) = f.b('restore_profile_verify', [('work', 'mutbuf')])
+f.wc(work, OP, 8)
+for offset in (EXPECTED, TARGET, LENGTH, OFFSET, NEXT, END, CHECKPOINT_BORROWED): f.wc(work, offset, 0)
+f.go(work, RESTORE_PROFILE_PHASE, FSTAT_ROOT)
+out, work, op, expected, target, length = f.b('checkpoint_or_load', hp)
 f.branch(f.cmp('eq', op, f.c(7, 'u64')), 'checkpoint', (out, work, expected, target, length),
          'load_or_fields', (out, work, op, expected, target, length))
 out, work, snapshot, ledger, journal = f.b('checkpoint', [('out', 'mutbuf'), ('work', 'mutbuf'),
@@ -1803,7 +1844,12 @@ f.ret(f.call('checkpoint_borrowed_compare', 'u32', inp, out, work))
 inp, out, work = f.b('ordinary', P)
 f.branch(f.cmp('ge', f.size(out), f.c(OUTPUT_BYTES)), 'mode', (inp, out, work), 'bad')
 inp, out, work = f.b('mode', P)
-f.branch(f.cmp('le', f.r(work, CONSTRUCTOR_MODE), f.c(1, 'u64')), 'checkpoint_kind', (inp, out, work), 'bad')
+f.branch(f.cmp('le', f.r(work, CONSTRUCTOR_MODE), f.c(1, 'u64')), 'restore_profile_kind', (inp, out, work), 'bad')
+inp, out, work = f.b('restore_profile_kind', P)
+f.branch(f.cmp('eq', f.r(work, PHASE), f.c(RESTORE_PROFILE_PHASE, 'u64')),
+         'restore_profile_call', (inp, out, work), 'checkpoint_kind', (inp, out, work))
+inp, out, work = f.b('restore_profile_call', P)
+f.ret(f.call('restore_profile', 'u32', inp, out, work))
 inp, out, work = f.b('checkpoint_kind', P)
 number = f.r(work, PHASE)
 checkpoint = f.both(f.cmp('ge', number, f.c(72, 'u64')), f.cmp('le', number, f.c(100, 'u64')))
@@ -1825,7 +1871,7 @@ def main():
     path = ROOT / 'durable_journal_policy.hepta'
     path.write_text('\n'.join(code))
     print(json.dumps({'path': str(path), 'bytes': path.stat().st_size,
-                      'functions': len(signatures), 'phases': sorted(set(ordered) | set(range(72, 101))), 'routed_phases': list(range(72, 101))}))
+                      'functions': len(signatures), 'phases': sorted(set(ordered) | set(range(72, 102))), 'routed_phases': list(range(72, 101)), 'restore_profile_phase': RESTORE_PROFILE_PHASE}))
 
 
 if __name__ == '__main__':

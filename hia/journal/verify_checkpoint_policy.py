@@ -21,12 +21,13 @@ GROUP,EQUAL,BORROWED=496,504,544
 ACTIVE=(b'state.hbs',b'ledger.hbl',b'journal.hbj')
 TEMPS=(b'state.tmp',b'ledger.tmp',b'journal.tmp')
 BASELINE_SHA='25078b74706ca6404a3232229bb6e0f15610c9802a1681ed159101d27092b054'
-ENGINE_SHA='348cc287f28968054f017ba4b49e09e14aa469814ea800c745a80df76a2dd182'
-EXPECTED_FUNCTION_COUNT=127
+ENGINE_SHA='5ec8c05ffb59bc8a66963c067314c3d80f337d3127689559f8959c816b1af06d'
+EXPECTED_FUNCTION_COUNT=128
 EXPECTED_ADDED_FUNCTIONS=tuple(sorted(
     ('durable_journal_checkpoint_'+name for name in (
       'length','equal','borrowed_compare','capture_next','header','load_begin',
       'publish_begin','after_load','after_initialize','step'))))
+EXPECTED_ADDED_FUNCTIONS=tuple(sorted((*EXPECTED_ADDED_FUNCTIONS,'durable_journal_restore_profile')))
 ORIGINAL={
  'crates/heptabao-durable-service/src/backend.rs':'5b76115a11625e18142ebbc2a04ca4c21d88f2c73735b354cb8c5e35eda29f87',
  'crates/heptabao-filesystem-guard/src/lib.rs':'7de45d9839a55ba9e1f2fc60535840f241f8366c4b8273a3e90e27a0164864fd',
@@ -356,7 +357,7 @@ def private_shape_cases(d):
             d.invoke('private comparison boolean '+str((index,result)),current,0xffffffff,atomic=True,
                      category='private_checkpoint_phase')
     _,values=d.cache[(74,0,1)]
-    for phase in (101,1<<32,MASK):
+    for phase in (102,1<<32,MASK):
         current=copy_state(values);put(current[2],PHASE,phase)
         d.invoke('private unknown phase '+str(phase),current,0xffffffff,atomic=True,category='private_checkpoint_phase')
     for which,limit in ((1,OUT),(2,1024)):
@@ -367,7 +368,7 @@ def private_shape_cases(d):
 
 def legacy_phase10_cases(d,baseline_engine):
     cases=[]
-    for operation in (0,1,2,3,4,5,6,8,0xffffffff):
+    for operation in (0,1,2,3,4,5,6,9,0xffffffff):
         for lengths in ((0,0,0),(MAXIMUM,)*3,(MASK,)*3):cases.append(header_state(lengths,operation=operation))
     for result in (0,1,31,33,1<<63,MASK):cases.append(header_state(operation=1,result=result))
     for magic in (b'\0'*4,b'HJQ2',b'HHQ1'):cases.append(header_state(operation=1,magic=magic))

@@ -904,14 +904,15 @@
       "build": "python3 -B -m hia.journal.build_durable_journal_cli --output OUTPUT",
       "runtime": "standalone HIA ELF",
       "production_service": false,
-      "input": "persistent HJQ1 requests, sealed append/initialization/checkpoint bodies and zero-field load requests under one directory owner",
-      "output": "HJR1 statuses, actual journal bytes and complete three-artifact load responses",
+      "input": "persistent HJQ1 requests, sealed append/initialization/checkpoint bodies and zero-field load/restore-profile requests under one directory owner",
+      "output": "HJR1 statuses, journal bytes, three-artifact load responses and the verified descriptor identity",
       "journal_maximum_bytes": 67108864,
       "persistent_process": true,
       "methods": [
         "initialize_empty",
         "load",
         "publish_checkpoint",
+        "restore_profile",
         "append_journal",
         "truncate_journal",
         "read_artifact(JOURNAL_LEAF)",
@@ -921,6 +922,7 @@
       "general_linear_fd_ownership": false,
       "remaining": [
         "encrypted snapshot/journal/ledger codecs and complete recovery",
+        "staged restore commitments/replacement, publish_restore and finish_restore",
         "generation bundles, CURRENT/CAS and HA",
         "primary service integration, network/TLS and external providers"
       ],
@@ -1011,6 +1013,26 @@
         "method_errors_retain_writer_fence": true,
         "runtime_python_or_rust_required": false,
         "encrypted_restore_or_complete_service_claimed": false
+      },
+      "restore_profile": {
+        "wire_operation": 8,
+        "request_reserved_u64_fields": [
+          0,
+          0,
+          0
+        ],
+        "response_bytes": 16,
+        "response_layout": [
+          "device u64 little-endian",
+          "inode u64 little-endian"
+        ],
+        "identity_source": "stored descriptor identity after successful original root verification",
+        "pathname_relookup": false,
+        "filesystem_mutations": false,
+        "method_errors_retain_writer_fence": true,
+        "runtime_python_or_rust_required": false,
+        "staged_restore_protocol_claimed": false,
+        "paired_filesystem_gate": "in progress; strict stdout adapter correction being qualified"
       }
     }
   }

@@ -218,6 +218,8 @@ policy_hole: .long 0
  je read_checkpoint_payload
  cmp eax,34
  je compare_checkpoint_body
+ cmp eax,35
+ je emit_restore_profile
  jmp internal_error
 observe:
  mov QWORD PTR [rbp+266336],rax
@@ -547,6 +549,8 @@ emit_response:
  syscall
  mov r15,-1
 emit_header:
+ cmp QWORD PTR [rbp+266248],8
+ je emit_read_owner
  cmp QWORD PTR [rbp+266248],7
  je emit_read_owner
  cmp QWORD PTR [rbp+266248],6
@@ -569,6 +573,36 @@ emit_payload_ready:
  test rdx,rdx
  je observe
  mov rsi,r12
+ call write_stdout
+ jmp observe
+emit_restore_profile:
+ cmp QWORD PTR [rbp+266248],8
+ jne internal_error
+ cmp QWORD PTR [rbp+266240],9
+ jne internal_error
+ cmp QWORD PTR [rbp+266352],32
+ jne internal_error
+ cmp QWORD PTR [rbp+266360],0
+ jne internal_error
+ cmp DWORD PTR [rbp+262176],827476552
+ jne internal_error
+ cmp DWORD PTR [rbp+262180],0
+ jne internal_error
+ cmp QWORD PTR [rbp+262184],16
+ jne internal_error
+ test r14,r14
+ js internal_error
+ test r15,r15
+ jns internal_error
+ call release_payload
+ call release_bundle
+ lea rsi,[rbp+262176]
+ mov edx,16
+ call write_stdout
+ test rax,rax
+ js observe
+ lea rsi,[rbp+131072]
+ mov edx,16
  call write_stdout
  jmp observe
 retain_loaded_body:

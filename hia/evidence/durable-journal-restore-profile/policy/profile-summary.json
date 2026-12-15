@@ -1,0 +1,107 @@
+{
+  "added_functions": [
+    "durable_journal_restore_profile"
+  ],
+  "baseline_complete_core_sha256": "4c8c27d3968b98813c4658fc679a22da8f7285359a5a2ab66b7fa4d9ca5fbdc2",
+  "baseline_core_calls": 43,
+  "baseline_function_count": 127,
+  "baseline_functions_byte_unchanged": 125,
+  "budgets": {
+    "core_call_depth": 256,
+    "core_memory_bytes": 16777216,
+    "core_steps_per_call": 8000000,
+    "module_runtime_seconds": 180
+  },
+  "candidate_step_calls": 665,
+  "case_count": 665,
+  "changed_baseline_functions": [
+    "durable_journal_phase_10",
+    "durable_journal_step"
+  ],
+  "complete_core_sha256": "7995a274aaa75b16ea5e19f0b3f37bc49db4af32165a9a38fe76ae31702c6c4f",
+  "elapsed_seconds": 6.520550740882754,
+  "function_count": 128,
+  "injected_observation_count": 301,
+  "inputs": {
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/restore-profile-policy-integration-v1/HeptaBao/crates/heptabao-durable-service/src/backend.rs": {
+      "bytes": 43317,
+      "sha256": "5b76115a11625e18142ebbc2a04ca4c21d88f2c73735b354cb8c5e35eda29f87"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/restore-profile-policy-integration-v1/HeptaBao/crates/heptabao-durable-service/src/backend/restore.rs": {
+      "bytes": 6876,
+      "sha256": "74c1276b3178143f415d7a6c94e6079c103999f1f8c882c704aad954fb80b29c"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/restore-profile-policy-integration-v1/HeptaBao/crates/heptabao-filesystem-guard/src/lib.rs": {
+      "bytes": 22006,
+      "sha256": "7de45d9839a55ba9e1f2fc60535840f241f8366c4b8273a3e90e27a0164864fd"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/restore-profile-policy-integration-v1/HeptaBao/hia/journal/baseline-checkpoint-policy.hepta": {
+      "bytes": 402508,
+      "sha256": "ed390deb14372a24b91e5cb916be42475a4a21aaa18e8937aa11b5ab272cc0e1"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/restore-profile-policy-integration-v1/HeptaBao/hia/journal/baseline-load-policy.hepta": {
+      "bytes": 329174,
+      "sha256": "25078b74706ca6404a3232229bb6e0f15610c9802a1681ed159101d27092b054"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/restore-profile-policy-integration-v1/HeptaBao/hia/journal/durable_journal_policy.hepta": {
+      "bytes": 410986,
+      "sha256": "b79c5ec25f0527231bb242e1dd846911fe92dc2f6d6ef6ad416189a87215dac8"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/restore-profile-policy-integration-v1/HeptaBao/hia/journal/generate_durable_journal.py": {
+      "bytes": 116743,
+      "sha256": "087008684538f6ca961bac9b0d36ad533ef2925234c8bdec5d016926aff058c2"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/restore-profile-policy-integration-v1/HeptaBao/hia/journal/verify_create_policy.py": {
+      "bytes": 24970,
+      "sha256": "5ec8c05ffb59bc8a66963c067314c3d80f337d3127689559f8959c816b1af06d"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/restore-profile-policy-integration-v1/HeptaBao/hia/journal/verify_restore_profile_policy.py": {
+      "bytes": 17864,
+      "sha256": "b4e2c7655f8e1ab88f586df5d2b7a8d8d8a9af201b6a90e448c9f4368f5375cc"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/restore-profile-transport-native-v2-recovery/build/build.json": {
+      "bytes": 147323,
+      "sha256": "67fcb337a67cca639359e1d276f59437314816b7bb3974f09b7e9345f4faa222"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/restore-profile-transport-native-v2-recovery/build/policy-input.hepta": {
+      "bytes": 410856,
+      "sha256": "be6bc4757ab4dc32c3623f880ca5e9f30a148678c1b5ef2c2bf5020bb98dc389"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/restore-profile-transport-native-v2-recovery/build/policy.image.bin": {
+      "bytes": 350626,
+      "sha256": "5c8df0b6403f5badce310704200b150f942fe33db2bc871f2e3754cb4ab66bfb"
+    }
+  },
+  "legacy_complete_state_comparisons": 43,
+  "load_baseline_complete_core_sha256": "29952eee251d3b2e9d46946a94ddf468a60b53883e28899c5fcee907644826fe",
+  "load_baseline_functions_byte_unchanged": 115,
+  "native": {
+    "build_executable_sha256": "5e9dace6e57adf2102371fbb2d0e95b00da864fc96cd32a642d18b78b632ef8f",
+    "build_sha256": "67fcb337a67cca639359e1d276f59437314816b7bb3974f09b7e9345f4faa222",
+    "complete_original_functions_verified": 128,
+    "entry": "durable_journal_step",
+    "policy_image_sha256": "5c8df0b6403f5badce310704200b150f942fe33db2bc871f2e3754cb4ab66bfb"
+  },
+  "native_comparison_count": 665,
+  "private_abi_case_count": 52,
+  "root_observation_count": 301,
+  "scenario_count": 98,
+  "schema": "heptabao.restore-profile-injected-phases.v1",
+  "scope": {
+    "direct_helper_native_execution": false,
+    "generic_fd_owner_proof": false,
+    "native_entry": "durable_journal_step only",
+    "payloads": "actual16-byte stored device/inode output; descriptor observations injected",
+    "real_filesystem_operations": false,
+    "real_original_rust_backend_differential": false,
+    "syscall_results_and_metadata": "injected",
+    "whole_durable_backend_replaced": false
+  },
+  "source_sha256": "b79c5ec25f0527231bb242e1dd846911fe92dc2f6d6ef6ad416189a87215dac8",
+  "status": "PASS",
+  "toolchain": {
+    "commit": "a4b61a87fb59eaa432f2aa37f43209624c90f853",
+    "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/typed-feature-qualified/Hepta",
+    "repository": "https://github.com/TrillionniumFoundation/Hepta.git"
+  }
+}

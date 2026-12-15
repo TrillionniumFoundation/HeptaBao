@@ -16,7 +16,7 @@ ERROR,CLEAN_INDEX,CLEAN_END,CLEAN_NEXT,CLOSE_NEXT=400,408,416,424,432
 ACTIVE=(b'state.hbs',b'ledger.hbl',b'journal.hbj')
 TEMPS=(b'state.tmp',b'ledger.tmp',b'journal.tmp')
 BASELINE_SHA='958ddc9d945fed5591eae90cb86adc39f5393f2aee1a5b09be8677f7c1d2f976'
-ENGINE_SHA='348cc287f28968054f017ba4b49e09e14aa469814ea800c745a80df76a2dd182'
+ENGINE_SHA='5ec8c05ffb59bc8a66963c067314c3d80f337d3127689559f8959c816b1af06d'
 ORIGINAL={
  'crates/heptabao-durable-service/src/backend.rs':'5b76115a11625e18142ebbc2a04ca4c21d88f2c73735b354cb8c5e35eda29f87',
  'crates/heptabao-filesystem-guard/src/lib.rs':'7de45d9839a55ba9e1f2fc60535840f241f8366c4b8273a3e90e27a0164864fd',
@@ -351,7 +351,7 @@ def helper_cases(d):
 
 def legacy_phase10_cases(d,baseline_engine):
     cases=[]
-    for operation in (0,1,2,3,4,8,0xffffffff):
+    for operation in (0,1,2,3,4,9,0xffffffff):
         for lengths in ((0,0,0),(MAXIMUM,MAXIMUM,MAXIMUM),(MASK,MASK,MASK)):
             cases.append(header_state(lengths,operation=operation))
     for result in (0,1,31,33,1<<63,MASK):
@@ -405,7 +405,7 @@ def main():
         original={f['name']:f for f in baseline['functions']};current={f['name']:f for f in document['functions']}
         changed=sorted(n for n,f in original.items() if current.get(n)!=f)
         assert changed==['durable_journal_phase_10','durable_journal_step'],changed
-        assert len(current)==127 and len(original)==67,(len(current),len(original))
+        assert len(current)==128 and len(original)==67,(len(current),len(original))
         fragments=lambda raw:{m[1].decode():m[0] for m in re.finditer(rb'(?ms)^fn ([^(]+).*?^end(?:\n|$)',raw)}
         oldraw,newraw=fragments(pins[args.baseline.resolve()]),fragments(pins[source])
         assert all(oldraw[n]==newraw[n] for n in original if n not in changed)
