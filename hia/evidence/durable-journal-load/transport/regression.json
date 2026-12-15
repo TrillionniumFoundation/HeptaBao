@@ -1,0 +1,89 @@
+{
+  "executable_sha256": "9e6a92c2986b63eea5952512fe76aef4355fe73433d94c2ca06e82781507783e",
+  "limits_unchanged": true,
+  "native_packer": {
+    "all_rejections_preserve_complete_output_and_workspace": true,
+    "calls": 23,
+    "capacity_refusals": 11,
+    "malformed_refusals": 9,
+    "observations_bytes": 69943,
+    "observations_sha256": "536da136518a259c79375d18717775c3904d753db4af699e1e7daff0920a1c0c",
+    "success_elf_exact_and_tails_unchanged": true,
+    "successful_exact_elf_emissions": 3
+  },
+  "ordinary_build_sha256": "be549d4a77da7859e50a2813802d05473486ee61c662f39deac8d9596dca6e35",
+  "policy": {
+    "cases": 116,
+    "functions_retained": 117,
+    "report_bytes": 146419,
+    "report_sha256": "67ac4c5d3fc9f65accf2578189d66912974fb8e95c8929904d7f8e90f3652775",
+    "returncode": 0,
+    "three_buffers_byte_exact": true
+  },
+  "schema": "heptabao.load-transport-preserved-policy-and-packer-regression.v1",
+  "source_and_build_unchanged": true,
+  "source_pins": {
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/hia/journal/build_durable_journal_cli.py": {
+      "bytes": 9456,
+      "sha256": "655fd445ad9f5a4e4eda7e185e530df6f42f645c7bcb1365f2ecc786e65c9705"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/hia/journal/durable_journal_transport.hepta": {
+      "bytes": 280074,
+      "sha256": "a68dd19c265ae3789a5967c10b8908e09058e569f6a56d91ae09aa2e0ac0be8a"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/hia/journal/durable_journal_transport_program.py": {
+      "bytes": 30376,
+      "sha256": "0b2ecafcb68217abdaa9478cdecc9f3052457183d33f7a3edcb5130a685f115f"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/hia/journal/generate_durable_journal_transport.py": {
+      "bytes": 20621,
+      "sha256": "188cc827c164d5938fff4c6cdab3adea882bd1fb4872265597e312be08c8d91f"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/hia/tests/journal_transport_native_support.py": {
+      "bytes": 9325,
+      "sha256": "c92c5b8df954683ccbc728179a1bf514741b95785efb609bb708f0b487f36e7e"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/hia/tests/journal_transport_observer_child.py": {
+      "bytes": 7288,
+      "sha256": "5ac87953593d357fbe214bd3c740f298a3a0fee977c9b36d523cd336008f9d39"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/native-build-generation2/build.json": {
+      "bytes": 146914,
+      "sha256": "be549d4a77da7859e50a2813802d05473486ee61c662f39deac8d9596dca6e35"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/native-build-generation2/heptabao-journal": {
+      "bytes": 289466,
+      "sha256": "9e6a92c2986b63eea5952512fe76aef4355fe73433d94c2ca06e82781507783e"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/native-build-generation2/policy.image.bin": {
+      "bytes": 285226,
+      "sha256": "6413f9edf17b5a97c6c09128a3693424f95c5da50e3dcd59debf4d8504e2e9d2"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/native-build-generation2/transport-disassembly.json": {
+      "bytes": 275925,
+      "sha256": "044eb77d1aec7c2b84d351947a2942d4ce8e1d2651913d1510708021e90ec717"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/native-build-generation2/transport.image.bin": {
+      "bytes": 238753,
+      "sha256": "8b36f976f5890e92851bc454be82fff8da285c84990d07e75691a52972602610"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/policy-generation2/durable_journal_policy.hepta": {
+      "bytes": 329174,
+      "sha256": "25078b74706ca6404a3232229bb6e0f15610c9802a1681ed159101d27092b054"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/policy-generation2/generate_durable_journal.py": {
+      "bytes": 94197,
+      "sha256": "e526c4b1cad9c3b4369e31d5d7d66bbc846164ab5b81483e509b2884b46058ca"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/run-regression-generation2-v1.py": {
+      "bytes": 4616,
+      "sha256": "c51c92a7aa753d56490bfdf86ceffd3ba1357012ad4ec8c4661c7bb016073b9f"
+    },
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/verify_policy_load_compatible_v1.py": {
+      "bytes": 13528,
+      "sha256": "00c79fd8aae2560a8a14ba0bbe8d0430159f4cfeead10bd71130be8c6dcd5d24"
+    }
+  },
+  "status": "PASS",
+  "wall_seconds": 1.7078929375857115
+}

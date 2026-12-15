@@ -1,0 +1,268 @@
+{
+  "schema": "heptabao.initialize-policy-execution-custody.v1",
+  "successful_jobs": {
+    "discovery": {
+      "at_unix_ms": 1797290118404,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a276d6c4ce-10ced-1b65d",
+      "launch_nonce": "a797db97e83d1a5883b74c1ca4100974",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 7694,
+          "stored": 7694
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "initialize": {
+      "at_unix_ms": 1797290243971,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a276d87237-10ced-1b687",
+      "launch_nonce": "eee2a6c44c7a7ecb387a0f4baaaa01ac",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 179,
+          "stored": 179
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "create": {
+      "at_unix_ms": 1797290241503,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a276d88c08-10ced-1b689",
+      "launch_nonce": "42b64d6a4d67d171b6b676f55f700dba",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 179,
+          "stored": 179
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "wrapper_source_controls": {
+      "at_unix_ms": 1797290411445,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a276db421c-10ced-1b6b2",
+      "launch_nonce": "670f5f28ed0dd30d6d2942265fbb6073",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 142,
+          "stored": 142
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "final_map_inventory": {
+      "at_unix_ms": 1797290558699,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a276dd80a4-10ced-1b6dd",
+      "launch_nonce": "1a3a90a59f83488af0c6df827ce17f68",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 867,
+          "stored": 867
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "outputs": {
+    "initialize": "{\"status\": \"PASS\", \"case_count\": 1811, \"candidate_step_calls\": 1783, \"direct_helper_calls\": 28, \"native_comparison_count\": 1783, \"baseline_core_calls\": 30, \"scenario_count\": 240}\n",
+    "create": "{\"status\": \"PASS\", \"case_count\": 1168, \"injected_phase_case_count\": 329, \"native_comparison_count\": 329, \"original_path_helper_call_count\": 827, \"original_vector_case_count\": 12}\n"
+  },
+  "historical_unknown_launches": [
+    {
+      "audit_recorded": true,
+      "business_effects_reverted": false,
+      "created_unix_ms": 1797289887550,
+      "current_process_quiescence_verified": false,
+      "directory_identity": {
+        "device": 66306,
+        "inode": 115671641,
+        "uid": 1000
+      },
+      "fence_bytes": 823,
+      "fence_sha256": "6d0f979f232d30f5fe4daa0511d6f223a9b2f98083547969c60f32c518b29c82",
+      "future_original_launch_fenced": true,
+      "historical_execution_outcome": "unknown",
+      "job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a276ced7d3-10ced-1b5b5",
+      "job_id": "1a276ced7d3-10ced-1b5b5",
+      "launch_lock_identity": {
+        "device": 66306,
+        "inode": 115671642,
+        "uid": 1000
+      },
+      "old_start_helper_sha256": "b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec",
+      "original_request_must_not_be_replayed": true,
+      "request_digest": "d4d0f661f4d058845a4a46368cd285ff2b7b5d3ae6973ea2da4f2ac4d40f27c0",
+      "retirement_observed_unix_ms": 1797289887552,
+      "retirement_publication_confirmed": true,
+      "reused_retirement": false,
+      "schema": "hepta.process-retire-unobserved-result.v1",
+      "state": "retired_unobserved",
+      "unit": "hepta-runtime-job-1a276ced7d3-10ced-1b5b5"
+    },
+    {
+      "audit_recorded": true,
+      "business_effects_reverted": false,
+      "created_unix_ms": 1797290212694,
+      "current_process_quiescence_verified": false,
+      "directory_identity": {
+        "device": 66306,
+        "inode": 115671814,
+        "uid": 1000
+      },
+      "fence_bytes": 823,
+      "fence_sha256": "5507006506f1cbbfdb9578ba914cdd43bd49a911e9c66d75a25f97b077d87a76",
+      "future_original_launch_fenced": true,
+      "historical_execution_outcome": "unknown",
+      "job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a276d7e3ea-10ced-1b67c",
+      "job_id": "1a276d7e3ea-10ced-1b67c",
+      "launch_lock_identity": {
+        "device": 66306,
+        "inode": 115671815,
+        "uid": 1000
+      },
+      "old_start_helper_sha256": "b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec",
+      "original_request_must_not_be_replayed": true,
+      "request_digest": "0e06691aad76c96019695068d23cd6137ea22ab6e58de1651e67c937c6222b78",
+      "retirement_observed_unix_ms": 1797290212696,
+      "retirement_publication_confirmed": true,
+      "reused_retirement": false,
+      "schema": "hepta.process-retire-unobserved-result.v1",
+      "state": "retired_unobserved",
+      "unit": "hepta-runtime-job-1a276d7e3ea-10ced-1b67c"
+    }
+  ],
+  "source_review_script_correction": {
+    "first_review_job": "1a276da9419-10ced-1b6ab",
+    "reason": "Source-only review assertion used incorrect producer dictionary field spelling; actual producer uses original_source_identities and rustc. No product source changed. Corrected review job independently passed.",
+    "later_review_job": "1a276db421c-10ced-1b6b2"
+  },
+  "scope": {
+    "all_product_and_module_budgets_unchanged": true,
+    "strict_permanent_producer_admission_not_overridden": true,
+    "full_permanent_qualification_claimed": false
+  }
+}

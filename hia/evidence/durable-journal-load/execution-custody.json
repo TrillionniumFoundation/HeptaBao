@@ -1,0 +1,470 @@
+{
+  "schema": "heptabao.durable-journal-load.execution-custody.v1",
+  "base_commit": "1d141263d7d7787344e1c01618e1699688daab48",
+  "source_map": {
+    "hia/journal/durable_journal_policy.hepta": "d8b323405bca646c902c4b184df8ab521f20600c",
+    "hia/journal/generate_durable_journal.py": "ed928b7fff785feddff3155d87db5c3069d7fac8",
+    "hia/journal/baseline-initialize-policy.hepta": "c50740376cc51d20f069a713356aa15f42bab8a0",
+    "hia/journal/verify_load_policy.py": "14be5df2dbc360c933342ca9ae4d582049f37101",
+    "hia/journal/verify_create_policy.py": "0c29966de21e67692b6c45eae11e62dbdeb58e36",
+    "hia/journal/verify_initialize_policy.py": "8ff94a73f77b233325603fa947c7dcad2ab8f86a",
+    "hia/journal/verify_policy.py": "122517bb035e97a0db1ebd3b3e561cff13e0e158",
+    "hia/journal/verify_journal.py": "164542c96bdf759d794393258fafe06e490fc340",
+    "hia/journal/durable_journal_transport_program.py": "937015e5e9c2a5936805ac114ac0efd55b77b222",
+    "hia/journal/generate_durable_journal_transport.py": "358f293d4a1cf0fec82734624705c39d3c4db255",
+    "hia/journal/durable_journal_transport.hepta": "c61df995f47d7ed2d3b740259f2d1fe2caba05bf",
+    "hia/tests/fixtures/journal_transport_oracle.S": "8978d94e1f715c4f92999b1c7c0f9aa9b07e1a47",
+    "hia/journal/durable_journal_transport.authoring.json": "8826957e5cadc0f4f2edceac771c14e9a1b07331",
+    "hia/tests/test_journal_transport.py": "e15e35f0d86f9d2a48e5444521e778411a6abffa",
+    "hia/tests/fixtures/journal_wire_oracle.rs": "7b41cbbf27fb173308dabd8f6230e9068927c7c8",
+    "hia/journal/verify_load.py": "1361734b15900c0e3e38a0a38704f4931fd324da",
+    "hia/tests/journal_rust_oracle.py": "445ce7fba50f0b4e6094fb57dcf11bdec430a413",
+    "hia/tests/test_journal_load.py": "8892b9040774cf4fad8af23a9ad0ffa3eb7d76d8",
+    "hia/tools/qualify.py": "fad37de61bccabcbf7b6409a2559a5d6ea06c855",
+    "hia/project.json": "1ca85da857257085fb08b7bf267d9a9f52410d73",
+    "hia/README.md": "c3bab8821f392d277b9fea8a60aea3f4d1afcb51",
+    "hia/journal/README.md": "1221816398c9dcdf818a202d6befa775978ec404"
+  },
+  "evidence_map": {
+    "hia/evidence/durable-journal-load/policy/source-preservation.json": "bebafd4e52006f121e320c10afd4734c77ca0c3b",
+    "hia/evidence/durable-journal-load/policy/matrix-design.json": "7896200df99c25abe2486783aee658a47813dd1a",
+    "hia/evidence/durable-journal-load/policy/core-first.json.gz": "29f08b6aa7d95e69955f0cd782a3e0054ccf6926",
+    "hia/evidence/durable-journal-load/policy/three-native-matrices.json": "c895adb61a07390d0fd7419463973b5fd68a5fd6",
+    "hia/evidence/durable-journal-load/policy/load.json.gz": "bf414f28fd1d667713e300da5a5f21bafef1969d",
+    "hia/evidence/durable-journal-load/policy/initialize.json.gz": "2be8af8e63a1e2059c2c7a2e25ea8932d4110068",
+    "hia/evidence/durable-journal-load/policy/create.json.gz": "182a84cd6681f3114b9fd0661b04f810febf8c23",
+    "hia/evidence/durable-journal-load/permanent/baseline-discovery.json": "68203e227bb4686f17ff3df37d1663477ffcee43",
+    "hia/evidence/durable-journal-load/permanent/baseline-1022-tests.json.gz": "abfd65550ea1fda315862dce0c0e3aee2d07e72d",
+    "hia/evidence/durable-journal-load/permanent/discovery.json": "81147842ff00bdc5693d4de03208c554f414da4a",
+    "hia/evidence/durable-journal-load/permanent/complete-discovery.json.gz": "f8dfa8ccb1b62748038fc9e054734efe64a9ade7",
+    "hia/evidence/durable-journal-load/permanent/wrapper-lifecycle-review.json": "66f8818ea2b2e3f2560302f27264903b23c8401d",
+    "hia/evidence/durable-journal-load/source-custody.json": "35c1c4e206db7e5eb2e74f41ba2d60c073c47552",
+    "hia/evidence/durable-journal-load/transport/component-receipt.json": "d4c5bb4ad2c88a0b92749369b9258cab82841413",
+    "hia/evidence/durable-journal-load/transport/source-preservation.json": "82d4b20aaebb51857c04332bf94983ed546ef51d",
+    "hia/evidence/durable-journal-load/transport/regression.json": "a066dd67092bdc4b36867ab0fd41c9ac684c8dde",
+    "hia/evidence/durable-journal-load/transport/ordinary-build.json": "99e76dc66bcff16fe83cf0f5991ae7459f87fb21",
+    "hia/evidence/durable-journal-load/transport/independent-decode.json": "8858870becad30042d38ff9fd5fb71ad1fbc9616",
+    "hia/evidence/durable-journal-load/transport/build-result.json": "0f294a0a6ee297c9ebfb0a5c7c5f06449758dfa3",
+    "hia/evidence/durable-journal-load/transport/test-count-delta.json": "ca1545e8ef3d23cb946e296c9edba54ab6fe1f84",
+    "hia/evidence/durable-journal-load/catalog-inventory.json": "1c12bdd800f9ba534d248364250573e574092549",
+    "hia/evidence/durable-journal-load/wire-producer-binding.json": "5c300549ce5941f00f50ac538863bfcc1c61ab7f",
+    "hia/evidence/durable-journal-load/sessions/component-handoff.json": "7c2bab8dc650382192fb5205f494a5bec00a4433",
+    "hia/evidence/durable-journal-load/sessions/verification.json.gz": "54cd820ed17d6510477c882d6c09f2fb8c3780a0",
+    "hia/evidence/durable-journal-load/sessions/complete17-evidence.tar.gz": "be332280bde9505612523b2c648a338f7051d096",
+    "hia/evidence/durable-journal-load/sessions/independent-audit.json": "9105a4c09654c99fdad3212d8a257a2de9607ae8",
+    "hia/evidence/durable-journal-load/sessions/archive-manifest.json": "504b3472e8d3d0c99e54816557e13c90d9e0ac93",
+    "hia/evidence/durable-journal-load/sessions/audit_and_export_complete17.py": "720f9bda3c85fb70bf51bf0aa3ab263b3a555549",
+    "hia/evidence/durable-journal-load/sessions/unpack_and_run_complete17.py": "8ee4039f230b7306f6eb4940820ffcd82e7e3ec9",
+    "hia/evidence/durable-journal-load/sessions/pack_desktop_inputs.py": "c60afd1892552f434caec448f22645c6cd5fbe28",
+    "hia/evidence/durable-journal-load/sessions/failed_tmpfs_launcher.py": "4facc3a94137869cea5e8a1119c2907c777f8321",
+    "hia/evidence/durable-journal-load/sessions/transfer-plan.json": "2916de2756641777849d7670397c01759a45b054",
+    "hia/evidence/durable-journal-load/sessions/original-reference/original17-evidence.tar.gz": "094f4dc9ba695b7249a3db4a2fb963c9a1b3b81d",
+    "hia/evidence/durable-journal-load/sessions/original-reference/verification.json.gz": "335dc838349261a9a46f72bf877ca9b2cc60c552",
+    "hia/evidence/durable-journal-load/sessions/original-reference/independent-audit.json": "1758af21945622b976668a94524e3a905f7b59d7",
+    "hia/evidence/durable-journal-load/sessions/original-reference/archive-manifest.json": "9b903b92321751f7aa15b5095ee83fdd8a2b8fdf",
+    "hia/evidence/durable-journal-load/sessions/original-component/build_load_wire.py": "83101cea3aea6cd55a0131d01448fee600cb3c85",
+    "hia/evidence/durable-journal-load/sessions/original-component/component-receipt.json": "c858df6fbf4668afb31b3f80e0207a41c2250366"
+  },
+  "component_matrices": {
+    "request": {
+      "args": [
+        "-B",
+        "-c",
+        "import pathlib,subprocess,sys,os,json,gzip,hashlib,time\nbase=pathlib.Path('/home/qq/heptabao-hia-3e83c36015e7-20261214')\nstage=base/'load-policy-integration-v1';repo=stage/'HeptaBao'\nnative=base/'toolchain-load-transport-v1/native-build-generation2'\nassert hashlib.sha256((native/'build.json').read_bytes()).hexdigest()=='be549d4a77da7859e50a2813802d05473486ee61c662f39deac8d9596dca6e35'\ncommon=['--repository',str(repo),'--toolchain',str(base/'typed-feature-qualified/Hepta'),\n        '--source',str(repo/'hia/journal/durable_journal_policy.hepta'),'--native-build',str(native)]\ndefinitions=[\n ('load','verify_load_policy.py',['--baseline',str(repo/'hia/journal/baseline-initialize-policy.hepta'),\n '--generator',str(repo/'hia/journal/generate_durable_journal.py'),'--reference-fixture',str(repo/'hia/journal/verify_create_policy.py')],True),\n ('initialize','verify_initialize_policy.py',['--baseline',str(repo/'hia/journal/baseline-create-new-policy.hepta'),\n '--generator',str(repo/'hia/journal/generate_durable_journal.py'),'--reference-fixture',str(repo/'hia/journal/verify_create_policy.py')],True),\n ('create','verify_create_policy.py',['--rustc','/home/qq/.rustup/toolchains/1.98.0-x86_64-unknown-linux-gnu/bin/rustc',\n '--original-library-sources',str(repo/'hia/journal/original-library-sources')],False)]\nsummary={'schema':'heptabao.load-complete-component-matrices.v1','status':'RUNNING','native_build_sha256':'be549d4a77da7859e50a2813802d05473486ee61c662f39deac8d9596dca6e35','results':{}}\ndestination=stage/'three-native-matrices-v1.json';assert not destination.exists()\nfor label,script,extras,compressed in definitions:\n output=stage/(label+'-native-complete-v1.json'+('.gz' if compressed else ''))\n command=[sys.executable,'-B',str(repo/'hia/journal'/script),*common,*extras,'--output',str(output)]\n start=time.monotonic()\n result=subprocess.run(command,cwd=repo,env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1'),capture_output=True,text=True,timeout=180)\n (stage/(label+'-native-complete-v1.stdout')).write_text(result.stdout)\n (stage/(label+'-native-complete-v1.stderr')).write_text(result.stderr)\n actual=json.loads(gzip.decompress(output.read_bytes()) if compressed else output.read_bytes()) if output.is_file() else {}\n if not compressed and output.is_file():\n  raw=output.read_bytes();packed=gzip.compress(raw,compresslevel=9,mtime=0)\n  zipped=output.with_suffix(output.suffix+'.gz');zipped.write_bytes(packed)\n  assert gzip.decompress(zipped.read_bytes())==raw\n  output.unlink();output=zipped\n record={'returncode':result.returncode,'stdout':result.stdout,'stderr':result.stderr,\n         'elapsed_seconds':time.monotonic()-start,'command':command,'report_path':str(output),\n         'report_bytes':output.stat().st_size if output.exists() else 0,\n         'report_sha256':hashlib.sha256(output.read_bytes()).hexdigest() if output.exists() else None,\n         'summary':{k:v for k,v in actual.items() if k not in ('cases','scenarios','baseline_cases','mkdir_candidate_traces','original_standard_reference')}}\n summary['results'][label]=record\n destination.write_text(json.dumps(summary,sort_keys=True,indent=2)+'\\n')\n print(json.dumps({'label':label,'returncode':result.returncode,'stdout':result.stdout,'stderr':result.stderr}),flush=True)\nsummary['status']='PASS' if all(r['returncode']==0 and r['summary'].get('status')=='PASS' for r in summary['results'].values()) else 'FAIL'\ndestination.write_text(json.dumps(summary,sort_keys=True,indent=2)+'\\n')\nassert summary['status']=='PASS'\n"
+      ],
+      "created_unix_ms": 1797293718450,
+      "cwd": "/home/qq",
+      "env_keys": [],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "ai395",
+      "id": "1a2770dbbb2-10ced-1ba55",
+      "idempotency_key": "heptabao-load-three-complete-native-matrices-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a2770dbbb2-10ced-1ba55",
+      "request_digest": "de5d7022cee65e74610df9528f8103bbf1cb0282f558b011a576cbc7157e676c",
+      "request_fingerprint": 16023086344056496000,
+      "ssh_target": "ai395-lan",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2770dbbb2-10ced-1ba55"
+    },
+    "status": {
+      "at_unix_ms": 1797293780684,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2770dbbb2-10ced-1ba55",
+      "launch_nonce": "96b2e7717829d43efb5ec3f9681125f8",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 782,
+          "stored": 782
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "permanent_discovery": {
+    "request": {
+      "args": [
+        "-B",
+        "-c",
+        "import sys, pathlib, json, hashlib, gzip, unittest, os\nbase=pathlib.Path('/home/qq/heptabao-hia-3e83c36015e7-20261214')\nstage=base/'load-policy-integration-v1'; root=stage/'HeptaBao'\ntarget=stage/'load-permanent-discovery-v1.json'\nassert not target.exists(),'immutable discovery result already exists'\npayload=json.load(sys.stdin)\nsources=[]\nfor row in payload['files']:\n p=pathlib.PurePosixPath(row['path'])\n assert p.parts[0]=='hia' and '..' not in p.parts and not p.is_absolute()\n raw=row['content'].encode('utf-8')\n blob=hashlib.sha1(('blob '+str(len(raw))+'\\0').encode()+raw).hexdigest()\n if row.get('git_blob'): assert blob==row['git_blob'],row['path']\n if p.suffix=='.py': compile(raw,str(p),'exec')\n destination=root/p\n destination.parent.mkdir(parents=True,exist_ok=True)\n destination.write_bytes(raw)\n assert destination.read_bytes()==raw\n sources.append({'path':str(p),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'git_blob':blob})\nassert hashlib.sha256((root/'hia/journal/durable_journal_policy.hepta').read_bytes()).hexdigest()=='25078b74706ca6404a3232229bb6e0f15610c9802a1681ed159101d27092b054'\nassert hashlib.sha256((root/'hia/journal/generate_durable_journal.py').read_bytes()).hexdigest()=='e526c4b1cad9c3b4369e31d5d7d66bbc846164ab5b81483e509b2884b46058ca'\n(stage/'permanent-load-source-staging-v1.json').write_text(json.dumps(sources,sort_keys=True,indent=2)+'\\n')\nsys.dont_write_bytecode=True\nsys.path.insert(0,str(root))\nos.environ['HEPTABAO_HIA_TOOLCHAIN']=str(base/'typed-feature-qualified/Hepta')\nsyntax=[]\nfor p in sorted((root/'hia').rglob('*.py')):\n compile(p.read_bytes(),str(p),'exec')\n syntax.append(str(p.relative_to(root)))\nloader=unittest.TestLoader()\nsuite=loader.discover(str(root/'hia/tests'),pattern='test_*.py')\ndef flatten(node):\n for item in node:\n  if isinstance(item,unittest.TestSuite): yield from flatten(item)\n  else: yield item\ntests=list(flatten(suite));ids=[t.id() for t in tests]\nmodules=sorted({t.__class__.__module__ for t in tests})\nfailures=[t.id() for t in tests if isinstance(t,unittest.loader._FailedTest)]\nassert not loader.errors and not failures,(loader.errors,failures)\nbaseline=json.loads(gzip.decompress((stage/'baseline-1022-tests.json.gz').read_bytes()))\nremoved=sorted(set(baseline['ids'])-set(ids));added=sorted(set(ids)-set(baseline['ids']))\nassert not removed,removed\nassert len(ids)==len(set(ids))==1040,(len(ids),len(set(ids)))\nassert len(modules)==88,len(modules)\nassert len(added)==18 and all(i.startswith('test_journal_load.JournalLoadTests.test_') for i in added),added\nassert len(syntax)==158,len(syntax)\nsummary={'schema':'heptabao.load-permanent-discovery.v1','status':'PASS','candidate_test_count':len(ids),'candidate_module_count':len(modules),'baseline_test_count':len(baseline['ids']),'baseline_module_count':len(baseline['modules']),'retained_baseline_test_count':len(set(ids)&set(baseline['ids'])),'removed_test_ids':removed,'added_test_ids':added,'syntax_python_file_count':len(syntax),'actual_test_methods_executed':0,'native_execution_claimed':False,'original_rust_execution_claimed':False,'permanent_candidate_qualification_claimed':False,'source_files':sources}\nfull={'summary':summary,'baseline_test_ids':baseline['ids'],'candidate_test_ids':ids,'baseline_modules':baseline['modules'],'candidate_modules':modules,'syntax_paths':syntax}\nraw=(json.dumps(full,sort_keys=True,indent=2)+'\\n').encode()\npacked=gzip.compress(raw,compresslevel=9,mtime=0);assert gzip.decompress(packed)==raw\nfullpath=stage/'load-complete-discovery-v1.json.gz';fullpath.write_bytes(packed)\nsummary['complete_report']={'path':str(fullpath),'bytes':len(packed),'sha256':hashlib.sha256(packed).hexdigest(),'git_blob':hashlib.sha1(('blob '+str(len(packed))+'\\0').encode()+packed).hexdigest()}\ntarget.write_text(json.dumps(summary,sort_keys=True,indent=2)+'\\n')\nprint(json.dumps({k:v for k,v in summary.items() if k not in ('source_files','added_test_ids')},sort_keys=True))\n"
+      ],
+      "created_unix_ms": 1797295180288,
+      "cwd": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1",
+      "env_keys": [],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "ai395",
+      "id": "1a277240a00-10ced-1bbec",
+      "idempotency_key": "heptabao-load-permanent-discovery-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a277240a00-10ced-1bbec",
+      "request_digest": "6a180331268f53cfe8724608faeddecbe9b020318d1d1436defd5fd8725b13ba",
+      "request_fingerprint": 7644863877096625000,
+      "ssh_target": "ai395-lan",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a277240a00-10ced-1bbec"
+    },
+    "status": {
+      "at_unix_ms": 1797295181776,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a277240a00-10ced-1bbec",
+      "launch_nonce": "5682468bb9551f586dd78359e4478cc4",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 734,
+          "stored": 734
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "wrapper_lifecycle": {
+    "unknown_request": {
+      "args": [
+        "-B",
+        "-c",
+        "import sys,pathlib,os,json,hashlib\nfrom unittest.mock import patch\nbase=pathlib.Path('/home/qq/heptabao-hia-3e83c36015e7-20261214');stage=base/'load-policy-integration-v1';root=stage/'HeptaBao'\ndestination=stage/'load-wrapper-lifecycle-review-v1.json';assert not destination.exists()\nsys.dont_write_bytecode=True;sys.path.insert(0,str(root));os.environ['HEPTABAO_HIA_TOOLCHAIN']=str(base/'typed-feature-qualified/Hepta')\nfrom hia.tests import test_journal_load as w\ndef identity(path):\n raw=path.read_bytes()\n return {'path':str(path.relative_to(root)),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'git_blob':hashlib.sha1(('blob '+str(len(raw))+'\\0').encode()+raw).hexdigest()}\ngate=identity(root/'hia/tests/test_durable_journal_cli.py');assert gate['git_blob']=='8e6a8ffb9c0e18c2139aab4cdc07dd481d2b5c6d'\nhelper=(root/'hia/tests/journal_rust_oracle.py').read_text()\nassert helper.count(\"'FileBackend::initialize_empty', 'FileBackend::load',\")==1 and helper.count('initialization and load; full backend')==1\noriginal=helper.replace(\"'FileBackend::initialize_empty', 'FileBackend::load',\",\"'FileBackend::initialize_empty',\").replace('initialization and load; full backend','initialization; full backend').encode()\nassert hashlib.sha1(('blob '+str(len(original))+'\\0').encode()+original).hexdigest()=='599a88ead349772ea5b1e80af7e073d4036be0e7'\nchecks=[];denial=RuntimeError('controlled strict producer denial')\nwith patch.object(w.session_gate,'setUpModule',side_effect=denial) as admit:\n try:w.setUpModule()\n except RuntimeError as error:assert error is denial\n else:raise AssertionError('strict producer denial was swallowed')\n assert admit.call_count==1 and w.sessions.BINDING['admission_complete'] is False\n assert not w.SELECTED and not w.sessions.ROWS and not w.PHASE_CASES\nchecks.append('strict_producer_denial_propagates_before_any_selected_method_or_admission')\ndef reset():\n w._FINAL_OBSERVATION=None;w.STATE.clear();w.STATE.update(source_and_executables_unchanged=True,controlled_review=True)\n w.SELECTED[:]=['controlled_lifecycle_probe'];w.PHASE_CASES.clear()\n w.sessions.ROWS[:]=[{'complete_response_equal':True,'complete_recursive_filesystem_equal':True,'method_keeps_fence':{'native':True,'rust':True},'nested':{'value':1}}]\n w.sessions.TRACES.clear();w.session_gate.fixtures.OBSERVATIONS.clear();w.sessions.BINDING.clear();w.sessions.BINDING['controlled_review']=True\nreset()\nwith patch.object(w,'_check_pins') as pins,patch.object(w.session_gate,'tearDownModule') as cleanup:\n w.tearDownModule();assert pins.call_count==cleanup.call_count==1\nsnapshot=w.qualification_observation()\nassert snapshot['counts']['selected_methods']==1 and snapshot['counts']['real_response_and_filesystem_snapshot_comparisons']==1 and snapshot['counts']['backend_method_fence_observations']==2\nw.sessions.ROWS[0]['nested']['value']=2;w.STATE['source_and_executables_unchanged']=False;snapshot['paired_observations'][0]['nested']['value']=99\nfrozen=w.qualification_observation()\nassert frozen['paired_observations'][0]['nested']['value']==1 and frozen['build_and_source_observation']['source_and_executables_unchanged'] is True and frozen['scope']['suite_pass_claimed_by_this_snapshot'] is False\nchecks.append('normal_teardown_cleans_once_and_freezes_independent_deep_copies')\nreset();pinerror=RuntimeError('controlled source readback mismatch')\ndef changed():\n w.STATE['source_and_executables_unchanged']=False;raise pinerror\nwith patch.object(w,'_check_pins',side_effect=changed),patch.object(w.session_gate,'tearDownModule') as cleanup:\n try:w.tearDownModule()\n except RuntimeError as error:assert error is pinerror\n else:raise AssertionError('pin mismatch was swallowed')\n assert cleanup.call_count==1\nassert w.qualification_observation()['build_and_source_observation']['source_and_executables_unchanged'] is False\nchecks.append('pin_failure_still_cleans_once_freezes_failure_and_propagates')\nreset();cleanuperror=RuntimeError('controlled final producer binding mismatch')\nwith patch.object(w,'_check_pins'),patch.object(w.session_gate,'tearDownModule',side_effect=cleanuperror) as cleanup:\n try:w.tearDownModule()\n except RuntimeError as error:assert error is cleanuperror\n else:raise AssertionError('cleanup failure was swallowed')\n assert cleanup.call_count==1\nfailed=w.qualification_observation()\nassert failed['build_and_source_observation']['final_native_and_original_oracle_binding_verified'] is False and 'controlled final producer binding mismatch' in failed['build_and_source_observation']['final_binding_error']\nchecks.append('final_binding_failure_freezes_failure_and_propagates')\nassert w.EXPECTED_COUNTS=={'case_count':3234,'candidate_step_calls':3234,'direct_helper_calls':0,'native_comparison_count':3234,'baseline_core_calls':33,'legacy_phase10_complete_state_comparisons':33,'scenario_count':448,'injected_observation_count':529,'private_abi_case_count':271}\nreport={'schema':'heptabao.load-wrapper-lifecycle-review.v1','status':'PASS','controlled_checks':checks,'strict_candidate_gate_source_unchanged':gate,'producer_change_exactly_two_metadata_literals':True,'sources':[identity(root/p) for p in ('hia/tests/test_journal_load.py','hia/tests/journal_rust_oracle.py','hia/journal/verify_load.py','hia/tools/qualify.py')],'control_methods_use_mocks':True,'permanent_test_methods_executed':0,'native_execution_claimed':False,'original_rust_execution_claimed':False,'fresh_candidate_producer_admission_claimed':False,'complete_suite_pass_claimed':False}\ndestination.write_text(json.dumps(report,sort_keys=True,indent=2)+'\\n');print(json.dumps(report,sort_keys=True))\n"
+      ],
+      "created_unix_ms": 1797295277169,
+      "cwd": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1",
+      "env_keys": [],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "ai395",
+      "id": "1a277258471-10ced-1bc15",
+      "idempotency_key": "heptabao-load-wrapper-lifecycle-review-v1",
+      "launch_error": "Remote launch outcome unavailable",
+      "launch_state": "launch_unknown",
+      "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a277258471-10ced-1bc15",
+      "request_digest": "d9c6f3acc59bdabe783c98e5da89dcf66cc9990ea9a19e5de61a8fe7f685c07b",
+      "request_fingerprint": 15692497874994321000,
+      "ssh_target": "ai395-lan",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a277258471-10ced-1bc15"
+    },
+    "unknown_readback": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on ai395-lan failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n    _bound_job = private_job_directory(_original_query[\"job_dir\"])\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a277258471-10ced-1bc15'"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    "retirement": {
+      "audit_recorded": true,
+      "business_effects_reverted": false,
+      "created_unix_ms": 1797295296159,
+      "current_process_quiescence_verified": false,
+      "directory_identity": {
+        "device": 66306,
+        "inode": 115673148,
+        "uid": 1000
+      },
+      "fence_bytes": 823,
+      "fence_sha256": "c17fcbe6fbf2cafc645885b3c8056006af1e7e804557753f69bb2b657e3333df",
+      "future_original_launch_fenced": true,
+      "historical_execution_outcome": "unknown",
+      "job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a277258471-10ced-1bc15",
+      "job_id": "1a277258471-10ced-1bc15",
+      "launch_lock_identity": {
+        "device": 66306,
+        "inode": 115673149,
+        "uid": 1000
+      },
+      "old_start_helper_sha256": "b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec",
+      "original_request_must_not_be_replayed": true,
+      "request_digest": "d9c6f3acc59bdabe783c98e5da89dcf66cc9990ea9a19e5de61a8fe7f685c07b",
+      "retirement_observed_unix_ms": 1797295296173,
+      "retirement_publication_confirmed": true,
+      "reused_retirement": false,
+      "schema": "hepta.process-retire-unobserved-result.v1",
+      "state": "retired_unobserved",
+      "unit": "hepta-runtime-job-1a277258471-10ced-1bc15"
+    },
+    "independent_request": {
+      "args": [
+        "-B",
+        "-c",
+        "import sys,pathlib,os,json,hashlib\nfrom unittest.mock import patch\nbase=pathlib.Path('/home/qq/heptabao-hia-3e83c36015e7-20261214');stage=base/'load-policy-integration-v1';root=stage/'HeptaBao'\ndestination=stage/'load-wrapper-lifecycle-review-v2.json';assert not destination.exists()\n\nimport subprocess\nunit_check=subprocess.run(['/usr/bin/systemctl','--user','show','hepta-runtime-job-1a277258471-10ced-1bc15','--property=ActiveState','--property=SubState','--property=LoadState'],capture_output=True,text=True,timeout=10)\nunit_fields=dict(line.split('=',1) for line in unit_check.stdout.splitlines() if '=' in line)\nassert unit_fields.get('ActiveState')=='inactive',{'returncode':unit_check.returncode,'stdout':unit_check.stdout,'stderr':unit_check.stderr}\nassert not (stage/'load-wrapper-lifecycle-review-v1.json').exists()\n\nsys.dont_write_bytecode=True;sys.path.insert(0,str(root));os.environ['HEPTABAO_HIA_TOOLCHAIN']=str(base/'typed-feature-qualified/Hepta')\nfrom hia.tests import test_journal_load as w\ndef identity(path):\n raw=path.read_bytes()\n return {'path':str(path.relative_to(root)),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'git_blob':hashlib.sha1(('blob '+str(len(raw))+'\\0').encode()+raw).hexdigest()}\ngate=identity(root/'hia/tests/test_durable_journal_cli.py');assert gate['git_blob']=='8e6a8ffb9c0e18c2139aab4cdc07dd481d2b5c6d'\nhelper=(root/'hia/tests/journal_rust_oracle.py').read_text()\nassert helper.count(\"'FileBackend::initialize_empty', 'FileBackend::load',\")==1 and helper.count('initialization and load; full backend')==1\noriginal=helper.replace(\"'FileBackend::initialize_empty', 'FileBackend::load',\",\"'FileBackend::initialize_empty',\").replace('initialization and load; full backend','initialization; full backend').encode()\nassert hashlib.sha1(('blob '+str(len(original))+'\\0').encode()+original).hexdigest()=='599a88ead349772ea5b1e80af7e073d4036be0e7'\nchecks=[];denial=RuntimeError('controlled strict producer denial')\nwith patch.object(w.session_gate,'setUpModule',side_effect=denial) as admit:\n try:w.setUpModule()\n except RuntimeError as error:assert error is denial\n else:raise AssertionError('strict producer denial was swallowed')\n assert admit.call_count==1 and w.sessions.BINDING['admission_complete'] is False\n assert not w.SELECTED and not w.sessions.ROWS and not w.PHASE_CASES\nchecks.append('strict_producer_denial_propagates_before_any_selected_method_or_admission')\ndef reset():\n w._FINAL_OBSERVATION=None;w.STATE.clear();w.STATE.update(source_and_executables_unchanged=True,controlled_review=True)\n w.SELECTED[:]=['controlled_lifecycle_probe'];w.PHASE_CASES.clear()\n w.sessions.ROWS[:]=[{'complete_response_equal':True,'complete_recursive_filesystem_equal':True,'method_keeps_fence':{'native':True,'rust':True},'nested':{'value':1}}]\n w.sessions.TRACES.clear();w.session_gate.fixtures.OBSERVATIONS.clear();w.sessions.BINDING.clear();w.sessions.BINDING['controlled_review']=True\nreset()\nwith patch.object(w,'_check_pins') as pins,patch.object(w.session_gate,'tearDownModule') as cleanup:\n w.tearDownModule();assert pins.call_count==cleanup.call_count==1\nsnapshot=w.qualification_observation()\nassert snapshot['counts']['selected_methods']==1 and snapshot['counts']['real_response_and_filesystem_snapshot_comparisons']==1 and snapshot['counts']['backend_method_fence_observations']==2\nw.sessions.ROWS[0]['nested']['value']=2;w.STATE['source_and_executables_unchanged']=False;snapshot['paired_observations'][0]['nested']['value']=99\nfrozen=w.qualification_observation()\nassert frozen['paired_observations'][0]['nested']['value']==1 and frozen['build_and_source_observation']['source_and_executables_unchanged'] is True and frozen['scope']['suite_pass_claimed_by_this_snapshot'] is False\nchecks.append('normal_teardown_cleans_once_and_freezes_independent_deep_copies')\nreset();pinerror=RuntimeError('controlled source readback mismatch')\ndef changed():\n w.STATE['source_and_executables_unchanged']=False;raise pinerror\nwith patch.object(w,'_check_pins',side_effect=changed),patch.object(w.session_gate,'tearDownModule') as cleanup:\n try:w.tearDownModule()\n except RuntimeError as error:assert error is pinerror\n else:raise AssertionError('pin mismatch was swallowed')\n assert cleanup.call_count==1\nassert w.qualification_observation()['build_and_source_observation']['source_and_executables_unchanged'] is False\nchecks.append('pin_failure_still_cleans_once_freezes_failure_and_propagates')\nreset();cleanuperror=RuntimeError('controlled final producer binding mismatch')\nwith patch.object(w,'_check_pins'),patch.object(w.session_gate,'tearDownModule',side_effect=cleanuperror) as cleanup:\n try:w.tearDownModule()\n except RuntimeError as error:assert error is cleanuperror\n else:raise AssertionError('cleanup failure was swallowed')\n assert cleanup.call_count==1\nfailed=w.qualification_observation()\nassert failed['build_and_source_observation']['final_native_and_original_oracle_binding_verified'] is False and 'controlled final producer binding mismatch' in failed['build_and_source_observation']['final_binding_error']\nchecks.append('final_binding_failure_freezes_failure_and_propagates')\nassert w.EXPECTED_COUNTS=={'case_count':3234,'candidate_step_calls':3234,'direct_helper_calls':0,'native_comparison_count':3234,'baseline_core_calls':33,'legacy_phase10_complete_state_comparisons':33,'scenario_count':448,'injected_observation_count':529,'private_abi_case_count':271}\nreport={'schema':'heptabao.load-wrapper-lifecycle-review.v1','status':'PASS','controlled_checks':checks,'strict_candidate_gate_source_unchanged':gate,'producer_change_exactly_two_metadata_literals':True,'sources':[identity(root/p) for p in ('hia/tests/test_journal_load.py','hia/tests/journal_rust_oracle.py','hia/journal/verify_load.py','hia/tools/qualify.py')],'control_methods_use_mocks':True,'permanent_test_methods_executed':0,'native_execution_claimed':False,'original_rust_execution_claimed':False,'fresh_candidate_producer_admission_claimed':False,'complete_suite_pass_claimed':False}\nreport['prior_unknown_launch']={'job_id':'1a277258471-10ced-1bc15','historical_outcome':'unknown','future_launch_fenced':True,'fence_sha256':'c17fcbe6fbf2cafc645885b3c8056006af1e7e804557753f69bb2b657e3333df','original_result_absent':True,'exact_unit':unit_fields}\ndestination.write_text(json.dumps(report,sort_keys=True,indent=2)+'\\n');print(json.dumps(report,sort_keys=True))\n"
+      ],
+      "created_unix_ms": 1797295312650,
+      "cwd": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1",
+      "env_keys": [],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "ai395",
+      "id": "1a277260f0a-10ced-1bc22",
+      "idempotency_key": "heptabao-load-wrapper-lifecycle-review-v2",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a277260f0a-10ced-1bc22",
+      "request_digest": "c327e8613d6ac6fc37383943b1155817843d420185ae5906c8ccd90ff88e0b9d",
+      "request_fingerprint": 14062463865827543000,
+      "ssh_target": "ai395-lan",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a277260f0a-10ced-1bc22"
+    },
+    "status": {
+      "at_unix_ms": 1797295313668,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a277260f0a-10ced-1bc22",
+      "launch_nonce": "3f4b867b7eef8050dce6222108e48ef9",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 2008,
+          "stored": 2008
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "final_source_export": {
+    "format_failure": {
+      "request": {
+        "args": [
+          "-B",
+          "-c",
+          "import pathlib,sys,json,hashlib,gzip\nbase=pathlib.Path('/home/qq/heptabao-hia-3e83c36015e7-20261214')\nstage=base/'load-policy-integration-v1';root=stage/'HeptaBao'\ndestination=stage/'load-final-source-custody-v1.json';assert not destination.exists()\npayload=json.load(sys.stdin)\nfor relative,content in payload['documentation'].items():\n assert relative in ('hia/README.md','hia/journal/README.md')\n path=root/relative;raw=content.encode();path.write_bytes(raw);assert path.read_bytes()==raw\ndef identity(path):\n raw=path.read_bytes()\n return {'path':str(path),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'git_blob':hashlib.sha1(('blob '+str(len(raw))+'\\0').encode()+raw).hexdigest()}\nsources=[]\nfor relative,expected in sorted(payload['source_map'].items()):\n observed=identity(root/relative);assert observed['git_blob']==expected,(relative,expected,observed)\n observed['repository_path']=relative;sources.append(observed)\nassert len(sources)==22\nfiles=['three-native-matrices-v1.json','load-native-complete-v1.json.gz','initialize-native-complete-v1.json.gz','create-native-complete-v1.json.gz','load-core-first-v1.json.gz','baseline-1022-tests.json.gz','baseline-discovery-summary.json','load-permanent-discovery-v1.json','load-complete-discovery-v1.json.gz','load-wrapper-lifecycle-review-v2.json','permanent-load-source-staging-v1.json']\nartifacts=[]\nfor name in files:\n path=stage/name;observed=identity(path)\n raw=path.read_bytes();decoded=gzip.decompress(raw) if name.endswith('.gz') else raw\n parsed=json.loads(decoded);observed['decoded_bytes']=len(decoded);observed['json_parsed']=True\n observed['schema']=parsed.get('schema');observed['status']=parsed.get('status',parsed.get('summary',{}).get('status'))\n artifacts.append(observed)\nassert all(row['status']=='PASS' for row in artifacts if row['schema'] and row['path'].endswith(('three-native-matrices-v1.json','load-native-complete-v1.json.gz','initialize-native-complete-v1.json.gz','create-native-complete-v1.json.gz','load-permanent-discovery-v1.json','load-wrapper-lifecycle-review-v2.json')))\nreport={'schema':'heptabao.load-final-source-custody.v1','status':'PASS','base_commit':payload['base_commit'],'base_tree':payload['base_tree'],'source_count':len(sources),'source_map':payload['source_map'],'sources':sources,'artifacts':artifacts,'authoritative_process_observations':payload['observations'],'qualification_boundaries':{'source_readback_and_complete_evidence_only':True,'full_permanent_candidate_suite_executed':False,'fresh_candidate_producer_admitted':False,'production_server_activated':False,'full_hia_rewrite_complete':False}}\ndestination.write_text(json.dumps(report,sort_keys=True,indent=2)+'\\n')\nprint(json.dumps({'status':'PASS','source_count':len(sources),'artifacts':artifacts,'custody':identity(destination)},sort_keys=True))\n"
+        ],
+        "created_unix_ms": 1797295401477,
+        "cwd": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1",
+        "env_keys": [],
+        "executable": "/usr/bin/python3",
+        "execution_mode": "operator",
+        "host": "ai395",
+        "id": "1a277276a05-10ced-1bc41",
+        "idempotency_key": "heptabao-load-final-source-custody-v1",
+        "launch_error": null,
+        "launch_state": "launched",
+        "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a277276a05-10ced-1bc41",
+        "request_digest": "3e52ca1fd9ba879d0b09265ee3bd6060db6866a3f0e64675979afdee0e9c15ba",
+        "request_fingerprint": 4490874016587483000,
+        "ssh_target": "ai395-lan",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a277276a05-10ced-1bc41"
+      },
+      "status": {
+        "at_unix_ms": 1797295402385,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 1,
+        "job_id": "1a277276a05-10ced-1bc41",
+        "launch_nonce": "ed559c9c65eca668eff6034526c14f02",
+        "log_bytes": {
+          "stderr": {
+            "seen": 285,
+            "stored": 285
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "logs": {
+        "audit_recorded": true,
+        "job_id": "1a277276a05-10ced-1bc41",
+        "stderr": {
+          "bytes_hex": "54726163656261636b20286d6f737420726563656e742063616c6c206c617374293a0a202046696c6520223c737472696e673e222c206c696e652032332c20696e203c6d6f64756c653e0a202020206f627365727665645b27736368656d61275d3d7061727365642e6765742827736368656d6127293b6f627365727665645b27737461747573275d3d7061727365642e6765742827737461747573272c7061727365642e676574282773756d6d617279272c7b7d292e67657428277374617475732729290a20202020202020202020202020202020202020202020205e5e5e5e5e5e5e5e5e5e0a4174747269627574654572726f723a20276c69737427206f626a65637420686173206e6f206174747269627574652027676574270a",
+          "eof": true,
+          "next_offset": 285,
+          "offset": 0,
+          "size": 285,
+          "text": "Traceback (most recent call last):\n  File \"<string>\", line 23, in <module>\n    observed['schema']=parsed.get('schema');observed['status']=parsed.get('status',parsed.get('summary',{}).get('status'))\n                       ^^^^^^^^^^\nAttributeError: 'list' object has no attribute 'get'\n"
+        },
+        "stdout": {
+          "bytes_hex": "",
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "size": 0,
+          "text": ""
+        }
+      }
+    },
+    "corrected_request": {
+      "args": [
+        "-B",
+        "-c",
+        "import pathlib,sys,json,hashlib,gzip\nbase=pathlib.Path('/home/qq/heptabao-hia-3e83c36015e7-20261214')\nstage=base/'load-policy-integration-v1';root=stage/'HeptaBao'\ndestination=stage/'load-final-source-custody-v2.json';assert not destination.exists()\npayload=json.load(sys.stdin)\nfor relative,content in payload['documentation'].items():\n assert relative in ('hia/README.md','hia/journal/README.md')\n path=root/relative;raw=content.encode();path.write_bytes(raw);assert path.read_bytes()==raw\ndef identity(path):\n raw=path.read_bytes()\n return {'path':str(path),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'git_blob':hashlib.sha1(('blob '+str(len(raw))+'\\0').encode()+raw).hexdigest()}\nsources=[]\nfor relative,expected in sorted(payload['source_map'].items()):\n observed=identity(root/relative);assert observed['git_blob']==expected,(relative,expected,observed)\n observed['repository_path']=relative;sources.append(observed)\nassert len(sources)==22\nfiles=['three-native-matrices-v1.json','load-native-complete-v1.json.gz','initialize-native-complete-v1.json.gz','create-native-complete-v1.json.gz','load-core-first-v1.json.gz','baseline-1022-tests.json.gz','baseline-discovery-summary.json','load-permanent-discovery-v1.json','load-complete-discovery-v1.json.gz','load-wrapper-lifecycle-review-v2.json','permanent-load-source-staging-v1.json']\nartifacts=[]\nfor name in files:\n path=stage/name;observed=identity(path)\n raw=path.read_bytes();decoded=gzip.decompress(raw) if name.endswith('.gz') else raw\n parsed=json.loads(decoded);observed['decoded_bytes']=len(decoded);observed['json_parsed']=True\n observed['schema']=parsed.get('schema') if isinstance(parsed,dict) else None\n observed['status']=parsed.get('status',parsed.get('summary',{}).get('status')) if isinstance(parsed,dict) else None\n artifacts.append(observed)\nassert all(row['status']=='PASS' for row in artifacts if row['schema'] and row['path'].endswith(('three-native-matrices-v1.json','load-native-complete-v1.json.gz','initialize-native-complete-v1.json.gz','create-native-complete-v1.json.gz','load-permanent-discovery-v1.json','load-wrapper-lifecycle-review-v2.json')))\nreport={'schema':'heptabao.load-final-source-custody.v1','status':'PASS','base_commit':payload['base_commit'],'base_tree':payload['base_tree'],'source_count':len(sources),'source_map':payload['source_map'],'sources':sources,'artifacts':artifacts,'authoritative_process_observations':payload['observations'],'qualification_boundaries':{'source_readback_and_complete_evidence_only':True,'full_permanent_candidate_suite_executed':False,'fresh_candidate_producer_admitted':False,'production_server_activated':False,'full_hia_rewrite_complete':False}}\ndestination.write_text(json.dumps(report,sort_keys=True,indent=2)+'\\n')\nprint(json.dumps({'status':'PASS','source_count':len(sources),'artifacts':artifacts,'custody':identity(destination)},sort_keys=True))\n"
+      ],
+      "created_unix_ms": 1797295435844,
+      "cwd": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1",
+      "env_keys": [],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "ai395",
+      "id": "1a27727f044-10ced-1bc4c",
+      "idempotency_key": "heptabao-load-final-source-custody-v2",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a27727f044-10ced-1bc4c",
+      "request_digest": "fac2ebd625bbe2ab8f6bb8be0e8901c45f2f7ae9b65afbee24c00ba633ebb5e2",
+      "request_fingerprint": 18069263959952450000,
+      "ssh_target": "ai395-lan",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a27727f044-10ced-1bc4c"
+    },
+    "status": {
+      "at_unix_ms": 1797295437037,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a27727f044-10ced-1bc4c",
+      "launch_nonce": "b5af8f0b247b22c1237ad5a0a5ef24d0",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 4491,
+          "stored": 4491
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "scope": {
+    "controlled_lifecycle_probes_are_not_permanent_test_execution": true,
+    "full_permanent_suite_pass_claimed": false,
+    "producer_identity_rewritten": false,
+    "full_rewrite_complete": false
+  }
+}

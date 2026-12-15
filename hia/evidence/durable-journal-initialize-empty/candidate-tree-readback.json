@@ -1,0 +1,332 @@
+{
+  "schema": "heptabao.initialize.candidate-tree-verification.v1",
+  "base_commit": "1e0858aaf0fae0c1685777a76b6328cf621d95ce",
+  "base_tree": "e35418f145ee8df16a3a5dfb210bdbbb34c1023f",
+  "candidate_tree": "1aaddf0c30f5c9f20efad32fd40a6802aa878fe7",
+  "entries": [
+    {
+      "path": "hia/journal/durable_journal_policy.hepta",
+      "sha": "c50740376cc51d20f069a713356aa15f42bab8a0",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "hia/journal/generate_durable_journal.py",
+      "sha": "6bca24cf3b39dfdae42657d00b9157e5f1c1cf92",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "hia/journal/durable_journal_transport.hepta",
+      "sha": "cf0422bdb56c0ba311a51090343fcfdcef04724b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "hia/journal/generate_durable_journal_transport.py",
+      "sha": "4bf69f31b7e0eebbe99a45750fa07228a8464682",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "hia/journal/durable_journal_transport_program.py",
+      "sha": "c5fe947468cc23709336b3c3a69036ce2afe2d13",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "hia/tests/fixtures/journal_transport_oracle.S",
+      "sha": "ec558cba30a712cf535116c8f04b5cc51353cb93",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "hia/tests/fixtures/journal_wire_oracle.rs",
+      "sha": "f569c617fa60a7eb83856f2fee3b4cc157cfc27a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "hia/tests/journal_rust_oracle.py",
+      "sha": "599a88ead349772ea5b1e80af7e073d4036be0e7",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "hia/journal/verify_initialize_empty.py",
+      "sha": "c98c9e720c56cd13b565f1f96fc528edb6cfad7e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "hia/journal/verify_initialize_policy.py",
+      "sha": "a259a699e9ae14dd6c655ce1867460c07a7d1ff7",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "hia/tests/test_journal_initialize_empty.py",
+      "sha": "9b1a8a51a1fafd46a24155784be9688facc7ae42",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "hia/journal/baseline-create-new-policy.hepta",
+      "sha": "4ee190bc5241d5083be1052bd7ce4fd3fefd6215",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "hia/journal/verify_create_policy.py",
+      "sha": "75c62126a5fac3a36394ee2ccfa0eacda976d712",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "hia/journal/verify_journal.py",
+      "sha": "5262fc4a3c280a6bbcb96f7b7d1a3e9930f52c39",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "hia/journal/verify_policy.py",
+      "sha": "8e62ce1c2b3fee996adc8a4b7b7d201eba14bb47",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "hia/tests/test_journal_transport.py",
+      "sha": "e21bdfa5e8645e474e49719705fb519aff1ed406",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "hia/tools/qualify.py",
+      "sha": "e71d800b000ed3a2e6ad1cccbcd626b39f6f4504",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "hia/project.json",
+      "sha": "c5a5a9b09a3b9886c06ee0404e9caa7120a6dcf9",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "hia/journal/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2fc1c3e3a0e8e748e8e6d99f79f6ad2970cb6b9f"
+    },
+    {
+      "path": "hia/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20027f62144890f7e40e13afc29fc07b4f9559cc"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/policy-generation-history.json",
+      "sha": "ae9b7fa982056624c4f6afdbc8897b76ab4a1730",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/original-wire-component.json",
+      "sha": "d12ef39d9f281ee153375b99caa13187a4544674",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/original-wire-smoke.json",
+      "sha": "a45cbdcc331e42cf1b226158b1b31130da5d86f4",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0eee5424af7b0a710f458c88062f37b842915d7"
+    },
+    {
+      "path": "hia/evidence/ci-79b533f/rust-workspace-failure.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb246d3362e84b79d87f510159d6bedf8c32eac4"
+    },
+    {
+      "path": "hia/journal/durable_journal_transport.authoring.json",
+      "sha": "ba04973017b5d26e31cbff35d35189fcfac84915",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/permanent-discovery.json",
+      "sha": "ed85fa4aac4b8848f11d86e3bd45ff10f505bcec",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/permanent-discovery.json.gz",
+      "sha": "ba6bad1a5af75e6184c539fa9ac540275c11bf54",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/policy/matrices.json",
+      "sha": "52fa801dcfe8d2a3b865a1fd517b6d5a62bc36b8",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/policy/initialize.json.gz",
+      "sha": "10acf59071bdcd86a0150b52aafd60c520c09838",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/policy/create-new.json.gz",
+      "sha": "44589191b809714bf19ca9037193b499f02059b3",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/policy/wrapper-review.json",
+      "sha": "df0ec5d1f51b6fddcadc3ea4aa49bc4c7f995e32",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/sessions/handoff.json",
+      "sha": "67b4b3d2776dbf33879eb5afa54f5251b8c40966",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/transport/handoff.json",
+      "sha": "0d51f043c3b53d04d05820ede9c40aa3bfeaa103",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/sessions/verification.json.gz",
+      "sha": "5cac27c4a63a0d9fd708f021bbe6e5413645582a",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/sessions/complete17-evidence.tar.gz",
+      "sha": "9bf8a9c1e14b2690c32552822df4ee715bdde51e",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/sessions/independent-audit.json",
+      "sha": "3ccbe5da614d1e9eeb62584e4bf5ba79363c4bb7",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/sessions/archive-member-manifest.json",
+      "sha": "63b42da7f15432796fa83268656015e59d8fc01e",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/sessions/independent-audit-and-export.py",
+      "sha": "14eff0044d009a788a1ef7446b9ca22a9d8ff900",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/transport/old-116-policy.json",
+      "sha": "8cf7ac30b5a5766d5065b52f1a67b9fee47cae60",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/transport/transport-observations.json",
+      "sha": "fcbc9ad1a0ccfbaa616dd31faa6be2db0ce13989",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/transport/transport-disassembly.json",
+      "sha": "fc652bd857619b684badd4a5fff8e7bfd2064b43",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/transport/ordinary-build.json",
+      "sha": "dc65174499d54d2a4497d6abcbc65685e8aaa00b",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/transport/transport-test-build.json",
+      "sha": "405c677b426db5d930b1855b6e60a2a4c5e5ef91",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/transport/result.json",
+      "sha": "d9b65f96ae158d7212ee896e9818b0ab11d5238b",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/transport/source-generation-v3.json",
+      "sha": "ec25d17af5bcda6e7edfbec2275e8dd91295becb",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/transport/native-build-result-v2.json",
+      "sha": "3c9362ba0937637d1d45d4713fcbf0ac7481ca8b",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/transport/native-build-result-v1.json",
+      "sha": "e10689baba6607caf34a3715ff4d017adf44d70d",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/transport/transport-unittest.log",
+      "sha": "52fae836cc07d6adc6e1084dd81ef5074a5baebb",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/transport/cold-admission-v1.json",
+      "sha": "5a3ed6b690ffcaf0475c7e831a0cdd7a06b6c910",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/source-pins-and-inventory.json",
+      "sha": "1d1f3f30d961b5526ea8131538a7cba4a33f7f42",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/inventory.json",
+      "sha": "05d909c1b37c141b016dad393d1a90a7eb7791b7",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/evidence/durable-journal-initialize-empty/policy/execution-custody.json",
+      "sha": "57b4e41e496f58d3e02966fa7031cef586725837",
+      "type": "blob",
+      "mode": "100644"
+    }
+  ],
+  "checked_entries": 53,
+  "changed_files": 53,
+  "removed": [],
+  "other_paths_identical": true,
+  "rust_sources_and_ci_workflows_unchanged": true,
+  "candidate_blobs": 8153
+}

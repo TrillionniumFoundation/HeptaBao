@@ -1,0 +1,197 @@
+{
+  "schema": "heptabao.rust-ci9.jwt-five-failures.repair-handoff.v1",
+  "status": "SOURCE_PATCH_AND_RUSTFMT_PREFLIGHT_COMPLETE_RUNTIME_PENDING",
+  "base_commit": "79b533f09156fccae5c84d5880c50c1f55ad1e45",
+  "failing_original_ci": {
+    "workflow_run_id": 49394244968,
+    "job_id": 152027085358,
+    "checkout_exact_head_observed": true,
+    "server_result": {
+      "passed": 3769,
+      "failed": 9,
+      "ignored": 8,
+      "filtered_out": 0,
+      "seconds": 2239.38
+    },
+    "exit_code": 101,
+    "command": "cargo +1.98.0 test --locked --workspace --all-targets --no-fail-fast -- --test-threads=1",
+    "complete_log_characters": 2956757,
+    "failure_excerpt_blob": "8fe8b6d4eb50fd12b63b02b5bf7c7ab86ebb65fb",
+    "failure_excerpt_log_lines_inclusive": [
+      13781,
+      13879
+    ]
+  },
+  "owned_failed_methods": [
+    "service::identity::alias_metadata_tests::jwt_schema44_role_and_mount_types_independently_reject_schema43_before_any_login",
+    "service::online_auth::remote_jwt_tests::jwt_zero_role_limits_require_new_format_but_old_positive_limits_remain_admitted",
+    "service::online_auth::remote_jwt_tests::jwt_claim_predicates_reject_old_schema_even_after_explicit_clear",
+    "service::online_auth::remote_jwt_tests::native_jwt_https_state_is_schema_fenced_and_config_preflight_is_not_a_login",
+    "service::native_auth::jwt_tests::native_jwt_token_api_profile_rejects_mount_label_without_real_issuer_or_parent_graph"
+  ],
+  "files": [
+    {
+      "after_bytes": 23966,
+      "after_sha256": "bd06fbf3c0d2fd4db9e37555d3e98dd60c4cb8952bfe0429c2fca7b699e89ad9",
+      "base_blob": "3cb8579b45fa1d6cd2026f10cd9d13e46cabb1d0",
+      "before_sha256": "dbca38cced351accc81f54a4f45d2ce3c57f01e0d0123aeaa4d79102e6a4dbcc",
+      "path": "crates/heptabao-server/src/auth_public_origin.rs",
+      "after_blob": "3446c144bc7577c25a2494cca29e61a94ecb96c9",
+      "git_text_readback_equal": true
+    },
+    {
+      "after_bytes": 10741,
+      "after_sha256": "b2d9a187e79a27cd7130643832c4148024a4a47275ac5ae6b22fe086d3436351",
+      "base_blob": "23a0543ea48a7b051c714fc28b061089e5388b11",
+      "before_sha256": "857057092b8ba20e2d82fcb0b6661e079578b2a8b53c4f4fc14526cf0db08c36",
+      "path": "crates/heptabao-server/src/service_alias_metadata_tests.rs",
+      "after_blob": "412fe7a69bf3f06d45cf92e4cc5fcde0eeeb4e1f",
+      "git_text_readback_equal": true
+    },
+    {
+      "after_bytes": 27835,
+      "after_sha256": "b9628de330b5374b31526edbbc35bdfb3e9f83c65285a276ef4ecc28ae07ea91",
+      "base_blob": "715b551f595cc1f98e9d780b19abfac8fc5669d2",
+      "before_sha256": "25add3ac40b5d3e9b52d99a030c8df3438edcc97b83fdead10a4571e01d47fd0",
+      "path": "crates/heptabao-server/src/service_remote_jwt_tests.rs",
+      "after_blob": "e172103ba9f9e5094c9064530ba175b9750b2e9f",
+      "git_text_readback_equal": true
+    }
+  ],
+  "diagnosis": [
+    {
+      "group": "four historical schema regressions",
+      "cause": "Current fixture POST creates JwtRole.token_no_default_policy=Some(false), including omitted policy fields. AuthState::has_jwt_policy_state is therefore true; State::validate_format correctly rejects any schema below147. These old-format tests set43,31,29 or CURRENT after constructing current policy semantics.",
+      "source_locations": [
+        "crates/heptabao-server/src/auth_jwt_policies.rs::configured_flag",
+        "crates/heptabao-server/src/auth_jwt_policies.rs::AuthState::has_jwt_policy_state",
+        "crates/heptabao-server/src/service_identity.rs::State::validate_format"
+      ],
+      "repair": "Only historical fixture branches select the existing pub(super) service_jwt_policy_tests::historical_role before first publication. This existing factory authenticates the actual root, refuses existing/new/protected owners and unsupported storage, constructs a never-published legacy role, restores the genuine historical stored default policy with absent marker, validates unchanged publication gates and performs the original commit.",
+      "unchanged": [
+        "All production schema gates",
+        "All test function bodies and assertions in the two changed fixture modules",
+        "The existing historical_role helper",
+        "Normal/current fixture branches and their actual modern role POST",
+        "Current-role schema147 positive/downgrade-negative regression tests"
+      ]
+    },
+    {
+      "group": "native JWT Token API public-origin profile",
+      "cause": "Token::validate_public_origin previously accepted any syntactically valid ACL path when no IssuedRole owner existed. The profile negative fixture's changed public_origin.creation_path=auth/native-jwt/login retained TokenApi provenance and passed generic path syntax.",
+      "repair": "For a TokenApi public origin without IssuedRole, require the exact two actual non-role issuance routes. With IssuedRole, preserve the existing exact public_origin.creation_path==role.path binding, including configured suffix. Existing provenance, metadata, timestamp and all parent-graph checks remain.",
+      "ordinary_routes": [
+        "auth/token/create",
+        "auth/token/create-orphan"
+      ],
+      "role_contract": "auth/token/create/<role>, with Role::issued optionally appending its configured path_suffix; IssuedRole.path remains the authoritative captured path.",
+      "namespace_contract": "Namespace is a separate token_route_with_clock/create_token_observed parameter; it is not prepended to these persisted creation paths.",
+      "observed_all_production_constructors": [
+        {
+          "path": "crates/heptabao-server/src/auth.rs",
+          "function": "AuthState::create_token_observed",
+          "base_blob": "b0c9913c68c220965302f2571d203302f0f26984"
+        },
+        {
+          "path": "crates/heptabao-server/src/auth_token_precise_issuance.rs",
+          "function": "AuthState::finish_precise_token_creation",
+          "base_blob": "47614f528b4ad97dd8cce453204edbbe87370deb"
+        }
+      ],
+      "route_census_sources": [
+        {
+          "path": "crates/heptabao-server/src/auth.rs",
+          "functions": [
+            "token_route_with_clock",
+            "create_token_observed"
+          ]
+        },
+        {
+          "path": "crates/heptabao-server/src/auth_token_roles.rs",
+          "functions": [
+            "selected_token_role",
+            "Role::issued",
+            "IssuedRole::valid_path"
+          ],
+          "base_blob": "c2d0aeb7735057b2a01505d65ce2e2729a56badc"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "rustfmt_actual_job": "1a276e75d43-10ced-1b77c",
+    "request_digest": "86c1bda19edf34263746c89af4f7c68614e97c0603fb65f2105c1b8e41cd7964",
+    "authoritative_status": {
+      "at_unix_ms": 1797291205109,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a276e75d43-10ced-1b77c",
+      "launch_nonce": "d7597447b2975ed66082f36986027205",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 2375,
+          "stored": 2375
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "rustfmt_check_exit": 0,
+    "rustfmt_stdout_bytes": 0,
+    "rustfmt_stderr_bytes": 0,
+    "edition": "2024",
+    "compiler_component": "1.98.0 rustfmt",
+    "base_git_blob_identity_recomputed": true,
+    "all_owned_test_bodies_byte_identical": true,
+    "source_files_unchanged_during_check": true,
+    "actual_server_compilation_executed": false,
+    "actual_server_tests_executed": false
+  },
+  "evidence": {
+    "unified_patch": {
+      "blob": "9dcd7715c3d17e7e843dc090219da9b4cdb24822",
+      "bytes": 5222,
+      "sha256": "2bd7e7a04b87a870f84d7854a61a6ca48cd3dc7a51e176434f0b1f79325f7b02"
+    },
+    "preflight_receipt_blob": "9bc9bad748e90fe2076c9546e526c6a41331aa4e",
+    "preflight_source_blob": "061a015649c7649f47d4c04e59900d09f1b11b4a",
+    "isolated_remote_path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/rust-ci9-jwt-repair-v1/final-v2"
+  },
+  "integration": {
+    "overlap_with_policy_agent": false,
+    "policy_agent_owns": [
+      "auth.rs::token_info",
+      "service_jwt_policy_tests.rs lookup response expectations",
+      "service_native_jwt_tests.rs legacy batch expectations",
+      "engine_batch_lease_tests.rs expiry lookup expectation"
+    ],
+    "candidate_initialization_sources_changed": false,
+    "production_permissions_weakened": false,
+    "format_schema147_floor_relaxed": false,
+    "acceptance_thresholds_relaxed": false,
+    "runtime_limits_changed": false,
+    "remaining_required_validation": "Compile the combined exact candidate on pocket4 and run original failing methods plus relevant native JWT, historical schema, ordinary/role/orphan/namespaced Token API compatibility cases; complete unchanged full Rust CI separately."
+  }
+}

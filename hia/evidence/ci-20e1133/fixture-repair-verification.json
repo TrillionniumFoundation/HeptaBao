@@ -1,0 +1,173 @@
+{
+  "live_radius_replayed": false,
+  "original_source_commit": "20e11338d25800fe113543d5e58840d42daa52fa",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "rows": [
+    {
+      "arguments": [
+        "qa/openbao-acceptance/tests/test_online_fixture_imports.py"
+      ],
+      "elapsed_seconds": 0.4737267130003602,
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "label": "original-online-import",
+      "logs": {
+        "stderr": {
+          "path": "fixture-logs/original-online-import.stderr",
+          "sha256": "6deb975b5838462def37c9b5b7bed6fe24809661a7aaf29685ce47f4bfb70e56"
+        },
+        "stdout": {
+          "path": "fixture-logs/original-online-import.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "tests_run": 1
+    },
+    {
+      "arguments": [
+        "qa/openbao-acceptance/tests/test_official_oracle_crash.py",
+        "OracleCrashControls.test_native_radius_restart_retires_the_original_killed_child"
+      ],
+      "elapsed_seconds": 0.24809568600176135,
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "label": "original-radius-crash",
+      "logs": {
+        "stderr": {
+          "path": "fixture-logs/original-radius-crash.stderr",
+          "sha256": "0bca40dc6505488e860d4670bd79335f65e3a8913e87fd64cc1e18e7af2d506b"
+        },
+        "stdout": {
+          "path": "fixture-logs/original-radius-crash.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "tests_run": 1
+    },
+    {
+      "arguments": [
+        "qa/openbao-acceptance/tests/test_online_fixture_imports.py"
+      ],
+      "elapsed_seconds": 0.4340865369995299,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "label": "fixed-online-import",
+      "logs": {
+        "stderr": {
+          "path": "fixture-logs/fixed-online-import.stderr",
+          "sha256": "ec254c4bcc5750f13f6bfc726551a19b8699f1abe38aa58c746c6b5fcaf49be6"
+        },
+        "stdout": {
+          "path": "fixture-logs/fixed-online-import.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "tests_run": 1
+    },
+    {
+      "arguments": [
+        "qa/openbao-acceptance/tests/test_official_oracle_crash.py"
+      ],
+      "elapsed_seconds": 0.5645755910009029,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "label": "fixed-original-crash",
+      "logs": {
+        "stderr": {
+          "path": "fixture-logs/fixed-original-crash.stderr",
+          "sha256": "144e99dcaaeaa832b53783f6dec51d051383b503c9bf600015c45014700f08ed"
+        },
+        "stdout": {
+          "path": "fixture-logs/fixed-original-crash.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "tests_run": 10
+    },
+    {
+      "arguments": [
+        "qa/openbao-acceptance/tests/test_radius_native_live.py"
+      ],
+      "elapsed_seconds": 0.4640727229998447,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "label": "retained-radius-controls",
+      "logs": {
+        "stderr": {
+          "path": "fixture-logs/retained-radius-controls.stderr",
+          "sha256": "e32e38119f97016d774b8b8cd53e9a22702ab85d8e5c796e3ed89ea784c210a8"
+        },
+        "stdout": {
+          "path": "fixture-logs/retained-radius-controls.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "tests_run": 9
+    },
+    {
+      "arguments": [
+        "qa/openbao-acceptance/test_owned_process.py"
+      ],
+      "elapsed_seconds": 4.620874517997436,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "label": "retained-owner-controls",
+      "logs": {
+        "stderr": {
+          "path": "fixture-logs/retained-owner-controls.stderr",
+          "sha256": "6437cc18ab918964a822f4ce0943ca9b60550e4cd2f74b05d39cfd6b746821a5"
+        },
+        "stdout": {
+          "path": "fixture-logs/retained-owner-controls.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "tests_run": 17
+    }
+  ],
+  "scope": "fixture startup and original-child lifecycle",
+  "sources": {
+    "clients/python/heptabao/__init__.py": "6b48603fea77708df5e51b71cda53f488241b3c3f3cccb60158434cbdec219b2",
+    "clients/python/heptabao/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "clients/python/heptabao/agent.py": "e386ac64fecb60daa686584cfc004373994f99304139abc5e49fb1f2d32aab33",
+    "clients/python/heptabao/cli.py": "101bd1c293146b375a99efe1e7f5e9a3437ba734e2de295910661c47df3a3012",
+    "clients/python/heptabao/consistency.py": "657d81f48895ec4bb4e27199fcd3b7125d8fc2cb9899f777945ef2e831519abe",
+    "clients/python/heptabao/deadline_transport.py": "b42151ca99a8ac993b2eb0229888bc41b800b991b5a626a9c3da8453d4a1525d",
+    "clients/python/heptabao/kv_cli.py": "af8c08017bfff3455707b22cefe7a635312258c284b57ddc1c87b256484edbb7",
+    "clients/python/heptabao/local_api.py": "492440627266e43766cd1906830810467d65669fbfe3d36fe839f42e093e2b13",
+    "clients/python/heptabao/managed_secrets.py": "08c00c7e65945f07bade9fde473760de05c25ec1337351a4cc4a75211da02ea6",
+    "clients/python/heptabao/oidc_login.py": "930a3c53374852cbbc39e4234686c722b78d614d78a68c25c512686fffe7ea7b",
+    "clients/python/heptabao/private_state.py": "41e8d13c84f36fc7eff5e555edf0620c817053cfb06c98899074c35cdacf5d7f",
+    "clients/python/heptabao/proxy.py": "f14431b0f4f7120cd6d9eb9f5b0bdef02e3870cc936dc7e85f2c52d49047a77f",
+    "clients/python/heptabao/ssh_helper.py": "2aee5f4bc218b3f5a134db29ec47b0a78157083fc88c18c1cda6a8ca375152cb",
+    "clients/python/heptabao/templates.py": "22b6f92666fe52803848a264adc75602fc55da88e0b592ca87161cd631f54299",
+    "clients/python/heptabao/token_authority.py": "7833629dc78e47c52acb69b0e9d1e0aff6e05ae417c9c3c32fc842f6142ebd51",
+    "clients/python/heptabao/transit_migration.py": "038134f1b03f79a58183626d465e38aa62229f5d4c34f50ad6d034d49948470b",
+    "clients/python/heptabao/transport.py": "fbf797ed819364f39fca60fb1d61032d29a43feb3c275de8f6b37c2f9e88429f",
+    "qa/openbao-acceptance/bao_http.py": "6c617b587640ceacfcae0f91ee928ee068193ae012ecb305541e3007315c328f",
+    "qa/openbao-acceptance/core_isolation.py": "9526d81ac59039ecafb7811e7a8342ae8f917d38b787e282ef757d216e6a1347",
+    "qa/openbao-acceptance/external_tls_fixtures.py": "619196e07be0ff8dc0ce5358c2b254612c36f1071e63aa5a8e8643f299132a58",
+    "qa/openbao-acceptance/fixture_mounts.py": "55075ee436c22816a176dfb06cec387df37fdadd581c16acc07dabc837ba85b5",
+    "qa/openbao-acceptance/fixture_transport_case.py": "ae1687032064ede4b0106b36d265e0ef346dab0a0e7140e5d092ff9885d32d2b",
+    "qa/openbao-acceptance/ha_destructive.py": "d6ebd3067122ba02e151c3a8c9dc2756715927bc17834d790ea82a4dbc8ad6ca",
+    "qa/openbao-acceptance/kubernetes_online.py": "0d634193713c3d3551522012fdebbd64abdb8f34760c0e485f4b75c7d13d3d24",
+    "qa/openbao-acceptance/kubernetes_renewal_live.py": "afd2c168982ee15a6fc67a3583d8d983567b3f5dc6a74414fa664581114e7d5a",
+    "qa/openbao-acceptance/official_openbao_launcher.py": "cafed4b33b071ec72da917fe0150d72a396e4bb8a46b4cc2ed9f7b95cc7619cc",
+    "qa/openbao-acceptance/online_auth_ha.py": "71fc58433a046ce2d6021839d0863b3d91f1d00200c500c0e61f24dbf68ff3a2",
+    "qa/openbao-acceptance/online_evidence.py": "7b79a0103963ec33ca45fee9ed841c11dd8d07cef42d81316dbd3af8b97a4639",
+    "qa/openbao-acceptance/owned_process.py": "0ee96c9f43b50ebd57ee8f0ef95f2431c441ec02c1799992588dbf50768745d0",
+    "qa/openbao-acceptance/radius_native_live.py": "3433946b1849a690ebff7638704aa0de41e26b9513c71fb20e8339afd2601106",
+    "qa/openbao-acceptance/radius_renewal_live.py": "04a24e09577c8402b8b0d5ea428bad9686064513bd75cb757f907b898f9fa188",
+    "qa/openbao-acceptance/remote_jwks_live.py": "a23b80db5f723c74e70ec9d2f530c06c5c02b452aa53304d0bb07df1d42c0be9",
+    "qa/openbao-acceptance/renewal_cleanup.py": "50b5aebe840c9d4559d137a3c3fea576e1203e6d8f859040a3b3ffab1b7e319a",
+    "qa/openbao-acceptance/test_owned_process.py": "d5cf6ae53b6dbd3f9b4f7f1f7406aa84675359421a21b2b2b06bf5b9c963df9f",
+    "qa/openbao-acceptance/tests/test_official_oracle_crash.py": "3b71eefe1c7c631fd51ba956aaa6dbff85e64ea2523fe5592a1ce76709591f21",
+    "qa/openbao-acceptance/tests/test_online_fixture_imports.py": "5fd06a4389e54fc5d0b96ce9992553f1c36713f93d143cb8787aa47805ee81b7",
+    "qa/openbao-acceptance/tests/test_radius_native_live.py": "81c4b8dc06ce4ec0462d3cb7a36c8d05f01b913e98cee49433951a5b82f142d7",
+    "qa/openbao-acceptance/transit_derived_live.py": "5359b2769212986b977393ba60a9656999bfc2a6e8cc352b313cc6d32d4160fb",
+    "qa/single-node/smoke.py": "ced4e40a825d3d98a285598d40b58c61083cfc397d0859a783958d855a161971"
+  },
+  "status": "PASS",
+  "whole_product_pass": false,
+  "log_paths_normalized_for_repository": true
+}

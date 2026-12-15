@@ -1,15 +1,19 @@
 """Observation-admission controls; fixtures are not native qualification runs."""
 from copy import deepcopy
+from collections import Counter
 import io
 import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 import unittest
 
 from hia.tools.qualify import Results, complete_success, json_executable_profile, test_ids
-from hia.tools.qualify_isolated import validate_module, run_worker
+from hia.tools.qualify_isolated import (MODULE_WORKERS, WorkerCancelled, module_schedule,
+                                       run_bounded, run_worker, validate_module)
 from hia.tools.toolchain import HEPTA_COMMIT
 
 
@@ -84,6 +88,75 @@ class QualificationIsolationTests(unittest.TestCase):
             with (Path(directory)/'deadline').open('xb') as log:
                 with self.assertRaises(subprocess.TimeoutExpired):
                     run_worker([sys.executable,'-c','import time; time.sleep(30)'],log,dict(os.environ),timeout=0.05)
+
+    def test_two_module_lanes_execute_every_item_and_preserve_result_order(self):
+        active=0;maximum=0;seen=[]
+        lock=threading.Lock();overlap=threading.Barrier(2)
+        def work(item,cancelled):
+            nonlocal active,maximum
+            self.assertFalse(cancelled.is_set())
+            with lock:
+                active+=1;maximum=max(maximum,active);seen.append(item)
+            try:
+                overlap.wait(timeout=3)
+                time.sleep(0.005)
+                return item*item
+            finally:
+                with lock:active-=1
+        items=list(range(8))
+        self.assertEqual(run_bounded(items,work),[item*item for item in items])
+        self.assertEqual(MODULE_WORKERS,2)
+        self.assertEqual(maximum,2)
+        self.assertEqual(active,0)
+        self.assertEqual(Counter(seen),Counter(items))
+
+    def test_long_module_priority_preserves_the_complete_inventory(self):
+        names=['test_z.py','test_journal_load.py','test_a.py',
+               'test_journal_checkpoint.py','test_service_handle_cli.py']
+        ordered=module_schedule(names)
+        self.assertEqual(Counter(ordered),Counter(names))
+        self.assertEqual(ordered[:3],['test_journal_checkpoint.py','test_journal_load.py',
+                                     'test_service_handle_cli.py'])
+        self.assertEqual(ordered[3:],['test_a.py','test_z.py'])
+
+    def test_cancelled_owner_does_not_launch_another_process(self):
+        cancelled=threading.Event();cancelled.set()
+        with tempfile.TemporaryDirectory(prefix='heptabao-pre-cancel-control-') as directory:
+            marker=Path(directory)/'launched'
+            with (Path(directory)/'log').open('xb') as log:
+                with self.assertRaises(WorkerCancelled):
+                    run_worker([sys.executable,'-c',
+                                'import pathlib,sys; pathlib.Path(sys.argv[1]).touch()',str(marker)],
+                               log,dict(os.environ),cancelled=cancelled)
+            self.assertFalse(marker.exists())
+
+    def test_fatal_driver_error_cancels_and_reaps_the_other_live_worker(self):
+        queued=[];cancelled_workers=[]
+        with tempfile.TemporaryDirectory(prefix='heptabao-pool-cancel-control-') as directory:
+            pid_path=Path(directory)/'worker.pid'
+            def work(item,cancelled):
+                if item=='fatal':
+                    deadline=time.monotonic()+3
+                    while not pid_path.exists():
+                        if time.monotonic()>=deadline:raise AssertionError('Owned worker did not start')
+                        time.sleep(0.005)
+                    raise ValueError('controlled driver failure')
+                if item=='worker':
+                    with (Path(directory)/'log').open('xb') as log:
+                        try:
+                            return run_worker([sys.executable,'-c',
+                                'import os,pathlib,sys,time; pathlib.Path(sys.argv[1]).write_text(str(os.getpid())); time.sleep(30)',
+                                str(pid_path)],log,dict(os.environ),timeout=5,cancelled=cancelled)
+                        except WorkerCancelled:
+                            cancelled_workers.append(item)
+                            raise
+                queued.append(item)
+            with self.assertRaisesRegex(ValueError,'controlled driver failure'):
+                run_bounded(['fatal','worker',*range(6)],work)
+            self.assertEqual(queued,[])
+            self.assertEqual(cancelled_workers,['worker'])
+            with self.assertRaises(ChildProcessError):
+                os.waitpid(int(pid_path.read_text()),os.WNOHANG)
 
     def test_expected_failure_and_unexpected_success_are_never_complete_success(self):
         class Expected(unittest.TestCase):

@@ -197,7 +197,8 @@ def main(argv=None):
         journal_cli_builder.build=original_journal_cli_build
     standalone_execution=[]
     targets={(REPOSITORY_ROOT/'hia/tests'/name).resolve() for name in (
-        'test_service_handle_cli.py','test_durable_journal_cli.py','test_journal_transport.py')}
+        'test_service_handle_cli.py','test_durable_journal_cli.py','test_journal_transport.py',
+        'test_journal_constructor.py','test_journal_create_new.py','test_journal_initialize_empty.py','test_journal_load.py')}
     for name in sorted({identity.rsplit('.',2)[0] for identity in selected_ids}):
         module=sys.modules.get(name)
         filename=getattr(module,'__file__',None)

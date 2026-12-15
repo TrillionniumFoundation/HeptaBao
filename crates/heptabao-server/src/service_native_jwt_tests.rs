@@ -1750,7 +1750,8 @@ fn native_jwt_batch_no_default_policy_and_root_rejection_survive_cold_reopen() -
         assert_eq!(native_jwt_service_row_count(&f)?, rows);
         let mut lookup = f.admin("POST", "auth/token/lookup", json!({"token":token.as_str()}))?;
         status(&lookup, 200);
-        assert_eq!(lookup.body["data"]["policies"], expected);
+        let expected_lookup = if no_default { Value::Null } else { expected };
+        assert_eq!(lookup.body["data"].get("policies"), Some(&expected_lookup));
         erase_json(&mut lookup.body);
         status(
             &f.admin("POST", ROLE, json!({"token_policies":["root"]}))?,
