@@ -202,6 +202,38 @@ fn session() -> io::Result<i32> {
             // A method error retains the same backend owner and writer fence.
             continue;
         }
+        if &header[..4] == b"HJQ1" && op == 9 {
+            if expected != 0 || target != 0 || length != 0 {
+                reply(&mut output, MALFORMED, 0, &[])?;
+                return Ok(64);
+            }
+            match backend.staged_restore_replacement() {
+                Ok(bundle) => reply_bundle(&mut output, &bundle)?,
+                Err(error) => reply(&mut output, status(error), 0, &[])?,
+            }
+            continue;
+        }
+        if &header[..4] == b"HJQ1" && op == 10 {
+            if expected != 0 || target != 0 || length != 0 {
+                reply(&mut output, MALFORMED, 0, &[])?;
+                return Ok(64);
+            }
+            match backend.staged_restore_commitments() {
+                Ok(commitments) => {
+                    let mut body = [0u8; 240];
+                    for (index, artifact) in commitments.old.artifacts.into_iter()
+                        .chain(commitments.new.artifacts).enumerate()
+                    {
+                        let offset = index * 40;
+                        body[offset..offset + 8].copy_from_slice(&artifact.length.to_le_bytes());
+                        body[offset + 8..offset + 40].copy_from_slice(&artifact.digest);
+                    }
+                    reply(&mut output, 0, 240, &body)?;
+                },
+                Err(error) => reply(&mut output, status(error), 0, &[])?,
+            }
+            continue;
+        }
         let valid = &header[..4] == b"HJQ1" && (1..=4).contains(&op)
             && (op != 1 || target == 0)
             && (op == 1 || length == 0)

@@ -559,7 +559,7 @@ class LoadTests(unittest.TestCase):
                 fields=[0,0,0];fields[index]=value
                 cases.append(('nonzero-'+str(index)+'-'+str(value),packet(fields=fields),False))
         cases.extend((('bad-magic',packet(magic=b'BAD!'),False),
-                      ('unknown-opcode',packet(op=9),False)))
+                      ('unknown-opcode',packet(op=11),False)))
         cases.extend(('short-'+str(length),packet()[:length],True) for length in (1,4,8,31))
         for label,request,truncated in cases:
             SERIAL+=1;label=f'{SERIAL:04d}-wire-{label}'

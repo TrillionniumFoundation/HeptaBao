@@ -56,6 +56,19 @@ XZ file. A subsequent 51-control host review verifies compiled-image binding,
 full packer-output hashes, exact return values, selected source dependencies
 and execution of captured source instead of stale cached Python bytecode.
 
+The corrected second-generation policy also has a completed ordinary build:
+465,205-byte ELF, SHA256
+48b28f7b67e6edee096968a1c471f967262e4268ae44f30afa6228113cb375ac.
+Its complete 34-member archive was independently rehashed. The actual native
+packer receipt, all live application sources and all decoded instructions,
+references, image bytes and padding matched. This is the current corrected
+component build; real staged filesystem sessions remain pending.
+
+The original Rust wire adapter now calls both staged public methods directly.
+Its existing operations 1 through 8 are byte-identical after removing the two
+new branches. Unknown-operation controls now use operation 11. A fresh
+candidate-bound original producer is required for these new branches.
+
 ## Open acceptance gates
 
 The pure scalar HIA hash did not finish six full 64 MiB artifacts within the

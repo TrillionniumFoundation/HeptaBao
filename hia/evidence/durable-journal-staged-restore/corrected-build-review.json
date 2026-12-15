@@ -1,0 +1,31 @@
+{
+  "all_archive_members_rehashed": true,
+  "all_live_application_inputs_exact": true,
+  "archive_git_blob": "fffedbe260d9612f4a9f672afc40c489bf1800c9",
+  "archive_members": 34,
+  "archive_sha256": "de822953dc7075b78d7329c0a52d029f6630d32948ea6aa70789596408a24215",
+  "build_sha256": "a7374c78df86a1ab9d30e9ab08398401f66811f76bfd3bb582f5d03596058bac",
+  "executable_bytes": 465205,
+  "executable_sha256": "48b28f7b67e6edee096968a1c471f967262e4268ae44f30afa6228113cb375ac",
+  "filesystem_sessions_claimed": false,
+  "independent_decode": {
+    "instructions": 1073,
+    "labels": 104,
+    "references": 345
+  },
+  "layout": {
+    "elf_entry_offset": 176,
+    "image_count": 2,
+    "policy_alignment": 16,
+    "policy_image_bytes": 350626,
+    "policy_image_offset": 6608,
+    "restore_policy_image_bytes": 107957,
+    "restore_policy_image_offset": 357248
+  },
+  "maximum_five_second_commitment_gate": "open",
+  "native_packer_receipt_revalidated": true,
+  "new_native_calls_by_this_review": 0,
+  "policy_generation": 2,
+  "schema": "heptabao.staged-restore.corrected-build-root-review.v1",
+  "status": "PASS"
+}
