@@ -33,7 +33,9 @@ The original 128-function journal/profile policy remains unchanged.
   executables. Complete durable process receipts are preserved here. The full
   session report is 14,315,154 bytes, SHA-256
   `1d3c3a28be291b52848fc03da3785fc58fc4e29b9952b787a6ee1b075b667f18`;
-  its detailed archive is being integrated separately.
+  its full lossless report, the retained report, independent audit and archive manifest
+  are now under `actual-sessions/`. The larger trace/source/runtime archives are
+  still being transferred from the completed operator-host export.
 - The root review regenerated both policy and transport source text exactly,
   checked all 33 source/evidence Git object identities, rehashed all 1,039
   members of three complete archives, checked all 11 live application source

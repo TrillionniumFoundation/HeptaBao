@@ -1,0 +1,58 @@
+{
+  "schema": "heptabao.finish-original-process-readback.v1",
+  "job_id": "1a278ffdff6-10ced-1ce56",
+  "stdout_eof": true,
+  "stderr_eof": true,
+  "stderr_empty": true,
+  "process_stdout_receipt": {
+    "CARGO_BUILD_JOBS": "1",
+    "RUST_TEST_THREADS": "1",
+    "TMPDIR": "/home/qq/heptabao-hia-3e83c36015e7-20261214/finish-restore-original-v1/tmp",
+    "argv": [
+      "/usr/bin/python3",
+      "/home/qq/heptabao-hia-3e83c36015e7-20261214/finish-restore-original-v1/journal_rust_oracle.py",
+      "--repo",
+      "/home/qq/heptabao-hia-3e83c36015e7-20261214/journal-qualified-e947/HeptaBao",
+      "--rustc",
+      "/home/qq/.rustup/toolchains/1.98.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "--registry-cache",
+      "/home/qq/heptabao-hia-3e83c36015e7-20261214/durable-journal-vendor-proof-v4/registry-archives",
+      "--label",
+      "finish-restore-v1"
+    ],
+    "candidate_bound_full_CI_producer": false,
+    "elapsed_seconds": 113.40436641778797,
+    "executable": {
+      "bytes": 22058328,
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/finish-restore-original-v1/durable-journal-rust-oracle",
+      "sha256": "f9be305500765abf19ad3a2184dee7398d9f0be334412fb729f9f3abcd7d1bb3"
+    },
+    "fresh_original_reference_producer": true,
+    "identity_sha256": "7e3b73e364237a91b37c1330bdab5c49b9400017add5c30f8673ce3e51e688fc",
+    "original_backend_method_bodies_modified": false,
+    "original_backend_tests_passed": 3,
+    "original_source_tree_modified": false,
+    "original_wire_unbuffered": true,
+    "returncode": 0,
+    "sources": {
+      "durable_journal_rust_oracle.rs": {
+        "bytes": 14129,
+        "git_blob": "bc63f563b26c5975bc063ad8b45de12775ed5baa",
+        "sha256": "21f8154e9868274b45c597bdb2cc35d3b196516d7d104a74835fdce2ba9b8df1"
+      },
+      "journal_rust_oracle.py": {
+        "bytes": 21222,
+        "git_blob": "e63d0c91bf6ac7a488837a782b2c4c33832af7b4",
+        "sha256": "aa132d1ca8e886376b0aea65ab48b1239230a8efaeecde486116596e7eea9489"
+      }
+    },
+    "status": "PASS",
+    "temporary_storage_actual_reservation_bytes": 134217728,
+    "test_only_private_read_bridge_appended_to_build_clone": true
+  },
+  "last_status_query_result": {
+    "error_code": "INVALID_ARGUMENT"
+  },
+  "runtime_status_unknown_after_transport_fault": true,
+  "note": "The completed stdout receipt reports returncode 0 and original backend tests PASS. A later authoritative status query returned tool INVALID_ARGUMENT; that tool response is retained and is not a test failure or new success."
+}
