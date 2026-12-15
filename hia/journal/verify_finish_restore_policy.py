@@ -336,12 +336,17 @@ def read_write_cases(engine, driver):
  assert status(values) == 4
  for index, published in ((1, 0), (2, 1), (0, 2)):
   for phase in (139, 140):
-   for result in ((0, -5) if phase == 139 else (-4, -5)):
+   for result in ((0, -5) if phase == 139 else (-5,)):
     trace, _ = driver.fault('temp write or sync error cleanup ' + str((phase, index, result)), phase, 5,
                             index=index, published=published, result=result, cache=True)
     assert [row['phase'] for row in trace] == [phase, 141, 142, 131]
   current = observed(driver, 139, index, published); put(current[2], RESULT, -4)
   engine.invoke('write interruption retries same capture ' + str(index), current, 44, atomic=True)
+  for phase, action in ((140, 12), (147, 20)):
+   current = observed(driver, phase, index, published); put(current[2], RESULT, -4)
+   for attempt in range(3):
+    action, current = engine.invoke('sync interruption leaves buffers unchanged ' + str((phase, index, attempt)), current, action, atomic=True)
+   driver.walk('sync succeeds after consecutive interruptions ' + str((phase, index)), current, action)
  for phase in (141, 142):
   for _, index, published in [key for key in driver.cache if key[0] == phase]:
    for result in (-5, 0):
@@ -351,12 +356,16 @@ def read_write_cases(engine, driver):
     assert trace[-1]['phase'] == 131
  for phase in (145, 147):
   for _, index, published in [key for key in driver.cache if key[0] == phase]:
-   for result in (-4, -5):
+   for result in ((-4, -5) if phase == 145 else (-5,)):
     trace, _ = driver.fault('publication uncertainty including first rename ' + str((phase, index, result)),
                             phase, 11, index=index, published=published, result=result)
     assert len(trace) == 1
 
 def cleanup_cases(engine, driver):
+ current = observed(driver, 152); put(current[2], RESULT, -4)
+ for attempt in range(3):
+  action, current = engine.invoke('ignored cleanup sync still retries EINTR ' + str(attempt), current, 20, atomic=True)
+ driver.walk('cleanup sync succeeds after consecutive interruptions', current, action)
  for phase in (149, 150):
   for _, index, published in [key for key in driver.cache if key[0] == phase]:
    trace, _ = driver.fault('durable publication ignores stage cleanup failure ' + str((phase, index)), phase, 0,

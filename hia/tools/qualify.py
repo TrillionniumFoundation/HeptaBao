@@ -201,7 +201,8 @@ def main(argv=None):
         'test_journal_constructor.py','test_journal_create_new.py','test_journal_initialize_empty.py',
         'test_journal_load.py','test_journal_checkpoint.py','test_journal_restore_profile.py',
         'test_restore_transport.py','test_journal_staged_restore.py',
-        'test_journal_staged_restore_policy.py')}
+        'test_journal_staged_restore_policy.py','test_journal_finish_restore.py',
+        'test_journal_finish_restore_policy.py')}
     for name in sorted({identity.rsplit('.',2)[0] for identity in selected_ids}):
         module=sys.modules.get(name)
         filename=getattr(module,'__file__',None)

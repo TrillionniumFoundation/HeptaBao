@@ -1,0 +1,94 @@
+{
+  "files": {
+    "crates/heptabao-durable-service/src/backend.rs": {
+      "bytes": 43317,
+      "sha256": "5b76115a11625e18142ebbc2a04ca4c21d88f2c73735b354cb8c5e35eda29f87"
+    },
+    "crates/heptabao-durable-service/src/backend/restore.rs": {
+      "bytes": 6876,
+      "sha256": "74c1276b3178143f415d7a6c94e6079c103999f1f8c882c704aad954fb80b29c"
+    },
+    "crates/heptabao-filesystem-guard/src/lib.rs": {
+      "bytes": 22006,
+      "sha256": "7de45d9839a55ba9e1f2fc60535840f241f8366c4b8273a3e90e27a0164864fd"
+    },
+    "crates/heptabao-filesystem-guard/src/relative.rs": {
+      "bytes": 8019,
+      "sha256": "be660bea286be359f4883615c4982f2ebfc4e021b929e13dc133d5cae3017a91"
+    },
+    "hia/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/journal/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/journal/build_durable_restore_cli.py": {
+      "bytes": 20900,
+      "sha256": "6c3f27cbefe59381412b96bc5187d919e301d576c9125789b510b45718d028d1"
+    },
+    "hia/journal/durable_finish_restore_policy.hepta": {
+      "bytes": 328449,
+      "sha256": "5b267a81233234415ce6c314147ee2f83303009875d72bec2332729a51713d4b"
+    },
+    "hia/journal/durable_journal_policy.hepta": {
+      "bytes": 410986,
+      "sha256": "b79c5ec25f0527231bb242e1dd846911fe92dc2f6d6ef6ad416189a87215dac8"
+    },
+    "hia/journal/durable_restore_policy.hepta": {
+      "bytes": 160283,
+      "sha256": "57d240d3be1a19bfab5389deee071c0f155d53e67728709257c3c704b3f6e920"
+    },
+    "hia/journal/durable_restore_transport.authoring.json": {
+      "bytes": 4201,
+      "sha256": "9d422d00b595758ba77c4e9460028149a3559404442f8baeb1ce10480423867a"
+    },
+    "hia/journal/durable_restore_transport.hepta": {
+      "bytes": 426951,
+      "sha256": "8fc675bfc7fb0296f9103c6b907bd05a36372566371a2a2cd58dd9d12c5b2b37"
+    },
+    "hia/journal/durable_restore_transport_program.py": {
+      "bytes": 77807,
+      "sha256": "808ab54eba532dd3e2e35c47c1a117ea108405277a058267a491ee8004e46760"
+    },
+    "hia/journal/generate_durable_journal.py": {
+      "bytes": 116743,
+      "sha256": "087008684538f6ca961bac9b0d36ad533ef2925234c8bdec5d016926aff058c2"
+    },
+    "hia/journal/generate_durable_restore.py": {
+      "bytes": 35401,
+      "sha256": "b57fbc3c2ce7d40cb648118f31fb6598cf2c6876764c17f4a755c4b62778df49"
+    },
+    "hia/journal/generate_durable_restore_transport.py": {
+      "bytes": 24827,
+      "sha256": "3099735e1580ae1140b03c71b0882e56c9b63fc12b2d7d52bea89b1c70dd9297"
+    },
+    "hia/journal/generate_finish_restore.py": {
+      "bytes": 40441,
+      "sha256": "c21629aa430256ad0e2fd2429234a33c8617f9b3b69199079481c59766202461"
+    },
+    "hia/journal/verify_finish_restore_policy.py": {
+      "bytes": 33996,
+      "sha256": "cae3157ed750a30ef83770c61a72cab4512d6c70d4660e312ffd74288d642636"
+    },
+    "hia/tests/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/tests/test_journal_finish_restore_policy.py": {
+      "bytes": 6799,
+      "sha256": "cbca4acc7195678bc1261462fd1535860ceaf834407eaee5788b8df411ba1c48"
+    },
+    "hia/tools/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 5208,
+      "sha256": "fa060981cf3d595acd9ce4599c92417da022933e35703d862cf7a6b5209a4e86"
+    }
+  },
+  "isolated_source_closure_not_full_candidate_CI": true,
+  "source_root": "/dev/shm/heptabao-3e83c36015e7-finish-permanent-candidate-v1"
+}

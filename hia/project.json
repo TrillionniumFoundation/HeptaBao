@@ -1086,7 +1086,7 @@
       "independently_verified_policy_functions": 21,
       "policy_private_core_native_comparisons": 4277,
       "five_second_maximum_commitment_gate": "PASS in complete paired filesystem fixture on ELF 1fb2d16222113ea140d8f8ba0199d2b0ff568c7454127509f013c9d22d4c0738; fresh combined candidate CI pending",
-      "paired_filesystem_gate": "PASS: 26 test methods, 444 complete original-Rust/native pairs, 2088 writer-fence checks; detailed audit archive integration pending",
+      "paired_filesystem_gate": "PASS: 26 methods, 444 complete original-Rust/native pairs, 2088 writer-fence checks; complete detailed reports committed, full runtime archives pending",
       "candidate_bound_complete_native_ci": "pending",
       "remaining": [
         "fresh combined candidate native CI and complete original Rust qualification",
@@ -1106,6 +1106,89 @@
         "domain_padding_and_digest_framing": "checked HIA policy",
         "independent_kernel_native_calls": 52
       }
+    },
+    "journal_finish_restore_session": {
+      "sources": [
+        "hia/journal/durable_journal_policy.hepta",
+        "hia/journal/durable_finish_restore_policy.hepta",
+        "hia/journal/durable_restore_transport.hepta"
+      ],
+      "target": "linux-x86_64",
+      "build": "python3 -B -m hia.journal.build_durable_restore_cli --restore-profile finish --output OUTPUT",
+      "runtime": "standalone HIA ELF with two checked policy images",
+      "production_service": false,
+      "persistent_process": true,
+      "constructors": [
+        "open",
+        "create_new"
+      ],
+      "methods": [
+        "initialize_empty",
+        "load",
+        "publish_checkpoint",
+        "restore_profile",
+        "append_journal",
+        "truncate_journal",
+        "read_artifact(JOURNAL_LEAF)",
+        "close",
+        "staged_restore_replacement",
+        "staged_restore_commitments",
+        "finish_restore"
+      ],
+      "request_operations": {
+        "staged_restore_replacement": 9,
+        "staged_restore_commitments": 10,
+        "finish_restore": 11
+      },
+      "finish_wire": {
+        "base_header_bytes": 32,
+        "replacement_lengths_in_base_header": true,
+        "intent_length_prefix_bytes": 8,
+        "body_order": [
+          "intent",
+          "replacement_snapshot",
+          "replacement_ledger",
+          "replacement_journal"
+        ],
+        "maximum_bytes_per_captured_field": 67108864,
+        "method_intent_maximum_bytes": 8192,
+        "capture_before_method": true,
+        "marker_equality_in_hia": true,
+        "publication_order": [
+          "ledger.hbl",
+          "journal.hbj",
+          "state.hbs"
+        ],
+        "fsync_eintr_retry_phases": [
+          140,
+          147,
+          152
+        ],
+        "all_rename_errors": "OutcomeUnknown",
+        "publication_directory_sync_errors": "OutcomeUnknown",
+        "post_publication_stage_cleanup_errors_ignored": true,
+        "method_errors_retain_writer_fence": true
+      },
+      "original_journal_policy_image_unchanged": true,
+      "prior_query_function_count_unchanged": 21,
+      "independently_verified_policy_functions": 35,
+      "policy_instructions": 6660,
+      "policy_private_core_native_comparisons": 1460,
+      "policy_scenarios": 204,
+      "policy_private_atomic_refusals": 343,
+      "old_query_entry_delegations": 120,
+      "ordinary_build_executable_sha256": "1cea2513736502bfe80c9e0373040f0cb83cb02f2881bb8afacc11520137a4a4",
+      "permanent_policy_module_gate": "PASS: actual ordinary build and all 1460 Core/native comparisons in 58.488567 seconds under the unchanged 180-second module deadline",
+      "paired_filesystem_gate": "FAIL: generation2 public suite ran 18 methods, 17 passed; capacity status10 exits original Rust0 versus HIA64. Fix and complete new candidate rerun required.",
+      "candidate_bound_complete_native_ci": "pending",
+      "whole_backend_replaced": false,
+      "remaining": [
+        "actual public finish_restore sessions and retained regressions on this artifact",
+        "fresh complete candidate native CI and original Rust qualification",
+        "publish_restore and fifteen immutable-object methods",
+        "encrypted durable recovery and primary service integration",
+        "network/TLS, providers, HA and whole-crate retirement"
+      ]
     }
   }
 }

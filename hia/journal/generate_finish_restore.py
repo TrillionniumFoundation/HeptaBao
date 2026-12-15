@@ -498,6 +498,10 @@ def append_finish(m, F):
     f.branch(f.cmp('eq', remaining, f.c(0, 'u64')), 'sync_request', (work,), 'write_request', (work,))
 
     out, work = checked(140, lambda f, o, w: commit_state(f, o, w, True))
+    f.branch(f.cmp('eq', f.r(work, RESULT), f.c((1 << 64) - 4, 'u64')),
+             'file_sync_retry', (), 'file_sync_result', (out, work))
+    f.b('file_sync_retry'); f.retc(12)
+    out, work = f.b('file_sync_result', ps)
     f.branch(f.cmp('eq', f.r(work, RESULT), f.c(0, 'u64')), 'temp_synced', (out, work), 'write_failed', (out, work))
     out, work = f.b('temp_synced', ps); close(out, work, 0, 2)
     out, work = f.b('write_failed', ps)
@@ -518,6 +522,11 @@ def append_finish(m, F):
         (work,) = f.b('publication_guard_ok_' + str(number), [('work', 'mutbuf')]); f.go(work, next_phase, action)
     for number, next_phase in ((145, 146), (147, 148)):
         out, work = checked(number, lambda f, o, w: commit_state(f, o, w, True))
+        if number == 147:
+            f.branch(f.cmp('eq', f.r(work, RESULT), f.c((1 << 64) - 4, 'u64')),
+                     'publication_sync_retry', (), 'publication_sync_result', (out, work))
+            f.b('publication_sync_retry'); f.retc(20)
+            out, work = f.b('publication_sync_result', ps)
         f.branch(f.cmp('eq', f.r(work, RESULT), f.c(0, 'u64')),
                  'publication_ok_' + str(number), (work,), 'unknown_reply', (out, work))
         (work,) = f.b('publication_ok_' + str(number), [('work', 'mutbuf')]); f.go(work, next_phase, 4)
@@ -547,6 +556,10 @@ def append_finish(m, F):
     f.branch(root_ok(f, work), 'cleanup_sync', (work,), 'ok_reply', (out, work))
     (work,) = f.b('cleanup_sync', [('work', 'mutbuf')]); f.go(work, 152, 20)
     out, work = checked(152, lambda f, o, w: cleanup_state(f, o, w, True))
+    f.branch(f.cmp('eq', f.r(work, RESULT), f.c((1 << 64) - 4, 'u64')),
+             'cleanup_sync_retry', (), 'cleanup_sync_result', (out, work))
+    f.b('cleanup_sync_retry'); f.retc(20)
+    out, work = f.b('cleanup_sync_result', ps)
     f.branch(f.cmp('eq', f.r(work, RESULT), f.c(0, 'u64')), 'cleanup_sync_after', (work,), 'ok_reply', (out, work))
     (work,) = f.b('cleanup_sync_after', [('work', 'mutbuf')]); f.go(work, 153, 4)
     out, work = checked(153, lambda f, o, w: cleanup_state(f, o, w, True))

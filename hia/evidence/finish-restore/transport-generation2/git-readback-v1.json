@@ -1,0 +1,56 @@
+{
+  "blobs": [
+    {
+      "bytes": 13920,
+      "git_blob": "746cd4237bf569c8474aba87a58e11975c93b91a",
+      "github_readback_equal": true,
+      "local_path": "/workspace/scratch/3e83c36015e7/finish_restore_ci_work/hia/tools/qualify.py",
+      "path": "hia/tools/qualify.py",
+      "sha256": "9241cf5fc9166835c8cd75eb1066e9ba8b9826d7eb2f893238b612af20b1a5a1"
+    },
+    {
+      "bytes": 15984,
+      "git_blob": "51014c63821bbbfcc388925f46c928d218aee3a9",
+      "github_readback_equal": true,
+      "local_path": "/workspace/scratch/3e83c36015e7/finish_restore_ci_work/review_wiring_v2.py",
+      "path": "hia/evidence/finish-restore/ci-wiring/review-v2.py",
+      "sha256": "09e3de2d23eb222b67ced520ed49732c1562a14b724e484d213b5c000cd91b42"
+    },
+    {
+      "bytes": 4163,
+      "git_blob": "1f3b4e71afced873b1043c7eba0485d1784232a2",
+      "github_readback_equal": true,
+      "local_path": "/workspace/scratch/3e83c36015e7/finish_restore_ci_work/review-v2.json",
+      "path": "hia/evidence/finish-restore/ci-wiring/review-v2.json",
+      "sha256": "b5bca751b1454726cfb121ece194a3df07c49a88f3d11a56fd210399d45f331f"
+    },
+    {
+      "bytes": 2291,
+      "git_blob": "714cb4d401dc745f1b049817702a8f72b7609c97",
+      "github_readback_equal": true,
+      "local_path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/generation2/session-build-v1.json",
+      "path": "hia/evidence/finish-restore/transport-generation2/session-build-v1.json",
+      "sha256": "7e26e763d97895b5a51ae5ae94834b7f817319996b59577608d966146a4e2087"
+    },
+    {
+      "archive_members_verified": 51,
+      "bytes": 370128,
+      "git_blob": "9c3230b79abb65b7c23e28012cc6459f683bac2d",
+      "github_readback_equal": true,
+      "local_path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/generation2/session-build-v1.tar.xz",
+      "path": "hia/evidence/finish-restore/transport-generation2/session-build-v1.tar.xz",
+      "sha256": "04f2d89f7af8811dda9ece8af4671f995d349475983ec77bf1d7aa58c6c0c0a4"
+    },
+    {
+      "bytes": 57718,
+      "git_blob": "eb96943d59dfe24ace6987be8b3a370ba0b3c31e",
+      "github_readback_equal": true,
+      "local_path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/fsync-eintr-review/review-v1.json",
+      "path": "hia/evidence/finish-restore/fsync-eintr-review-v1.json",
+      "sha256": "5c5c05224fcbf24c602396d2badb4c75d1885283896d90ba2f4609b1e1dad3b2"
+    }
+  ],
+  "refs_changed": false,
+  "schema": "heptabao.finish-transport-generation2-git-readback.v1",
+  "status": "PASS"
+}

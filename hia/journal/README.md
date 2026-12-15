@@ -325,3 +325,29 @@ Other FileBackend artifact APIs, encrypted codecs, generation bundles and CURREN
 complete recovery, durable service integration, production HTTP/TLS and HA remain
 open. No whole Rust crate is retired; production entrypoint migration and full
 rewrite completion remain false.
+
+## Finish restore profile
+
+The explicit `--restore-profile finish` option builds the HIA entry
+`durable_restore_finish_step`; the default query profile keeps its prior entry.
+Operation 11 carries replacement snapshot/ledger/journal lengths in the 32-byte
+header, an eight-byte intent length, then intent and those three captured bodies.
+Each field is bounded at 64 MiB. Intent beyond the original 8,192-byte method
+limit is captured before the original root check and method rejection.
+
+The finish policy performs complete marker equality in HIA and publishes ledger,
+journal, then snapshot. All rename failures and publication directory-sync
+failures map to `OutcomeUnknown`; final stage cleanup is best effort. Generation 2
+retries interrupted file and directory sync at phases 140, 147 and 152, preserving
+the original root-check order. Its 35 functions and 6,660 instructions passed
+1,460 full-buffer Core/native comparisons across 204 scenarios. The actual
+permanent policy module also passed its ordinary application build and full
+matrix in 58.488567 seconds within the existing 180-second limit.
+
+The permanent public session module contains 18 methods and calls the admitted
+original `FileBackend::finish_restore`. Actual public-session equivalence and
+complete candidate CI remain pending successful receipts. Details and preserved
+historical results are in `hia/evidence/finish-restore/README.md` and
+`hia/journal/FINISH_RESTORE_POLICY.md`. Production integration, `publish_restore`
+and immutable-object APIs remain open.
+

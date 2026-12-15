@@ -1,0 +1,1396 @@
+{
+  "extra_read_only_trace_job": {
+    "job_id": "1a27916823d-10ced-1cf34",
+    "launch_state": "launch_unknown",
+    "new_native_or_fault_probe_requested": false,
+    "status_query_detail": "Remote helper FileNotFoundError for the private job directory",
+    "status_query_error_code": "INVALID_ARGUMENT",
+    "trace_read_result_obtained": false
+  },
+  "finish_v1_policy_result_on_eintr": {
+    "140": "Io and current-temp cleanup",
+    "147": "OutcomeUnknown",
+    "152": "success without fsync retry or post-sync verify"
+  },
+  "native_action12_or20_retry": false,
+  "new_finish_runtime_equivalence_claimed": false,
+  "old_hia_policy_retry_phases": {
+    "53": 12,
+    "58": 20
+  },
+  "old_policy_generator_sha256": "087008684538f6ca961bac9b0d36ad533ef2925234c8bdec5d016926aff058c2",
+  "prior_actual_paired_run": {
+    "job_id": "1a2788be2ee-10ced-1c9dd",
+    "paired_observation_count": 295,
+    "selected_eintr_pairs": [
+      {
+        "complete_recursive_filesystem_equal": true,
+        "complete_response_equal": true,
+        "expected_status": 0,
+        "label": "0172-file-sync-0-EINTR",
+        "method": "test_16_temp_fsync_failure_cleanup_and_eintr_retry",
+        "responses": {
+          "hia": {
+            "body_hex": "",
+            "length": 0,
+            "reply_sha256": "032c430fc212135e5cc6fc3ce13bd59a5a96eb65f31eb73748b504e9ea4330d7",
+            "reply_wire_bytes": 16,
+            "request_bytes": 210,
+            "request_sha256": "a7ad9830158885f3c96b67be2d6991df39a0d9b3b29a1806d29084ab0f78eec8",
+            "status": 0
+          },
+          "original-rust": {
+            "body_hex": "",
+            "length": 0,
+            "reply_sha256": "032c430fc212135e5cc6fc3ce13bd59a5a96eb65f31eb73748b504e9ea4330d7",
+            "reply_wire_bytes": 16,
+            "request_bytes": 210,
+            "request_sha256": "a7ad9830158885f3c96b67be2d6991df39a0d9b3b29a1806d29084ab0f78eec8",
+            "status": 0
+          }
+        },
+        "syscall_evidence": [
+          {
+            "bytes": 61559,
+            "injections": [
+              "fsync:error=EINTR:when=1"
+            ],
+            "label": "0172-file-sync-0-EINTR",
+            "observed_faults": [
+              "fsync(3</home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/fixtures/checkpoint-mlulorhu/rust/root/state.tmp>) = -1 EINTR (Interrupted system call) (INJECTED)"
+            ],
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/0172-file-sync-0-EINTR-original-rust.strace",
+            "role": "original-rust",
+            "selected_baseline": [
+              {
+                "artifact": 0,
+                "baseline_line": "fsync(3</home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/fixtures/checkpoint-czewyedn/rust/root/state.tmp>) = 0",
+                "baseline_line_number": 214,
+                "baseline_trace_sha256": "fa927b672f303a2271b509ff2e16d17d8a8a31a776c2fd7bde8054e308efa22b",
+                "effect": "error=EINTR",
+                "ordinal": 1,
+                "stage": "file_sync",
+                "syscall": "fsync"
+              }
+            ],
+            "sha256": "c42ea8ee3822dc612f420f9782372c47c7392ac43346cca49c505e15199ede7b"
+          },
+          {
+            "bytes": 45084,
+            "injections": [
+              "fsync:error=EINTR:when=1"
+            ],
+            "label": "0172-file-sync-0-EINTR",
+            "native_mapping_closure": {
+              "all_request_mappings_explicitly_released": true,
+              "complete_input_capture_required": true,
+              "declared_input_lengths": [
+                14,
+                15,
+                16,
+                31,
+                37,
+                41
+              ],
+              "input_mapping_sizes": [
+                14,
+                15,
+                16,
+                31,
+                37,
+                41
+              ],
+              "mapping_count": 9,
+              "mappings": [
+                {
+                  "bytes": 14,
+                  "map_line": "mmap(NULL, 14, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x79c63aafe000",
+                  "map_line_number": 136,
+                  "pointer": "0x79c63aafe000"
+                },
+                {
+                  "bytes": 15,
+                  "map_line": "mmap(NULL, 15, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x79c63aafd000",
+                  "map_line_number": 138,
+                  "pointer": "0x79c63aafd000"
+                },
+                {
+                  "bytes": 16,
+                  "map_line": "mmap(NULL, 16, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x79c63aafc000",
+                  "map_line_number": 140,
+                  "pointer": "0x79c63aafc000"
+                },
+                {
+                  "bytes": 31,
+                  "map_line": "mmap(NULL, 31, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x79c63aafb000",
+                  "map_line_number": 142,
+                  "pointer": "0x79c63aafb000"
+                },
+                {
+                  "bytes": 37,
+                  "map_line": "mmap(NULL, 37, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x79c63aafa000",
+                  "map_line_number": 144,
+                  "pointer": "0x79c63aafa000"
+                },
+                {
+                  "bytes": 41,
+                  "map_line": "mmap(NULL, 41, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x79c63aaf9000",
+                  "map_line_number": 146,
+                  "pointer": "0x79c63aaf9000"
+                },
+                {
+                  "bytes": 67108865,
+                  "map_line": "mmap(NULL, 67108865, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x79c636af8000",
+                  "map_line_number": 154,
+                  "pointer": "0x79c636af8000"
+                },
+                {
+                  "bytes": 67108865,
+                  "map_line": "mmap(NULL, 67108865, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x79c636af8000",
+                  "map_line_number": 165,
+                  "pointer": "0x79c636af8000"
+                },
+                {
+                  "bytes": 67108865,
+                  "map_line": "mmap(NULL, 67108865, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x79c636af8000",
+                  "map_line_number": 176,
+                  "pointer": "0x79c636af8000"
+                }
+              ],
+              "unmap_count": 9,
+              "unmaps": [
+                {
+                  "bytes": 67108865,
+                  "pointer": "0x79c636af8000",
+                  "unmap_line": "munmap(0x79c636af8000, 67108865)        = 0",
+                  "unmap_line_number": 157
+                },
+                {
+                  "bytes": 67108865,
+                  "pointer": "0x79c636af8000",
+                  "unmap_line": "munmap(0x79c636af8000, 67108865)        = 0",
+                  "unmap_line_number": 168
+                },
+                {
+                  "bytes": 67108865,
+                  "pointer": "0x79c636af8000",
+                  "unmap_line": "munmap(0x79c636af8000, 67108865)        = 0",
+                  "unmap_line_number": 179
+                },
+                {
+                  "bytes": 14,
+                  "pointer": "0x79c63aafe000",
+                  "unmap_line": "munmap(0x79c63aafe000, 14)              = 0",
+                  "unmap_line_number": 226
+                },
+                {
+                  "bytes": 15,
+                  "pointer": "0x79c63aafd000",
+                  "unmap_line": "munmap(0x79c63aafd000, 15)              = 0",
+                  "unmap_line_number": 227
+                },
+                {
+                  "bytes": 16,
+                  "pointer": "0x79c63aafc000",
+                  "unmap_line": "munmap(0x79c63aafc000, 16)              = 0",
+                  "unmap_line_number": 228
+                },
+                {
+                  "bytes": 31,
+                  "pointer": "0x79c63aafb000",
+                  "unmap_line": "munmap(0x79c63aafb000, 31)              = 0",
+                  "unmap_line_number": 229
+                },
+                {
+                  "bytes": 37,
+                  "pointer": "0x79c63aafa000",
+                  "unmap_line": "munmap(0x79c63aafa000, 37)              = 0",
+                  "unmap_line_number": 230
+                },
+                {
+                  "bytes": 41,
+                  "pointer": "0x79c63aaf9000",
+                  "unmap_line": "munmap(0x79c63aaf9000, 41)              = 0",
+                  "unmap_line_number": 231
+                }
+              ]
+            },
+            "observed_faults": [
+              "fsync(3</home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/fixtures/checkpoint-mlulorhu/native/root/state.tmp>) = -1 EINTR (Interrupted system call) (INJECTED)"
+            ],
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/0172-file-sync-0-EINTR-hia.strace",
+            "role": "hia",
+            "selected_baseline": [
+              {
+                "artifact": 0,
+                "baseline_line": "fsync(3</home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/fixtures/checkpoint-czewyedn/native/root/state.tmp>) = 0",
+                "baseline_line_number": 190,
+                "baseline_trace_sha256": "7c96a195fb837f0060fdfccb22920188fbcaa0f4c6b7d0a621a4c50ada12b875",
+                "effect": "error=EINTR",
+                "ordinal": 1,
+                "stage": "file_sync",
+                "syscall": "fsync"
+              }
+            ],
+            "sha256": "ac4600c2939dfb33c279d9d4c4ee1cd5104f5332378a72fcbbebb48a4aecc65a"
+          }
+        ]
+      },
+      {
+        "complete_recursive_filesystem_equal": true,
+        "complete_response_equal": true,
+        "expected_status": 0,
+        "label": "0174-file-sync-1-EINTR",
+        "method": "test_16_temp_fsync_failure_cleanup_and_eintr_retry",
+        "responses": {
+          "hia": {
+            "body_hex": "",
+            "length": 0,
+            "reply_sha256": "032c430fc212135e5cc6fc3ce13bd59a5a96eb65f31eb73748b504e9ea4330d7",
+            "reply_wire_bytes": 16,
+            "request_bytes": 210,
+            "request_sha256": "a7ad9830158885f3c96b67be2d6991df39a0d9b3b29a1806d29084ab0f78eec8",
+            "status": 0
+          },
+          "original-rust": {
+            "body_hex": "",
+            "length": 0,
+            "reply_sha256": "032c430fc212135e5cc6fc3ce13bd59a5a96eb65f31eb73748b504e9ea4330d7",
+            "reply_wire_bytes": 16,
+            "request_bytes": 210,
+            "request_sha256": "a7ad9830158885f3c96b67be2d6991df39a0d9b3b29a1806d29084ab0f78eec8",
+            "status": 0
+          }
+        },
+        "syscall_evidence": [
+          {
+            "bytes": 61560,
+            "injections": [
+              "fsync:error=EINTR:when=2"
+            ],
+            "label": "0174-file-sync-1-EINTR",
+            "observed_faults": [
+              "fsync(3</home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/fixtures/checkpoint-d2hb7d2h/rust/root/ledger.tmp>) = -1 EINTR (Interrupted system call) (INJECTED)"
+            ],
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/0174-file-sync-1-EINTR-original-rust.strace",
+            "role": "original-rust",
+            "selected_baseline": [
+              {
+                "artifact": 1,
+                "baseline_line": "fsync(3</home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/fixtures/checkpoint-czewyedn/rust/root/ledger.tmp>) = 0",
+                "baseline_line_number": 224,
+                "baseline_trace_sha256": "fa927b672f303a2271b509ff2e16d17d8a8a31a776c2fd7bde8054e308efa22b",
+                "effect": "error=EINTR",
+                "ordinal": 2,
+                "stage": "file_sync",
+                "syscall": "fsync"
+              }
+            ],
+            "sha256": "ff344b50c3e5c5dbe7adb11014c597a45bb460eacdaa5e1c79053f7f00f7d5e2"
+          },
+          {
+            "bytes": 45085,
+            "injections": [
+              "fsync:error=EINTR:when=2"
+            ],
+            "label": "0174-file-sync-1-EINTR",
+            "native_mapping_closure": {
+              "all_request_mappings_explicitly_released": true,
+              "complete_input_capture_required": true,
+              "declared_input_lengths": [
+                14,
+                15,
+                16,
+                31,
+                37,
+                41
+              ],
+              "input_mapping_sizes": [
+                14,
+                15,
+                16,
+                31,
+                37,
+                41
+              ],
+              "mapping_count": 9,
+              "mappings": [
+                {
+                  "bytes": 14,
+                  "map_line": "mmap(NULL, 14, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7bcf08f38000",
+                  "map_line_number": 136,
+                  "pointer": "0x7bcf08f38000"
+                },
+                {
+                  "bytes": 15,
+                  "map_line": "mmap(NULL, 15, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7bcf08f37000",
+                  "map_line_number": 138,
+                  "pointer": "0x7bcf08f37000"
+                },
+                {
+                  "bytes": 16,
+                  "map_line": "mmap(NULL, 16, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7bcf08f36000",
+                  "map_line_number": 140,
+                  "pointer": "0x7bcf08f36000"
+                },
+                {
+                  "bytes": 31,
+                  "map_line": "mmap(NULL, 31, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7bcf08f35000",
+                  "map_line_number": 142,
+                  "pointer": "0x7bcf08f35000"
+                },
+                {
+                  "bytes": 37,
+                  "map_line": "mmap(NULL, 37, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7bcf08f34000",
+                  "map_line_number": 144,
+                  "pointer": "0x7bcf08f34000"
+                },
+                {
+                  "bytes": 41,
+                  "map_line": "mmap(NULL, 41, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7bcf08f33000",
+                  "map_line_number": 146,
+                  "pointer": "0x7bcf08f33000"
+                },
+                {
+                  "bytes": 67108865,
+                  "map_line": "mmap(NULL, 67108865, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7bcf04f32000",
+                  "map_line_number": 154,
+                  "pointer": "0x7bcf04f32000"
+                },
+                {
+                  "bytes": 67108865,
+                  "map_line": "mmap(NULL, 67108865, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7bcf04f32000",
+                  "map_line_number": 165,
+                  "pointer": "0x7bcf04f32000"
+                },
+                {
+                  "bytes": 67108865,
+                  "map_line": "mmap(NULL, 67108865, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7bcf04f32000",
+                  "map_line_number": 176,
+                  "pointer": "0x7bcf04f32000"
+                }
+              ],
+              "unmap_count": 9,
+              "unmaps": [
+                {
+                  "bytes": 67108865,
+                  "pointer": "0x7bcf04f32000",
+                  "unmap_line": "munmap(0x7bcf04f32000, 67108865)        = 0",
+                  "unmap_line_number": 157
+                },
+                {
+                  "bytes": 67108865,
+                  "pointer": "0x7bcf04f32000",
+                  "unmap_line": "munmap(0x7bcf04f32000, 67108865)        = 0",
+                  "unmap_line_number": 168
+                },
+                {
+                  "bytes": 67108865,
+                  "pointer": "0x7bcf04f32000",
+                  "unmap_line": "munmap(0x7bcf04f32000, 67108865)        = 0",
+                  "unmap_line_number": 179
+                },
+                {
+                  "bytes": 14,
+                  "pointer": "0x7bcf08f38000",
+                  "unmap_line": "munmap(0x7bcf08f38000, 14)              = 0",
+                  "unmap_line_number": 226
+                },
+                {
+                  "bytes": 15,
+                  "pointer": "0x7bcf08f37000",
+                  "unmap_line": "munmap(0x7bcf08f37000, 15)              = 0",
+                  "unmap_line_number": 227
+                },
+                {
+                  "bytes": 16,
+                  "pointer": "0x7bcf08f36000",
+                  "unmap_line": "munmap(0x7bcf08f36000, 16)              = 0",
+                  "unmap_line_number": 228
+                },
+                {
+                  "bytes": 31,
+                  "pointer": "0x7bcf08f35000",
+                  "unmap_line": "munmap(0x7bcf08f35000, 31)              = 0",
+                  "unmap_line_number": 229
+                },
+                {
+                  "bytes": 37,
+                  "pointer": "0x7bcf08f34000",
+                  "unmap_line": "munmap(0x7bcf08f34000, 37)              = 0",
+                  "unmap_line_number": 230
+                },
+                {
+                  "bytes": 41,
+                  "pointer": "0x7bcf08f33000",
+                  "unmap_line": "munmap(0x7bcf08f33000, 41)              = 0",
+                  "unmap_line_number": 231
+                }
+              ]
+            },
+            "observed_faults": [
+              "fsync(3</home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/fixtures/checkpoint-d2hb7d2h/native/root/ledger.tmp>) = -1 EINTR (Interrupted system call) (INJECTED)"
+            ],
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/0174-file-sync-1-EINTR-hia.strace",
+            "role": "hia",
+            "selected_baseline": [
+              {
+                "artifact": 1,
+                "baseline_line": "fsync(3</home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/fixtures/checkpoint-czewyedn/native/root/ledger.tmp>) = 0",
+                "baseline_line_number": 199,
+                "baseline_trace_sha256": "7c96a195fb837f0060fdfccb22920188fbcaa0f4c6b7d0a621a4c50ada12b875",
+                "effect": "error=EINTR",
+                "ordinal": 2,
+                "stage": "file_sync",
+                "syscall": "fsync"
+              }
+            ],
+            "sha256": "a077543bcd5532b805a8724f70659daf254915791ec6773a82950ba0af9a8ceb"
+          }
+        ]
+      },
+      {
+        "complete_recursive_filesystem_equal": true,
+        "complete_response_equal": true,
+        "expected_status": 0,
+        "label": "0176-file-sync-2-EINTR",
+        "method": "test_16_temp_fsync_failure_cleanup_and_eintr_retry",
+        "responses": {
+          "hia": {
+            "body_hex": "",
+            "length": 0,
+            "reply_sha256": "032c430fc212135e5cc6fc3ce13bd59a5a96eb65f31eb73748b504e9ea4330d7",
+            "reply_wire_bytes": 16,
+            "request_bytes": 210,
+            "request_sha256": "a7ad9830158885f3c96b67be2d6991df39a0d9b3b29a1806d29084ab0f78eec8",
+            "status": 0
+          },
+          "original-rust": {
+            "body_hex": "",
+            "length": 0,
+            "reply_sha256": "032c430fc212135e5cc6fc3ce13bd59a5a96eb65f31eb73748b504e9ea4330d7",
+            "reply_wire_bytes": 16,
+            "request_bytes": 210,
+            "request_sha256": "a7ad9830158885f3c96b67be2d6991df39a0d9b3b29a1806d29084ab0f78eec8",
+            "status": 0
+          }
+        },
+        "syscall_evidence": [
+          {
+            "bytes": 61561,
+            "injections": [
+              "fsync:error=EINTR:when=3"
+            ],
+            "label": "0176-file-sync-2-EINTR",
+            "observed_faults": [
+              "fsync(3</home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/fixtures/checkpoint-o19sx_69/rust/root/journal.tmp>) = -1 EINTR (Interrupted system call) (INJECTED)"
+            ],
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/0176-file-sync-2-EINTR-original-rust.strace",
+            "role": "original-rust",
+            "selected_baseline": [
+              {
+                "artifact": 2,
+                "baseline_line": "fsync(3</home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/fixtures/checkpoint-czewyedn/rust/root/journal.tmp>) = 0",
+                "baseline_line_number": 234,
+                "baseline_trace_sha256": "fa927b672f303a2271b509ff2e16d17d8a8a31a776c2fd7bde8054e308efa22b",
+                "effect": "error=EINTR",
+                "ordinal": 3,
+                "stage": "file_sync",
+                "syscall": "fsync"
+              }
+            ],
+            "sha256": "a61b8a07637d26c5a58e23974321c63db758d37a02b9fe0237fca599998adeaf"
+          },
+          {
+            "bytes": 45086,
+            "injections": [
+              "fsync:error=EINTR:when=3"
+            ],
+            "label": "0176-file-sync-2-EINTR",
+            "native_mapping_closure": {
+              "all_request_mappings_explicitly_released": true,
+              "complete_input_capture_required": true,
+              "declared_input_lengths": [
+                14,
+                15,
+                16,
+                31,
+                37,
+                41
+              ],
+              "input_mapping_sizes": [
+                14,
+                15,
+                16,
+                31,
+                37,
+                41
+              ],
+              "mapping_count": 9,
+              "mappings": [
+                {
+                  "bytes": 14,
+                  "map_line": "mmap(NULL, 14, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7c5f32f75000",
+                  "map_line_number": 136,
+                  "pointer": "0x7c5f32f75000"
+                },
+                {
+                  "bytes": 15,
+                  "map_line": "mmap(NULL, 15, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7c5f32f74000",
+                  "map_line_number": 138,
+                  "pointer": "0x7c5f32f74000"
+                },
+                {
+                  "bytes": 16,
+                  "map_line": "mmap(NULL, 16, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7c5f32f73000",
+                  "map_line_number": 140,
+                  "pointer": "0x7c5f32f73000"
+                },
+                {
+                  "bytes": 31,
+                  "map_line": "mmap(NULL, 31, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7c5f32f72000",
+                  "map_line_number": 142,
+                  "pointer": "0x7c5f32f72000"
+                },
+                {
+                  "bytes": 37,
+                  "map_line": "mmap(NULL, 37, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7c5f32f71000",
+                  "map_line_number": 144,
+                  "pointer": "0x7c5f32f71000"
+                },
+                {
+                  "bytes": 41,
+                  "map_line": "mmap(NULL, 41, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7c5f32f70000",
+                  "map_line_number": 146,
+                  "pointer": "0x7c5f32f70000"
+                },
+                {
+                  "bytes": 67108865,
+                  "map_line": "mmap(NULL, 67108865, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7c5f2ef6f000",
+                  "map_line_number": 154,
+                  "pointer": "0x7c5f2ef6f000"
+                },
+                {
+                  "bytes": 67108865,
+                  "map_line": "mmap(NULL, 67108865, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7c5f2ef6f000",
+                  "map_line_number": 165,
+                  "pointer": "0x7c5f2ef6f000"
+                },
+                {
+                  "bytes": 67108865,
+                  "map_line": "mmap(NULL, 67108865, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7c5f2ef6f000",
+                  "map_line_number": 176,
+                  "pointer": "0x7c5f2ef6f000"
+                }
+              ],
+              "unmap_count": 9,
+              "unmaps": [
+                {
+                  "bytes": 67108865,
+                  "pointer": "0x7c5f2ef6f000",
+                  "unmap_line": "munmap(0x7c5f2ef6f000, 67108865)        = 0",
+                  "unmap_line_number": 157
+                },
+                {
+                  "bytes": 67108865,
+                  "pointer": "0x7c5f2ef6f000",
+                  "unmap_line": "munmap(0x7c5f2ef6f000, 67108865)        = 0",
+                  "unmap_line_number": 168
+                },
+                {
+                  "bytes": 67108865,
+                  "pointer": "0x7c5f2ef6f000",
+                  "unmap_line": "munmap(0x7c5f2ef6f000, 67108865)        = 0",
+                  "unmap_line_number": 179
+                },
+                {
+                  "bytes": 14,
+                  "pointer": "0x7c5f32f75000",
+                  "unmap_line": "munmap(0x7c5f32f75000, 14)              = 0",
+                  "unmap_line_number": 226
+                },
+                {
+                  "bytes": 15,
+                  "pointer": "0x7c5f32f74000",
+                  "unmap_line": "munmap(0x7c5f32f74000, 15)              = 0",
+                  "unmap_line_number": 227
+                },
+                {
+                  "bytes": 16,
+                  "pointer": "0x7c5f32f73000",
+                  "unmap_line": "munmap(0x7c5f32f73000, 16)              = 0",
+                  "unmap_line_number": 228
+                },
+                {
+                  "bytes": 31,
+                  "pointer": "0x7c5f32f72000",
+                  "unmap_line": "munmap(0x7c5f32f72000, 31)              = 0",
+                  "unmap_line_number": 229
+                },
+                {
+                  "bytes": 37,
+                  "pointer": "0x7c5f32f71000",
+                  "unmap_line": "munmap(0x7c5f32f71000, 37)              = 0",
+                  "unmap_line_number": 230
+                },
+                {
+                  "bytes": 41,
+                  "pointer": "0x7c5f32f70000",
+                  "unmap_line": "munmap(0x7c5f32f70000, 41)              = 0",
+                  "unmap_line_number": 231
+                }
+              ]
+            },
+            "observed_faults": [
+              "fsync(3</home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/fixtures/checkpoint-o19sx_69/native/root/journal.tmp>) = -1 EINTR (Interrupted system call) (INJECTED)"
+            ],
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/0176-file-sync-2-EINTR-hia.strace",
+            "role": "hia",
+            "selected_baseline": [
+              {
+                "artifact": 2,
+                "baseline_line": "fsync(3</home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/fixtures/checkpoint-czewyedn/native/root/journal.tmp>) = 0",
+                "baseline_line_number": 208,
+                "baseline_trace_sha256": "7c96a195fb837f0060fdfccb22920188fbcaa0f4c6b7d0a621a4c50ada12b875",
+                "effect": "error=EINTR",
+                "ordinal": 3,
+                "stage": "file_sync",
+                "syscall": "fsync"
+              }
+            ],
+            "sha256": "e1f12e24a5c76e44ca547b365c6d6e649c7787a17d3eb936bdde61d5c8c2c0d5"
+          }
+        ]
+      },
+      {
+        "complete_recursive_filesystem_equal": true,
+        "complete_response_equal": true,
+        "expected_status": 0,
+        "label": "0205-root_sync-0-EINTR",
+        "method": "test_19_directory_sync_errors_retain_unpublished_temporaries",
+        "responses": {
+          "hia": {
+            "body_hex": "",
+            "length": 0,
+            "reply_sha256": "032c430fc212135e5cc6fc3ce13bd59a5a96eb65f31eb73748b504e9ea4330d7",
+            "reply_wire_bytes": 16,
+            "request_bytes": 210,
+            "request_sha256": "a7ad9830158885f3c96b67be2d6991df39a0d9b3b29a1806d29084ab0f78eec8",
+            "status": 0
+          },
+          "original-rust": {
+            "body_hex": "",
+            "length": 0,
+            "reply_sha256": "032c430fc212135e5cc6fc3ce13bd59a5a96eb65f31eb73748b504e9ea4330d7",
+            "reply_wire_bytes": 16,
+            "request_bytes": 210,
+            "request_sha256": "a7ad9830158885f3c96b67be2d6991df39a0d9b3b29a1806d29084ab0f78eec8",
+            "status": 0
+          }
+        },
+        "syscall_evidence": [
+          {
+            "bytes": 61549,
+            "injections": [
+              "fsync:error=EINTR:when=4"
+            ],
+            "label": "0205-root_sync-0-EINTR",
+            "observed_faults": [
+              "fsync(4</home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/fixtures/checkpoint-3nb7uatm/rust/root>) = -1 EINTR (Interrupted system call) (INJECTED)"
+            ],
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/0205-root_sync-0-EINTR-original-rust.strace",
+            "role": "original-rust",
+            "selected_baseline": [
+              {
+                "artifact": 0,
+                "baseline_line": "fsync(4</home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/fixtures/checkpoint-4gk5ilki/rust/root>) = 0",
+                "baseline_line_number": 240,
+                "baseline_trace_sha256": "36ed75c8f32c159d9e0cfa825f4e205a363b4c534e9ac4f26ed14cb9696c4ee3",
+                "effect": "error=EINTR",
+                "ordinal": 4,
+                "stage": "root_sync",
+                "syscall": "fsync"
+              }
+            ],
+            "sha256": "a60d3bde2439051fe2978602b20a9ae31726af7ba72965f2ba0610a6f660fb94"
+          },
+          {
+            "bytes": 45074,
+            "injections": [
+              "fsync:error=EINTR:when=4"
+            ],
+            "label": "0205-root_sync-0-EINTR",
+            "native_mapping_closure": {
+              "all_request_mappings_explicitly_released": true,
+              "complete_input_capture_required": true,
+              "declared_input_lengths": [
+                14,
+                15,
+                16,
+                31,
+                37,
+                41
+              ],
+              "input_mapping_sizes": [
+                14,
+                15,
+                16,
+                31,
+                37,
+                41
+              ],
+              "mapping_count": 9,
+              "mappings": [
+                {
+                  "bytes": 14,
+                  "map_line": "mmap(NULL, 14, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x70d595ea0000",
+                  "map_line_number": 136,
+                  "pointer": "0x70d595ea0000"
+                },
+                {
+                  "bytes": 15,
+                  "map_line": "mmap(NULL, 15, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x70d595e9f000",
+                  "map_line_number": 138,
+                  "pointer": "0x70d595e9f000"
+                },
+                {
+                  "bytes": 16,
+                  "map_line": "mmap(NULL, 16, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x70d595e9e000",
+                  "map_line_number": 140,
+                  "pointer": "0x70d595e9e000"
+                },
+                {
+                  "bytes": 31,
+                  "map_line": "mmap(NULL, 31, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x70d595e9d000",
+                  "map_line_number": 142,
+                  "pointer": "0x70d595e9d000"
+                },
+                {
+                  "bytes": 37,
+                  "map_line": "mmap(NULL, 37, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x70d595e9c000",
+                  "map_line_number": 144,
+                  "pointer": "0x70d595e9c000"
+                },
+                {
+                  "bytes": 41,
+                  "map_line": "mmap(NULL, 41, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x70d595e9b000",
+                  "map_line_number": 146,
+                  "pointer": "0x70d595e9b000"
+                },
+                {
+                  "bytes": 67108865,
+                  "map_line": "mmap(NULL, 67108865, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x70d591e9a000",
+                  "map_line_number": 154,
+                  "pointer": "0x70d591e9a000"
+                },
+                {
+                  "bytes": 67108865,
+                  "map_line": "mmap(NULL, 67108865, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x70d591e9a000",
+                  "map_line_number": 165,
+                  "pointer": "0x70d591e9a000"
+                },
+                {
+                  "bytes": 67108865,
+                  "map_line": "mmap(NULL, 67108865, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x70d591e9a000",
+                  "map_line_number": 176,
+                  "pointer": "0x70d591e9a000"
+                }
+              ],
+              "unmap_count": 9,
+              "unmaps": [
+                {
+                  "bytes": 67108865,
+                  "pointer": "0x70d591e9a000",
+                  "unmap_line": "munmap(0x70d591e9a000, 67108865)        = 0",
+                  "unmap_line_number": 157
+                },
+                {
+                  "bytes": 67108865,
+                  "pointer": "0x70d591e9a000",
+                  "unmap_line": "munmap(0x70d591e9a000, 67108865)        = 0",
+                  "unmap_line_number": 168
+                },
+                {
+                  "bytes": 67108865,
+                  "pointer": "0x70d591e9a000",
+                  "unmap_line": "munmap(0x70d591e9a000, 67108865)        = 0",
+                  "unmap_line_number": 179
+                },
+                {
+                  "bytes": 14,
+                  "pointer": "0x70d595ea0000",
+                  "unmap_line": "munmap(0x70d595ea0000, 14)              = 0",
+                  "unmap_line_number": 226
+                },
+                {
+                  "bytes": 15,
+                  "pointer": "0x70d595e9f000",
+                  "unmap_line": "munmap(0x70d595e9f000, 15)              = 0",
+                  "unmap_line_number": 227
+                },
+                {
+                  "bytes": 16,
+                  "pointer": "0x70d595e9e000",
+                  "unmap_line": "munmap(0x70d595e9e000, 16)              = 0",
+                  "unmap_line_number": 228
+                },
+                {
+                  "bytes": 31,
+                  "pointer": "0x70d595e9d000",
+                  "unmap_line": "munmap(0x70d595e9d000, 31)              = 0",
+                  "unmap_line_number": 229
+                },
+                {
+                  "bytes": 37,
+                  "pointer": "0x70d595e9c000",
+                  "unmap_line": "munmap(0x70d595e9c000, 37)              = 0",
+                  "unmap_line_number": 230
+                },
+                {
+                  "bytes": 41,
+                  "pointer": "0x70d595e9b000",
+                  "unmap_line": "munmap(0x70d595e9b000, 41)              = 0",
+                  "unmap_line_number": 231
+                }
+              ]
+            },
+            "observed_faults": [
+              "fsync(4</home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/fixtures/checkpoint-3nb7uatm/native/root>) = -1 EINTR (Interrupted system call) (INJECTED)"
+            ],
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/0205-root_sync-0-EINTR-hia.strace",
+            "role": "hia",
+            "selected_baseline": [
+              {
+                "artifact": 0,
+                "baseline_line": "fsync(4</home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/fixtures/checkpoint-4gk5ilki/native/root>) = 0",
+                "baseline_line_number": 213,
+                "baseline_trace_sha256": "05837b0c048e59bfed1a30836bad262281886f1150f14ff43c9737cd5271f800",
+                "effect": "error=EINTR",
+                "ordinal": 4,
+                "stage": "root_sync",
+                "syscall": "fsync"
+              }
+            ],
+            "sha256": "d1a11391691112e14f862dd5429485ef83c9f2bf6c070b8a9efc0e6eae7bb212"
+          }
+        ]
+      },
+      {
+        "complete_recursive_filesystem_equal": true,
+        "complete_response_equal": true,
+        "expected_status": 0,
+        "label": "0207-root_sync-1-EINTR",
+        "method": "test_19_directory_sync_errors_retain_unpublished_temporaries",
+        "responses": {
+          "hia": {
+            "body_hex": "",
+            "length": 0,
+            "reply_sha256": "032c430fc212135e5cc6fc3ce13bd59a5a96eb65f31eb73748b504e9ea4330d7",
+            "reply_wire_bytes": 16,
+            "request_bytes": 210,
+            "request_sha256": "a7ad9830158885f3c96b67be2d6991df39a0d9b3b29a1806d29084ab0f78eec8",
+            "status": 0
+          },
+          "original-rust": {
+            "body_hex": "",
+            "length": 0,
+            "reply_sha256": "032c430fc212135e5cc6fc3ce13bd59a5a96eb65f31eb73748b504e9ea4330d7",
+            "reply_wire_bytes": 16,
+            "request_bytes": 210,
+            "request_sha256": "a7ad9830158885f3c96b67be2d6991df39a0d9b3b29a1806d29084ab0f78eec8",
+            "status": 0
+          }
+        },
+        "syscall_evidence": [
+          {
+            "bytes": 61549,
+            "injections": [
+              "fsync:error=EINTR:when=5"
+            ],
+            "label": "0207-root_sync-1-EINTR",
+            "observed_faults": [
+              "fsync(4</home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/fixtures/checkpoint-ppepw59r/rust/root>) = -1 EINTR (Interrupted system call) (INJECTED)"
+            ],
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/0207-root_sync-1-EINTR-original-rust.strace",
+            "role": "original-rust",
+            "selected_baseline": [
+              {
+                "artifact": 1,
+                "baseline_line": "fsync(4</home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/fixtures/checkpoint-4gk5ilki/rust/root>) = 0",
+                "baseline_line_number": 245,
+                "baseline_trace_sha256": "36ed75c8f32c159d9e0cfa825f4e205a363b4c534e9ac4f26ed14cb9696c4ee3",
+                "effect": "error=EINTR",
+                "ordinal": 5,
+                "stage": "root_sync",
+                "syscall": "fsync"
+              }
+            ],
+            "sha256": "bdccbbeef7a40bb4d7366de6d083925282f4e83eadc00eaa474e43c83b46f932"
+          },
+          {
+            "bytes": 45074,
+            "injections": [
+              "fsync:error=EINTR:when=5"
+            ],
+            "label": "0207-root_sync-1-EINTR",
+            "native_mapping_closure": {
+              "all_request_mappings_explicitly_released": true,
+              "complete_input_capture_required": true,
+              "declared_input_lengths": [
+                14,
+                15,
+                16,
+                31,
+                37,
+                41
+              ],
+              "input_mapping_sizes": [
+                14,
+                15,
+                16,
+                31,
+                37,
+                41
+              ],
+              "mapping_count": 9,
+              "mappings": [
+                {
+                  "bytes": 14,
+                  "map_line": "mmap(NULL, 14, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x77226a03d000",
+                  "map_line_number": 136,
+                  "pointer": "0x77226a03d000"
+                },
+                {
+                  "bytes": 15,
+                  "map_line": "mmap(NULL, 15, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x77226a03c000",
+                  "map_line_number": 138,
+                  "pointer": "0x77226a03c000"
+                },
+                {
+                  "bytes": 16,
+                  "map_line": "mmap(NULL, 16, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x77226a03b000",
+                  "map_line_number": 140,
+                  "pointer": "0x77226a03b000"
+                },
+                {
+                  "bytes": 31,
+                  "map_line": "mmap(NULL, 31, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x77226a03a000",
+                  "map_line_number": 142,
+                  "pointer": "0x77226a03a000"
+                },
+                {
+                  "bytes": 37,
+                  "map_line": "mmap(NULL, 37, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x77226a039000",
+                  "map_line_number": 144,
+                  "pointer": "0x77226a039000"
+                },
+                {
+                  "bytes": 41,
+                  "map_line": "mmap(NULL, 41, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x77226a038000",
+                  "map_line_number": 146,
+                  "pointer": "0x77226a038000"
+                },
+                {
+                  "bytes": 67108865,
+                  "map_line": "mmap(NULL, 67108865, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x772266037000",
+                  "map_line_number": 154,
+                  "pointer": "0x772266037000"
+                },
+                {
+                  "bytes": 67108865,
+                  "map_line": "mmap(NULL, 67108865, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x772266037000",
+                  "map_line_number": 165,
+                  "pointer": "0x772266037000"
+                },
+                {
+                  "bytes": 67108865,
+                  "map_line": "mmap(NULL, 67108865, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x772266037000",
+                  "map_line_number": 176,
+                  "pointer": "0x772266037000"
+                }
+              ],
+              "unmap_count": 9,
+              "unmaps": [
+                {
+                  "bytes": 67108865,
+                  "pointer": "0x772266037000",
+                  "unmap_line": "munmap(0x772266037000, 67108865)        = 0",
+                  "unmap_line_number": 157
+                },
+                {
+                  "bytes": 67108865,
+                  "pointer": "0x772266037000",
+                  "unmap_line": "munmap(0x772266037000, 67108865)        = 0",
+                  "unmap_line_number": 168
+                },
+                {
+                  "bytes": 67108865,
+                  "pointer": "0x772266037000",
+                  "unmap_line": "munmap(0x772266037000, 67108865)        = 0",
+                  "unmap_line_number": 179
+                },
+                {
+                  "bytes": 14,
+                  "pointer": "0x77226a03d000",
+                  "unmap_line": "munmap(0x77226a03d000, 14)              = 0",
+                  "unmap_line_number": 226
+                },
+                {
+                  "bytes": 15,
+                  "pointer": "0x77226a03c000",
+                  "unmap_line": "munmap(0x77226a03c000, 15)              = 0",
+                  "unmap_line_number": 227
+                },
+                {
+                  "bytes": 16,
+                  "pointer": "0x77226a03b000",
+                  "unmap_line": "munmap(0x77226a03b000, 16)              = 0",
+                  "unmap_line_number": 228
+                },
+                {
+                  "bytes": 31,
+                  "pointer": "0x77226a03a000",
+                  "unmap_line": "munmap(0x77226a03a000, 31)              = 0",
+                  "unmap_line_number": 229
+                },
+                {
+                  "bytes": 37,
+                  "pointer": "0x77226a039000",
+                  "unmap_line": "munmap(0x77226a039000, 37)              = 0",
+                  "unmap_line_number": 230
+                },
+                {
+                  "bytes": 41,
+                  "pointer": "0x77226a038000",
+                  "unmap_line": "munmap(0x77226a038000, 41)              = 0",
+                  "unmap_line_number": 231
+                }
+              ]
+            },
+            "observed_faults": [
+              "fsync(4</home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/fixtures/checkpoint-ppepw59r/native/root>) = -1 EINTR (Interrupted system call) (INJECTED)"
+            ],
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/0207-root_sync-1-EINTR-hia.strace",
+            "role": "hia",
+            "selected_baseline": [
+              {
+                "artifact": 1,
+                "baseline_line": "fsync(4</home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/fixtures/checkpoint-4gk5ilki/native/root>) = 0",
+                "baseline_line_number": 218,
+                "baseline_trace_sha256": "05837b0c048e59bfed1a30836bad262281886f1150f14ff43c9737cd5271f800",
+                "effect": "error=EINTR",
+                "ordinal": 5,
+                "stage": "root_sync",
+                "syscall": "fsync"
+              }
+            ],
+            "sha256": "026e95ba4745331995b04de14bd2213a662c5d3b7eabe68ac21ef054b1647d19"
+          }
+        ]
+      },
+      {
+        "complete_recursive_filesystem_equal": true,
+        "complete_response_equal": true,
+        "expected_status": 0,
+        "label": "0209-root_sync-2-EINTR",
+        "method": "test_19_directory_sync_errors_retain_unpublished_temporaries",
+        "responses": {
+          "hia": {
+            "body_hex": "",
+            "length": 0,
+            "reply_sha256": "032c430fc212135e5cc6fc3ce13bd59a5a96eb65f31eb73748b504e9ea4330d7",
+            "reply_wire_bytes": 16,
+            "request_bytes": 210,
+            "request_sha256": "a7ad9830158885f3c96b67be2d6991df39a0d9b3b29a1806d29084ab0f78eec8",
+            "status": 0
+          },
+          "original-rust": {
+            "body_hex": "",
+            "length": 0,
+            "reply_sha256": "032c430fc212135e5cc6fc3ce13bd59a5a96eb65f31eb73748b504e9ea4330d7",
+            "reply_wire_bytes": 16,
+            "request_bytes": 210,
+            "request_sha256": "a7ad9830158885f3c96b67be2d6991df39a0d9b3b29a1806d29084ab0f78eec8",
+            "status": 0
+          }
+        },
+        "syscall_evidence": [
+          {
+            "bytes": 61549,
+            "injections": [
+              "fsync:error=EINTR:when=6"
+            ],
+            "label": "0209-root_sync-2-EINTR",
+            "observed_faults": [
+              "fsync(4</home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/fixtures/checkpoint-5rcib9p_/rust/root>) = -1 EINTR (Interrupted system call) (INJECTED)"
+            ],
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/0209-root_sync-2-EINTR-original-rust.strace",
+            "role": "original-rust",
+            "selected_baseline": [
+              {
+                "artifact": 2,
+                "baseline_line": "fsync(4</home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/fixtures/checkpoint-4gk5ilki/rust/root>) = 0",
+                "baseline_line_number": 250,
+                "baseline_trace_sha256": "36ed75c8f32c159d9e0cfa825f4e205a363b4c534e9ac4f26ed14cb9696c4ee3",
+                "effect": "error=EINTR",
+                "ordinal": 6,
+                "stage": "root_sync",
+                "syscall": "fsync"
+              }
+            ],
+            "sha256": "8350466b42ab2dc920763b1a63b655af2a00a4204e458057f0269f2b1d55b17d"
+          },
+          {
+            "bytes": 45074,
+            "injections": [
+              "fsync:error=EINTR:when=6"
+            ],
+            "label": "0209-root_sync-2-EINTR",
+            "native_mapping_closure": {
+              "all_request_mappings_explicitly_released": true,
+              "complete_input_capture_required": true,
+              "declared_input_lengths": [
+                14,
+                15,
+                16,
+                31,
+                37,
+                41
+              ],
+              "input_mapping_sizes": [
+                14,
+                15,
+                16,
+                31,
+                37,
+                41
+              ],
+              "mapping_count": 9,
+              "mappings": [
+                {
+                  "bytes": 14,
+                  "map_line": "mmap(NULL, 14, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x76312dba0000",
+                  "map_line_number": 136,
+                  "pointer": "0x76312dba0000"
+                },
+                {
+                  "bytes": 15,
+                  "map_line": "mmap(NULL, 15, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x76312db9f000",
+                  "map_line_number": 138,
+                  "pointer": "0x76312db9f000"
+                },
+                {
+                  "bytes": 16,
+                  "map_line": "mmap(NULL, 16, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x76312db9e000",
+                  "map_line_number": 140,
+                  "pointer": "0x76312db9e000"
+                },
+                {
+                  "bytes": 31,
+                  "map_line": "mmap(NULL, 31, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x76312db9d000",
+                  "map_line_number": 142,
+                  "pointer": "0x76312db9d000"
+                },
+                {
+                  "bytes": 37,
+                  "map_line": "mmap(NULL, 37, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x76312db9c000",
+                  "map_line_number": 144,
+                  "pointer": "0x76312db9c000"
+                },
+                {
+                  "bytes": 41,
+                  "map_line": "mmap(NULL, 41, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x76312db9b000",
+                  "map_line_number": 146,
+                  "pointer": "0x76312db9b000"
+                },
+                {
+                  "bytes": 67108865,
+                  "map_line": "mmap(NULL, 67108865, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x763129b9a000",
+                  "map_line_number": 154,
+                  "pointer": "0x763129b9a000"
+                },
+                {
+                  "bytes": 67108865,
+                  "map_line": "mmap(NULL, 67108865, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x763129b9a000",
+                  "map_line_number": 165,
+                  "pointer": "0x763129b9a000"
+                },
+                {
+                  "bytes": 67108865,
+                  "map_line": "mmap(NULL, 67108865, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x763129b9a000",
+                  "map_line_number": 176,
+                  "pointer": "0x763129b9a000"
+                }
+              ],
+              "unmap_count": 9,
+              "unmaps": [
+                {
+                  "bytes": 67108865,
+                  "pointer": "0x763129b9a000",
+                  "unmap_line": "munmap(0x763129b9a000, 67108865)        = 0",
+                  "unmap_line_number": 157
+                },
+                {
+                  "bytes": 67108865,
+                  "pointer": "0x763129b9a000",
+                  "unmap_line": "munmap(0x763129b9a000, 67108865)        = 0",
+                  "unmap_line_number": 168
+                },
+                {
+                  "bytes": 67108865,
+                  "pointer": "0x763129b9a000",
+                  "unmap_line": "munmap(0x763129b9a000, 67108865)        = 0",
+                  "unmap_line_number": 179
+                },
+                {
+                  "bytes": 14,
+                  "pointer": "0x76312dba0000",
+                  "unmap_line": "munmap(0x76312dba0000, 14)              = 0",
+                  "unmap_line_number": 226
+                },
+                {
+                  "bytes": 15,
+                  "pointer": "0x76312db9f000",
+                  "unmap_line": "munmap(0x76312db9f000, 15)              = 0",
+                  "unmap_line_number": 227
+                },
+                {
+                  "bytes": 16,
+                  "pointer": "0x76312db9e000",
+                  "unmap_line": "munmap(0x76312db9e000, 16)              = 0",
+                  "unmap_line_number": 228
+                },
+                {
+                  "bytes": 31,
+                  "pointer": "0x76312db9d000",
+                  "unmap_line": "munmap(0x76312db9d000, 31)              = 0",
+                  "unmap_line_number": 229
+                },
+                {
+                  "bytes": 37,
+                  "pointer": "0x76312db9c000",
+                  "unmap_line": "munmap(0x76312db9c000, 37)              = 0",
+                  "unmap_line_number": 230
+                },
+                {
+                  "bytes": 41,
+                  "pointer": "0x76312db9b000",
+                  "unmap_line": "munmap(0x76312db9b000, 41)              = 0",
+                  "unmap_line_number": 231
+                }
+              ]
+            },
+            "observed_faults": [
+              "fsync(4</home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/fixtures/checkpoint-5rcib9p_/native/root>) = -1 EINTR (Interrupted system call) (INJECTED)"
+            ],
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/0209-root_sync-2-EINTR-hia.strace",
+            "role": "hia",
+            "selected_baseline": [
+              {
+                "artifact": 2,
+                "baseline_line": "fsync(4</home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-native-generation3-v1/complete-paired25-v1/fixtures/checkpoint-4gk5ilki/native/root>) = 0",
+                "baseline_line_number": 223,
+                "baseline_trace_sha256": "05837b0c048e59bfed1a30836bad262281886f1150f14ff43c9737cd5271f800",
+                "effect": "error=EINTR",
+                "ordinal": 6,
+                "stage": "root_sync",
+                "syscall": "fsync"
+              }
+            ],
+            "sha256": "cb164478813b9191c1d1fa0df7135465142abbe880c3d9068b39b419d1052d87"
+          }
+        ]
+      }
+    ],
+    "status": "PASS",
+    "tests_run": 25,
+    "verification_git_blob": "46d634ce189d6913aac320d520cfaee34c093f3a",
+    "verification_sha256": "cb60da630a0798cfd32b3b6ffe9444052e169448bc66aaf0988e1084de4381f1"
+  },
+  "raw_syscall_result_written_to_work_offset": 96,
+  "required_finish_fix": {
+    "140": 12,
+    "147": 20,
+    "152": 20
+  },
+  "schema": "heptabao.finish-fsync-retry-source-and-prior-evidence-review.v1",
+  "status": "CONFIRMED_NEW_POLICY_RETRY_REQUIRED",
+  "transport_or_old_image_change_required": false,
+  "transport_program": {
+    "branches": {
+      "observe": [
+        [
+          "label",
+          "observe"
+        ],
+        [
+          "store",
+          64,
+          "rax",
+          "rbp",
+          null,
+          266336
+        ],
+        [
+          "jmp",
+          "dispatch"
+        ]
+      ],
+      "sync_journal": [
+        [
+          "label",
+          "sync_journal"
+        ],
+        [
+          "rr",
+          "mov",
+          64,
+          "rdi",
+          "r15"
+        ],
+        [
+          "mov_imm",
+          32,
+          "rax",
+          74
+        ],
+        [
+          "syscall"
+        ],
+        [
+          "jmp",
+          "observe"
+        ]
+      ],
+      "sync_root": [
+        [
+          "label",
+          "sync_root"
+        ],
+        [
+          "rr",
+          "mov",
+          64,
+          "rdi",
+          "r14"
+        ],
+        [
+          "mov_imm",
+          32,
+          "rax",
+          74
+        ],
+        [
+          "syscall"
+        ],
+        [
+          "jmp",
+          "observe"
+        ]
+      ]
+    },
+    "bytes": 77807,
+    "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/hia/journal/durable_restore_transport_program.py",
+    "sha256": "808ab54eba532dd3e2e35c47c1a117ea108405277a058267a491ee8004e46760"
+  }
+}

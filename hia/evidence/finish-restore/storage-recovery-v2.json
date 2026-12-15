@@ -1,0 +1,48 @@
+{
+  "moved_verified_remote_archives": [
+    {
+      "source": "root_profile_work/session-inputs/independent-audit.json",
+      "temporary_cache": "/dev/shm/heptabao-3e83c36015e7-root-archived-cache-v2/8ba9ce94bbe688296f362866257c675242b9cd92-independent-audit.json",
+      "bytes": 1637271,
+      "git_blob": "8ba9ce94bbe688296f362866257c675242b9cd92",
+      "durably_available_on_head": "a5ca350e63959df35768d0cc714a10824f2ad91b"
+    },
+    {
+      "source": "root_profile_work/session-inputs/archive-manifest.json",
+      "temporary_cache": "/dev/shm/heptabao-3e83c36015e7-root-archived-cache-v2/590d97d91e9ba45bbdfc7b6b6bf988840d7467d1-archive-manifest.json",
+      "bytes": 538924,
+      "git_blob": "590d97d91e9ba45bbdfc7b6b6bf988840d7467d1",
+      "durably_available_on_head": "a5ca350e63959df35768d0cc714a10824f2ad91b"
+    },
+    {
+      "source": "root_oracle_fix_work/hia/evidence/shared-oracle-isolation/ci180-qualification.json.xz",
+      "temporary_cache": "/dev/shm/heptabao-3e83c36015e7-root-archived-cache-v2/da6a865fc8bff796c14e029de355d082ff6bca4c-ci180-qualification.json.xz",
+      "bytes": 1112732,
+      "git_blob": "da6a865fc8bff796c14e029de355d082ff6bca4c",
+      "durably_available_on_head": "a5ca350e63959df35768d0cc714a10824f2ad91b"
+    },
+    {
+      "source": "root_archive_import_work/staged/independent-audit.json",
+      "temporary_cache": "/dev/shm/heptabao-3e83c36015e7-root-archived-cache-v2/a397e77c2b9b237413520b04c864f3b4fef0c994-independent-audit.json",
+      "bytes": 1868932,
+      "git_blob": "a397e77c2b9b237413520b04c864f3b4fef0c994",
+      "durably_available_on_head": "a5ca350e63959df35768d0cc714a10824f2ad91b"
+    },
+    {
+      "source": "root_archive_import_work/staged/archive-manifest.json",
+      "temporary_cache": "/dev/shm/heptabao-3e83c36015e7-root-archived-cache-v2/881203fa87b906f51a123870924640a6d7d1af69-archive-manifest.json",
+      "bytes": 673087,
+      "git_blob": "881203fa87b906f51a123870924640a6d7d1af69",
+      "durably_available_on_head": "a5ca350e63959df35768d0cc714a10824f2ad91b"
+    }
+  ],
+  "freed_file_bytes": 5830946,
+  "restored_public_fixture": {
+    "bytes": 51722,
+    "sha256": "ed55f24d4904864e287f529d52112015b73589fb699e27e394192cc2798a7710",
+    "previous_incomplete_bytes": 49152,
+    "previous_sha256": "17b72b16a0c79070ce2c1d1ef1642dd52b6b3f02d7fe57bd17e5b6e82e8a4756"
+  },
+  "free_bytes": 45047808,
+  "compiler_and_toolchain_not_modified": true
+}

@@ -6508,855 +6508,888 @@ block valid_140(valid_140_out:mutbuf,valid_140_work:mutbuf)
   v528:readbuf = borrow.read(valid_140_work)
   v529:u64 = call(v528,v527) {"function":"durable_restore_read64"}
   _ = loan.end(v528)
-  v530:u64 = const() {"value":0}
+  v530:u64 = const() {"value":18446744073709551612}
   v531:bool = compare.eq(v529,v530)
-  branch v531 temp_synced(valid_140_out,valid_140_work) write_failed(valid_140_out,valid_140_work)
+  branch v531 file_sync_retry() file_sync_result(valid_140_out,valid_140_work)
+block file_sync_retry()
+  v532:u32 = const() {"value":12}
+  ret(v532)
+block file_sync_result(file_sync_result_out:mutbuf,file_sync_result_work:mutbuf)
+  v533:usize = const() {"value":96}
+  v534:readbuf = borrow.read(file_sync_result_work)
+  v535:u64 = call(v534,v533) {"function":"durable_restore_read64"}
+  _ = loan.end(v534)
+  v536:u64 = const() {"value":0}
+  v537:bool = compare.eq(v535,v536)
+  branch v537 temp_synced(file_sync_result_out,file_sync_result_work) write_failed(file_sync_result_out,file_sync_result_work)
 block temp_synced(temp_synced_out:mutbuf,temp_synced_work:mutbuf)
-  v532:u32 = const() {"value":0}
-  v533:u64 = const() {"value":2}
-  v534:u32 = call(temp_synced_out,temp_synced_work,v532,v533) {"function":"durable_restore_finish_close"}
-  ret(v534)
+  v538:u32 = const() {"value":0}
+  v539:u64 = const() {"value":2}
+  v540:u32 = call(temp_synced_out,temp_synced_work,v538,v539) {"function":"durable_restore_finish_close"}
+  ret(v540)
 block write_failed(write_failed_out:mutbuf,write_failed_work:mutbuf)
-  v535:u64 = const() {"value":5}
-  v536:usize = const() {"value":736}
-  _ = call(write_failed_work,v536,v535) {"function":"durable_restore_write64"}
-  v537:u64 = const() {"value":0}
-  v538:usize = const() {"value":744}
-  _ = call(write_failed_work,v538,v537) {"function":"durable_restore_write64"}
-  v539:u64 = const() {"value":141}
-  v540:usize = const() {"value":0}
-  _ = call(write_failed_work,v540,v539) {"function":"durable_restore_write64"}
-  v541:u32 = const() {"value":4}
-  ret(v541)
+  v541:u64 = const() {"value":5}
+  v542:usize = const() {"value":736}
+  _ = call(write_failed_work,v542,v541) {"function":"durable_restore_write64"}
+  v543:u64 = const() {"value":0}
+  v544:usize = const() {"value":744}
+  _ = call(write_failed_work,v544,v543) {"function":"durable_restore_write64"}
+  v545:u64 = const() {"value":141}
+  v546:usize = const() {"value":0}
+  _ = call(write_failed_work,v546,v545) {"function":"durable_restore_write64"}
+  v547:u32 = const() {"value":4}
+  ret(v547)
 block phase_141(phase_141_out:mutbuf,phase_141_work:mutbuf)
-  v542:usize = const() {"value":248}
-  v543:readbuf = borrow.read(phase_141_work)
-  v544:u64 = call(v543,v542) {"function":"durable_restore_read64"}
-  _ = loan.end(v543)
-  v545:usize = const() {"value":240}
-  v546:readbuf = borrow.read(phase_141_work)
-  v547:u64 = call(v546,v545) {"function":"durable_restore_read64"}
-  _ = loan.end(v546)
-  v548:u64 = const() {"value":2}
-  v549:bool = compare.eq(v544,v548)
-  v550:u64 = const() {"value":0}
-  v551:u64 = const() {"value":1}
-  v552:u64 = int.add.wrap(v544,v551)
-  v553:u64 = select(v549,v550,v552)
-  v554:u64 = const() {"value":3}
-  v555:bool = compare.lt(v544,v554)
-  v556:bool = compare.eq(v547,v553)
-  v557:usize = const() {"value":32}
-  v558:readbuf = borrow.read(phase_141_work)
-  v559:u64 = call(v558,v557) {"function":"durable_restore_read64"}
-  _ = loan.end(v558)
-  v560:readbuf = borrow.read(phase_141_work)
-  v561:u64 = call(v560,v547) {"function":"durable_restore_finish_length"}
-  _ = loan.end(v560)
-  v562:bool = compare.eq(v559,v561)
-  v563:usize = const() {"value":48}
+  v548:usize = const() {"value":248}
+  v549:readbuf = borrow.read(phase_141_work)
+  v550:u64 = call(v549,v548) {"function":"durable_restore_read64"}
+  _ = loan.end(v549)
+  v551:usize = const() {"value":240}
+  v552:readbuf = borrow.read(phase_141_work)
+  v553:u64 = call(v552,v551) {"function":"durable_restore_read64"}
+  _ = loan.end(v552)
+  v554:u64 = const() {"value":2}
+  v555:bool = compare.eq(v550,v554)
+  v556:u64 = const() {"value":0}
+  v557:u64 = const() {"value":1}
+  v558:u64 = int.add.wrap(v550,v557)
+  v559:u64 = select(v555,v556,v558)
+  v560:u64 = const() {"value":3}
+  v561:bool = compare.lt(v550,v560)
+  v562:bool = compare.eq(v553,v559)
+  v563:usize = const() {"value":32}
   v564:readbuf = borrow.read(phase_141_work)
   v565:u64 = call(v564,v563) {"function":"durable_restore_read64"}
   _ = loan.end(v564)
-  v566:bool = compare.eq(v565,v550)
-  v567:usize = const() {"value":752}
-  v568:readbuf = borrow.read(phase_141_work)
-  v569:u64 = call(v568,v567) {"function":"durable_restore_read64"}
-  _ = loan.end(v568)
-  v570:bool = compare.eq(v569,v550)
-  v571:usize = const() {"value":736}
-  v572:readbuf = borrow.read(phase_141_work)
-  v573:u64 = call(v572,v571) {"function":"durable_restore_read64"}
-  _ = loan.end(v572)
-  v574:u64 = const() {"value":5}
-  v575:bool = compare.eq(v573,v574)
-  v576:bool = bool.and(v555,v556)
-  v577:bool = bool.and(v576,v562)
-  v578:bool = bool.and(v577,v566)
-  v579:bool = bool.and(v578,v570)
-  v580:bool = bool.and(v579,v575)
-  branch v580 valid_141(phase_141_out,phase_141_work) bad()
+  v566:readbuf = borrow.read(phase_141_work)
+  v567:u64 = call(v566,v553) {"function":"durable_restore_finish_length"}
+  _ = loan.end(v566)
+  v568:bool = compare.eq(v565,v567)
+  v569:usize = const() {"value":48}
+  v570:readbuf = borrow.read(phase_141_work)
+  v571:u64 = call(v570,v569) {"function":"durable_restore_read64"}
+  _ = loan.end(v570)
+  v572:bool = compare.eq(v571,v556)
+  v573:usize = const() {"value":752}
+  v574:readbuf = borrow.read(phase_141_work)
+  v575:u64 = call(v574,v573) {"function":"durable_restore_read64"}
+  _ = loan.end(v574)
+  v576:bool = compare.eq(v575,v556)
+  v577:usize = const() {"value":736}
+  v578:readbuf = borrow.read(phase_141_work)
+  v579:u64 = call(v578,v577) {"function":"durable_restore_read64"}
+  _ = loan.end(v578)
+  v580:u64 = const() {"value":5}
+  v581:bool = compare.eq(v579,v580)
+  v582:bool = bool.and(v561,v562)
+  v583:bool = bool.and(v582,v568)
+  v584:bool = bool.and(v583,v572)
+  v585:bool = bool.and(v584,v576)
+  v586:bool = bool.and(v585,v581)
+  branch v586 valid_141(phase_141_out,phase_141_work) bad()
 block valid_141(valid_141_out:mutbuf,valid_141_work:mutbuf)
-  v581:usize = const() {"value":96}
-  v582:readbuf = borrow.read(valid_141_work)
-  v583:u64 = call(v582,v581) {"function":"durable_restore_read64"}
-  _ = loan.end(v582)
-  v584:u64 = const() {"value":0}
-  v585:bool = compare.eq(v583,v584)
-  v586:readbuf = borrow.read(valid_141_work)
-  v587:bool = call(v586) {"function":"durable_restore_root_matches"}
-  _ = loan.end(v586)
-  v588:bool = bool.and(v585,v587)
-  branch v588 failed_unlink(valid_141_work) io_close(valid_141_out,valid_141_work)
+  v587:usize = const() {"value":96}
+  v588:readbuf = borrow.read(valid_141_work)
+  v589:u64 = call(v588,v587) {"function":"durable_restore_read64"}
+  _ = loan.end(v588)
+  v590:u64 = const() {"value":0}
+  v591:bool = compare.eq(v589,v590)
+  v592:readbuf = borrow.read(valid_141_work)
+  v593:bool = call(v592) {"function":"durable_restore_root_matches"}
+  _ = loan.end(v592)
+  v594:bool = bool.and(v591,v593)
+  branch v594 failed_unlink(valid_141_work) io_close(valid_141_out,valid_141_work)
 block failed_unlink(failed_unlink_work:mutbuf)
-  v589:u64 = const() {"value":142}
-  v590:usize = const() {"value":0}
-  _ = call(failed_unlink_work,v590,v589) {"function":"durable_restore_write64"}
-  v591:u32 = const() {"value":19}
-  ret(v591)
+  v595:u64 = const() {"value":142}
+  v596:usize = const() {"value":0}
+  _ = call(failed_unlink_work,v596,v595) {"function":"durable_restore_write64"}
+  v597:u32 = const() {"value":19}
+  ret(v597)
 block phase_142(phase_142_out:mutbuf,phase_142_work:mutbuf)
-  v592:usize = const() {"value":248}
-  v593:readbuf = borrow.read(phase_142_work)
-  v594:u64 = call(v593,v592) {"function":"durable_restore_read64"}
-  _ = loan.end(v593)
-  v595:usize = const() {"value":240}
-  v596:readbuf = borrow.read(phase_142_work)
-  v597:u64 = call(v596,v595) {"function":"durable_restore_read64"}
-  _ = loan.end(v596)
-  v598:u64 = const() {"value":2}
-  v599:bool = compare.eq(v594,v598)
-  v600:u64 = const() {"value":0}
-  v601:u64 = const() {"value":1}
-  v602:u64 = int.add.wrap(v594,v601)
-  v603:u64 = select(v599,v600,v602)
-  v604:u64 = const() {"value":3}
-  v605:bool = compare.lt(v594,v604)
-  v606:bool = compare.eq(v597,v603)
-  v607:usize = const() {"value":32}
-  v608:readbuf = borrow.read(phase_142_work)
-  v609:u64 = call(v608,v607) {"function":"durable_restore_read64"}
-  _ = loan.end(v608)
-  v610:readbuf = borrow.read(phase_142_work)
-  v611:u64 = call(v610,v597) {"function":"durable_restore_finish_length"}
-  _ = loan.end(v610)
-  v612:bool = compare.eq(v609,v611)
-  v613:usize = const() {"value":48}
+  v598:usize = const() {"value":248}
+  v599:readbuf = borrow.read(phase_142_work)
+  v600:u64 = call(v599,v598) {"function":"durable_restore_read64"}
+  _ = loan.end(v599)
+  v601:usize = const() {"value":240}
+  v602:readbuf = borrow.read(phase_142_work)
+  v603:u64 = call(v602,v601) {"function":"durable_restore_read64"}
+  _ = loan.end(v602)
+  v604:u64 = const() {"value":2}
+  v605:bool = compare.eq(v600,v604)
+  v606:u64 = const() {"value":0}
+  v607:u64 = const() {"value":1}
+  v608:u64 = int.add.wrap(v600,v607)
+  v609:u64 = select(v605,v606,v608)
+  v610:u64 = const() {"value":3}
+  v611:bool = compare.lt(v600,v610)
+  v612:bool = compare.eq(v603,v609)
+  v613:usize = const() {"value":32}
   v614:readbuf = borrow.read(phase_142_work)
   v615:u64 = call(v614,v613) {"function":"durable_restore_read64"}
   _ = loan.end(v614)
-  v616:bool = compare.eq(v615,v600)
-  v617:usize = const() {"value":752}
-  v618:readbuf = borrow.read(phase_142_work)
-  v619:u64 = call(v618,v617) {"function":"durable_restore_read64"}
-  _ = loan.end(v618)
-  v620:bool = compare.eq(v619,v600)
-  v621:usize = const() {"value":736}
-  v622:readbuf = borrow.read(phase_142_work)
-  v623:u64 = call(v622,v621) {"function":"durable_restore_read64"}
-  _ = loan.end(v622)
-  v624:u64 = const() {"value":5}
-  v625:bool = compare.eq(v623,v624)
-  v626:bool = bool.and(v605,v606)
-  v627:bool = bool.and(v626,v612)
-  v628:bool = bool.and(v627,v616)
-  v629:bool = bool.and(v628,v620)
-  v630:bool = bool.and(v629,v625)
-  branch v630 valid_142(phase_142_out,phase_142_work) bad()
+  v616:readbuf = borrow.read(phase_142_work)
+  v617:u64 = call(v616,v603) {"function":"durable_restore_finish_length"}
+  _ = loan.end(v616)
+  v618:bool = compare.eq(v615,v617)
+  v619:usize = const() {"value":48}
+  v620:readbuf = borrow.read(phase_142_work)
+  v621:u64 = call(v620,v619) {"function":"durable_restore_read64"}
+  _ = loan.end(v620)
+  v622:bool = compare.eq(v621,v606)
+  v623:usize = const() {"value":752}
+  v624:readbuf = borrow.read(phase_142_work)
+  v625:u64 = call(v624,v623) {"function":"durable_restore_read64"}
+  _ = loan.end(v624)
+  v626:bool = compare.eq(v625,v606)
+  v627:usize = const() {"value":736}
+  v628:readbuf = borrow.read(phase_142_work)
+  v629:u64 = call(v628,v627) {"function":"durable_restore_read64"}
+  _ = loan.end(v628)
+  v630:u64 = const() {"value":5}
+  v631:bool = compare.eq(v629,v630)
+  v632:bool = bool.and(v611,v612)
+  v633:bool = bool.and(v632,v618)
+  v634:bool = bool.and(v633,v622)
+  v635:bool = bool.and(v634,v626)
+  v636:bool = bool.and(v635,v631)
+  branch v636 valid_142(phase_142_out,phase_142_work) bad()
 block valid_142(valid_142_out:mutbuf,valid_142_work:mutbuf)
-  v631:u32 = const() {"value":5}
-  v632:u64 = const() {"value":0}
-  v633:u32 = call(valid_142_out,valid_142_work,v631,v632) {"function":"durable_restore_finish_close"}
-  ret(v633)
+  v637:u32 = const() {"value":5}
+  v638:u64 = const() {"value":0}
+  v639:u32 = call(valid_142_out,valid_142_work,v637,v638) {"function":"durable_restore_finish_close"}
+  ret(v639)
 block phase_143(phase_143_out:mutbuf,phase_143_work:mutbuf)
-  v634:usize = const() {"value":248}
-  v635:readbuf = borrow.read(phase_143_work)
-  v636:u64 = call(v635,v634) {"function":"durable_restore_read64"}
-  _ = loan.end(v635)
-  v637:usize = const() {"value":240}
-  v638:readbuf = borrow.read(phase_143_work)
-  v639:u64 = call(v638,v637) {"function":"durable_restore_read64"}
-  _ = loan.end(v638)
-  v640:u64 = const() {"value":2}
-  v641:bool = compare.eq(v636,v640)
-  v642:u64 = const() {"value":0}
-  v643:u64 = const() {"value":1}
-  v644:u64 = int.add.wrap(v636,v643)
-  v645:u64 = select(v641,v642,v644)
-  v646:u64 = const() {"value":3}
-  v647:bool = compare.lt(v636,v646)
-  v648:bool = compare.eq(v639,v645)
-  v649:usize = const() {"value":32}
-  v650:readbuf = borrow.read(phase_143_work)
-  v651:u64 = call(v650,v649) {"function":"durable_restore_read64"}
-  _ = loan.end(v650)
-  v652:readbuf = borrow.read(phase_143_work)
-  v653:u64 = call(v652,v639) {"function":"durable_restore_finish_length"}
-  _ = loan.end(v652)
-  v654:bool = compare.eq(v651,v653)
-  v655:usize = const() {"value":48}
+  v640:usize = const() {"value":248}
+  v641:readbuf = borrow.read(phase_143_work)
+  v642:u64 = call(v641,v640) {"function":"durable_restore_read64"}
+  _ = loan.end(v641)
+  v643:usize = const() {"value":240}
+  v644:readbuf = borrow.read(phase_143_work)
+  v645:u64 = call(v644,v643) {"function":"durable_restore_read64"}
+  _ = loan.end(v644)
+  v646:u64 = const() {"value":2}
+  v647:bool = compare.eq(v642,v646)
+  v648:u64 = const() {"value":0}
+  v649:u64 = const() {"value":1}
+  v650:u64 = int.add.wrap(v642,v649)
+  v651:u64 = select(v647,v648,v650)
+  v652:u64 = const() {"value":3}
+  v653:bool = compare.lt(v642,v652)
+  v654:bool = compare.eq(v645,v651)
+  v655:usize = const() {"value":32}
   v656:readbuf = borrow.read(phase_143_work)
   v657:u64 = call(v656,v655) {"function":"durable_restore_read64"}
   _ = loan.end(v656)
-  v658:bool = compare.eq(v657,v642)
-  v659:usize = const() {"value":752}
-  v660:readbuf = borrow.read(phase_143_work)
-  v661:u64 = call(v660,v659) {"function":"durable_restore_read64"}
-  _ = loan.end(v660)
-  v662:bool = compare.eq(v661,v642)
-  v663:usize = const() {"value":40}
-  v664:readbuf = borrow.read(phase_143_work)
-  v665:u64 = call(v664,v663) {"function":"durable_restore_read64"}
-  _ = loan.end(v664)
+  v658:readbuf = borrow.read(phase_143_work)
+  v659:u64 = call(v658,v645) {"function":"durable_restore_finish_length"}
+  _ = loan.end(v658)
+  v660:bool = compare.eq(v657,v659)
+  v661:usize = const() {"value":48}
+  v662:readbuf = borrow.read(phase_143_work)
+  v663:u64 = call(v662,v661) {"function":"durable_restore_read64"}
+  _ = loan.end(v662)
+  v664:bool = compare.eq(v663,v648)
+  v665:usize = const() {"value":752}
   v666:readbuf = borrow.read(phase_143_work)
-  v667:u64 = call(v666,v649) {"function":"durable_restore_read64"}
+  v667:u64 = call(v666,v665) {"function":"durable_restore_read64"}
   _ = loan.end(v666)
-  v668:bool = compare.eq(v665,v667)
-  v669:usize = const() {"value":128}
+  v668:bool = compare.eq(v667,v648)
+  v669:usize = const() {"value":40}
   v670:readbuf = borrow.read(phase_143_work)
   v671:u64 = call(v670,v669) {"function":"durable_restore_read64"}
   _ = loan.end(v670)
-  v672:bool = compare.eq(v671,v642)
-  v673:bool = bool.and(v647,v648)
-  v674:bool = bool.and(v673,v654)
-  v675:bool = bool.and(v674,v658)
-  v676:bool = bool.and(v675,v662)
-  v677:bool = bool.and(v676,v668)
-  v678:bool = bool.and(v677,v672)
-  branch v678 valid_143(phase_143_out,phase_143_work) bad()
+  v672:readbuf = borrow.read(phase_143_work)
+  v673:u64 = call(v672,v655) {"function":"durable_restore_read64"}
+  _ = loan.end(v672)
+  v674:bool = compare.eq(v671,v673)
+  v675:usize = const() {"value":128}
+  v676:readbuf = borrow.read(phase_143_work)
+  v677:u64 = call(v676,v675) {"function":"durable_restore_read64"}
+  _ = loan.end(v676)
+  v678:bool = compare.eq(v677,v648)
+  v679:bool = bool.and(v653,v654)
+  v680:bool = bool.and(v679,v660)
+  v681:bool = bool.and(v680,v664)
+  v682:bool = bool.and(v681,v668)
+  v683:bool = bool.and(v682,v674)
+  v684:bool = bool.and(v683,v678)
+  branch v684 valid_143(phase_143_out,phase_143_work) bad()
 block valid_143(valid_143_out:mutbuf,valid_143_work:mutbuf)
-  v679:usize = const() {"value":96}
-  v680:readbuf = borrow.read(valid_143_work)
-  v681:u64 = call(v680,v679) {"function":"durable_restore_read64"}
-  _ = loan.end(v680)
-  v682:u64 = const() {"value":0}
-  v683:bool = compare.eq(v681,v682)
-  branch v683 direct_match_143(valid_143_out,valid_143_work) io_reply(valid_143_out,valid_143_work)
+  v685:usize = const() {"value":96}
+  v686:readbuf = borrow.read(valid_143_work)
+  v687:u64 = call(v686,v685) {"function":"durable_restore_read64"}
+  _ = loan.end(v686)
+  v688:u64 = const() {"value":0}
+  v689:bool = compare.eq(v687,v688)
+  branch v689 direct_match_143(valid_143_out,valid_143_work) io_reply(valid_143_out,valid_143_work)
 block direct_match_143(direct_match_143_out:mutbuf,direct_match_143_work:mutbuf)
-  v684:readbuf = borrow.read(direct_match_143_work)
-  v685:bool = call(v684) {"function":"durable_restore_root_matches"}
-  _ = loan.end(v684)
-  branch v685 direct_ok_143(direct_match_143_out,direct_match_143_work) invalid_reply(direct_match_143_out,direct_match_143_work)
+  v690:readbuf = borrow.read(direct_match_143_work)
+  v691:bool = call(v690) {"function":"durable_restore_root_matches"}
+  _ = loan.end(v690)
+  branch v691 direct_ok_143(direct_match_143_out,direct_match_143_work) invalid_reply(direct_match_143_out,direct_match_143_work)
 block direct_ok_143(direct_ok_143_out:mutbuf,direct_ok_143_work:mutbuf)
-  v686:usize = const() {"value":240}
-  v687:readbuf = borrow.read(direct_ok_143_work)
-  v688:u64 = call(v687,v686) {"function":"durable_restore_read64"}
-  _ = loan.end(v687)
-  v689:bool = const() {"value":false}
-  v690:u32 = call(direct_ok_143_out,v688,v689) {"function":"durable_restore_finish_names"}
-  v691:u64 = const() {"value":144}
-  v692:usize = const() {"value":0}
-  _ = call(direct_ok_143_work,v692,v691) {"function":"durable_restore_write64"}
-  v693:u32 = const() {"value":4}
-  ret(v693)
+  v692:usize = const() {"value":240}
+  v693:readbuf = borrow.read(direct_ok_143_work)
+  v694:u64 = call(v693,v692) {"function":"durable_restore_read64"}
+  _ = loan.end(v693)
+  v695:bool = const() {"value":false}
+  v696:u32 = call(direct_ok_143_out,v694,v695) {"function":"durable_restore_finish_names"}
+  v697:u64 = const() {"value":144}
+  v698:usize = const() {"value":0}
+  _ = call(direct_ok_143_work,v698,v697) {"function":"durable_restore_write64"}
+  v699:u32 = const() {"value":4}
+  ret(v699)
 block phase_144(phase_144_out:mutbuf,phase_144_work:mutbuf)
-  v694:usize = const() {"value":248}
-  v695:readbuf = borrow.read(phase_144_work)
-  v696:u64 = call(v695,v694) {"function":"durable_restore_read64"}
-  _ = loan.end(v695)
-  v697:usize = const() {"value":240}
-  v698:readbuf = borrow.read(phase_144_work)
-  v699:u64 = call(v698,v697) {"function":"durable_restore_read64"}
-  _ = loan.end(v698)
-  v700:u64 = const() {"value":2}
-  v701:bool = compare.eq(v696,v700)
-  v702:u64 = const() {"value":0}
-  v703:u64 = const() {"value":1}
-  v704:u64 = int.add.wrap(v696,v703)
-  v705:u64 = select(v701,v702,v704)
-  v706:u64 = const() {"value":3}
-  v707:bool = compare.lt(v696,v706)
-  v708:bool = compare.eq(v699,v705)
-  v709:usize = const() {"value":32}
-  v710:readbuf = borrow.read(phase_144_work)
-  v711:u64 = call(v710,v709) {"function":"durable_restore_read64"}
-  _ = loan.end(v710)
-  v712:readbuf = borrow.read(phase_144_work)
-  v713:u64 = call(v712,v699) {"function":"durable_restore_finish_length"}
-  _ = loan.end(v712)
-  v714:bool = compare.eq(v711,v713)
-  v715:usize = const() {"value":48}
+  v700:usize = const() {"value":248}
+  v701:readbuf = borrow.read(phase_144_work)
+  v702:u64 = call(v701,v700) {"function":"durable_restore_read64"}
+  _ = loan.end(v701)
+  v703:usize = const() {"value":240}
+  v704:readbuf = borrow.read(phase_144_work)
+  v705:u64 = call(v704,v703) {"function":"durable_restore_read64"}
+  _ = loan.end(v704)
+  v706:u64 = const() {"value":2}
+  v707:bool = compare.eq(v702,v706)
+  v708:u64 = const() {"value":0}
+  v709:u64 = const() {"value":1}
+  v710:u64 = int.add.wrap(v702,v709)
+  v711:u64 = select(v707,v708,v710)
+  v712:u64 = const() {"value":3}
+  v713:bool = compare.lt(v702,v712)
+  v714:bool = compare.eq(v705,v711)
+  v715:usize = const() {"value":32}
   v716:readbuf = borrow.read(phase_144_work)
   v717:u64 = call(v716,v715) {"function":"durable_restore_read64"}
   _ = loan.end(v716)
-  v718:bool = compare.eq(v717,v702)
-  v719:usize = const() {"value":752}
-  v720:readbuf = borrow.read(phase_144_work)
-  v721:u64 = call(v720,v719) {"function":"durable_restore_read64"}
-  _ = loan.end(v720)
-  v722:bool = compare.eq(v721,v702)
-  v723:usize = const() {"value":40}
-  v724:readbuf = borrow.read(phase_144_work)
-  v725:u64 = call(v724,v723) {"function":"durable_restore_read64"}
-  _ = loan.end(v724)
+  v718:readbuf = borrow.read(phase_144_work)
+  v719:u64 = call(v718,v705) {"function":"durable_restore_finish_length"}
+  _ = loan.end(v718)
+  v720:bool = compare.eq(v717,v719)
+  v721:usize = const() {"value":48}
+  v722:readbuf = borrow.read(phase_144_work)
+  v723:u64 = call(v722,v721) {"function":"durable_restore_read64"}
+  _ = loan.end(v722)
+  v724:bool = compare.eq(v723,v708)
+  v725:usize = const() {"value":752}
   v726:readbuf = borrow.read(phase_144_work)
-  v727:u64 = call(v726,v709) {"function":"durable_restore_read64"}
+  v727:u64 = call(v726,v725) {"function":"durable_restore_read64"}
   _ = loan.end(v726)
-  v728:bool = compare.eq(v725,v727)
-  v729:usize = const() {"value":128}
+  v728:bool = compare.eq(v727,v708)
+  v729:usize = const() {"value":40}
   v730:readbuf = borrow.read(phase_144_work)
   v731:u64 = call(v730,v729) {"function":"durable_restore_read64"}
   _ = loan.end(v730)
-  v732:bool = compare.eq(v731,v702)
-  v733:bool = bool.and(v707,v708)
-  v734:bool = bool.and(v733,v714)
-  v735:bool = bool.and(v734,v718)
-  v736:bool = bool.and(v735,v722)
-  v737:bool = bool.and(v736,v728)
-  v738:bool = bool.and(v737,v732)
-  branch v738 valid_144(phase_144_out,phase_144_work) bad()
+  v732:readbuf = borrow.read(phase_144_work)
+  v733:u64 = call(v732,v715) {"function":"durable_restore_read64"}
+  _ = loan.end(v732)
+  v734:bool = compare.eq(v731,v733)
+  v735:usize = const() {"value":128}
+  v736:readbuf = borrow.read(phase_144_work)
+  v737:u64 = call(v736,v735) {"function":"durable_restore_read64"}
+  _ = loan.end(v736)
+  v738:bool = compare.eq(v737,v708)
+  v739:bool = bool.and(v713,v714)
+  v740:bool = bool.and(v739,v720)
+  v741:bool = bool.and(v740,v724)
+  v742:bool = bool.and(v741,v728)
+  v743:bool = bool.and(v742,v734)
+  v744:bool = bool.and(v743,v738)
+  branch v744 valid_144(phase_144_out,phase_144_work) bad()
 block valid_144(valid_144_out:mutbuf,valid_144_work:mutbuf)
-  v739:usize = const() {"value":96}
-  v740:readbuf = borrow.read(valid_144_work)
-  v741:u64 = call(v740,v739) {"function":"durable_restore_read64"}
-  _ = loan.end(v740)
-  v742:u64 = const() {"value":0}
-  v743:bool = compare.eq(v741,v742)
-  v744:readbuf = borrow.read(valid_144_work)
-  v745:bool = call(v744) {"function":"durable_restore_root_matches"}
-  _ = loan.end(v744)
-  v746:bool = bool.and(v743,v745)
-  branch v746 publication_guard_ok_144(valid_144_work) unknown_reply(valid_144_out,valid_144_work)
+  v745:usize = const() {"value":96}
+  v746:readbuf = borrow.read(valid_144_work)
+  v747:u64 = call(v746,v745) {"function":"durable_restore_read64"}
+  _ = loan.end(v746)
+  v748:u64 = const() {"value":0}
+  v749:bool = compare.eq(v747,v748)
+  v750:readbuf = borrow.read(valid_144_work)
+  v751:bool = call(v750) {"function":"durable_restore_root_matches"}
+  _ = loan.end(v750)
+  v752:bool = bool.and(v749,v751)
+  branch v752 publication_guard_ok_144(valid_144_work) unknown_reply(valid_144_out,valid_144_work)
 block publication_guard_ok_144(publication_guard_ok_144_work:mutbuf)
-  v747:u64 = const() {"value":145}
-  v748:usize = const() {"value":0}
-  _ = call(publication_guard_ok_144_work,v748,v747) {"function":"durable_restore_write64"}
-  v749:u32 = const() {"value":28}
-  ret(v749)
+  v753:u64 = const() {"value":145}
+  v754:usize = const() {"value":0}
+  _ = call(publication_guard_ok_144_work,v754,v753) {"function":"durable_restore_write64"}
+  v755:u32 = const() {"value":28}
+  ret(v755)
 block phase_146(phase_146_out:mutbuf,phase_146_work:mutbuf)
-  v750:usize = const() {"value":248}
-  v751:readbuf = borrow.read(phase_146_work)
-  v752:u64 = call(v751,v750) {"function":"durable_restore_read64"}
-  _ = loan.end(v751)
-  v753:usize = const() {"value":240}
-  v754:readbuf = borrow.read(phase_146_work)
-  v755:u64 = call(v754,v753) {"function":"durable_restore_read64"}
-  _ = loan.end(v754)
-  v756:u64 = const() {"value":2}
-  v757:bool = compare.eq(v752,v756)
-  v758:u64 = const() {"value":0}
-  v759:u64 = const() {"value":1}
-  v760:u64 = int.add.wrap(v752,v759)
-  v761:u64 = select(v757,v758,v760)
-  v762:u64 = const() {"value":3}
-  v763:bool = compare.lt(v752,v762)
-  v764:bool = compare.eq(v755,v761)
-  v765:usize = const() {"value":32}
-  v766:readbuf = borrow.read(phase_146_work)
-  v767:u64 = call(v766,v765) {"function":"durable_restore_read64"}
-  _ = loan.end(v766)
-  v768:readbuf = borrow.read(phase_146_work)
-  v769:u64 = call(v768,v755) {"function":"durable_restore_finish_length"}
-  _ = loan.end(v768)
-  v770:bool = compare.eq(v767,v769)
-  v771:usize = const() {"value":48}
+  v756:usize = const() {"value":248}
+  v757:readbuf = borrow.read(phase_146_work)
+  v758:u64 = call(v757,v756) {"function":"durable_restore_read64"}
+  _ = loan.end(v757)
+  v759:usize = const() {"value":240}
+  v760:readbuf = borrow.read(phase_146_work)
+  v761:u64 = call(v760,v759) {"function":"durable_restore_read64"}
+  _ = loan.end(v760)
+  v762:u64 = const() {"value":2}
+  v763:bool = compare.eq(v758,v762)
+  v764:u64 = const() {"value":0}
+  v765:u64 = const() {"value":1}
+  v766:u64 = int.add.wrap(v758,v765)
+  v767:u64 = select(v763,v764,v766)
+  v768:u64 = const() {"value":3}
+  v769:bool = compare.lt(v758,v768)
+  v770:bool = compare.eq(v761,v767)
+  v771:usize = const() {"value":32}
   v772:readbuf = borrow.read(phase_146_work)
   v773:u64 = call(v772,v771) {"function":"durable_restore_read64"}
   _ = loan.end(v772)
-  v774:bool = compare.eq(v773,v758)
-  v775:usize = const() {"value":752}
-  v776:readbuf = borrow.read(phase_146_work)
-  v777:u64 = call(v776,v775) {"function":"durable_restore_read64"}
-  _ = loan.end(v776)
-  v778:bool = compare.eq(v777,v758)
-  v779:usize = const() {"value":40}
-  v780:readbuf = borrow.read(phase_146_work)
-  v781:u64 = call(v780,v779) {"function":"durable_restore_read64"}
-  _ = loan.end(v780)
+  v774:readbuf = borrow.read(phase_146_work)
+  v775:u64 = call(v774,v761) {"function":"durable_restore_finish_length"}
+  _ = loan.end(v774)
+  v776:bool = compare.eq(v773,v775)
+  v777:usize = const() {"value":48}
+  v778:readbuf = borrow.read(phase_146_work)
+  v779:u64 = call(v778,v777) {"function":"durable_restore_read64"}
+  _ = loan.end(v778)
+  v780:bool = compare.eq(v779,v764)
+  v781:usize = const() {"value":752}
   v782:readbuf = borrow.read(phase_146_work)
-  v783:u64 = call(v782,v765) {"function":"durable_restore_read64"}
+  v783:u64 = call(v782,v781) {"function":"durable_restore_read64"}
   _ = loan.end(v782)
-  v784:bool = compare.eq(v781,v783)
-  v785:usize = const() {"value":128}
+  v784:bool = compare.eq(v783,v764)
+  v785:usize = const() {"value":40}
   v786:readbuf = borrow.read(phase_146_work)
   v787:u64 = call(v786,v785) {"function":"durable_restore_read64"}
   _ = loan.end(v786)
-  v788:bool = compare.eq(v787,v758)
-  v789:bool = bool.and(v763,v764)
-  v790:bool = bool.and(v789,v770)
-  v791:bool = bool.and(v790,v774)
-  v792:bool = bool.and(v791,v778)
-  v793:bool = bool.and(v792,v784)
-  v794:bool = bool.and(v793,v788)
-  branch v794 valid_146(phase_146_out,phase_146_work) bad()
+  v788:readbuf = borrow.read(phase_146_work)
+  v789:u64 = call(v788,v771) {"function":"durable_restore_read64"}
+  _ = loan.end(v788)
+  v790:bool = compare.eq(v787,v789)
+  v791:usize = const() {"value":128}
+  v792:readbuf = borrow.read(phase_146_work)
+  v793:u64 = call(v792,v791) {"function":"durable_restore_read64"}
+  _ = loan.end(v792)
+  v794:bool = compare.eq(v793,v764)
+  v795:bool = bool.and(v769,v770)
+  v796:bool = bool.and(v795,v776)
+  v797:bool = bool.and(v796,v780)
+  v798:bool = bool.and(v797,v784)
+  v799:bool = bool.and(v798,v790)
+  v800:bool = bool.and(v799,v794)
+  branch v800 valid_146(phase_146_out,phase_146_work) bad()
 block valid_146(valid_146_out:mutbuf,valid_146_work:mutbuf)
-  v795:usize = const() {"value":96}
-  v796:readbuf = borrow.read(valid_146_work)
-  v797:u64 = call(v796,v795) {"function":"durable_restore_read64"}
-  _ = loan.end(v796)
-  v798:u64 = const() {"value":0}
-  v799:bool = compare.eq(v797,v798)
-  v800:readbuf = borrow.read(valid_146_work)
-  v801:bool = call(v800) {"function":"durable_restore_root_matches"}
-  _ = loan.end(v800)
-  v802:bool = bool.and(v799,v801)
-  branch v802 publication_guard_ok_146(valid_146_work) unknown_reply(valid_146_out,valid_146_work)
+  v801:usize = const() {"value":96}
+  v802:readbuf = borrow.read(valid_146_work)
+  v803:u64 = call(v802,v801) {"function":"durable_restore_read64"}
+  _ = loan.end(v802)
+  v804:u64 = const() {"value":0}
+  v805:bool = compare.eq(v803,v804)
+  v806:readbuf = borrow.read(valid_146_work)
+  v807:bool = call(v806) {"function":"durable_restore_root_matches"}
+  _ = loan.end(v806)
+  v808:bool = bool.and(v805,v807)
+  branch v808 publication_guard_ok_146(valid_146_work) unknown_reply(valid_146_out,valid_146_work)
 block publication_guard_ok_146(publication_guard_ok_146_work:mutbuf)
-  v803:u64 = const() {"value":147}
-  v804:usize = const() {"value":0}
-  _ = call(publication_guard_ok_146_work,v804,v803) {"function":"durable_restore_write64"}
-  v805:u32 = const() {"value":20}
-  ret(v805)
+  v809:u64 = const() {"value":147}
+  v810:usize = const() {"value":0}
+  _ = call(publication_guard_ok_146_work,v810,v809) {"function":"durable_restore_write64"}
+  v811:u32 = const() {"value":20}
+  ret(v811)
 block phase_145(phase_145_out:mutbuf,phase_145_work:mutbuf)
-  v806:usize = const() {"value":248}
-  v807:readbuf = borrow.read(phase_145_work)
-  v808:u64 = call(v807,v806) {"function":"durable_restore_read64"}
-  _ = loan.end(v807)
-  v809:usize = const() {"value":240}
-  v810:readbuf = borrow.read(phase_145_work)
-  v811:u64 = call(v810,v809) {"function":"durable_restore_read64"}
-  _ = loan.end(v810)
-  v812:u64 = const() {"value":2}
-  v813:bool = compare.eq(v808,v812)
-  v814:u64 = const() {"value":0}
-  v815:u64 = const() {"value":1}
-  v816:u64 = int.add.wrap(v808,v815)
-  v817:u64 = select(v813,v814,v816)
-  v818:u64 = const() {"value":3}
-  v819:bool = compare.lt(v808,v818)
-  v820:bool = compare.eq(v811,v817)
-  v821:usize = const() {"value":32}
-  v822:readbuf = borrow.read(phase_145_work)
-  v823:u64 = call(v822,v821) {"function":"durable_restore_read64"}
-  _ = loan.end(v822)
-  v824:readbuf = borrow.read(phase_145_work)
-  v825:u64 = call(v824,v811) {"function":"durable_restore_finish_length"}
-  _ = loan.end(v824)
-  v826:bool = compare.eq(v823,v825)
-  v827:usize = const() {"value":48}
+  v812:usize = const() {"value":248}
+  v813:readbuf = borrow.read(phase_145_work)
+  v814:u64 = call(v813,v812) {"function":"durable_restore_read64"}
+  _ = loan.end(v813)
+  v815:usize = const() {"value":240}
+  v816:readbuf = borrow.read(phase_145_work)
+  v817:u64 = call(v816,v815) {"function":"durable_restore_read64"}
+  _ = loan.end(v816)
+  v818:u64 = const() {"value":2}
+  v819:bool = compare.eq(v814,v818)
+  v820:u64 = const() {"value":0}
+  v821:u64 = const() {"value":1}
+  v822:u64 = int.add.wrap(v814,v821)
+  v823:u64 = select(v819,v820,v822)
+  v824:u64 = const() {"value":3}
+  v825:bool = compare.lt(v814,v824)
+  v826:bool = compare.eq(v817,v823)
+  v827:usize = const() {"value":32}
   v828:readbuf = borrow.read(phase_145_work)
   v829:u64 = call(v828,v827) {"function":"durable_restore_read64"}
   _ = loan.end(v828)
-  v830:bool = compare.eq(v829,v814)
-  v831:usize = const() {"value":752}
-  v832:readbuf = borrow.read(phase_145_work)
-  v833:u64 = call(v832,v831) {"function":"durable_restore_read64"}
-  _ = loan.end(v832)
-  v834:bool = compare.eq(v833,v814)
-  v835:usize = const() {"value":40}
-  v836:readbuf = borrow.read(phase_145_work)
-  v837:u64 = call(v836,v835) {"function":"durable_restore_read64"}
-  _ = loan.end(v836)
+  v830:readbuf = borrow.read(phase_145_work)
+  v831:u64 = call(v830,v817) {"function":"durable_restore_finish_length"}
+  _ = loan.end(v830)
+  v832:bool = compare.eq(v829,v831)
+  v833:usize = const() {"value":48}
+  v834:readbuf = borrow.read(phase_145_work)
+  v835:u64 = call(v834,v833) {"function":"durable_restore_read64"}
+  _ = loan.end(v834)
+  v836:bool = compare.eq(v835,v820)
+  v837:usize = const() {"value":752}
   v838:readbuf = borrow.read(phase_145_work)
-  v839:u64 = call(v838,v821) {"function":"durable_restore_read64"}
+  v839:u64 = call(v838,v837) {"function":"durable_restore_read64"}
   _ = loan.end(v838)
-  v840:bool = compare.eq(v837,v839)
-  v841:usize = const() {"value":128}
+  v840:bool = compare.eq(v839,v820)
+  v841:usize = const() {"value":40}
   v842:readbuf = borrow.read(phase_145_work)
   v843:u64 = call(v842,v841) {"function":"durable_restore_read64"}
   _ = loan.end(v842)
-  v844:bool = compare.eq(v843,v814)
-  v845:bool = bool.and(v819,v820)
-  v846:bool = bool.and(v845,v826)
-  v847:bool = bool.and(v846,v830)
-  v848:bool = bool.and(v847,v834)
-  v849:bool = bool.and(v848,v840)
-  v850:bool = bool.and(v849,v844)
-  branch v850 valid_145(phase_145_out,phase_145_work) bad()
+  v844:readbuf = borrow.read(phase_145_work)
+  v845:u64 = call(v844,v827) {"function":"durable_restore_read64"}
+  _ = loan.end(v844)
+  v846:bool = compare.eq(v843,v845)
+  v847:usize = const() {"value":128}
+  v848:readbuf = borrow.read(phase_145_work)
+  v849:u64 = call(v848,v847) {"function":"durable_restore_read64"}
+  _ = loan.end(v848)
+  v850:bool = compare.eq(v849,v820)
+  v851:bool = bool.and(v825,v826)
+  v852:bool = bool.and(v851,v832)
+  v853:bool = bool.and(v852,v836)
+  v854:bool = bool.and(v853,v840)
+  v855:bool = bool.and(v854,v846)
+  v856:bool = bool.and(v855,v850)
+  branch v856 valid_145(phase_145_out,phase_145_work) bad()
 block valid_145(valid_145_out:mutbuf,valid_145_work:mutbuf)
-  v851:usize = const() {"value":96}
-  v852:readbuf = borrow.read(valid_145_work)
-  v853:u64 = call(v852,v851) {"function":"durable_restore_read64"}
-  _ = loan.end(v852)
-  v854:u64 = const() {"value":0}
-  v855:bool = compare.eq(v853,v854)
-  branch v855 publication_ok_145(valid_145_work) unknown_reply(valid_145_out,valid_145_work)
+  v857:usize = const() {"value":96}
+  v858:readbuf = borrow.read(valid_145_work)
+  v859:u64 = call(v858,v857) {"function":"durable_restore_read64"}
+  _ = loan.end(v858)
+  v860:u64 = const() {"value":0}
+  v861:bool = compare.eq(v859,v860)
+  branch v861 publication_ok_145(valid_145_work) unknown_reply(valid_145_out,valid_145_work)
 block publication_ok_145(publication_ok_145_work:mutbuf)
-  v856:u64 = const() {"value":146}
-  v857:usize = const() {"value":0}
-  _ = call(publication_ok_145_work,v857,v856) {"function":"durable_restore_write64"}
-  v858:u32 = const() {"value":4}
-  ret(v858)
+  v862:u64 = const() {"value":146}
+  v863:usize = const() {"value":0}
+  _ = call(publication_ok_145_work,v863,v862) {"function":"durable_restore_write64"}
+  v864:u32 = const() {"value":4}
+  ret(v864)
 block phase_147(phase_147_out:mutbuf,phase_147_work:mutbuf)
-  v859:usize = const() {"value":248}
-  v860:readbuf = borrow.read(phase_147_work)
-  v861:u64 = call(v860,v859) {"function":"durable_restore_read64"}
-  _ = loan.end(v860)
-  v862:usize = const() {"value":240}
-  v863:readbuf = borrow.read(phase_147_work)
-  v864:u64 = call(v863,v862) {"function":"durable_restore_read64"}
-  _ = loan.end(v863)
-  v865:u64 = const() {"value":2}
-  v866:bool = compare.eq(v861,v865)
-  v867:u64 = const() {"value":0}
-  v868:u64 = const() {"value":1}
-  v869:u64 = int.add.wrap(v861,v868)
-  v870:u64 = select(v866,v867,v869)
-  v871:u64 = const() {"value":3}
-  v872:bool = compare.lt(v861,v871)
-  v873:bool = compare.eq(v864,v870)
-  v874:usize = const() {"value":32}
-  v875:readbuf = borrow.read(phase_147_work)
-  v876:u64 = call(v875,v874) {"function":"durable_restore_read64"}
-  _ = loan.end(v875)
-  v877:readbuf = borrow.read(phase_147_work)
-  v878:u64 = call(v877,v864) {"function":"durable_restore_finish_length"}
-  _ = loan.end(v877)
-  v879:bool = compare.eq(v876,v878)
-  v880:usize = const() {"value":48}
+  v865:usize = const() {"value":248}
+  v866:readbuf = borrow.read(phase_147_work)
+  v867:u64 = call(v866,v865) {"function":"durable_restore_read64"}
+  _ = loan.end(v866)
+  v868:usize = const() {"value":240}
+  v869:readbuf = borrow.read(phase_147_work)
+  v870:u64 = call(v869,v868) {"function":"durable_restore_read64"}
+  _ = loan.end(v869)
+  v871:u64 = const() {"value":2}
+  v872:bool = compare.eq(v867,v871)
+  v873:u64 = const() {"value":0}
+  v874:u64 = const() {"value":1}
+  v875:u64 = int.add.wrap(v867,v874)
+  v876:u64 = select(v872,v873,v875)
+  v877:u64 = const() {"value":3}
+  v878:bool = compare.lt(v867,v877)
+  v879:bool = compare.eq(v870,v876)
+  v880:usize = const() {"value":32}
   v881:readbuf = borrow.read(phase_147_work)
   v882:u64 = call(v881,v880) {"function":"durable_restore_read64"}
   _ = loan.end(v881)
-  v883:bool = compare.eq(v882,v867)
-  v884:usize = const() {"value":752}
-  v885:readbuf = borrow.read(phase_147_work)
-  v886:u64 = call(v885,v884) {"function":"durable_restore_read64"}
-  _ = loan.end(v885)
-  v887:bool = compare.eq(v886,v867)
-  v888:usize = const() {"value":40}
-  v889:readbuf = borrow.read(phase_147_work)
-  v890:u64 = call(v889,v888) {"function":"durable_restore_read64"}
-  _ = loan.end(v889)
+  v883:readbuf = borrow.read(phase_147_work)
+  v884:u64 = call(v883,v870) {"function":"durable_restore_finish_length"}
+  _ = loan.end(v883)
+  v885:bool = compare.eq(v882,v884)
+  v886:usize = const() {"value":48}
+  v887:readbuf = borrow.read(phase_147_work)
+  v888:u64 = call(v887,v886) {"function":"durable_restore_read64"}
+  _ = loan.end(v887)
+  v889:bool = compare.eq(v888,v873)
+  v890:usize = const() {"value":752}
   v891:readbuf = borrow.read(phase_147_work)
-  v892:u64 = call(v891,v874) {"function":"durable_restore_read64"}
+  v892:u64 = call(v891,v890) {"function":"durable_restore_read64"}
   _ = loan.end(v891)
-  v893:bool = compare.eq(v890,v892)
-  v894:usize = const() {"value":128}
+  v893:bool = compare.eq(v892,v873)
+  v894:usize = const() {"value":40}
   v895:readbuf = borrow.read(phase_147_work)
   v896:u64 = call(v895,v894) {"function":"durable_restore_read64"}
   _ = loan.end(v895)
-  v897:bool = compare.eq(v896,v867)
-  v898:bool = bool.and(v872,v873)
-  v899:bool = bool.and(v898,v879)
-  v900:bool = bool.and(v899,v883)
-  v901:bool = bool.and(v900,v887)
-  v902:bool = bool.and(v901,v893)
-  v903:bool = bool.and(v902,v897)
-  branch v903 valid_147(phase_147_out,phase_147_work) bad()
+  v897:readbuf = borrow.read(phase_147_work)
+  v898:u64 = call(v897,v880) {"function":"durable_restore_read64"}
+  _ = loan.end(v897)
+  v899:bool = compare.eq(v896,v898)
+  v900:usize = const() {"value":128}
+  v901:readbuf = borrow.read(phase_147_work)
+  v902:u64 = call(v901,v900) {"function":"durable_restore_read64"}
+  _ = loan.end(v901)
+  v903:bool = compare.eq(v902,v873)
+  v904:bool = bool.and(v878,v879)
+  v905:bool = bool.and(v904,v885)
+  v906:bool = bool.and(v905,v889)
+  v907:bool = bool.and(v906,v893)
+  v908:bool = bool.and(v907,v899)
+  v909:bool = bool.and(v908,v903)
+  branch v909 valid_147(phase_147_out,phase_147_work) bad()
 block valid_147(valid_147_out:mutbuf,valid_147_work:mutbuf)
-  v904:usize = const() {"value":96}
-  v905:readbuf = borrow.read(valid_147_work)
-  v906:u64 = call(v905,v904) {"function":"durable_restore_read64"}
-  _ = loan.end(v905)
-  v907:u64 = const() {"value":0}
-  v908:bool = compare.eq(v906,v907)
-  branch v908 publication_ok_147(valid_147_work) unknown_reply(valid_147_out,valid_147_work)
+  v910:usize = const() {"value":96}
+  v911:readbuf = borrow.read(valid_147_work)
+  v912:u64 = call(v911,v910) {"function":"durable_restore_read64"}
+  _ = loan.end(v911)
+  v913:u64 = const() {"value":18446744073709551612}
+  v914:bool = compare.eq(v912,v913)
+  branch v914 publication_sync_retry() publication_sync_result(valid_147_out,valid_147_work)
+block publication_sync_retry()
+  v915:u32 = const() {"value":20}
+  ret(v915)
+block publication_sync_result(publication_sync_result_out:mutbuf,publication_sync_result_work:mutbuf)
+  v916:usize = const() {"value":96}
+  v917:readbuf = borrow.read(publication_sync_result_work)
+  v918:u64 = call(v917,v916) {"function":"durable_restore_read64"}
+  _ = loan.end(v917)
+  v919:u64 = const() {"value":0}
+  v920:bool = compare.eq(v918,v919)
+  branch v920 publication_ok_147(publication_sync_result_work) unknown_reply(publication_sync_result_out,publication_sync_result_work)
 block publication_ok_147(publication_ok_147_work:mutbuf)
-  v909:u64 = const() {"value":148}
-  v910:usize = const() {"value":0}
-  _ = call(publication_ok_147_work,v910,v909) {"function":"durable_restore_write64"}
-  v911:u32 = const() {"value":4}
-  ret(v911)
+  v921:u64 = const() {"value":148}
+  v922:usize = const() {"value":0}
+  _ = call(publication_ok_147_work,v922,v921) {"function":"durable_restore_write64"}
+  v923:u32 = const() {"value":4}
+  ret(v923)
 block phase_148(phase_148_out:mutbuf,phase_148_work:mutbuf)
-  v912:usize = const() {"value":248}
-  v913:readbuf = borrow.read(phase_148_work)
-  v914:u64 = call(v913,v912) {"function":"durable_restore_read64"}
-  _ = loan.end(v913)
-  v915:usize = const() {"value":240}
-  v916:readbuf = borrow.read(phase_148_work)
-  v917:u64 = call(v916,v915) {"function":"durable_restore_read64"}
-  _ = loan.end(v916)
-  v918:u64 = const() {"value":2}
-  v919:bool = compare.eq(v914,v918)
-  v920:u64 = const() {"value":0}
-  v921:u64 = const() {"value":1}
-  v922:u64 = int.add.wrap(v914,v921)
-  v923:u64 = select(v919,v920,v922)
-  v924:u64 = const() {"value":3}
-  v925:bool = compare.lt(v914,v924)
-  v926:bool = compare.eq(v917,v923)
-  v927:usize = const() {"value":32}
+  v924:usize = const() {"value":248}
+  v925:readbuf = borrow.read(phase_148_work)
+  v926:u64 = call(v925,v924) {"function":"durable_restore_read64"}
+  _ = loan.end(v925)
+  v927:usize = const() {"value":240}
   v928:readbuf = borrow.read(phase_148_work)
   v929:u64 = call(v928,v927) {"function":"durable_restore_read64"}
   _ = loan.end(v928)
-  v930:readbuf = borrow.read(phase_148_work)
-  v931:u64 = call(v930,v917) {"function":"durable_restore_finish_length"}
-  _ = loan.end(v930)
-  v932:bool = compare.eq(v929,v931)
-  v933:usize = const() {"value":48}
-  v934:readbuf = borrow.read(phase_148_work)
-  v935:u64 = call(v934,v933) {"function":"durable_restore_read64"}
-  _ = loan.end(v934)
-  v936:bool = compare.eq(v935,v920)
-  v937:usize = const() {"value":752}
-  v938:readbuf = borrow.read(phase_148_work)
-  v939:u64 = call(v938,v937) {"function":"durable_restore_read64"}
-  _ = loan.end(v938)
-  v940:bool = compare.eq(v939,v920)
-  v941:usize = const() {"value":40}
+  v930:u64 = const() {"value":2}
+  v931:bool = compare.eq(v926,v930)
+  v932:u64 = const() {"value":0}
+  v933:u64 = const() {"value":1}
+  v934:u64 = int.add.wrap(v926,v933)
+  v935:u64 = select(v931,v932,v934)
+  v936:u64 = const() {"value":3}
+  v937:bool = compare.lt(v926,v936)
+  v938:bool = compare.eq(v929,v935)
+  v939:usize = const() {"value":32}
+  v940:readbuf = borrow.read(phase_148_work)
+  v941:u64 = call(v940,v939) {"function":"durable_restore_read64"}
+  _ = loan.end(v940)
   v942:readbuf = borrow.read(phase_148_work)
-  v943:u64 = call(v942,v941) {"function":"durable_restore_read64"}
+  v943:u64 = call(v942,v929) {"function":"durable_restore_finish_length"}
   _ = loan.end(v942)
-  v944:readbuf = borrow.read(phase_148_work)
-  v945:u64 = call(v944,v927) {"function":"durable_restore_read64"}
-  _ = loan.end(v944)
-  v946:bool = compare.eq(v943,v945)
-  v947:usize = const() {"value":128}
-  v948:readbuf = borrow.read(phase_148_work)
-  v949:u64 = call(v948,v947) {"function":"durable_restore_read64"}
-  _ = loan.end(v948)
-  v950:bool = compare.eq(v949,v920)
-  v951:bool = bool.and(v925,v926)
-  v952:bool = bool.and(v951,v932)
-  v953:bool = bool.and(v952,v936)
-  v954:bool = bool.and(v953,v940)
-  v955:bool = bool.and(v954,v946)
-  v956:bool = bool.and(v955,v950)
-  branch v956 valid_148(phase_148_out,phase_148_work) bad()
+  v944:bool = compare.eq(v941,v943)
+  v945:usize = const() {"value":48}
+  v946:readbuf = borrow.read(phase_148_work)
+  v947:u64 = call(v946,v945) {"function":"durable_restore_read64"}
+  _ = loan.end(v946)
+  v948:bool = compare.eq(v947,v932)
+  v949:usize = const() {"value":752}
+  v950:readbuf = borrow.read(phase_148_work)
+  v951:u64 = call(v950,v949) {"function":"durable_restore_read64"}
+  _ = loan.end(v950)
+  v952:bool = compare.eq(v951,v932)
+  v953:usize = const() {"value":40}
+  v954:readbuf = borrow.read(phase_148_work)
+  v955:u64 = call(v954,v953) {"function":"durable_restore_read64"}
+  _ = loan.end(v954)
+  v956:readbuf = borrow.read(phase_148_work)
+  v957:u64 = call(v956,v939) {"function":"durable_restore_read64"}
+  _ = loan.end(v956)
+  v958:bool = compare.eq(v955,v957)
+  v959:usize = const() {"value":128}
+  v960:readbuf = borrow.read(phase_148_work)
+  v961:u64 = call(v960,v959) {"function":"durable_restore_read64"}
+  _ = loan.end(v960)
+  v962:bool = compare.eq(v961,v932)
+  v963:bool = bool.and(v937,v938)
+  v964:bool = bool.and(v963,v944)
+  v965:bool = bool.and(v964,v948)
+  v966:bool = bool.and(v965,v952)
+  v967:bool = bool.and(v966,v958)
+  v968:bool = bool.and(v967,v962)
+  branch v968 valid_148(phase_148_out,phase_148_work) bad()
 block valid_148(valid_148_out:mutbuf,valid_148_work:mutbuf)
-  v957:usize = const() {"value":96}
-  v958:readbuf = borrow.read(valid_148_work)
-  v959:u64 = call(v958,v957) {"function":"durable_restore_read64"}
-  _ = loan.end(v958)
-  v960:u64 = const() {"value":0}
-  v961:bool = compare.eq(v959,v960)
-  v962:readbuf = borrow.read(valid_148_work)
-  v963:bool = call(v962) {"function":"durable_restore_root_matches"}
-  _ = loan.end(v962)
-  v964:bool = bool.and(v961,v963)
-  branch v964 publication_advance(valid_148_out,valid_148_work) unknown_reply(valid_148_out,valid_148_work)
+  v969:usize = const() {"value":96}
+  v970:readbuf = borrow.read(valid_148_work)
+  v971:u64 = call(v970,v969) {"function":"durable_restore_read64"}
+  _ = loan.end(v970)
+  v972:u64 = const() {"value":0}
+  v973:bool = compare.eq(v971,v972)
+  v974:readbuf = borrow.read(valid_148_work)
+  v975:bool = call(v974) {"function":"durable_restore_root_matches"}
+  _ = loan.end(v974)
+  v976:bool = bool.and(v973,v975)
+  branch v976 publication_advance(valid_148_out,valid_148_work) unknown_reply(valid_148_out,valid_148_work)
 block publication_advance(publication_advance_out:mutbuf,publication_advance_work:mutbuf)
-  v965:usize = const() {"value":248}
-  v966:readbuf = borrow.read(publication_advance_work)
-  v967:u64 = call(v966,v965) {"function":"durable_restore_read64"}
-  _ = loan.end(v966)
-  v968:u64 = const() {"value":1}
-  v969:u64 = int.add.wrap(v967,v968)
-  _ = call(publication_advance_work,v965,v969) {"function":"durable_restore_write64"}
-  v970:u64 = const() {"value":3}
-  v971:bool = compare.lt(v969,v970)
-  branch v971 next_commit(publication_advance_out,publication_advance_work) cleanup_begin(publication_advance_out,publication_advance_work)
+  v977:usize = const() {"value":248}
+  v978:readbuf = borrow.read(publication_advance_work)
+  v979:u64 = call(v978,v977) {"function":"durable_restore_read64"}
+  _ = loan.end(v978)
+  v980:u64 = const() {"value":1}
+  v981:u64 = int.add.wrap(v979,v980)
+  _ = call(publication_advance_work,v977,v981) {"function":"durable_restore_write64"}
+  v982:u64 = const() {"value":3}
+  v983:bool = compare.lt(v981,v982)
+  branch v983 next_commit(publication_advance_out,publication_advance_work) cleanup_begin(publication_advance_out,publication_advance_work)
 block next_commit(next_commit_out:mutbuf,next_commit_work:mutbuf)
-  v972:u32 = call(next_commit_out,next_commit_work) {"function":"durable_restore_finish_commit_begin"}
-  ret(v972)
+  v984:u32 = call(next_commit_out,next_commit_work) {"function":"durable_restore_finish_commit_begin"}
+  ret(v984)
 block cleanup_begin(cleanup_begin_out:mutbuf,cleanup_begin_work:mutbuf)
-  v973:u64 = const() {"value":0}
-  v974:usize = const() {"value":752}
-  _ = call(cleanup_begin_work,v974,v973) {"function":"durable_restore_write64"}
-  v975:u32 = call(cleanup_begin_out,cleanup_begin_work) {"function":"durable_restore_finish_cleanup_next"}
-  ret(v975)
+  v985:u64 = const() {"value":0}
+  v986:usize = const() {"value":752}
+  _ = call(cleanup_begin_work,v986,v985) {"function":"durable_restore_write64"}
+  v987:u32 = call(cleanup_begin_out,cleanup_begin_work) {"function":"durable_restore_finish_cleanup_next"}
+  ret(v987)
 block phase_149(phase_149_out:mutbuf,phase_149_work:mutbuf)
-  v976:usize = const() {"value":248}
-  v977:readbuf = borrow.read(phase_149_work)
-  v978:u64 = call(v977,v976) {"function":"durable_restore_read64"}
-  _ = loan.end(v977)
-  v979:u64 = const() {"value":3}
-  v980:bool = compare.eq(v978,v979)
-  v981:usize = const() {"value":752}
-  v982:readbuf = borrow.read(phase_149_work)
-  v983:u64 = call(v982,v981) {"function":"durable_restore_read64"}
-  _ = loan.end(v982)
-  v984:u64 = const() {"value":6}
-  v985:bool = compare.lt(v983,v984)
-  v986:usize = const() {"value":240}
-  v987:readbuf = borrow.read(phase_149_work)
-  v988:u64 = call(v987,v986) {"function":"durable_restore_read64"}
-  _ = loan.end(v987)
+  v988:usize = const() {"value":248}
   v989:readbuf = borrow.read(phase_149_work)
-  v990:u64 = call(v989,v981) {"function":"durable_restore_read64"}
+  v990:u64 = call(v989,v988) {"function":"durable_restore_read64"}
   _ = loan.end(v989)
-  v991:bool = compare.eq(v988,v990)
-  v992:usize = const() {"value":736}
-  v993:readbuf = borrow.read(phase_149_work)
-  v994:u64 = call(v993,v992) {"function":"durable_restore_read64"}
-  _ = loan.end(v993)
-  v995:u64 = const() {"value":0}
-  v996:bool = compare.eq(v994,v995)
-  v997:usize = const() {"value":744}
-  v998:readbuf = borrow.read(phase_149_work)
-  v999:u64 = call(v998,v997) {"function":"durable_restore_read64"}
-  _ = loan.end(v998)
-  v1000:bool = compare.eq(v999,v995)
-  v1001:bool = bool.and(v980,v985)
-  v1002:bool = bool.and(v1001,v991)
-  v1003:bool = bool.and(v1002,v996)
-  v1004:bool = bool.and(v1003,v1000)
-  branch v1004 valid_149(phase_149_out,phase_149_work) bad()
-block valid_149(valid_149_out:mutbuf,valid_149_work:mutbuf)
-  v1005:usize = const() {"value":96}
-  v1006:readbuf = borrow.read(valid_149_work)
-  v1007:u64 = call(v1006,v1005) {"function":"durable_restore_read64"}
-  _ = loan.end(v1006)
-  v1008:u64 = const() {"value":0}
-  v1009:bool = compare.eq(v1007,v1008)
-  v1010:readbuf = borrow.read(valid_149_work)
-  v1011:bool = call(v1010) {"function":"durable_restore_root_matches"}
+  v991:u64 = const() {"value":3}
+  v992:bool = compare.eq(v990,v991)
+  v993:usize = const() {"value":752}
+  v994:readbuf = borrow.read(phase_149_work)
+  v995:u64 = call(v994,v993) {"function":"durable_restore_read64"}
+  _ = loan.end(v994)
+  v996:u64 = const() {"value":6}
+  v997:bool = compare.lt(v995,v996)
+  v998:usize = const() {"value":240}
+  v999:readbuf = borrow.read(phase_149_work)
+  v1000:u64 = call(v999,v998) {"function":"durable_restore_read64"}
+  _ = loan.end(v999)
+  v1001:readbuf = borrow.read(phase_149_work)
+  v1002:u64 = call(v1001,v993) {"function":"durable_restore_read64"}
+  _ = loan.end(v1001)
+  v1003:bool = compare.eq(v1000,v1002)
+  v1004:usize = const() {"value":736}
+  v1005:readbuf = borrow.read(phase_149_work)
+  v1006:u64 = call(v1005,v1004) {"function":"durable_restore_read64"}
+  _ = loan.end(v1005)
+  v1007:u64 = const() {"value":0}
+  v1008:bool = compare.eq(v1006,v1007)
+  v1009:usize = const() {"value":744}
+  v1010:readbuf = borrow.read(phase_149_work)
+  v1011:u64 = call(v1010,v1009) {"function":"durable_restore_read64"}
   _ = loan.end(v1010)
-  v1012:bool = bool.and(v1009,v1011)
-  branch v1012 cleanup_unlink(valid_149_work) cleanup_advance(valid_149_out,valid_149_work)
-block cleanup_unlink(cleanup_unlink_work:mutbuf)
-  v1013:u64 = const() {"value":150}
-  v1014:usize = const() {"value":0}
-  _ = call(cleanup_unlink_work,v1014,v1013) {"function":"durable_restore_write64"}
-  v1015:u32 = const() {"value":19}
-  ret(v1015)
-block phase_150(phase_150_out:mutbuf,phase_150_work:mutbuf)
-  v1016:usize = const() {"value":248}
-  v1017:readbuf = borrow.read(phase_150_work)
-  v1018:u64 = call(v1017,v1016) {"function":"durable_restore_read64"}
-  _ = loan.end(v1017)
-  v1019:u64 = const() {"value":3}
-  v1020:bool = compare.eq(v1018,v1019)
-  v1021:usize = const() {"value":752}
-  v1022:readbuf = borrow.read(phase_150_work)
-  v1023:u64 = call(v1022,v1021) {"function":"durable_restore_read64"}
+  v1012:bool = compare.eq(v1011,v1007)
+  v1013:bool = bool.and(v992,v997)
+  v1014:bool = bool.and(v1013,v1003)
+  v1015:bool = bool.and(v1014,v1008)
+  v1016:bool = bool.and(v1015,v1012)
+  branch v1016 valid_149(phase_149_out,phase_149_work) bad()
+block valid_149(valid_149_out:mutbuf,valid_149_work:mutbuf)
+  v1017:usize = const() {"value":96}
+  v1018:readbuf = borrow.read(valid_149_work)
+  v1019:u64 = call(v1018,v1017) {"function":"durable_restore_read64"}
+  _ = loan.end(v1018)
+  v1020:u64 = const() {"value":0}
+  v1021:bool = compare.eq(v1019,v1020)
+  v1022:readbuf = borrow.read(valid_149_work)
+  v1023:bool = call(v1022) {"function":"durable_restore_root_matches"}
   _ = loan.end(v1022)
-  v1024:u64 = const() {"value":6}
-  v1025:bool = compare.lt(v1023,v1024)
-  v1026:usize = const() {"value":240}
-  v1027:readbuf = borrow.read(phase_150_work)
-  v1028:u64 = call(v1027,v1026) {"function":"durable_restore_read64"}
-  _ = loan.end(v1027)
+  v1024:bool = bool.and(v1021,v1023)
+  branch v1024 cleanup_unlink(valid_149_work) cleanup_advance(valid_149_out,valid_149_work)
+block cleanup_unlink(cleanup_unlink_work:mutbuf)
+  v1025:u64 = const() {"value":150}
+  v1026:usize = const() {"value":0}
+  _ = call(cleanup_unlink_work,v1026,v1025) {"function":"durable_restore_write64"}
+  v1027:u32 = const() {"value":19}
+  ret(v1027)
+block phase_150(phase_150_out:mutbuf,phase_150_work:mutbuf)
+  v1028:usize = const() {"value":248}
   v1029:readbuf = borrow.read(phase_150_work)
-  v1030:u64 = call(v1029,v1021) {"function":"durable_restore_read64"}
+  v1030:u64 = call(v1029,v1028) {"function":"durable_restore_read64"}
   _ = loan.end(v1029)
-  v1031:bool = compare.eq(v1028,v1030)
-  v1032:usize = const() {"value":736}
-  v1033:readbuf = borrow.read(phase_150_work)
-  v1034:u64 = call(v1033,v1032) {"function":"durable_restore_read64"}
-  _ = loan.end(v1033)
-  v1035:u64 = const() {"value":0}
-  v1036:bool = compare.eq(v1034,v1035)
-  v1037:usize = const() {"value":744}
-  v1038:readbuf = borrow.read(phase_150_work)
-  v1039:u64 = call(v1038,v1037) {"function":"durable_restore_read64"}
-  _ = loan.end(v1038)
-  v1040:bool = compare.eq(v1039,v1035)
-  v1041:bool = bool.and(v1020,v1025)
-  v1042:bool = bool.and(v1041,v1031)
-  v1043:bool = bool.and(v1042,v1036)
-  v1044:bool = bool.and(v1043,v1040)
-  branch v1044 valid_150(phase_150_out,phase_150_work) bad()
+  v1031:u64 = const() {"value":3}
+  v1032:bool = compare.eq(v1030,v1031)
+  v1033:usize = const() {"value":752}
+  v1034:readbuf = borrow.read(phase_150_work)
+  v1035:u64 = call(v1034,v1033) {"function":"durable_restore_read64"}
+  _ = loan.end(v1034)
+  v1036:u64 = const() {"value":6}
+  v1037:bool = compare.lt(v1035,v1036)
+  v1038:usize = const() {"value":240}
+  v1039:readbuf = borrow.read(phase_150_work)
+  v1040:u64 = call(v1039,v1038) {"function":"durable_restore_read64"}
+  _ = loan.end(v1039)
+  v1041:readbuf = borrow.read(phase_150_work)
+  v1042:u64 = call(v1041,v1033) {"function":"durable_restore_read64"}
+  _ = loan.end(v1041)
+  v1043:bool = compare.eq(v1040,v1042)
+  v1044:usize = const() {"value":736}
+  v1045:readbuf = borrow.read(phase_150_work)
+  v1046:u64 = call(v1045,v1044) {"function":"durable_restore_read64"}
+  _ = loan.end(v1045)
+  v1047:u64 = const() {"value":0}
+  v1048:bool = compare.eq(v1046,v1047)
+  v1049:usize = const() {"value":744}
+  v1050:readbuf = borrow.read(phase_150_work)
+  v1051:u64 = call(v1050,v1049) {"function":"durable_restore_read64"}
+  _ = loan.end(v1050)
+  v1052:bool = compare.eq(v1051,v1047)
+  v1053:bool = bool.and(v1032,v1037)
+  v1054:bool = bool.and(v1053,v1043)
+  v1055:bool = bool.and(v1054,v1048)
+  v1056:bool = bool.and(v1055,v1052)
+  branch v1056 valid_150(phase_150_out,phase_150_work) bad()
 block valid_150(valid_150_out:mutbuf,valid_150_work:mutbuf)
   jump cleanup_advance(valid_150_out,valid_150_work)
 block cleanup_advance(cleanup_advance_out:mutbuf,cleanup_advance_work:mutbuf)
-  v1045:usize = const() {"value":752}
-  v1046:readbuf = borrow.read(cleanup_advance_work)
-  v1047:u64 = call(v1046,v1045) {"function":"durable_restore_read64"}
-  _ = loan.end(v1046)
-  v1048:u64 = const() {"value":1}
-  v1049:u64 = int.add.wrap(v1047,v1048)
-  _ = call(cleanup_advance_work,v1045,v1049) {"function":"durable_restore_write64"}
-  v1050:u32 = call(cleanup_advance_out,cleanup_advance_work) {"function":"durable_restore_finish_cleanup_next"}
-  ret(v1050)
+  v1057:usize = const() {"value":752}
+  v1058:readbuf = borrow.read(cleanup_advance_work)
+  v1059:u64 = call(v1058,v1057) {"function":"durable_restore_read64"}
+  _ = loan.end(v1058)
+  v1060:u64 = const() {"value":1}
+  v1061:u64 = int.add.wrap(v1059,v1060)
+  _ = call(cleanup_advance_work,v1057,v1061) {"function":"durable_restore_write64"}
+  v1062:u32 = call(cleanup_advance_out,cleanup_advance_work) {"function":"durable_restore_finish_cleanup_next"}
+  ret(v1062)
 block phase_151(phase_151_out:mutbuf,phase_151_work:mutbuf)
-  v1051:usize = const() {"value":248}
-  v1052:readbuf = borrow.read(phase_151_work)
-  v1053:u64 = call(v1052,v1051) {"function":"durable_restore_read64"}
-  _ = loan.end(v1052)
-  v1054:u64 = const() {"value":3}
-  v1055:bool = compare.eq(v1053,v1054)
-  v1056:usize = const() {"value":752}
-  v1057:readbuf = borrow.read(phase_151_work)
-  v1058:u64 = call(v1057,v1056) {"function":"durable_restore_read64"}
-  _ = loan.end(v1057)
-  v1059:u64 = const() {"value":6}
-  v1060:bool = compare.eq(v1058,v1059)
-  v1061:usize = const() {"value":736}
-  v1062:readbuf = borrow.read(phase_151_work)
-  v1063:u64 = call(v1062,v1061) {"function":"durable_restore_read64"}
-  _ = loan.end(v1062)
-  v1064:u64 = const() {"value":0}
-  v1065:bool = compare.eq(v1063,v1064)
-  v1066:usize = const() {"value":744}
-  v1067:readbuf = borrow.read(phase_151_work)
-  v1068:u64 = call(v1067,v1066) {"function":"durable_restore_read64"}
-  _ = loan.end(v1067)
-  v1069:bool = compare.eq(v1068,v1064)
-  v1070:bool = bool.and(v1055,v1060)
-  v1071:bool = bool.and(v1070,v1065)
-  v1072:bool = bool.and(v1071,v1069)
-  branch v1072 valid_151(phase_151_out,phase_151_work) bad()
-block valid_151(valid_151_out:mutbuf,valid_151_work:mutbuf)
-  v1073:usize = const() {"value":96}
-  v1074:readbuf = borrow.read(valid_151_work)
+  v1063:usize = const() {"value":248}
+  v1064:readbuf = borrow.read(phase_151_work)
+  v1065:u64 = call(v1064,v1063) {"function":"durable_restore_read64"}
+  _ = loan.end(v1064)
+  v1066:u64 = const() {"value":3}
+  v1067:bool = compare.eq(v1065,v1066)
+  v1068:usize = const() {"value":752}
+  v1069:readbuf = borrow.read(phase_151_work)
+  v1070:u64 = call(v1069,v1068) {"function":"durable_restore_read64"}
+  _ = loan.end(v1069)
+  v1071:u64 = const() {"value":6}
+  v1072:bool = compare.eq(v1070,v1071)
+  v1073:usize = const() {"value":736}
+  v1074:readbuf = borrow.read(phase_151_work)
   v1075:u64 = call(v1074,v1073) {"function":"durable_restore_read64"}
   _ = loan.end(v1074)
   v1076:u64 = const() {"value":0}
   v1077:bool = compare.eq(v1075,v1076)
-  v1078:readbuf = borrow.read(valid_151_work)
-  v1079:bool = call(v1078) {"function":"durable_restore_root_matches"}
-  _ = loan.end(v1078)
-  v1080:bool = bool.and(v1077,v1079)
-  branch v1080 cleanup_sync(valid_151_work) ok_reply(valid_151_out,valid_151_work)
-block cleanup_sync(cleanup_sync_work:mutbuf)
-  v1081:u64 = const() {"value":152}
-  v1082:usize = const() {"value":0}
-  _ = call(cleanup_sync_work,v1082,v1081) {"function":"durable_restore_write64"}
-  v1083:u32 = const() {"value":20}
-  ret(v1083)
-block phase_152(phase_152_out:mutbuf,phase_152_work:mutbuf)
-  v1084:usize = const() {"value":248}
-  v1085:readbuf = borrow.read(phase_152_work)
-  v1086:u64 = call(v1085,v1084) {"function":"durable_restore_read64"}
-  _ = loan.end(v1085)
-  v1087:u64 = const() {"value":3}
-  v1088:bool = compare.eq(v1086,v1087)
-  v1089:usize = const() {"value":752}
-  v1090:readbuf = borrow.read(phase_152_work)
-  v1091:u64 = call(v1090,v1089) {"function":"durable_restore_read64"}
+  v1078:usize = const() {"value":744}
+  v1079:readbuf = borrow.read(phase_151_work)
+  v1080:u64 = call(v1079,v1078) {"function":"durable_restore_read64"}
+  _ = loan.end(v1079)
+  v1081:bool = compare.eq(v1080,v1076)
+  v1082:bool = bool.and(v1067,v1072)
+  v1083:bool = bool.and(v1082,v1077)
+  v1084:bool = bool.and(v1083,v1081)
+  branch v1084 valid_151(phase_151_out,phase_151_work) bad()
+block valid_151(valid_151_out:mutbuf,valid_151_work:mutbuf)
+  v1085:usize = const() {"value":96}
+  v1086:readbuf = borrow.read(valid_151_work)
+  v1087:u64 = call(v1086,v1085) {"function":"durable_restore_read64"}
+  _ = loan.end(v1086)
+  v1088:u64 = const() {"value":0}
+  v1089:bool = compare.eq(v1087,v1088)
+  v1090:readbuf = borrow.read(valid_151_work)
+  v1091:bool = call(v1090) {"function":"durable_restore_root_matches"}
   _ = loan.end(v1090)
-  v1092:u64 = const() {"value":6}
-  v1093:bool = compare.eq(v1091,v1092)
-  v1094:usize = const() {"value":736}
-  v1095:readbuf = borrow.read(phase_152_work)
-  v1096:u64 = call(v1095,v1094) {"function":"durable_restore_read64"}
-  _ = loan.end(v1095)
-  v1097:u64 = const() {"value":0}
-  v1098:bool = compare.eq(v1096,v1097)
-  v1099:usize = const() {"value":744}
-  v1100:readbuf = borrow.read(phase_152_work)
-  v1101:u64 = call(v1100,v1099) {"function":"durable_restore_read64"}
-  _ = loan.end(v1100)
-  v1102:bool = compare.eq(v1101,v1097)
-  v1103:bool = bool.and(v1088,v1093)
-  v1104:bool = bool.and(v1103,v1098)
-  v1105:bool = bool.and(v1104,v1102)
-  branch v1105 valid_152(phase_152_out,phase_152_work) bad()
-block valid_152(valid_152_out:mutbuf,valid_152_work:mutbuf)
-  v1106:usize = const() {"value":96}
-  v1107:readbuf = borrow.read(valid_152_work)
+  v1092:bool = bool.and(v1089,v1091)
+  branch v1092 cleanup_sync(valid_151_work) ok_reply(valid_151_out,valid_151_work)
+block cleanup_sync(cleanup_sync_work:mutbuf)
+  v1093:u64 = const() {"value":152}
+  v1094:usize = const() {"value":0}
+  _ = call(cleanup_sync_work,v1094,v1093) {"function":"durable_restore_write64"}
+  v1095:u32 = const() {"value":20}
+  ret(v1095)
+block phase_152(phase_152_out:mutbuf,phase_152_work:mutbuf)
+  v1096:usize = const() {"value":248}
+  v1097:readbuf = borrow.read(phase_152_work)
+  v1098:u64 = call(v1097,v1096) {"function":"durable_restore_read64"}
+  _ = loan.end(v1097)
+  v1099:u64 = const() {"value":3}
+  v1100:bool = compare.eq(v1098,v1099)
+  v1101:usize = const() {"value":752}
+  v1102:readbuf = borrow.read(phase_152_work)
+  v1103:u64 = call(v1102,v1101) {"function":"durable_restore_read64"}
+  _ = loan.end(v1102)
+  v1104:u64 = const() {"value":6}
+  v1105:bool = compare.eq(v1103,v1104)
+  v1106:usize = const() {"value":736}
+  v1107:readbuf = borrow.read(phase_152_work)
   v1108:u64 = call(v1107,v1106) {"function":"durable_restore_read64"}
   _ = loan.end(v1107)
   v1109:u64 = const() {"value":0}
   v1110:bool = compare.eq(v1108,v1109)
-  branch v1110 cleanup_sync_after(valid_152_work) ok_reply(valid_152_out,valid_152_work)
-block cleanup_sync_after(cleanup_sync_after_work:mutbuf)
-  v1111:u64 = const() {"value":153}
-  v1112:usize = const() {"value":0}
-  _ = call(cleanup_sync_after_work,v1112,v1111) {"function":"durable_restore_write64"}
-  v1113:u32 = const() {"value":4}
-  ret(v1113)
-block phase_153(phase_153_out:mutbuf,phase_153_work:mutbuf)
-  v1114:usize = const() {"value":248}
-  v1115:readbuf = borrow.read(phase_153_work)
-  v1116:u64 = call(v1115,v1114) {"function":"durable_restore_read64"}
-  _ = loan.end(v1115)
-  v1117:u64 = const() {"value":3}
-  v1118:bool = compare.eq(v1116,v1117)
-  v1119:usize = const() {"value":752}
-  v1120:readbuf = borrow.read(phase_153_work)
-  v1121:u64 = call(v1120,v1119) {"function":"durable_restore_read64"}
-  _ = loan.end(v1120)
-  v1122:u64 = const() {"value":6}
-  v1123:bool = compare.eq(v1121,v1122)
-  v1124:usize = const() {"value":736}
-  v1125:readbuf = borrow.read(phase_153_work)
+  v1111:usize = const() {"value":744}
+  v1112:readbuf = borrow.read(phase_152_work)
+  v1113:u64 = call(v1112,v1111) {"function":"durable_restore_read64"}
+  _ = loan.end(v1112)
+  v1114:bool = compare.eq(v1113,v1109)
+  v1115:bool = bool.and(v1100,v1105)
+  v1116:bool = bool.and(v1115,v1110)
+  v1117:bool = bool.and(v1116,v1114)
+  branch v1117 valid_152(phase_152_out,phase_152_work) bad()
+block valid_152(valid_152_out:mutbuf,valid_152_work:mutbuf)
+  v1118:usize = const() {"value":96}
+  v1119:readbuf = borrow.read(valid_152_work)
+  v1120:u64 = call(v1119,v1118) {"function":"durable_restore_read64"}
+  _ = loan.end(v1119)
+  v1121:u64 = const() {"value":18446744073709551612}
+  v1122:bool = compare.eq(v1120,v1121)
+  branch v1122 cleanup_sync_retry() cleanup_sync_result(valid_152_out,valid_152_work)
+block cleanup_sync_retry()
+  v1123:u32 = const() {"value":20}
+  ret(v1123)
+block cleanup_sync_result(cleanup_sync_result_out:mutbuf,cleanup_sync_result_work:mutbuf)
+  v1124:usize = const() {"value":96}
+  v1125:readbuf = borrow.read(cleanup_sync_result_work)
   v1126:u64 = call(v1125,v1124) {"function":"durable_restore_read64"}
   _ = loan.end(v1125)
   v1127:u64 = const() {"value":0}
   v1128:bool = compare.eq(v1126,v1127)
-  v1129:usize = const() {"value":744}
-  v1130:readbuf = borrow.read(phase_153_work)
-  v1131:u64 = call(v1130,v1129) {"function":"durable_restore_read64"}
-  _ = loan.end(v1130)
-  v1132:bool = compare.eq(v1131,v1127)
-  v1133:bool = bool.and(v1118,v1123)
-  v1134:bool = bool.and(v1133,v1128)
-  v1135:bool = bool.and(v1134,v1132)
-  branch v1135 valid_153(phase_153_out,phase_153_work) bad()
+  branch v1128 cleanup_sync_after(cleanup_sync_result_work) ok_reply(cleanup_sync_result_out,cleanup_sync_result_work)
+block cleanup_sync_after(cleanup_sync_after_work:mutbuf)
+  v1129:u64 = const() {"value":153}
+  v1130:usize = const() {"value":0}
+  _ = call(cleanup_sync_after_work,v1130,v1129) {"function":"durable_restore_write64"}
+  v1131:u32 = const() {"value":4}
+  ret(v1131)
+block phase_153(phase_153_out:mutbuf,phase_153_work:mutbuf)
+  v1132:usize = const() {"value":248}
+  v1133:readbuf = borrow.read(phase_153_work)
+  v1134:u64 = call(v1133,v1132) {"function":"durable_restore_read64"}
+  _ = loan.end(v1133)
+  v1135:u64 = const() {"value":3}
+  v1136:bool = compare.eq(v1134,v1135)
+  v1137:usize = const() {"value":752}
+  v1138:readbuf = borrow.read(phase_153_work)
+  v1139:u64 = call(v1138,v1137) {"function":"durable_restore_read64"}
+  _ = loan.end(v1138)
+  v1140:u64 = const() {"value":6}
+  v1141:bool = compare.eq(v1139,v1140)
+  v1142:usize = const() {"value":736}
+  v1143:readbuf = borrow.read(phase_153_work)
+  v1144:u64 = call(v1143,v1142) {"function":"durable_restore_read64"}
+  _ = loan.end(v1143)
+  v1145:u64 = const() {"value":0}
+  v1146:bool = compare.eq(v1144,v1145)
+  v1147:usize = const() {"value":744}
+  v1148:readbuf = borrow.read(phase_153_work)
+  v1149:u64 = call(v1148,v1147) {"function":"durable_restore_read64"}
+  _ = loan.end(v1148)
+  v1150:bool = compare.eq(v1149,v1145)
+  v1151:bool = bool.and(v1136,v1141)
+  v1152:bool = bool.and(v1151,v1146)
+  v1153:bool = bool.and(v1152,v1150)
+  branch v1153 valid_153(phase_153_out,phase_153_work) bad()
 block valid_153(valid_153_out:mutbuf,valid_153_work:mutbuf)
-  v1136:u32 = const() {"value":0}
-  v1137:u64 = const() {"value":0}
-  v1138:u32 = call(valid_153_out,valid_153_work,v1136,v1137) {"function":"durable_restore_finish_reply"}
-  ret(v1138)
+  v1154:u32 = const() {"value":0}
+  v1155:u64 = const() {"value":0}
+  v1156:u32 = call(valid_153_out,valid_153_work,v1154,v1155) {"function":"durable_restore_finish_reply"}
+  ret(v1156)
 block io_reply(io_reply_out:mutbuf,io_reply_work:mutbuf)
-  v1139:u32 = const() {"value":5}
-  v1140:u64 = const() {"value":0}
-  v1141:u32 = call(io_reply_out,io_reply_work,v1139,v1140) {"function":"durable_restore_finish_reply"}
-  ret(v1141)
+  v1157:u32 = const() {"value":5}
+  v1158:u64 = const() {"value":0}
+  v1159:u32 = call(io_reply_out,io_reply_work,v1157,v1158) {"function":"durable_restore_finish_reply"}
+  ret(v1159)
 block invalid_reply(invalid_reply_out:mutbuf,invalid_reply_work:mutbuf)
-  v1142:u32 = const() {"value":1}
-  v1143:u64 = const() {"value":0}
-  v1144:u32 = call(invalid_reply_out,invalid_reply_work,v1142,v1143) {"function":"durable_restore_finish_reply"}
-  ret(v1144)
+  v1160:u32 = const() {"value":1}
+  v1161:u64 = const() {"value":0}
+  v1162:u32 = call(invalid_reply_out,invalid_reply_work,v1160,v1161) {"function":"durable_restore_finish_reply"}
+  ret(v1162)
 block unknown_reply(unknown_reply_out:mutbuf,unknown_reply_work:mutbuf)
-  v1145:u32 = const() {"value":11}
-  v1146:u64 = const() {"value":0}
-  v1147:u32 = call(unknown_reply_out,unknown_reply_work,v1145,v1146) {"function":"durable_restore_finish_reply"}
-  ret(v1147)
+  v1163:u32 = const() {"value":11}
+  v1164:u64 = const() {"value":0}
+  v1165:u32 = call(unknown_reply_out,unknown_reply_work,v1163,v1164) {"function":"durable_restore_finish_reply"}
+  ret(v1165)
 block ok_reply(ok_reply_out:mutbuf,ok_reply_work:mutbuf)
-  v1148:u32 = const() {"value":0}
-  v1149:u64 = const() {"value":0}
-  v1150:u32 = call(ok_reply_out,ok_reply_work,v1148,v1149) {"function":"durable_restore_finish_reply"}
-  ret(v1150)
+  v1166:u32 = const() {"value":0}
+  v1167:u64 = const() {"value":0}
+  v1168:u32 = call(ok_reply_out,ok_reply_work,v1166,v1167) {"function":"durable_restore_finish_reply"}
+  ret(v1168)
 block io_close(io_close_out:mutbuf,io_close_work:mutbuf)
-  v1151:u32 = const() {"value":5}
-  v1152:u64 = const() {"value":0}
-  v1153:u32 = call(io_close_out,io_close_work,v1151,v1152) {"function":"durable_restore_finish_close"}
-  ret(v1153)
+  v1169:u32 = const() {"value":5}
+  v1170:u64 = const() {"value":0}
+  v1171:u32 = call(io_close_out,io_close_work,v1169,v1170) {"function":"durable_restore_finish_close"}
+  ret(v1171)
 block bad()
-  v1154:u32 = const() {"value":4294967295}
-  ret(v1154)
+  v1172:u32 = const() {"value":4294967295}
+  ret(v1172)
 end
 
 fn durable_restore_finish_run(entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)

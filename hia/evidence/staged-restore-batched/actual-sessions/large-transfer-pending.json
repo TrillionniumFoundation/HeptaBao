@@ -1,0 +1,1167 @@
+{
+  "schema": "heptabao.artifact-custody.large-pending.v1",
+  "status": "TRANSFER_PENDING_CONNECTION_FAILURE_PAUSED_FOR_PUBLIC_PAIR_LAUNCH",
+  "reason": "Same-path file_info diagnostic reports helper exit255 / connection closed. Root requested no ai395 reads while next public pair job is launching.",
+  "permission_denial_observed": false,
+  "remote_processes_started": false,
+  "branch_or_ref_modified": false,
+  "partial_is_complete_archive": false,
+  "verified_chunk_count": 32,
+  "local_saved_chunk_count": 32,
+  "files": [
+    {
+      "name": "staged-restore-evidence.tar.xz",
+      "bytes": 6360888,
+      "sha256": "0ee846919adf3ff75a9b4029511cbfd96f730c370421771be9fff939d88b731b",
+      "git_blob": "ad0dbe42e66d83bc5cc6d97441efde4dd2dcfe93",
+      "base": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/",
+      "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+      "host": "ai395",
+      "remote_path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/staged-restore-evidence.tar.xz",
+      "chunk_base": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/",
+      "source_before": {
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 1,
+          "metadata_platform": "linux",
+          "mode": 384,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 384,
+        "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/staged-restore-evidence.tar.xz",
+        "sha256": "0ee846919adf3ff75a9b4029511cbfd96f730c370421771be9fff939d88b731b",
+        "size": 6360888,
+        "version": "66306:56688208:6360888:1797325611685032346:1797325611685032346"
+      },
+      "expected_git_blob": "ad0dbe42e66d83bc5cc6d97441efde4dd2dcfe93",
+      "actual_created_git_blob": null,
+      "full_verification": null,
+      "local_full_verification": null,
+      "verified_chunks": [
+        {
+          "chunk_sha256": "bd53cef6496f46b96a61250109dd1681d3942013059dae8d88e3524e00def4c3",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0000.b64",
+            "sha256": "07d29a23bd57180727d0a9bd515ad00becd3c1c2dc755d4330379c8a2537b163",
+            "size": 60000,
+            "version": "66306:57608974:60000:1797325618633457151:1797325618633457151"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 45000,
+          "offset": 0,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "07339886769d0bf3133d031d92a349fc5964e5186d8e7e8747a55b50cdd4368c",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0001.b64",
+            "sha256": "ea3768b16535141c1b1cf31163cb9f5db9827221e5c3444f99a84918f00f40ca",
+            "size": 60000,
+            "version": "66306:57608975:60000:1797325618633540718:1797325618633540718"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 90000,
+          "offset": 45000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "fdc33053f02acd4217ae4ef49d90abedf637f94b6c5dba13356fcd166b442faa",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0002.b64",
+            "sha256": "867cae24216741087dba6d8d3b9063fb3a9d612a302c79ca2fb91738dca327e8",
+            "size": 60000,
+            "version": "66306:57608976:60000:1797325618633604346:1797325618633604346"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 135000,
+          "offset": 90000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "b15add58b64a7ae0f4913de8d8e181315902266ebfe5fc6a69459ac8883fe203",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0003.b64",
+            "sha256": "10c1201902ba80940919d4862dc41e2594cd4ee03d8aa0c8001214d3a3ef6c7c",
+            "size": 60000,
+            "version": "66306:57608977:60000:1797325618633665963:1797325618633665963"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 180000,
+          "offset": 135000,
+          "readback_equal": true
+        },
+        {
+          "offset": 180000,
+          "next_offset": 225000,
+          "chunk_sha256": "613370224af12a9980011dde7cdc2828318a7fe2960e46c8483db2c80474d869",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0004.b64",
+            "size": 60000,
+            "sha256": "2b111fffa41a017a903682c02e4bf8ad7b2e4ab878dfb85a8e593859602e0ab4",
+            "version": "66306:57608978:60000:1797325618633725811:1797325618633725811",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 225000,
+          "next_offset": 270000,
+          "chunk_sha256": "b76e490bc4c6c3f7b3caa7b1935c25007a99582a7393da9de24b6cc32d65389f",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0005.b64",
+            "size": 60000,
+            "sha256": "c49f45788b83b80b354664782237de706aafd544c08f5e52bd85e095fa9efacf",
+            "version": "66306:57608979:60000:1797325618633790359:1797325618633790359",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 270000,
+          "next_offset": 315000,
+          "chunk_sha256": "880bceef82ffb5b97f347eaea1a941455e281cf050d5134ca779eda3cec4a1e3",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0006.b64",
+            "size": 60000,
+            "sha256": "e20474b8be5edf4508f912f9a6dc1dd92feb890eef0f8c70f1dad39c7e19eb9d",
+            "version": "66306:57608980:60000:1797325618633849287:1797325618633849287",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 315000,
+          "next_offset": 360000,
+          "chunk_sha256": "c25fd34a9fdc3276b4ec6d767062b7df52d4d73b26ab4a2c65b5f3d9ce83cb2f",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0007.b64",
+            "size": 60000,
+            "sha256": "61a444b497f1a3cba226fd262a1587b5e57c300e58fbeb1d89d17837f5fff271",
+            "version": "66306:57608981:60000:1797325618633914135:1797325618633914135",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 360000,
+          "next_offset": 405000,
+          "chunk_sha256": "9f9f19df9e95aa3fa90a2c93502e8b75e213338903c04eebbe847df918ed602a",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0008.b64",
+            "size": 60000,
+            "sha256": "9d64e20f1339b571c1c9e90cea3ded75e4e1472a674afc43a41264c85459b759",
+            "version": "66306:57608982:60000:1797325618633970603:1797325618633970603",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 405000,
+          "next_offset": 450000,
+          "chunk_sha256": "919db95ad357c34e5e3b82c58ceeb6ee1b44c8f45ec0cfe37e8e5261c2b35671",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0009.b64",
+            "size": 60000,
+            "sha256": "b729ed753e0c00c38df42f97c2dcde163dd50061373e17c51eb40ac81d510afc",
+            "version": "66306:57608983:60000:1797325618634041420:1797325618634041420",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 450000,
+          "next_offset": 495000,
+          "chunk_sha256": "48e980852c0388572d2e1863ac39edf9f8ad839bd8117c5406e65142c088887d",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0010.b64",
+            "size": 60000,
+            "sha256": "8e15f58a48104849cb28363037ac846d903244a60c9ec03832ebd28a38cca4c2",
+            "version": "66306:57608984:60000:1797325618634099168:1797325618634099168",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 495000,
+          "next_offset": 540000,
+          "chunk_sha256": "ff0bd53408ef1d5b134e17596cfb0e8f0bfa9c4260c248a794f311b822fbfb8d",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0011.b64",
+            "size": 60000,
+            "sha256": "3cba5b8e954530138d5ce2a1df693da1f6a7f043dca8bb89ed6f7b6b1c9c19ac",
+            "version": "66306:57608985:60000:1797325618634155116:1797325618634155116",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 540000,
+          "next_offset": 585000,
+          "chunk_sha256": "6599847e64a7aad50f565adae26d85ba31c3266d0f034a21b17134ca4423f787",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0012.b64",
+            "size": 60000,
+            "sha256": "17601c64205ffb968e7a4e8504640f60ed10f0b926abc1aea8f18aada011771d",
+            "version": "66306:57608986:60000:1797325618634209144:1797325618634209144",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 585000,
+          "next_offset": 630000,
+          "chunk_sha256": "aca420597897edeab03b49f154d5f998e21e5d30e6a1067c1d12f3eb45a7a479",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0013.b64",
+            "size": 60000,
+            "sha256": "7869105ad5f2dd1b60f42fb06eea72fb030dc144c9512a6c99719a9a1ea4f55b",
+            "version": "66306:57608987:60000:1797325618634273172:1797325618634273172",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 630000,
+          "next_offset": 675000,
+          "chunk_sha256": "fde7066e210aff65a4b7daf14f24820f0fe30882b93f9bf3c06ae1b6683e2b75",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0014.b64",
+            "size": 60000,
+            "sha256": "2b068caf118f0b57b36d418019f8ae378f685b938e1b0e03210f5e80174c84e5",
+            "version": "66306:57608988:60000:1797325618634326810:1797325618634326810",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 675000,
+          "next_offset": 720000,
+          "chunk_sha256": "5f7426eaf88edbd44742a8a64d88ccb23261c95a60bf1a5fc5f24e5cccc15de3",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0015.b64",
+            "size": 60000,
+            "sha256": "4dfba27026965c9543b1de0111e1f739af6d013000b04d1dfdd4325c262e3754",
+            "version": "66306:57608989:60000:1797325618634381078:1797325618634381078",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 720000,
+          "next_offset": 765000,
+          "chunk_sha256": "0ebc7688ad902cb555cfdbdf3152875e0a81229f3b5e35c54d47a5d4407f385d",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0016.b64",
+            "size": 60000,
+            "sha256": "546bad2696d588570b535d6f87424f3f87639e1dd0de097cc1a54304dbecbf4e",
+            "version": "66306:57608990:60000:1797325618634436166:1797325618634436166",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 765000,
+          "next_offset": 810000,
+          "chunk_sha256": "bfe4b6132f6cbacfbe6cb6737d2ba7c9fd4fede0831deaa64b56011770063429",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0017.b64",
+            "size": 60000,
+            "sha256": "20adc301b1c0f8826aa948fb27eaa8cd7f42d16ca4a03e58ef4beab338baad1e",
+            "version": "66306:57608991:60000:1797325618634504144:1797325618634504144",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 810000,
+          "next_offset": 855000,
+          "chunk_sha256": "4adb754f476a6e1ea210223c7685534de8277d3b361c118bd116ac12e7096718",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0018.b64",
+            "size": 60000,
+            "sha256": "b4252f626dea17531b41ebd0fac41cfdcbe9ca53d464dfa01b43e7939475f10c",
+            "version": "66306:57608992:60000:1797325618634570172:1797325618634570172",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 855000,
+          "next_offset": 900000,
+          "chunk_sha256": "2289791a86733c3e6d30305ef0b842fcbd1a07e711bf08d75de9f4bd53b9d266",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0019.b64",
+            "size": 60000,
+            "sha256": "d1107222c14e2b399b89ef0ef618b328908735a4e905b69b93097f0691a54278",
+            "version": "66306:57608993:60000:1797325618634626290:1797325618634626290",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 900000,
+          "next_offset": 945000,
+          "chunk_sha256": "f3da24bc1f9f16883ec46e4f71599ac5044f9f3126f9405e3ba1170ab7d87f86",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0020.b64",
+            "size": 60000,
+            "sha256": "4798332f93af76fdd479034643f6f8d7a84009dd626800360c816acd72a079c5",
+            "version": "66306:57608994:60000:1797325618634679428:1797325618634679428",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 945000,
+          "next_offset": 990000,
+          "chunk_sha256": "3e31c604dcd95cde92f1193a039014cfc028d10f41a1ead771580c0fcaa24d73",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0021.b64",
+            "size": 60000,
+            "sha256": "393fe95da76dc9a36c14465faceff5d4c911fda516f4dd8f11ac2e1bdd192dc1",
+            "version": "66306:57608995:60000:1797325618634744336:1797325618634744336",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 990000,
+          "next_offset": 1035000,
+          "chunk_sha256": "f9754908b7f2fbcdc085329e879ef24316a43384b2b75c3af943140136ac51bf",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0022.b64",
+            "size": 60000,
+            "sha256": "5a1164430c3b3c10147fae5a7a36fc0c6441c3666a142ab8b21a8dab6889747c",
+            "version": "66306:57608996:60000:1797325618634798414:1797325618634798414",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 1035000,
+          "next_offset": 1080000,
+          "chunk_sha256": "a4d6b9117b1f5bbaf2811a503c3bd1d8aaa7d2166c13d799b872bb25d312525d",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0023.b64",
+            "size": 60000,
+            "sha256": "f705f4533c2acea02c98d71e66e3430abc22ab73b2816b716bfaefa755ab3454",
+            "version": "66306:57608997:60000:1797325618634853412:1797325618634853412",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 1080000,
+          "next_offset": 1125000,
+          "chunk_sha256": "668cc019c3f16836c7ba6a7433d4e00781817e9559f33c730ea2d9c207f2ae0e",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0024.b64",
+            "size": 60000,
+            "sha256": "b1f8792bf8b090ea03f0e917922a0c984c424908aad86d93324f251a7bc576b5",
+            "version": "66306:57608998:60000:1797325618634909190:1797325618634909190",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 1125000,
+          "next_offset": 1170000,
+          "chunk_sha256": "f7e8445536e1c2acd3d8b2d39b3b0a231b21cf94f22c7bd016de95af9485e0cc",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0025.b64",
+            "size": 60000,
+            "sha256": "112cf0fa6011693b404e874f9a0abb8d4447ecb808f270b7db2a877b5f3afc23",
+            "version": "66306:57608999:60000:1797325618634970308:1797325618634970308",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 1170000,
+          "next_offset": 1215000,
+          "chunk_sha256": "982ee0cad3b01bb0f9a3850df20e81c97b5311dd9b1db1ea3df3897eb7789985",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0026.b64",
+            "size": 60000,
+            "sha256": "26df2de1621faaecee76ba529c56b764ac8270a3f6d02d3f8fbdf01ee0e8cbd3",
+            "version": "66306:57609000:60000:1797325618635028356:1797325618635028356",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 1215000,
+          "next_offset": 1260000,
+          "chunk_sha256": "9afcc94d0ac1f8347b44b190fd3f5e8305bad587b2fb413cd3334addc5e4e046",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0027.b64",
+            "size": 60000,
+            "sha256": "93e742a7a14bc23901d2af8b0c4c565cb01d9af70939554e8d195d67e7c14994",
+            "version": "66306:57609001:60000:1797325618635083004:1797325618635083004",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 1260000,
+          "next_offset": 1305000,
+          "chunk_sha256": "58a21d1ad08a8a92f2bffbab797570ee1ecda0652c085fee6a73b5938fe6269e",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0028.b64",
+            "size": 60000,
+            "sha256": "8fb7f43a228e0601cfa4cc7bcf13c6a4d59f9d993ef07a491bcfe73a09f60ffb",
+            "version": "66306:57609002:60000:1797325618635136522:1797325618635136522",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 1305000,
+          "next_offset": 1350000,
+          "chunk_sha256": "924f2057b05d4c0de15bfa80e7696c5eee9ac93786409c3a0f4e4f607dbfe188",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0029.b64",
+            "size": 60000,
+            "sha256": "405fa6d4882cb3da86d03dfee121fb8cd5fe958575e7a16cff90af56d86b378c",
+            "version": "66306:57609003:60000:1797325618635199960:1797325618635199960",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 1350000,
+          "next_offset": 1395000,
+          "chunk_sha256": "f6c63a59a1a93b71ee536e56a2bbaa60dadf98c42de1ae9998dc171bd58efc04",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0030.b64",
+            "size": 60000,
+            "sha256": "452c223de98db0673ae68066ed8463fbff3fc153adb89252826230e0912bd197",
+            "version": "66306:57609004:60000:1797325618635258558:1797325618635258558",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        },
+        {
+          "offset": 1395000,
+          "next_offset": 1440000,
+          "chunk_sha256": "2e777177c74ba540d9b9901e987676a4188ad24db0c4509e73cdd3e9c05d93f9",
+          "export_chunk": {
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0031.b64",
+            "size": 60000,
+            "sha256": "56babdca8c64e0068cdff57b38e9776b6e6c669b84d0069895a2d2c7ef70d5b8",
+            "version": "66306:57609005:60000:1797325618635314556:1797325618635314556",
+            "eof": true
+          },
+          "eof": false,
+          "validated_in_memory": true,
+          "local_copy_written": false,
+          "local_copy_blocker": "execution workspace offline"
+        }
+      ],
+      "local_saved_chunks": [
+        {
+          "chunk_sha256": "bd53cef6496f46b96a61250109dd1681d3942013059dae8d88e3524e00def4c3",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0000.b64",
+            "sha256": "07d29a23bd57180727d0a9bd515ad00becd3c1c2dc755d4330379c8a2537b163",
+            "size": 60000,
+            "version": "66306:57608974:60000:1797325618633457151:1797325618633457151"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 45000,
+          "offset": 0,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "07339886769d0bf3133d031d92a349fc5964e5186d8e7e8747a55b50cdd4368c",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0001.b64",
+            "sha256": "ea3768b16535141c1b1cf31163cb9f5db9827221e5c3444f99a84918f00f40ca",
+            "size": 60000,
+            "version": "66306:57608975:60000:1797325618633540718:1797325618633540718"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 90000,
+          "offset": 45000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "fdc33053f02acd4217ae4ef49d90abedf637f94b6c5dba13356fcd166b442faa",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0002.b64",
+            "sha256": "867cae24216741087dba6d8d3b9063fb3a9d612a302c79ca2fb91738dca327e8",
+            "size": 60000,
+            "version": "66306:57608976:60000:1797325618633604346:1797325618633604346"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 135000,
+          "offset": 90000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "b15add58b64a7ae0f4913de8d8e181315902266ebfe5fc6a69459ac8883fe203",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0003.b64",
+            "sha256": "10c1201902ba80940919d4862dc41e2594cd4ee03d8aa0c8001214d3a3ef6c7c",
+            "size": 60000,
+            "version": "66306:57608977:60000:1797325618633665963:1797325618633665963"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 180000,
+          "offset": 135000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "613370224af12a9980011dde7cdc2828318a7fe2960e46c8483db2c80474d869",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0004.b64",
+            "sha256": "2b111fffa41a017a903682c02e4bf8ad7b2e4ab878dfb85a8e593859602e0ab4",
+            "size": 60000,
+            "version": "66306:57608978:60000:1797325618633725811:1797325618633725811"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 225000,
+          "offset": 180000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "b76e490bc4c6c3f7b3caa7b1935c25007a99582a7393da9de24b6cc32d65389f",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0005.b64",
+            "sha256": "c49f45788b83b80b354664782237de706aafd544c08f5e52bd85e095fa9efacf",
+            "size": 60000,
+            "version": "66306:57608979:60000:1797325618633790359:1797325618633790359"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 270000,
+          "offset": 225000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "880bceef82ffb5b97f347eaea1a941455e281cf050d5134ca779eda3cec4a1e3",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0006.b64",
+            "sha256": "e20474b8be5edf4508f912f9a6dc1dd92feb890eef0f8c70f1dad39c7e19eb9d",
+            "size": 60000,
+            "version": "66306:57608980:60000:1797325618633849287:1797325618633849287"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 315000,
+          "offset": 270000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "c25fd34a9fdc3276b4ec6d767062b7df52d4d73b26ab4a2c65b5f3d9ce83cb2f",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0007.b64",
+            "sha256": "61a444b497f1a3cba226fd262a1587b5e57c300e58fbeb1d89d17837f5fff271",
+            "size": 60000,
+            "version": "66306:57608981:60000:1797325618633914135:1797325618633914135"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 360000,
+          "offset": 315000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "9f9f19df9e95aa3fa90a2c93502e8b75e213338903c04eebbe847df918ed602a",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0008.b64",
+            "sha256": "9d64e20f1339b571c1c9e90cea3ded75e4e1472a674afc43a41264c85459b759",
+            "size": 60000,
+            "version": "66306:57608982:60000:1797325618633970603:1797325618633970603"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 405000,
+          "offset": 360000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "919db95ad357c34e5e3b82c58ceeb6ee1b44c8f45ec0cfe37e8e5261c2b35671",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0009.b64",
+            "sha256": "b729ed753e0c00c38df42f97c2dcde163dd50061373e17c51eb40ac81d510afc",
+            "size": 60000,
+            "version": "66306:57608983:60000:1797325618634041420:1797325618634041420"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 450000,
+          "offset": 405000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "48e980852c0388572d2e1863ac39edf9f8ad839bd8117c5406e65142c088887d",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0010.b64",
+            "sha256": "8e15f58a48104849cb28363037ac846d903244a60c9ec03832ebd28a38cca4c2",
+            "size": 60000,
+            "version": "66306:57608984:60000:1797325618634099168:1797325618634099168"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 495000,
+          "offset": 450000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "ff0bd53408ef1d5b134e17596cfb0e8f0bfa9c4260c248a794f311b822fbfb8d",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0011.b64",
+            "sha256": "3cba5b8e954530138d5ce2a1df693da1f6a7f043dca8bb89ed6f7b6b1c9c19ac",
+            "size": 60000,
+            "version": "66306:57608985:60000:1797325618634155116:1797325618634155116"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 540000,
+          "offset": 495000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "6599847e64a7aad50f565adae26d85ba31c3266d0f034a21b17134ca4423f787",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0012.b64",
+            "sha256": "17601c64205ffb968e7a4e8504640f60ed10f0b926abc1aea8f18aada011771d",
+            "size": 60000,
+            "version": "66306:57608986:60000:1797325618634209144:1797325618634209144"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 585000,
+          "offset": 540000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "aca420597897edeab03b49f154d5f998e21e5d30e6a1067c1d12f3eb45a7a479",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0013.b64",
+            "sha256": "7869105ad5f2dd1b60f42fb06eea72fb030dc144c9512a6c99719a9a1ea4f55b",
+            "size": 60000,
+            "version": "66306:57608987:60000:1797325618634273172:1797325618634273172"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 630000,
+          "offset": 585000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "fde7066e210aff65a4b7daf14f24820f0fe30882b93f9bf3c06ae1b6683e2b75",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0014.b64",
+            "sha256": "2b068caf118f0b57b36d418019f8ae378f685b938e1b0e03210f5e80174c84e5",
+            "size": 60000,
+            "version": "66306:57608988:60000:1797325618634326810:1797325618634326810"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 675000,
+          "offset": 630000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "5f7426eaf88edbd44742a8a64d88ccb23261c95a60bf1a5fc5f24e5cccc15de3",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0015.b64",
+            "sha256": "4dfba27026965c9543b1de0111e1f739af6d013000b04d1dfdd4325c262e3754",
+            "size": 60000,
+            "version": "66306:57608989:60000:1797325618634381078:1797325618634381078"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 720000,
+          "offset": 675000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "0ebc7688ad902cb555cfdbdf3152875e0a81229f3b5e35c54d47a5d4407f385d",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0016.b64",
+            "sha256": "546bad2696d588570b535d6f87424f3f87639e1dd0de097cc1a54304dbecbf4e",
+            "size": 60000,
+            "version": "66306:57608990:60000:1797325618634436166:1797325618634436166"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 765000,
+          "offset": 720000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "bfe4b6132f6cbacfbe6cb6737d2ba7c9fd4fede0831deaa64b56011770063429",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0017.b64",
+            "sha256": "20adc301b1c0f8826aa948fb27eaa8cd7f42d16ca4a03e58ef4beab338baad1e",
+            "size": 60000,
+            "version": "66306:57608991:60000:1797325618634504144:1797325618634504144"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 810000,
+          "offset": 765000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "4adb754f476a6e1ea210223c7685534de8277d3b361c118bd116ac12e7096718",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0018.b64",
+            "sha256": "b4252f626dea17531b41ebd0fac41cfdcbe9ca53d464dfa01b43e7939475f10c",
+            "size": 60000,
+            "version": "66306:57608992:60000:1797325618634570172:1797325618634570172"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 855000,
+          "offset": 810000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "2289791a86733c3e6d30305ef0b842fcbd1a07e711bf08d75de9f4bd53b9d266",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0019.b64",
+            "sha256": "d1107222c14e2b399b89ef0ef618b328908735a4e905b69b93097f0691a54278",
+            "size": 60000,
+            "version": "66306:57608993:60000:1797325618634626290:1797325618634626290"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 900000,
+          "offset": 855000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "f3da24bc1f9f16883ec46e4f71599ac5044f9f3126f9405e3ba1170ab7d87f86",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0020.b64",
+            "sha256": "4798332f93af76fdd479034643f6f8d7a84009dd626800360c816acd72a079c5",
+            "size": 60000,
+            "version": "66306:57608994:60000:1797325618634679428:1797325618634679428"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 945000,
+          "offset": 900000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "3e31c604dcd95cde92f1193a039014cfc028d10f41a1ead771580c0fcaa24d73",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0021.b64",
+            "sha256": "393fe95da76dc9a36c14465faceff5d4c911fda516f4dd8f11ac2e1bdd192dc1",
+            "size": 60000,
+            "version": "66306:57608995:60000:1797325618634744336:1797325618634744336"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 990000,
+          "offset": 945000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "f9754908b7f2fbcdc085329e879ef24316a43384b2b75c3af943140136ac51bf",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0022.b64",
+            "sha256": "5a1164430c3b3c10147fae5a7a36fc0c6441c3666a142ab8b21a8dab6889747c",
+            "size": 60000,
+            "version": "66306:57608996:60000:1797325618634798414:1797325618634798414"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 1035000,
+          "offset": 990000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "a4d6b9117b1f5bbaf2811a503c3bd1d8aaa7d2166c13d799b872bb25d312525d",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0023.b64",
+            "sha256": "f705f4533c2acea02c98d71e66e3430abc22ab73b2816b716bfaefa755ab3454",
+            "size": 60000,
+            "version": "66306:57608997:60000:1797325618634853412:1797325618634853412"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 1080000,
+          "offset": 1035000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "668cc019c3f16836c7ba6a7433d4e00781817e9559f33c730ea2d9c207f2ae0e",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0024.b64",
+            "sha256": "b1f8792bf8b090ea03f0e917922a0c984c424908aad86d93324f251a7bc576b5",
+            "size": 60000,
+            "version": "66306:57608998:60000:1797325618634909190:1797325618634909190"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 1125000,
+          "offset": 1080000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "f7e8445536e1c2acd3d8b2d39b3b0a231b21cf94f22c7bd016de95af9485e0cc",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0025.b64",
+            "sha256": "112cf0fa6011693b404e874f9a0abb8d4447ecb808f270b7db2a877b5f3afc23",
+            "size": 60000,
+            "version": "66306:57608999:60000:1797325618634970308:1797325618634970308"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 1170000,
+          "offset": 1125000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "982ee0cad3b01bb0f9a3850df20e81c97b5311dd9b1db1ea3df3897eb7789985",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0026.b64",
+            "sha256": "26df2de1621faaecee76ba529c56b764ac8270a3f6d02d3f8fbdf01ee0e8cbd3",
+            "size": 60000,
+            "version": "66306:57609000:60000:1797325618635028356:1797325618635028356"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 1215000,
+          "offset": 1170000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "9afcc94d0ac1f8347b44b190fd3f5e8305bad587b2fb413cd3334addc5e4e046",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0027.b64",
+            "sha256": "93e742a7a14bc23901d2af8b0c4c565cb01d9af70939554e8d195d67e7c14994",
+            "size": 60000,
+            "version": "66306:57609001:60000:1797325618635083004:1797325618635083004"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 1260000,
+          "offset": 1215000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "58a21d1ad08a8a92f2bffbab797570ee1ecda0652c085fee6a73b5938fe6269e",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0028.b64",
+            "sha256": "8fb7f43a228e0601cfa4cc7bcf13c6a4d59f9d993ef07a491bcfe73a09f60ffb",
+            "size": 60000,
+            "version": "66306:57609002:60000:1797325618635136522:1797325618635136522"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 1305000,
+          "offset": 1260000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "924f2057b05d4c0de15bfa80e7696c5eee9ac93786409c3a0f4e4f607dbfe188",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0029.b64",
+            "sha256": "405fa6d4882cb3da86d03dfee121fb8cd5fe958575e7a16cff90af56d86b378c",
+            "size": 60000,
+            "version": "66306:57609003:60000:1797325618635199960:1797325618635199960"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 1350000,
+          "offset": 1305000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "f6c63a59a1a93b71ee536e56a2bbaa60dadf98c42de1ae9998dc171bd58efc04",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0030.b64",
+            "sha256": "452c223de98db0673ae68066ed8463fbff3fc153adb89252826230e0912bd197",
+            "size": 60000,
+            "version": "66306:57609004:60000:1797325618635258558:1797325618635258558"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 1395000,
+          "offset": 1350000,
+          "readback_equal": true
+        },
+        {
+          "chunk_sha256": "2e777177c74ba540d9b9901e987676a4188ad24db0c4509e73cdd3e9c05d93f9",
+          "eof": false,
+          "export_chunk": {
+            "eof": true,
+            "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/staged-restore-evidence.tar.xz.part-0031.b64",
+            "sha256": "56babdca8c64e0068cdff57b38e9776b6e6c669b84d0069895a2d2c7ef70d5b8",
+            "size": 60000,
+            "version": "66306:57609005:60000:1797325618635314556:1797325618635314556"
+          },
+          "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-restore-evidence.tar.xz",
+          "next_offset": 1440000,
+          "offset": 1395000,
+          "readback_equal": true
+        }
+      ]
+    },
+    {
+      "name": "original-reference-runtime.tar.xz",
+      "bytes": 5790328,
+      "sha256": "5ba10d38905ba17a4e7adbf7f6ad0c1ba24e76aa4cb1a4f49230328c9d305b8b",
+      "git_blob": "908399db1660c0913412288e7b763ee69c24b046",
+      "base": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/",
+      "local_path": "/dev/shm/heptabao-3e83c36015e7-staged-original-reference-runtime.tar.xz",
+      "host": "ai395",
+      "remote_path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/original-reference-runtime.tar.xz",
+      "chunk_base": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/transfer-chunks-v1/",
+      "source_before": {
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 1,
+          "metadata_platform": "linux",
+          "mode": 384,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 384,
+        "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-export-v1/original-reference-runtime.tar.xz",
+        "sha256": "5ba10d38905ba17a4e7adbf7f6ad0c1ba24e76aa4cb1a4f49230328c9d305b8b",
+        "size": 5790328,
+        "version": "66306:56688209:5790328:1797325618458791022:1797325618458791022"
+      },
+      "expected_git_blob": "908399db1660c0913412288e7b763ee69c24b046",
+      "actual_created_git_blob": null,
+      "full_verification": null,
+      "local_full_verification": null,
+      "verified_chunks": [],
+      "local_saved_chunks": []
+    },
+    {
+      "name": "restore-profile-evidence.tar.xz",
+      "bytes": 5236492,
+      "sha256": "612c84e1502bd6e4af349655d7e1cc14b40cfc59aba693212cbaad0d71937dd3",
+      "git_blob": "4ec8054dd95c2261e95a8857ed7f51ea98f48a66",
+      "base": "/home/qq/heptabao-hia-3e83c36015e7-20261214/restore-profile-export-v1/lossless-xz-v1/",
+      "local_path": "/dev/shm/heptabao-3e83c36015e7-profile-evidence.tar.xz",
+      "host": "ai395",
+      "remote_path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/restore-profile-export-v1/lossless-xz-v1/restore-profile-evidence.tar.xz",
+      "chunk_base": "/home/qq/heptabao-hia-3e83c36015e7-20261214/restore-profile-export-v1/lossless-xz-v1/chunks/",
+      "source_before": {
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 1,
+          "metadata_platform": "linux",
+          "mode": 384,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 384,
+        "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/restore-profile-export-v1/lossless-xz-v1/restore-profile-evidence.tar.xz",
+        "sha256": "612c84e1502bd6e4af349655d7e1cc14b40cfc59aba693212cbaad0d71937dd3",
+        "size": 5236492,
+        "version": "66306:50792844:5236492:1797325285037911609:1797325285037911609"
+      },
+      "expected_git_blob": "4ec8054dd95c2261e95a8857ed7f51ea98f48a66",
+      "actual_created_git_blob": null,
+      "full_verification": null,
+      "local_full_verification": null,
+      "verified_chunks": [],
+      "local_saved_chunks": []
+    },
+    {
+      "name": "original-reference-runtime.tar.xz",
+      "bytes": 5772596,
+      "sha256": "b703f8e8fffb802f6289425bc8fa09e21a9d6b857c1f72e6f5998f130e5e4f63",
+      "git_blob": "03cbaccdb24368735639bdfa892202db5f512cda",
+      "base": "/home/qq/heptabao-hia-3e83c36015e7-20261214/restore-profile-export-v1/lossless-xz-v1/",
+      "local_path": "/dev/shm/heptabao-3e83c36015e7-profile-original-reference-runtime.tar.xz",
+      "host": "ai395",
+      "remote_path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/restore-profile-export-v1/lossless-xz-v1/original-reference-runtime.tar.xz",
+      "chunk_base": "/home/qq/heptabao-hia-3e83c36015e7-20261214/restore-profile-export-v1/lossless-xz-v1/chunks/",
+      "source_before": {
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 1,
+          "metadata_platform": "linux",
+          "mode": 384,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 384,
+        "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/restore-profile-export-v1/lossless-xz-v1/original-reference-runtime.tar.xz",
+        "sha256": "b703f8e8fffb802f6289425bc8fa09e21a9d6b857c1f72e6f5998f130e5e4f63",
+        "size": 5772596,
+        "version": "66306:50792962:5772596:1797325292030651164:1797325292030651164"
+      },
+      "expected_git_blob": "03cbaccdb24368735639bdfa892202db5f512cda",
+      "actual_created_git_blob": null,
+      "full_verification": null,
+      "local_full_verification": null,
+      "verified_chunks": [],
+      "local_saved_chunks": []
+    }
+  ],
+  "last_error": {
+    "content": [
+      {
+        "type": "text",
+        "text": "multi-file read could not complete; verify configured read roots, regular single-link files, strict UTF-8 and byte budgets"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "same_path_diagnostic": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on ai395-lan failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 22"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  },
+  "cancelled_inflight_probe": "g14:32 terminated after root pause instruction; no successful binary-read result claimed"
+}

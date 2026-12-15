@@ -1,0 +1,78 @@
+{
+  "actual_fixture_methods_from_captured_AST": [
+    "test_01_small_empty_mixed_binary_replacements",
+    "test_02_exact_marker_byte_length_and_semantic_boundaries",
+    "test_03_three_actual_maximum_payloads_and_complete_bytes",
+    "test_04_full_captured_semantically_invalid_intent_checks_root_first",
+    "test_05_current_marker_missing_type_links_and_capacity",
+    "test_06_descriptor_anchor_survives_root_path_replacement",
+    "test_07_actual_read_then_ledger_journal_snapshot_and_cleanup_order",
+    "test_08_marker_root_open_metadata_errors",
+    "test_09_marker_read_retry_error_eof_and_close",
+    "test_10_each_commit_preparation_failure_preserves_exact_prefix",
+    "test_11_write_and_file_sync_cleanup_current_temp_only",
+    "test_12_file_and_directory_fsync_interruptions_retry",
+    "test_13_first_and_later_publication_uncertainty",
+    "test_14_all_staging_cleanup_and_final_sync_failures_are_ignored",
+    "test_15_partial_retry_and_completed_marker_is_stale",
+    "test_16_wire_bounds_magic_unknown_and_all_truncated_fields",
+    "test_17_stdout_eintr_retries_after_durable_commit",
+    "test_18_stdout_error_zero_and_actual_epipe_keep_committed_state"
+  ],
+  "actual_policy_observation_functions_executed_in_memory": true,
+  "control_count": 11,
+  "controls": {
+    "JSON_preserves_outer_failures_and_all_nested_partial_results": true,
+    "actual_policy_snapshot_retains_complete_failure_partial_cases_and_detached_final_copy": true,
+    "actual_public_fixture_AST_matches_wrapper_API_and_eighteen_methods": true,
+    "collector_adds_both_finish_modules_and_changes_no_other_AST": true,
+    "collector_selects_both_finish_modules_once_retains_legacy_and_ignores_invalid_imports": true,
+    "complete_live_partial_failure_trace_cleanup_and_source_binding_retained": true,
+    "final_snapshot_detached_from_later_state_and_returned_copy_mutation": true,
+    "finish_profile_and_five_ordered_support_arguments_exact": true,
+    "ordinary_build_entry_public_method_op11_and_unbuffered_wire_required": true,
+    "source_drift_refused_before_fixture_pin_hook": true,
+    "unittest_discovers_inherited_fixture_methods_without_executing_them": true
+  },
+  "fault_or_session_calls": 0,
+  "limits_deadlines_or_concurrency_changed": false,
+  "native_calls": 0,
+  "real_fixture_imported": false,
+  "rust_calls": 0,
+  "schema": "heptabao.finish-restore-ci-wiring-review.v2",
+  "scope": "AST, fixture-shape discovery and in-memory snapshot/collector checks only",
+  "shared_staged_wrapper_modified": false,
+  "source_files": {
+    "/dev/shm/heptabao-3e83c36015e7-finish-public-authoring/verify_finish_restore.py": {
+      "bytes": 51722,
+      "git_blob": "8164c69ddfd840ca6d730c277d78485838009697",
+      "sha256": "ed55f24d4904864e287f529d52112015b73589fb699e27e394192cc2798a7710"
+    },
+    "/workspace/scratch/3e83c36015e7/finish_restore_ci_work/hia/tests/test_journal_finish_restore.py": {
+      "bytes": 10666,
+      "git_blob": "9481d653a150f535e1590ad5a4257b0659f6c5d2",
+      "sha256": "23bf1ec47062ac6581ef6822885bf3e9d5091db4fc2e09cd40911740c468ebd3"
+    },
+    "/workspace/scratch/3e83c36015e7/finish_restore_ci_work/hia/tools/qualify.py": {
+      "bytes": 13920,
+      "git_blob": "746cd4237bf569c8474aba87a58e11975c93b91a",
+      "sha256": "9241cf5fc9166835c8cd75eb1066e9ba8b9826d7eb2f893238b612af20b1a5a1"
+    },
+    "/workspace/scratch/3e83c36015e7/finish_restore_ci_work/review_wiring_v2.py": {
+      "bytes": 15984,
+      "git_blob": "51014c63821bbbfcc388925f46c928d218aee3a9",
+      "sha256": "09e3de2d23eb222b67ced520ed49732c1562a14b724e484d213b5c000cd91b42"
+    },
+    "/workspace/scratch/3e83c36015e7/finish_restore_root_work/hia/tests/test_journal_finish_restore_policy.py": {
+      "bytes": 6799,
+      "git_blob": "6c61f967d0c718e3893b93ca48282d67868a8d23",
+      "sha256": "5cdee8cd36d72def3b13a665986e62f2ab44d7b41123e46263a93ac3b76e1723"
+    },
+    "/workspace/scratch/3e83c36015e7/root_batched_work/hia/tools/qualify.py": {
+      "bytes": 13838,
+      "git_blob": "6dbb99ee55da2ebd972eac67ab9f8faff446aaff",
+      "sha256": "434bfbc2e0c127f0c8ec0acee4edfe0684f2ea15859cd851934d185232c4e735"
+    }
+  },
+  "status": "PASS"
+}

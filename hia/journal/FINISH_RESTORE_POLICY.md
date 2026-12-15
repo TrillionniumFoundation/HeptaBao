@@ -96,8 +96,9 @@ reserved interval to the original query entry. Its previous behavior is retained
 
 The unchanged native compiler admits at most 128 functions, 8,192 instructions,
 and 2,048 distinct names in one function. The finish image contains 35 functions
-and 6,639 instructions; its largest function has 1,364 distinct names. The new read and write continuations are separate functions
-to fit the existing name bound; no compiler limit or toolchain source is modified.
+and 6,660 instructions. Every function remains within the unchanged name bound.
+The new read and write continuations are separate functions to fit that bound;
+no compiler limit or toolchain source is modified.
 The original 64 MiB payload limit, 5-second session exchange budget, 180-second
 module budget, Core 8,000,000-step limit, 16 MiB memory budget, and depth 256 remain.
 
@@ -115,3 +116,34 @@ The observations are injected. These checks do not claim actual filesystem fault
 coverage, complete maximum-payload byte transfer, original-Rust method pairing,
 or whole-backend replacement. Those remain separate real-session and integration
 gates. `publish_restore` is outside this increment.
+## Generation 2: interrupted synchronization
+
+Generation 1 is preserved in the parent policy directory, with its original
+source pins and receipts. It incorrectly treated the single `fsync` result
+`EINTR` as a final error in publication phases 140 and 147, and as an ignored
+cleanup failure in phase 152. The syscall transport does not retry those actions.
+
+Generation 2 returns action 12 again from phase 140, and action 20 again from
+phases 147 and 152, when the observation is `-4` (`EINTR`). The retry keeps the
+phase, all three buffers, and every descriptor unchanged; it inserts no root
+verification between synchronization attempts. Existing non-interruption error
+mappings, publication order, cleanup order, and all old entry behavior remain.
+
+The full injected Core/native suite actually completed 1,460 complete-buffer
+comparisons across 204 scenarios in 46.669711397 seconds. This includes 343 atomic
+private refusals, 35 borrowed-equality checks, and 120 old-entry comparisons.
+For all three file-sync and publication-directory-sync indices, and for the final
+cleanup sync, the suite supplies three successive interruptions, requires exact
+buffer preservation on each retry, and then completes the method successfully.
+The compressed complete report is `generation2-core-native-full-v1.json.gz`,
+SHA-256 `199a6040ba032048b19feb27151a3cf3ecc0658d08be796ab35088fa35e38832`.
+The complete policy Core is
+`1ff67e2f74746a1fff22cdc58841ce49fb74266335c152c840e53743d5e2abe3`;
+the generation-2 native executable is
+`1cea2513736502bfe80c9e0373040f0cb83cb02f2881bb8afacc11520137a4a4`.
+
+These results are injected policy comparisons. The proposed original-Rust /
+filesystem diagnostic for the preserved generation-1 executable has no
+authoritative launch or execution receipt yet; no actual diagnostic failure or
+public 18-test pass is claimed here. The generation-2 public method fixture and
+candidate-bound CI remain separate completion gates.
