@@ -47,7 +47,10 @@ comparisons and 99 separately counted baseline Core calls. Injected errno and
 metadata cases are distinct from the real filesystem fixture. The actual
 checkpoint fixture includes ordered publication, real short writes, root-name
 replacement, stale links, secondary cleanup failures, retained ownership and
-stdout EPIPE. Each exchange retains one five-second deadline.
+stdout EPIPE. Each exchange retains one five-second deadline. Independent audit rechecked all
+572 syscall traces, 432 injected faults or delays, 2,310 session events and
+2,159 matched native mmap/munmap owners. The largest observed full-size exchange
+was 0.695594 seconds on that host.
 
 The real fixture ran on `ai395` as durable job `1a2788be2ee-10ced-1c9dd`.
 The native build re-admitted all 1,151 source hashes from the retained pinned
@@ -85,6 +88,9 @@ They are not converted into passing observations.
 
 ## Evidence map
 
+- [Real sessions and authoritative execution receipts](sessions/final-handoff-receipt.json)
+- [Complete session/trace/build archive](sessions/paired25-evidence.tar.gz)
+- [Independent session audit](sessions/independent-audit.json)
 - [Integration discovery and source checks](integration.json)
 - [Full migration denominator](inventory.json)
 - [Policy matrices and preserved history](policy/README.md)
@@ -93,6 +99,7 @@ They are not converted into passing observations.
 - [Permanent transport observations](../checkpoint-transport/transport-regression-local-v2.json)
 - [Artifact rerun fix](../journal-artifact-rerun-fix-v1.json)
 - [Bounded scheduling controls](../ci-scheduling/verification.json)
+- [Atomic cancellation-control marker regression](atomic-control.json)
 
 ## Remaining completion gates
 

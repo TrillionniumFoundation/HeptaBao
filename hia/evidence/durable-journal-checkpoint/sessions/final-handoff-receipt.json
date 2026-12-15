@@ -1,0 +1,176 @@
+{
+  "schema": "heptabao.checkpoint.final-handoff.v1",
+  "status": "COMPONENT_DIFFERENTIAL_AND_INDEPENDENT_AUDIT_PASS",
+  "actual_session_job": {
+    "at_unix_ms": 1797318786490,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2788be2ee-10ced-1c9dd",
+    "launch_nonce": "031929279d660be910fee7cf2bbb9e01",
+    "log_bytes": {
+      "stderr": {
+        "seen": 3814,
+        "stored": 3814
+      },
+      "stdout": {
+        "seen": 141,
+        "stored": 141
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "actual_session_stdout": "{\"status\": \"PASS\", \"tests_run\": 25, \"paired_observation_count\": 295, \"method_fence_check_count\": 1122, \"elapsed_seconds\": 20.43573087453842}\n",
+  "independent_audit_job": {
+    "at_unix_ms": 1797319639108,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a278992de2-10ced-1ca42",
+    "launch_nonce": "89838d3431349b33d7712fbd523cff52",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 1392,
+        "stored": 1392
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "independent_audit_stdout": "{\"fence_checks\": 1122, \"injected\": 432, \"max_exchange_seconds\": 0.695593829266727, \"native_mappings\": 2159, \"outputs\": {\"archive-manifest.json\": {\"bytes\": 216259, \"git_blob_sha1\": \"416f58de2b98f07137e48518ba0165d91499757a\", \"path\": \"/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-export-generation3-v2/archive-manifest.json\", \"sha256\": \"e769cf69c24693087434bc26c326e645c7f4cc174b8b7b47232688a843185d74\"}, \"independent-audit.json\": {\"bytes\": 265226, \"git_blob_sha1\": \"2b73b9b93aead52cfa1b56c868680c9fb30bef97\", \"path\": \"/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-export-generation3-v2/independent-audit.json\", \"sha256\": \"c30497c6a044db0f0a5357f312c9503eb6f01f8a7d99e651fcf4c9bc3bbe3061\"}, \"paired25-evidence.tar.gz\": {\"bytes\": 4423018, \"git_blob_sha1\": \"1bec60970fd2bee48202abf491f3cd53a8b8962a\", \"path\": \"/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-export-generation3-v2/paired25-evidence.tar.gz\", \"sha256\": \"bd54eb67b0ee908a41c45b9fa1d823d8135ba266f92ce24a536b8c0530ae1e67\"}, \"verification.json.gz\": {\"bytes\": 324029, \"git_blob_sha1\": \"46d634ce189d6913aac320d520cfaee34c093f3a\", \"path\": \"/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-export-generation3-v2/verification.json.gz\", \"sha256\": \"cb60da630a0798cfd32b3b6ffe9444052e169448bc66aaf0988e1084de4381f1\"}}, \"pairs\": 295, \"result\": \"PASS\", \"tests_run\": 25, \"traces\": 572}\n",
+  "retained_failed_audit_job": {
+    "at_unix_ms": 1797319357285,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a27894e3e8-10ced-1ca23",
+    "launch_nonce": "44d6ee8346d454565db760130807ed7e",
+    "log_bytes": {
+      "stderr": {
+        "seen": 1125,
+        "stored": 1125
+      },
+      "stdout": {
+        "seen": 776,
+        "stored": 776
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "counts": {
+    "real_methods": 25,
+    "complete_pairs": 295,
+    "complete_wire_pairs": 294,
+    "terminal_epipe_pairs": 1,
+    "syscall_traces": 572,
+    "injected_syscalls_or_delays": 432,
+    "fence_checks": 1122,
+    "raw_session_events": 2310,
+    "explicit_native_mappings": 2159,
+    "explicit_native_unmaps": 2159
+  },
+  "budgets": {
+    "single_whole_exchange_seconds": 5,
+    "maximum_request_bytes": 402653240,
+    "maximum_input_body_bytes": 402653184,
+    "maximum_observed_full_size_exchange_seconds": 0.695593829266727
+  },
+  "evidence": {
+    "archive-manifest.json": {
+      "bytes": 216259,
+      "git_blob_sha1": "416f58de2b98f07137e48518ba0165d91499757a",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-export-generation3-v2/archive-manifest.json",
+      "sha256": "e769cf69c24693087434bc26c326e645c7f4cc174b8b7b47232688a843185d74"
+    },
+    "independent-audit.json": {
+      "bytes": 265226,
+      "git_blob_sha1": "2b73b9b93aead52cfa1b56c868680c9fb30bef97",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-export-generation3-v2/independent-audit.json",
+      "sha256": "c30497c6a044db0f0a5357f312c9503eb6f01f8a7d99e651fcf4c9bc3bbe3061"
+    },
+    "paired25-evidence.tar.gz": {
+      "bytes": 4423018,
+      "git_blob_sha1": "1bec60970fd2bee48202abf491f3cd53a8b8962a",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-export-generation3-v2/paired25-evidence.tar.gz",
+      "sha256": "bd54eb67b0ee908a41c45b9fa1d823d8135ba266f92ce24a536b8c0530ae1e67"
+    },
+    "verification.json.gz": {
+      "bytes": 324029,
+      "git_blob_sha1": "46d634ce189d6913aac320d520cfaee34c093f3a",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-paired-export-generation3-v2/verification.json.gz",
+      "sha256": "cb60da630a0798cfd32b3b6ffe9444052e169448bc66aaf0988e1084de4381f1"
+    }
+  },
+  "source_review_blob": "21b28aa136b4b68aa81ed0d912a556a053720961",
+  "independent_auditor_blob": "f3938236074d58846fa8539ca1535c53ccd7da2e",
+  "permanent_wrapper_blob": "52c6b0784e8693c7ed8b47e37e293b3492b8fd38",
+  "limitations": {
+    "new_original_backend_regression_run": false,
+    "original_backend_regressions_reused": 3,
+    "original_source_live_rehash_files": 1254,
+    "historical_dependency_input_records": 156,
+    "retained_dependency_input_live_rehash_files": 73,
+    "missing_historical_Cargo_target_records": 83,
+    "complete_historical_dependency_live_rehash_claimed": false,
+    "permanent_candidate_bound_producer_consumer_CI_claimed": false,
+    "whole_backend_replaced": false,
+    "production_server_activated": false
+  }
+}

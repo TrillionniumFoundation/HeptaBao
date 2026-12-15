@@ -145,7 +145,7 @@ class QualificationIsolationTests(unittest.TestCase):
                     with (Path(directory)/'log').open('xb') as log:
                         try:
                             return run_worker([sys.executable,'-c',
-                                'import os,pathlib,sys,time; pathlib.Path(sys.argv[1]).write_text(str(os.getpid())); time.sleep(30)',
+                                'import os,pathlib,sys,time; p=pathlib.Path(sys.argv[1]); t=p.with_suffix(".tmp"); t.write_text(str(os.getpid())); t.replace(p); time.sleep(30)',
                                 str(pid_path)],log,dict(os.environ),timeout=5,cancelled=cancelled)
                         except WorkerCancelled:
                             cancelled_workers.append(item)
