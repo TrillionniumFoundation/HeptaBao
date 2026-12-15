@@ -1,4 +1,4 @@
-/* Initialize-empty transport review oracle, based on published f694262.
+/* Journal initializer and load transport review oracle, based on 1d141263.
  * Explicit syscall and owner-lifetime counterpart; production uses only the
  * HIA instruction encoder. No assembler bytes are embedded in product sources.
  */
@@ -192,6 +192,10 @@ policy_hole: .long 0
  je rename_temporary
  cmp eax,29
  je close_file
+ cmp eax,30
+ je retain_loaded_body
+ cmp eax,31
+ je emit_loaded_bundle
  jmp internal_error
 observe:
  mov QWORD PTR [rbp+266336],rax
@@ -519,6 +523,10 @@ emit_response:
  syscall
  mov r15,-1
 emit_header:
+ cmp QWORD PTR [rbp+266248],6
+ jne emit_payload_ready
+ call release_payload
+emit_payload_ready:
  call release_bundle
  cmp QWORD PTR [rbp+266352],16
  jb internal_error
@@ -535,6 +543,137 @@ emit_header:
  je observe
  mov rsi,r12
  call write_stdout
+ jmp observe
+retain_loaded_body:
+ cmp QWORD PTR [rbp+266248],6
+ jne internal_error
+ mov rax,QWORD PTR [rbp+266480]
+ mov rdx,QWORD PTR [rbp+267360]
+ cmp rax,rdx
+ jne internal_error
+ call capture_slot
+ cmp rdx,67108864
+ ja internal_error
+ mov rax,QWORD PTR [rbp+266280]
+ cmp rax,rdx
+ jne internal_error
+ mov rax,QWORD PTR [rbp+266288]
+ cmp rax,rdx
+ jne internal_error
+ cmp r13,67108865
+ jne internal_error
+ test r12,r12
+ je internal_error
+ cmp QWORD PTR [rbx],0
+ jne internal_error
+ cmp QWORD PTR [rbx+8],0
+ jne internal_error
+ mov QWORD PTR [rbx],r12
+ mov QWORD PTR [rbx+8],r13
+ xor r12d,r12d
+ xor r13d,r13d
+ mov rax,QWORD PTR [rbp+267360]
+ inc rax
+ mov QWORD PTR [rbp+267360],rax
+ xor eax,eax
+ jmp observe
+emit_loaded_bundle:
+ cmp QWORD PTR [rbp+266248],6
+ jne internal_error
+ cmp QWORD PTR [rbp+267360],3
+ jne internal_error
+ test r15,r15
+ jns internal_error
+ test r12,r12
+ jne internal_error
+ test r13,r13
+ jne internal_error
+ xor r8d,r8d
+ mov rdx,QWORD PTR [rbp+266456]
+ cmp rdx,67108864
+ ja internal_error
+ cmp QWORD PTR [rbp+267312],0
+ je internal_error
+ mov r9,QWORD PTR [rbp+267320]
+ cmp r9,67108865
+ jne internal_error
+ cmp rdx,r9
+ ja internal_error
+ mov rax,QWORD PTR [rbp+131072]
+ cmp rdx,rax
+ jne internal_error
+ add r8,rdx
+ mov rdx,QWORD PTR [rbp+266464]
+ cmp rdx,67108864
+ ja internal_error
+ cmp QWORD PTR [rbp+267328],0
+ je internal_error
+ mov r9,QWORD PTR [rbp+267336]
+ cmp r9,67108865
+ jne internal_error
+ cmp rdx,r9
+ ja internal_error
+ mov rax,QWORD PTR [rbp+131080]
+ cmp rdx,rax
+ jne internal_error
+ add r8,rdx
+ mov rdx,QWORD PTR [rbp+266472]
+ cmp rdx,67108864
+ ja internal_error
+ cmp QWORD PTR [rbp+267344],0
+ je internal_error
+ mov r9,QWORD PTR [rbp+267352]
+ cmp r9,67108865
+ jne internal_error
+ cmp rdx,r9
+ ja internal_error
+ mov rax,QWORD PTR [rbp+131088]
+ cmp rdx,rax
+ jne internal_error
+ add r8,rdx
+ cmp DWORD PTR [rbp+262176],827476552
+ jne internal_error
+ cmp DWORD PTR [rbp+262180],0
+ jne internal_error
+ mov r9,r8
+ add r9,24
+ mov rax,QWORD PTR [rbp+262184]
+ cmp rax,r9
+ jne internal_error
+ mov r9,r8
+ add r9,40
+ mov rax,QWORD PTR [rbp+266352]
+ cmp rax,r9
+ jne internal_error
+ lea rsi,[rbp+262176]
+ mov edx,16
+ call write_stdout
+ test rax,rax
+ js emit_bundle_done
+ lea rsi,[rbp+131072]
+ mov edx,24
+ call write_stdout
+ test rax,rax
+ js emit_bundle_done
+ mov rsi,QWORD PTR [rbp+267312]
+ mov rdx,QWORD PTR [rbp+266456]
+ call write_stdout
+ test rax,rax
+ js emit_bundle_done
+ mov rsi,QWORD PTR [rbp+267328]
+ mov rdx,QWORD PTR [rbp+266464]
+ call write_stdout
+ test rax,rax
+ js emit_bundle_done
+ mov rsi,QWORD PTR [rbp+267344]
+ mov rdx,QWORD PTR [rbp+266472]
+ call write_stdout
+ test rax,rax
+ js emit_bundle_done
+emit_bundle_done:
+ mov rbx,rax
+ call release_bundle
+ mov rax,rbx
  jmp observe
 read_exact:
  xor r8d,r8d

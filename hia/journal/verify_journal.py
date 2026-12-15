@@ -400,7 +400,7 @@ class JournalTests(unittest.TestCase):
                 self.assertLess(releases[-1], receipts[-1])
 
     def test_18_malformed_frames_capture_before_mutation(self):
-        bad = [b'\0' * 32, packet(0), packet(6), packet(1, target=1),
+        bad = [b'\0' * 32, packet(0), packet(7), packet(1, target=1),
                packet(2, payload=b'x'), packet(3, expected=1), packet(4, target=1),
                b'H', packet(1, payload=b'abc')[:-1]]
         for raw in bad:

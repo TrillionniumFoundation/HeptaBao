@@ -1,0 +1,447 @@
+{
+  "schema": "heptabao.journal.load.sessions-handoff.v2",
+  "status": "ACTUAL_ORIGINAL_RUST_AND_HIA_COMPLETE17_PASS",
+  "base_commit": "1d141263d7d7787344e1c01618e1699688daab48",
+  "scope": "Complete public FileBackend::load fragment equivalence, public Rust wire, real filesystem and transport observations. Original Rust backend remains unchanged.",
+  "source_map": {
+    "hia/tests/fixtures/journal_wire_oracle.rs": "7b41cbbf27fb173308dabd8f6230e9068927c7c8",
+    "hia/journal/verify_load.py": "1361734b15900c0e3e38a0a38704f4931fd324da",
+    "hia/tests/journal_rust_oracle.py": "445ce7fba50f0b4e6094fb57dcf11bdec430a413"
+  },
+  "proposed_evidence_map": {
+    "hia/evidence/durable-journal-load/sessions/verification.json.gz": "54cd820ed17d6510477c882d6c09f2fb8c3780a0",
+    "hia/evidence/durable-journal-load/sessions/complete17-evidence.tar.gz": "be332280bde9505612523b2c648a338f7051d096",
+    "hia/evidence/durable-journal-load/sessions/independent-audit.json": "9105a4c09654c99fdad3212d8a257a2de9607ae8",
+    "hia/evidence/durable-journal-load/sessions/archive-manifest.json": "504b3472e8d3d0c99e54816557e13c90d9e0ac93",
+    "hia/evidence/durable-journal-load/sessions/audit_and_export_complete17.py": "720f9bda3c85fb70bf51bf0aa3ab263b3a555549",
+    "hia/evidence/durable-journal-load/sessions/unpack_and_run_complete17.py": "8ee4039f230b7306f6eb4940820ffcd82e7e3ec9",
+    "hia/evidence/durable-journal-load/sessions/pack_desktop_inputs.py": "c60afd1892552f434caec448f22645c6cd5fbe28",
+    "hia/evidence/durable-journal-load/sessions/failed_tmpfs_launcher.py": "4facc3a94137869cea5e8a1119c2907c777f8321",
+    "hia/evidence/durable-journal-load/sessions/transfer-plan.json": "2916de2756641777849d7670397c01759a45b054",
+    "hia/evidence/durable-journal-load/sessions/original-reference/original17-evidence.tar.gz": "094f4dc9ba695b7249a3db4a2fb963c9a1b3b81d",
+    "hia/evidence/durable-journal-load/sessions/original-reference/verification.json.gz": "335dc838349261a9a46f72bf877ca9b2cc60c552",
+    "hia/evidence/durable-journal-load/sessions/original-reference/independent-audit.json": "1758af21945622b976668a94524e3a905f7b59d7",
+    "hia/evidence/durable-journal-load/sessions/original-reference/archive-manifest.json": "9b903b92321751f7aa15b5095ee83fdd8a2b8fdf",
+    "hia/evidence/durable-journal-load/sessions/original-component/build_load_wire.py": "83101cea3aea6cd55a0131d01448fee600cb3c85",
+    "hia/evidence/durable-journal-load/sessions/original-component/component-receipt.json": "c858df6fbf4668afb31b3f80e0207a41c2250366"
+  },
+  "source_changes": {
+    "wire": {
+      "git_blob": "7b41cbbf27fb173308dabd8f6230e9068927c7c8",
+      "bytes": 6749,
+      "sha256": "9fa9ba2aeeb8e682909f9af492a10274b4775dc9a709b187022cc79183589999",
+      "old_op1_through5_recovered_byte_exact": true,
+      "candidate_path": "hia/tests/fixtures/journal_wire_oracle.rs",
+      "request": "32-byte HJQ1 opcode6 with all three u64 fields zero",
+      "success_response": "HJR1 status0 length24+sum; three u64 lengths then complete snapshot, ledger, journal bytes",
+      "method_error_response": "original status, length0, owner fence retained",
+      "malformed_response": "0x80030001, length0, exit64",
+      "unknown_opcode_negative_value": 7
+    },
+    "fixture": {
+      "git_blob": "1361734b15900c0e3e38a0a38704f4931fd324da",
+      "bytes": 50566,
+      "sha256": "e365bb1fd9cbe00b1b75ca779d4be634402174fe84a5655102545c2b156e7c1e",
+      "methods": [
+        "test_01_empty_small_binary_return_full_bundle",
+        "test_02_missing_each_artifact_and_order",
+        "test_03_types_symlinks_hardlinks_and_fifos",
+        "test_04_three_exact_64mib_bodies",
+        "test_05_each_oversized_metadata_is_capacity",
+        "test_06_directory_anchor_survives_replacement",
+        "test_07_load_after_initialize_append_truncate",
+        "test_08_actual_open_verify_metadata_read_close_order",
+        "test_09_open_and_metadata_failures_preserve_disk_and_fence",
+        "test_10_read_eintr_retry_and_io_errors",
+        "test_11_injected_early_eof_is_corrupt",
+        "test_12_actual_truncation_after_captured_metadata",
+        "test_13_actual_growth_after_captured_metadata_including_empty",
+        "test_14_final_root_verify_failure_discards_all_payloads",
+        "test_15_malformed_zero_fields_and_unknown_opcode_exit",
+        "test_16_multiple_load_and_nonmutating_errors_keep_owner",
+        "test_17_file_close_errors_do_not_change_loaded_result"
+      ],
+      "shared_support": "Pure Body/snapshot/compare_trees/fence/write_parts from existing initialize fixture; Session from existing journal fixture. Both source files pinned."
+    },
+    "strict_original_producer": {
+      "path": "hia/tests/journal_rust_oracle.py",
+      "old_blob": "599a88ead349772ea5b1e80af7e073d4036be0e7",
+      "new_blob": "445ce7fba50f0b4e6094fb57dcf11bdec430a413",
+      "bytes": 20897,
+      "sha256": "0dc278db055121304a6d4e251bcfdd0d3091fbfba5f18f3c67872d22e230d922",
+      "only_changes": [
+        "report.methods adds FileBackend::load",
+        "native_constructor_scope adds and load"
+      ],
+      "inverse_two_replacements_recover_entire_old_source_byte_exact": true,
+      "compilation_vendor_original_source_and_regression_gates_unchanged": true,
+      "old_emitted_producer_identity_not_modified": true,
+      "new_full_candidate_producer_still_required": true
+    }
+  },
+  "limits": {
+    "timeout_seconds": 5,
+    "op6_single_whole_response_deadline_seconds": 5,
+    "artifact_bytes": 67108864,
+    "max_total_body_bytes": 201326592,
+    "max_payload_bytes": 201326616,
+    "max_reply_wire_bytes": 201326632,
+    "maximum_actual_body_byte_comparison": true,
+    "no_skip": true
+  },
+  "original_component": {
+    "builder_blob": "83101cea3aea6cd55a0131d01448fee600cb3c85",
+    "receipt_blob": "c858df6fbf4668afb31b3f80e0207a41c2250366",
+    "job_id": "1a276f152b0-10ced-1b817",
+    "request_digest": "f0244304170382936d3013c321eff11694eee41f69f61fce64570b6e0b4451ad",
+    "executable_sha256": "9c19d0b73565baba26bbc63a0041bd723bedddd125e5b24d57dd8e97d48ba3fb",
+    "executable_bytes": 22010480,
+    "original_source_files": 1254,
+    "dependency_files": 156,
+    "dependency_bytes": 539743617,
+    "original_regressions_reused": 3,
+    "fresh_candidate_full_rust_producer_claimed": false
+  },
+  "paired_real17": {
+    "host": "desktop",
+    "job_id": "1a2771c2126-10ced-1bb57",
+    "idempotency_key": "bao-3e83-load-desktop-paired-complete17-v1",
+    "request_digest": "77cebc0026296c22535c77cdf4fc5c54689f397b9d20951f590ac8387d0d670a",
+    "authoritative_status": {
+      "at_unix_ms": 1797294689361,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2771c2126-10ced-1bb57",
+      "launch_nonce": "4c785c7e25ce95edc8a878983b96a919",
+      "log_bytes": {
+        "stderr": {
+          "seen": 2214,
+          "stored": 2214
+        },
+        "stdout": {
+          "seen": 1202,
+          "stored": 1202
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "request": {
+      "host": "desktop",
+      "executable": "/usr/bin/python3",
+      "args": [
+        "/home/qian-qi/heptabao-load-3e83c36015e7-v1/unpack_and_run_complete17.py"
+      ],
+      "cwd": "/home/qian-qi/heptabao-load-3e83c36015e7-v1",
+      "idempotency_key": "bao-3e83-load-desktop-paired-complete17-v1",
+      "timeout_seconds": 210,
+      "nice": 5,
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "LC_ALL": "C"
+      }
+    },
+    "tests": 17,
+    "paired_cases": 121,
+    "complete_wire_response_pairs": 120,
+    "physical_epipe_terminal_pairs": 1,
+    "method_fence_checks": 232,
+    "traces": 204,
+    "raw_session_events": 964,
+    "native_read_mappings_explicitly_unmapped": 174,
+    "elapsed_seconds": 23.66117773205042,
+    "full_body_direct_comparison_bytes_per_role": 201326592,
+    "full_filesystem_direct_comparison_bytes": 201326592,
+    "max_reply_wire_bytes": 201326632,
+    "report": {
+      "path": "/home/qian-qi/heptabao-load-3e83c36015e7-v1/session-complete17-v1/verification.json",
+      "bytes": 1976406,
+      "sha256": "eefd501e42055c5f906f72c7dab589d5c3acc8e3db9f9ff8743193ac87c12b7b"
+    },
+    "native_executable": {
+      "bytes": 289466,
+      "sha256": "9e6a92c2986b63eea5952512fe76aef4355fe73433d94c2ca06e82781507783e"
+    },
+    "native_build": {
+      "bytes": 146914,
+      "sha256": "be549d4a77da7859e50a2813802d05473486ee61c662f39deac8d9596dca6e35",
+      "git_blob": "99e76dc66bcff16fe83cf0f5991ae7459f87fb21"
+    },
+    "original_executable": {
+      "bytes": 22010480,
+      "sha256": "9c19d0b73565baba26bbc63a0041bd723bedddd125e5b24d57dd8e97d48ba3fb"
+    },
+    "all_13_pins_rehashed": {
+      "/home/qian-qi/heptabao-initialize-3e83c36015e7/rust198-component-v2/installed/bin/rustc": {
+        "bytes": 645016,
+        "path": "/home/qian-qi/heptabao-initialize-3e83c36015e7/rust198-component-v2/installed/bin/rustc",
+        "sha256": "3690cc576ede140504698405d5d8fa3826aaadbe71699c6c4ed0a565d6f493e2"
+      },
+      "/home/qian-qi/heptabao-load-3e83c36015e7-v1/inputs/fixtures/verify_initialize_empty.py": {
+        "bytes": 49131,
+        "path": "/home/qian-qi/heptabao-load-3e83c36015e7-v1/inputs/fixtures/verify_initialize_empty.py",
+        "sha256": "df86747f1cb8f71e8da111f2fe865d7e6bed5fbe99131d5b12f1dbf30761c6c0"
+      },
+      "/home/qian-qi/heptabao-load-3e83c36015e7-v1/inputs/fixtures/verify_journal.py": {
+        "bytes": 30289,
+        "path": "/home/qian-qi/heptabao-load-3e83c36015e7-v1/inputs/fixtures/verify_journal.py",
+        "sha256": "b5126804b2bcf87c7437b2609f87511e1fe2074029b11e12707ce146c88657f6"
+      },
+      "/home/qian-qi/heptabao-load-3e83c36015e7-v1/inputs/fixtures/verify_load.py": {
+        "bytes": 50566,
+        "path": "/home/qian-qi/heptabao-load-3e83c36015e7-v1/inputs/fixtures/verify_load.py",
+        "sha256": "e365bb1fd9cbe00b1b75ca779d4be634402174fe84a5655102545c2b156e7c1e"
+      },
+      "/home/qian-qi/heptabao-load-3e83c36015e7-v1/inputs/native/build.json": {
+        "bytes": 146914,
+        "path": "/home/qian-qi/heptabao-load-3e83c36015e7-v1/inputs/native/build.json",
+        "sha256": "be549d4a77da7859e50a2813802d05473486ee61c662f39deac8d9596dca6e35"
+      },
+      "/home/qian-qi/heptabao-load-3e83c36015e7-v1/inputs/native/heptabao-journal": {
+        "bytes": 289466,
+        "path": "/home/qian-qi/heptabao-load-3e83c36015e7-v1/inputs/native/heptabao-journal",
+        "sha256": "9e6a92c2986b63eea5952512fe76aef4355fe73433d94c2ca06e82781507783e"
+      },
+      "/home/qian-qi/heptabao-load-3e83c36015e7-v1/inputs/original/component-receipt.json": {
+        "bytes": 9321,
+        "path": "/home/qian-qi/heptabao-load-3e83c36015e7-v1/inputs/original/component-receipt.json",
+        "sha256": "a40b3fc9e20bdae1ec9a8513082ce31cc2674b56001f16cb98126ddd5e2117b9"
+      },
+      "/home/qian-qi/heptabao-load-3e83c36015e7-v1/inputs/original/durable-journal-load-rust-oracle": {
+        "bytes": 22010480,
+        "path": "/home/qian-qi/heptabao-load-3e83c36015e7-v1/inputs/original/durable-journal-load-rust-oracle",
+        "sha256": "9c19d0b73565baba26bbc63a0041bd723bedddd125e5b24d57dd8e97d48ba3fb"
+      },
+      "/home/qian-qi/heptabao-load-3e83c36015e7-v1/inputs/original/journal_load_wire_oracle.rs": {
+        "bytes": 6749,
+        "path": "/home/qian-qi/heptabao-load-3e83c36015e7-v1/inputs/original/journal_load_wire_oracle.rs",
+        "sha256": "9fa9ba2aeeb8e682909f9af492a10274b4775dc9a709b187022cc79183589999"
+      },
+      "/home/qian-qi/heptabao-load-3e83c36015e7-v1/inputs/repository/crates/heptabao-durable-service/src/backend.rs": {
+        "bytes": 43317,
+        "path": "/home/qian-qi/heptabao-load-3e83c36015e7-v1/inputs/repository/crates/heptabao-durable-service/src/backend.rs",
+        "sha256": "5b76115a11625e18142ebbc2a04ca4c21d88f2c73735b354cb8c5e35eda29f87"
+      },
+      "/home/qian-qi/heptabao-load-3e83c36015e7-v1/inputs/repository/crates/heptabao-filesystem-guard/src/lib.rs": {
+        "bytes": 22006,
+        "path": "/home/qian-qi/heptabao-load-3e83c36015e7-v1/inputs/repository/crates/heptabao-filesystem-guard/src/lib.rs",
+        "sha256": "7de45d9839a55ba9e1f2fc60535840f241f8366c4b8273a3e90e27a0164864fd"
+      },
+      "/home/qian-qi/heptabao-load-3e83c36015e7-v1/inputs/repository/crates/heptabao-filesystem-guard/src/relative.rs": {
+        "bytes": 8019,
+        "path": "/home/qian-qi/heptabao-load-3e83c36015e7-v1/inputs/repository/crates/heptabao-filesystem-guard/src/relative.rs",
+        "sha256": "be660bea286be359f4883615c4982f2ebfc4e021b929e13dc133d5cae3017a91"
+      },
+      "/usr/bin/strace": {
+        "bytes": 2087432,
+        "path": "/usr/bin/strace",
+        "sha256": "28f957c227012de0b18d1bd7fff2d396cb693ea60ed8013be68de071e84b5001"
+      }
+    },
+    "compiler_verbose_version": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8\n",
+    "independent_audit_job": {
+      "id": "1a2771f8162-10ced-1bb97",
+      "request_digest": "6a76ca783fbcf5f34a5de7d2f59b2db82c963babadfb427dc84de92bd2a95fc8",
+      "status": {
+        "at_unix_ms": 1797294885249,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2771f8162-10ced-1bb97",
+        "launch_nonce": "00919a41fa294934d99da80050fc97ce",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1502,
+            "stored": 1502
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "archive": {
+      "path": "/home/qian-qi/heptabao-load-3e83c36015e7-v1/complete17-export-v1/complete17-evidence.tar.gz",
+      "bytes": 634962,
+      "sha256": "7e855a0055a822248a9d9408372573848f6fb497beb1b53173573a00a756c4b3",
+      "git_blob": "be332280bde9505612523b2c648a338f7051d096",
+      "members": 232,
+      "whole_member_bytes_readback_equal": true
+    },
+    "report_gzip": {
+      "path": "/home/qian-qi/heptabao-load-3e83c36015e7-v1/complete17-export-v1/verification.json.gz",
+      "bytes": 133026,
+      "sha256": "e683596c2ef3f4580d1faca5a0ee82c009bd221e07dac5c1f9c3b157aea75855",
+      "git_blob": "54cd820ed17d6510477c882d6c09f2fb8c3780a0"
+    },
+    "audit": {
+      "path": "/home/qian-qi/heptabao-load-3e83c36015e7-v1/session-complete17-v1/independent-audit.json",
+      "bytes": 64894,
+      "sha256": "57f06e4f00073a8ce0d4d8f65cb97eb63298506371814e3cc01cf87b56331117",
+      "git_blob": "9105a4c09654c99fdad3212d8a257a2de9607ae8"
+    },
+    "manifest": {
+      "path": "/home/qian-qi/heptabao-load-3e83c36015e7-v1/complete17-export-v1/archive-manifest.json",
+      "bytes": 71178,
+      "sha256": "0c80725ae7d9754e0353d7926b61aec459b0f400c95178a53163445b82de4bc1",
+      "git_blob": "504b3472e8d3d0c99e54816557e13c90d9e0ac93"
+    }
+  },
+  "source_review_binding": {
+    "source_path": "load-policy-integration-v1/drafts/generate_durable_journal_load_prototype_v1.py",
+    "source_bytes": 94197,
+    "source_sha256": "e526c4b1cad9c3b4369e31d5d7d66bbc846164ab5b81483e509b2884b46058ca",
+    "new_load_phase_sequence_reviewed": "62 direct verify ->63 guard verify ->64 open ->65 type/nlink ->66 guard verify ->67 type/length ->68 read_to_end(MAX+1), retry EINTR only, compare length after completion ->69 retain ->70 ignore close ->next file/final71 direct verify",
+    "review_does_not_replace_actual_native_execution": true,
+    "source_hia_text_bytes": 329174,
+    "source_hia_text_sha256": "25078b74706ca6404a3232229bb6e0f15610c9802a1681ed159101d27092b054",
+    "generator_git_blob": "ed928b7fff785feddff3155d87db5c3069d7fac8",
+    "compiled_policy_image_bytes": 285226,
+    "compiled_policy_image_sha256": "6413f9edf17b5a97c6c09128a3693424f95c5da50e3dcd59debf4d8504e2e9d2",
+    "clarification": "25078 is original HIA source text;6413 is B3-compiled policy.image.bin. Normal builder reorders step to entry without changing any of the117 function bodies. The reviewed source bytes are the actual build inputs."
+  },
+  "earlier_original_only_validation": {
+    "v2": {
+      "status": "ORIGINAL_ONLY_PASS",
+      "job_id": "1a276ff99f7-10ced-1b935",
+      "request_digest": "afd0f4358e3e910a529357925e771dd28dae7a001e984fb34b2c8742b30c4f59",
+      "exit_code": 0,
+      "tests": 17,
+      "cases": 120,
+      "paired_observations": 0,
+      "fence_checks": 116,
+      "trace_count": 101,
+      "raw_session_events": 480,
+      "elapsed_seconds": 4.003010857850313,
+      "report_bytes": 929576,
+      "report_sha256": "59abdbdc9193de52f01220a601d027d6da018cc2b61ca3c2ed4638df3264eda7",
+      "audit_blob": "1758af21945622b976668a94524e3a905f7b59d7",
+      "audit_script_blob": "01e524c5631b7b6c42699a335c8a0585c52b3a81",
+      "pins_rehashed": 11,
+      "compiler_verbose_identity_rechecked": true
+    },
+    "v3": {
+      "job_id": "1a2770a3d2a-10ced-1ba00",
+      "request_digest": "fe3a991cc43cc7c579c1472bbe6ff693d0f121a061f9e5a4f79aafe7da3f3721",
+      "status": "ORIGINAL_ONLY_PASS",
+      "tests": 17,
+      "paired_cases": 0,
+      "fences": 116,
+      "elapsed_seconds": 4.024412956088781,
+      "latest_fixture_same_as_paired": true,
+      "report_in_final_archive": true
+    }
+  },
+  "retained_failures": [
+    {
+      "job_id": "1a276fea30c-10ced-1b91c",
+      "request_digest": "8587b6722d9b2ccb5e3072320e9905e5b6dce4c0094fe3daab85239609799b51",
+      "fixture_blob": "15d296f579965fb9fa4a244874f2a480a39d08db",
+      "failure": "Observer assumed a whole 16-byte header in one write; Rust LineWriter split status10 at newline into5+11. V2 parses actual stdout stream. All protocol, body, error and deadline assertions unchanged.",
+      "included_in_archive": true,
+      "included_in_original_archive": true
+    },
+    {
+      "job_id": "1a2770d8c02-10ced-1ba50",
+      "request_digest": "8e03ae43dec87881374b37de325299ed01c496cfe25c1972d88e00a29acba500",
+      "state": "failed",
+      "exit_code": 1,
+      "reason": "AI395 /tmp actual EDQUOT despite statvfs free bytes; fail records and report write failures retained; never counted as product PASS.",
+      "raw_stderr_bytes": 81617,
+      "raw_stdout_bytes": 2506,
+      "quota_or_access_controls_changed": false,
+      "whole_raw_stderr_stdout_and_partial_report_and_traces_in_final_archive": true
+    }
+  ],
+  "transfer": {
+    "schema": "heptabao.journal.load.input-transfer-plan.v1",
+    "source": {
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-desktop-transfer-v1/load-inputs.tar.xz",
+      "bytes": 3379232,
+      "sha256": "5a270ce96510373306d693850657e8619ec5c6273cf594e49281fcee774c59d5"
+    },
+    "source_version": "66306:103417705:3379232:1797294020158871443:1797294020158871443",
+    "destination_host": "desktop",
+    "destination_path": "/home/qian-qi/heptabao-load-3e83c36015e7-v1/load-inputs.tar.xz",
+    "upload_id": "3e83c36015e74d7aa2e5227d25120601",
+    "expected_version": "absent",
+    "chunk_bytes": 65536,
+    "limits_unchanged": true,
+    "source_compile_job": "1a276f152b0-10ced-1b817",
+    "native_build_job": "1a277099ba5-10ced-1b9f2",
+    "whole_package_bytes_recomputed_and_remote_commit_verified": true,
+    "all_21_unpacked_members_byte_exact": true,
+    "physical_capacity_reservation_on_desktop_bytes": 436215808,
+    "original_executable_not_regenerated_or_stripped": true,
+    "original_sources_and_dependencies_kept_on_ai395": true,
+    "old_initialize_partial_upload_untouched": true
+  },
+  "original_reference_archive": {
+    "git_blob": "094f4dc9ba695b7249a3db4a2fb963c9a1b3b81d",
+    "bytes": 771155,
+    "sha256": "698357eeb3ed2016cd7d98c3772c28682a89d961c6dc5619e3775e18eb956e52",
+    "members": 220,
+    "all_members_readback_equal": true,
+    "git_blob_sha1_locally_recomputed": true,
+    "git_binary_remote_fetch_file_readback_pending": true,
+    "manifest_blob": "9b903b92321751f7aa15b5095ee83fdd8a2b8fdf",
+    "export_script_blob": "172a7ec8fa1501575df41aee97a909b9dadc4d23",
+    "report_gzip_blob": "335dc838349261a9a46f72bf877ca9b2cc60c552",
+    "report_gzip_bytes": 38657,
+    "report_gzip_sha256": "e4f9c819732ab85e55cc8a395d4a5e791a8e2f220e9aea5905abdc9698b89fef"
+  },
+  "readback": {
+    "all_text_blobs_fetched_and_byte_compared": true,
+    "binary_blobs_git_sha1_locally_recomputed_and_matches": true,
+    "binary_fetch_file_base64_readback_after_publisher_commit_pending": true
+  },
+  "qualification_boundaries": {
+    "fresh_candidate_full_original_rust_producer_claimed": false,
+    "complete_original_backend_replacement_claimed": false,
+    "production_server_activated": false,
+    "whole_product_ci_pass_claimed": false,
+    "original_backend_and_dependency_closure_reused": true,
+    "original_backend_regression_tests_reused": 3,
+    "original_source_file_count": 1254,
+    "dependency_file_count": 156
+  },
+  "pending_publish_verification": "Publisher should provide exact commit and four compressed-artifact paths after isolated branch publication; this agent will fetch_file(base64) and verify complete SHA256."
+}

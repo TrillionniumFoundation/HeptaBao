@@ -1,0 +1,169 @@
+{
+  "schema": "heptabao.load-transport-source-preservation.v1",
+  "status": "PASS",
+  "baseline_rows": 666,
+  "candidate_rows": 805,
+  "all_baseline_tuples_retained_in_exact_order": true,
+  "only_legacy_path_change": "op6-only current-read-owner cleanup at emit_header",
+  "abi_constants_unchanged": true,
+  "insertion_groups": [
+    {
+      "start_row": 148,
+      "end_row": 151,
+      "rows": 4
+    },
+    {
+      "start_row": 479,
+      "end_row": 482,
+      "rows": 4
+    },
+    {
+      "start_row": 500,
+      "end_row": 630,
+      "rows": 131
+    }
+  ],
+  "source_generation_job": "1a276f43fff-10ced-1b851",
+  "source_generation_status": {
+    "at_unix_ms": 1797292051469,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a276f43fff-10ced-1b851",
+    "launch_nonce": "305ceec7402ac0c0a0c4ee0f328eabe4",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 5490,
+        "stored": 5490
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "final_sources": {
+    "hia/journal/durable_journal_transport_program.py": {
+      "git_blob": "937015e5e9c2a5936805ac114ac0efd55b77b222",
+      "bytes": 30376,
+      "sha256": "0b2ecafcb68217abdaa9478cdecc9f3052457183d33f7a3edcb5130a685f115f"
+    },
+    "hia/journal/generate_durable_journal_transport.py": {
+      "git_blob": "358f293d4a1cf0fec82734624705c39d3c4db255",
+      "bytes": 20621,
+      "sha256": "188cc827c164d5938fff4c6cdab3adea882bd1fb4872265597e312be08c8d91f"
+    },
+    "hia/tests/fixtures/journal_transport_oracle.S": {
+      "git_blob": "8978d94e1f715c4f92999b1c7c0f9aa9b07e1a47",
+      "bytes": 14936,
+      "sha256": "79d252c10a85a51054a46aff370c1cb5c98a69f4e0e6e23dd6c10343862aaeb3"
+    },
+    "hia/journal/durable_journal_transport.hepta": {
+      "git_blob": "c61df995f47d7ed2d3b740259f2d1fe2caba05bf",
+      "sha256": "a68dd19c265ae3789a5967c10b8908e09058e569f6a56d91ae09aa2e0ac0be8a",
+      "bytes": 280074
+    },
+    "hia/journal/durable_journal_transport.authoring.json": {
+      "git_blob": "8826957e5cadc0f4f2edceac771c14e9a1b07331",
+      "sha256": "8cfa265c2380f74be741d4729f615fc8ffdf57344508c3ea5c659337cf035ccf",
+      "bytes": 2365
+    },
+    "source-generation-v1.json": {
+      "git_blob": "d5906bd97dd5e9c298f788a2c28fbd52eb44106e",
+      "sha256": "c9de13e4af200d018c0c471b996920c03a11af613d226030de544b311d875d80",
+      "bytes": 6754
+    }
+  },
+  "qualification_scope": "Source and Core verification only; new load policy not yet bound to ordinary native build. No load/op6 behavior result asserted.",
+  "baseline_program_blob": "c5fe947468cc23709336b3c3a69036ce2afe2d13",
+  "generated_hia": {
+    "instructions": 726,
+    "labels": 78,
+    "symbolic_rows": 805,
+    "sections": 6,
+    "functions": 22,
+    "max_ssa_definitions": 1339,
+    "workspace_bytes": 624
+  },
+  "optional_component_attempt": {
+    "job_id": "1a276f7a583-10ced-1b887",
+    "request_digest": "b1d1714cfec87d4e8403d1f8ea580f6cf598d70eaf86afb717716b3e17ea222b",
+    "launch_state": "launch_unknown",
+    "counted_as_pass": false,
+    "replayed": false,
+    "current_readonly_observation_job": "1a27701fa40-10ced-1b95f",
+    "current_readonly_observation_status": {
+      "at_unix_ms": 1797292949541,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a27701fa40-10ced-1b95f",
+      "launch_nonce": "b5d325c932404d3733107da21426bf62",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 780,
+          "stored": 780
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "observation": {
+      "schema": "heptabao.unknown-encoder-launch-readonly-observation.v1",
+      "job_id": "1a276f7a583-10ced-1b887",
+      "request_digest": "b1d1714cfec87d4e8403d1f8ea580f6cf598d70eaf86afb717716b3e17ea222b",
+      "unit": "hepta-runtime-job-1a276f7a583-10ced-1b887",
+      "unit_query_returncode": 0,
+      "unit_query_stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nExecMainStatus=0\nControlGroup=\n",
+      "unit_query_stderr": "",
+      "reported_job_directory_exists": false,
+      "expected_output_directory_exists": false,
+      "free_bytes": 461819904,
+      "scope": "Read-only exact owned unit and paths. Does not establish historical non-execution; no operation replay performed."
+    },
+    "observation_file": {
+      "bytes": 700,
+      "sha256": "d6e7eae091c55de0c12d2a72b0dba35c9beae2ae6b2ac0b4b45b0a3ab959aec5"
+    }
+  }
+}

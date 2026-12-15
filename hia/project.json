@@ -904,12 +904,13 @@
       "build": "python3 -B -m hia.journal.build_durable_journal_cli --output OUTPUT",
       "runtime": "standalone HIA ELF",
       "production_service": false,
-      "input": "persistent HJQ1 requests, captured append payloads and three independently bounded initialization bodies under one directory owner",
-      "output": "HJR1 statuses and actual physical journal bytes",
+      "input": "persistent HJQ1 requests, captured append/initialization bodies and zero-field load requests under one directory owner",
+      "output": "HJR1 statuses, actual journal bytes and complete three-artifact load responses",
       "journal_maximum_bytes": 67108864,
       "persistent_process": true,
       "methods": [
         "initialize_empty",
+        "load",
         "append_journal",
         "truncate_journal",
         "read_artifact(JOURNAL_LEAF)",
@@ -955,6 +956,32 @@
         "method_errors_retain_writer_fence": true,
         "python_or_rust_runtime_required": false,
         "encrypted_codec_or_service_initialization_claimed": false
+      },
+      "load_profile": {
+        "wire_operation": 6,
+        "request_reserved_u64_fields": [
+          0,
+          0,
+          0
+        ],
+        "artifact_order": [
+          "state.hbs",
+          "ledger.hbl",
+          "journal.hbj"
+        ],
+        "maximum_bytes_per_artifact": 67108864,
+        "maximum_artifact_body_bytes": 201326592,
+        "response_metadata_bytes": 24,
+        "reading": "three guarded descriptor-relative opens, independently captured metadata lengths, and bounded read_to_end(MAX+1)",
+        "length_comparison": "after EOF or the Take limit; intervening I/O errors retain their original priority",
+        "final_root_verification_before_response": true,
+        "successful_payloads_retained_until_complete_bundle": true,
+        "interrupted_reads_retried": true,
+        "file_drop_close_errors_ignored": true,
+        "method_errors_retain_writer_fence": true,
+        "filesystem_mutations": false,
+        "python_or_rust_runtime_required": false,
+        "encrypted_decode_or_recovery_claimed": false
       }
     }
   }
