@@ -69,6 +69,19 @@
 .equ SHA_BATCH_OFFSET,656
 .equ SHA_BATCH_BLOCKS,664
 .equ RESTORE_SHA_BLOCK,197696
+.equ FINISH_INTENT_LENGTH,704
+.equ FINISH_CAPTURE_INDEX,712
+.equ FINISH_COOKIE,720
+.equ FINISH_ACTIVE,826692168
+.equ FINISH_BORROWED_CALL,728
+.equ FINISH_SAVED_ERROR,736
+.equ FINISH_CLOSE_CONT,744
+.equ FINISH_CLEAN_INDEX,752
+.equ FINISH_INTENT_PREFIX,204800
+.equ FINISH_MAX_INTENT_BYTES,8192
+.equ FINISH_INTENT_PTR,160
+.equ FINISH_INTENT_LEN,168
+.equ FINISH_CAPTURE_COUNT,176
 _start:
  mov rbx,rsp
  xor r12d,r12d
@@ -247,6 +260,14 @@ dispatch_action:
  je emit_restore_commitments
  cmp eax,40
  je sha_compress_batch
+ cmp eax,41
+ je read_finish_intent_length
+ cmp eax,42
+ je capture_finish_body
+ cmp eax,43
+ je compare_finish_snapshot
+ cmp eax,44
+ je write_finish_replacement
  jmp internal_error
 observe:
  mov QWORD PTR [rbp+266336],rax
@@ -576,6 +597,8 @@ emit_response:
  syscall
  mov r15,-1
 emit_header:
+ cmp QWORD PTR [rbp+WORK+8],11
+ je emit_read_owner
  cmp QWORD PTR [rbp+WORK+8],10
  je emit_read_owner
  cmp QWORD PTR [rbp+WORK+8],9
@@ -946,6 +969,243 @@ checkpoint_expected_slot:
  lea rbx,[rbp+rbx+267368]
  lea r10,[rbp+267416]
  ret
+/* Four sealed captures precede the first finish method filesystem action.
+ * Only complete intent input exposes its bounded prefix to HIA. */
+read_finish_intent_length:
+ cmp QWORD PTR [rbp+WORK+8],11
+ jne internal_error
+ cmp QWORD PTR [rbp+WORK],120
+ jne internal_error
+ cmp QWORD PTR [rbp+WORK+FINISH_COOKIE],FINISH_ACTIVE
+ jne internal_error
+ cmp QWORD PTR [rbp+WORK+FINISH_BORROWED_CALL],0
+ jne internal_error
+ test r14,r14
+ js internal_error
+ test r15,r15
+ jns internal_error
+ cmp QWORD PTR [rbp+CFG+EXPECTED_COUNT],0
+ jne internal_error
+ cmp QWORD PTR [rbp+CFG+FINISH_CAPTURE_COUNT],0
+ jne internal_error
+ cmp QWORD PTR [rbp+CFG+CAPTURE_COUNT],0
+ jne internal_error
+ cmp QWORD PTR [rbp+CFG+FINISH_INTENT_PTR],0
+ jne internal_error
+ cmp QWORD PTR [rbp+CFG+FINISH_INTENT_LEN],0
+ jne internal_error
+ cmp QWORD PTR [rbp+WORK+INIT_SNAPSHOT],67108864
+ ja internal_error
+ cmp QWORD PTR [rbp+WORK+INIT_LEDGER],67108864
+ ja internal_error
+ cmp QWORD PTR [rbp+WORK+INIT_JOURNAL],67108864
+ ja internal_error
+ xor edi,edi
+ lea rsi,[rbp+COMPONENT]
+ mov edx,8
+ call read_exact
+ jmp observe
+capture_finish_body:
+ cmp QWORD PTR [rbp+WORK+8],11
+ jne internal_error
+ cmp QWORD PTR [rbp+WORK],121
+ jne internal_error
+ cmp QWORD PTR [rbp+WORK+FINISH_COOKIE],FINISH_ACTIVE
+ jne internal_error
+ cmp QWORD PTR [rbp+WORK+FINISH_BORROWED_CALL],0
+ jne internal_error
+ test r14,r14
+ js internal_error
+ test r15,r15
+ jns internal_error
+ cmp QWORD PTR [rbp+CFG+EXPECTED_COUNT],0
+ jne internal_error
+ cmp QWORD PTR [rbp+WORK+FINISH_INTENT_LENGTH],67108864
+ ja internal_error
+ cmp QWORD PTR [rbp+WORK+INIT_SNAPSHOT],67108864
+ ja internal_error
+ cmp QWORD PTR [rbp+WORK+INIT_LEDGER],67108864
+ ja internal_error
+ cmp QWORD PTR [rbp+WORK+INIT_JOURNAL],67108864
+ ja internal_error
+ mov rax,QWORD PTR [rbp+WORK+FINISH_CAPTURE_INDEX]
+ cmp rax,4
+ jae internal_error
+ mov rcx,QWORD PTR [rbp+CFG+FINISH_CAPTURE_COUNT]
+ cmp rax,rcx
+ jne internal_error
+ test rax,rax
+ je finish_select_intent
+ sub rax,1
+ mov rcx,QWORD PTR [rbp+CFG+CAPTURE_COUNT]
+ cmp rax,rcx
+ jne internal_error
+ mov rbx,rax
+ shl rax,3
+ mov rdx,QWORD PTR [rbp+rax+WORK+INIT_SNAPSHOT]
+ shl rbx,4
+ lea rbx,[rbp+rbx+CFG+CAPTURE_SNAPSHOT_PTR]
+ jmp finish_capture_shape
+finish_select_intent:
+ cmp QWORD PTR [rbp+CFG+CAPTURE_COUNT],0
+ jne internal_error
+ mov rdx,QWORD PTR [rbp+WORK+FINISH_INTENT_LENGTH]
+ lea rbx,[rbp+CFG+FINISH_INTENT_PTR]
+finish_capture_shape:
+ mov rsi,QWORD PTR [rbp+WORK+32]
+ cmp rsi,rdx
+ jne internal_error
+ cmp QWORD PTR [rbx],0
+ jne internal_error
+ cmp QWORD PTR [rbx+8],0
+ jne internal_error
+ cmp QWORD PTR [rbp+WORK+FINISH_CAPTURE_INDEX],0
+ jne finish_capture_allocate
+ call release_payload
+finish_capture_allocate:
+ mov rsi,QWORD PTR [rbp+WORK+32]
+ test rsi,rsi
+ je finish_capture_read
+ xor edi,edi
+ mov edx,3
+ mov r10d,34
+ mov r8,-1
+ xor r9d,r9d
+ mov eax,9
+ syscall
+ cmp rax,-4095
+ jae fatal_transport
+ mov QWORD PTR [rbx],rax
+ mov rsi,QWORD PTR [rbp+WORK+32]
+ mov QWORD PTR [rbx+8],rsi
+finish_capture_read:
+ mov rax,QWORD PTR [rbp+CFG+FINISH_CAPTURE_COUNT]
+ inc rax
+ mov QWORD PTR [rbp+CFG+FINISH_CAPTURE_COUNT],rax
+ cmp QWORD PTR [rbp+WORK+FINISH_CAPTURE_INDEX],0
+ je finish_capture_counted
+ mov rax,QWORD PTR [rbp+CFG+CAPTURE_COUNT]
+ inc rax
+ mov QWORD PTR [rbp+CFG+CAPTURE_COUNT],rax
+finish_capture_counted:
+ xor edi,edi
+ mov rsi,QWORD PTR [rbx]
+ mov rdx,QWORD PTR [rbx+8]
+ call read_exact
+ cmp QWORD PTR [rbp+WORK+FINISH_CAPTURE_INDEX],0
+ jne observe
+ mov rcx,QWORD PTR [rbp+WORK+FINISH_INTENT_LENGTH]
+ cmp rax,rcx
+ jne observe
+ mov r9,rax
+ cmp rcx,8192
+ jbe finish_prefix_ready
+ mov ecx,8192
+finish_prefix_ready:
+ mov rsi,QWORD PTR [rbp+CFG+FINISH_INTENT_PTR]
+ lea rdi,[rbp+FINISH_INTENT_PREFIX]
+ cld
+ rep movsb
+ mov rax,r9
+ jmp observe
+/* The snapshot descriptor is already closed. The borrowed comparison is
+ * performed by the actual HIA entry; native code supplies only its buffers. */
+compare_finish_snapshot:
+ cmp QWORD PTR [rbp+WORK+8],11
+ jne internal_error
+ cmp QWORD PTR [rbp+WORK],130
+ jne internal_error
+ cmp QWORD PTR [rbp+WORK+FINISH_COOKIE],FINISH_ACTIVE
+ jne internal_error
+ cmp QWORD PTR [rbp+WORK+FINISH_BORROWED_CALL],0
+ jne internal_error
+ test r14,r14
+ js internal_error
+ test r15,r15
+ jns internal_error
+ cmp QWORD PTR [rbp+CFG+EXPECTED_COUNT],0
+ jne internal_error
+ cmp QWORD PTR [rbp+CFG+FINISH_CAPTURE_COUNT],4
+ jne internal_error
+ cmp QWORD PTR [rbp+CFG+CAPTURE_COUNT],3
+ jne internal_error
+ cmp QWORD PTR [rbp+WORK+FINISH_CAPTURE_INDEX],4
+ jne internal_error
+ cmp QWORD PTR [rbp+WORK+FINISH_INTENT_LENGTH],8192
+ ja internal_error
+ cmp QWORD PTR [rbp+WORK+FINISH_INTENT_LENGTH],4
+ jb internal_error
+ mov rax,QWORD PTR [rbp+CFG+FINISH_INTENT_LEN]
+ mov rdx,QWORD PTR [rbp+WORK+FINISH_INTENT_LENGTH]
+ cmp rax,rdx
+ jne internal_error
+ cmp QWORD PTR [rbp+CFG+FINISH_INTENT_PTR],0
+ je internal_error
+ cmp r13,67108865
+ jne internal_error
+ test r12,r12
+ je internal_error
+ mov rsi,QWORD PTR [rbp+WORK+40]
+ cmp rsi,67108864
+ ja internal_error
+ mov rdi,r12
+ mov rdx,rbp
+ mov ecx,262208
+ lea r8,[rbp+WORK]
+ mov r9d,1024
+ mov QWORD PTR [rbp+WORK+FINISH_BORROWED_CALL],1
+ call _restore_policy
+ mov QWORD PTR [rbp+WORK+FINISH_BORROWED_CALL],0
+ cmp rax,1
+ ja internal_error
+ mov rbx,rax
+ call release_payload
+ mov rax,rbx
+ jmp observe
+write_finish_replacement:
+ cmp QWORD PTR [rbp+WORK+8],11
+ jne internal_error
+ cmp QWORD PTR [rbp+WORK],139
+ jne internal_error
+ cmp QWORD PTR [rbp+WORK+FINISH_COOKIE],FINISH_ACTIVE
+ jne internal_error
+ cmp QWORD PTR [rbp+WORK+FINISH_BORROWED_CALL],0
+ jne internal_error
+ test r14,r14
+ js internal_error
+ test r15,r15
+ js internal_error
+ cmp QWORD PTR [rbp+CFG+EXPECTED_COUNT],0
+ jne internal_error
+ cmp QWORD PTR [rbp+CFG+FINISH_CAPTURE_COUNT],4
+ jne internal_error
+ cmp QWORD PTR [rbp+CFG+CAPTURE_COUNT],3
+ jne internal_error
+ cmp QWORD PTR [rbp+WORK+FINISH_CAPTURE_INDEX],4
+ jne internal_error
+ test r12,r12
+ jne internal_error
+ test r13,r13
+ jne internal_error
+ call capture_slot
+ cmp rdx,67108864
+ ja internal_error
+ mov rax,QWORD PTR [rbp+WORK+32]
+ cmp rax,rdx
+ jne internal_error
+ mov r9,QWORD PTR [rbx+8]
+ cmp r9,rdx
+ jne internal_error
+ mov r8,QWORD PTR [rbx]
+ test r9,r9
+ je finish_write_empty
+ test r8,r8
+ je internal_error
+ jmp write_capture
+finish_write_empty:
+ test r8,r8
+ jne internal_error
+ jmp write_capture
 open_restore_leaf:
  cmp QWORD PTR [rbp+WORK],104
  jne internal_error
@@ -1574,6 +1834,7 @@ release_payload:
 release_payload_done:
  ret
 release_bundle:
+ call release_finish_intent
  call release_checkpoint_expected
  mov QWORD PTR [rbp+267360],0
  mov rdi,QWORD PTR [rbp+267312]
@@ -1603,6 +1864,19 @@ release_bundle_next_1:
  mov eax,11
  syscall
 release_bundle_next_2:
+ ret
+release_finish_intent:
+ mov QWORD PTR [rbp+CFG+FINISH_CAPTURE_COUNT],0
+ mov QWORD PTR [rbp+WORK+FINISH_BORROWED_CALL],0
+ mov rdi,QWORD PTR [rbp+CFG+FINISH_INTENT_PTR]
+ mov rsi,QWORD PTR [rbp+CFG+FINISH_INTENT_LEN]
+ mov QWORD PTR [rbp+CFG+FINISH_INTENT_PTR],0
+ mov QWORD PTR [rbp+CFG+FINISH_INTENT_LEN],0
+ test rsi,rsi
+ je release_finish_done
+ mov eax,11
+ syscall
+release_finish_done:
  ret
 release_checkpoint_expected:
  mov QWORD PTR [rbp+267416],0

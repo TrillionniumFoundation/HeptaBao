@@ -1,0 +1,132 @@
+{
+  "archive_members_verified": 51,
+  "archived_application_sources_compared_to_live_files": 13,
+  "candidate_bound_CI_pass_claimed": false,
+  "core_native_results_are_injected_component_observations": true,
+  "initial_review_script_error": "Assumed a nested files field in MANIFEST.json; the actual transport archive uses a flat path map. Corrected after reading the complete manifest.",
+  "native_executable_sha256": "0e22234bb464005acbf2450ab0c1c3635402dff94956138642744f24b96b6c3b",
+  "new_native_execution_performed_by_this_review": false,
+  "open_behavior_check": "Actual Rust fsync EINTR retry behavior is being compared; current component parity is not public-method closure.",
+  "ordinary_build_sha256": "4bd857f4a0b62202878810ad51d4c5f3136df4ad2b14b4d71f8df4615a6a9374",
+  "policy_source_sha256": "774980f6adaeca79f1ed03aec51f65f88b7b836e15ad5cb1109b0b6b6cf66ca5",
+  "production_server_activated": false,
+  "public_filesystem_equivalence_pass_claimed": false,
+  "recorded_core_native_comparisons": 1236,
+  "schema": "heptabao.finish-restore.root-component-custody.v1",
+  "source_objects": {
+    "compile_policy.py": {
+      "bytes": 4306,
+      "git_blob": "5b221d187df963fa310c471ef941c6a2de0a0cad",
+      "sha256": "ade6f86fcd66d2273e572954d33cc52bf4d51f06b2b443b38aefcf3693088f18"
+    },
+    "core-native-full-v1.json.gz": {
+      "bytes": 96514,
+      "git_blob": "a0a5fde6493e8d5af724ca16f08d945891088566",
+      "sha256": "b79335da03e729cf9a00a940c0b12f5e43d9e8a19c1aad7590ef11a57b0e529b"
+    },
+    "core-native-smoke-v1.json.gz": {
+      "bytes": 26889,
+      "git_blob": "c0afa6c76065f8257b451e5086f5aeee2c99c88d",
+      "sha256": "16a1a82b5440411091f55f33dc96c05c914de1c59a92cf508f791182de04cf9d"
+    },
+    "development-outcomes.json.gz": {
+      "bytes": 509,
+      "git_blob": "1ad9f06856efa09a69601279003f93020625acee",
+      "sha256": "4dd6f1ff794b6a45e2e1311be6adc9f0ebf3ad0c02dea0133cbf319b2ede91fb"
+    },
+    "hia/journal/FINISH_RESTORE_POLICY.md": {
+      "bytes": 7210,
+      "git_blob": "c04df5f5a2d1ff54b26e0369f2344eb7e19d92fc",
+      "sha256": "9fd5410d3b2cec322887cd83eebff972b350fa64ca99a96f209da45d5d6a26fe"
+    },
+    "hia/journal/durable_finish_restore_policy.hepta": {
+      "bytes": 326756,
+      "git_blob": "6535a977360d81ba024f59e15e95aa574c1c7997",
+      "sha256": "774980f6adaeca79f1ed03aec51f65f88b7b836e15ad5cb1109b0b6b6cf66ca5"
+    },
+    "hia/journal/durable_restore_transport.authoring.json": {
+      "bytes": 4201,
+      "git_blob": "b003333d0c774af944d4a0e6c874b3fcdfe14614",
+      "sha256": "9d422d00b595758ba77c4e9460028149a3559404442f8baeb1ce10480423867a"
+    },
+    "hia/journal/durable_restore_transport.hepta": {
+      "bytes": 426951,
+      "git_blob": "698143953e668355220c80aa1924dd63e4eaad9a",
+      "sha256": "8fc675bfc7fb0296f9103c6b907bd05a36372566371a2a2cd58dd9d12c5b2b37"
+    },
+    "hia/journal/durable_restore_transport_program.py": {
+      "bytes": 77807,
+      "git_blob": "f3811860d0d6746655d4859bf3149e6b4da0b343",
+      "sha256": "808ab54eba532dd3e2e35c47c1a117ea108405277a058267a491ee8004e46760"
+    },
+    "hia/journal/generate_durable_restore_transport.py": {
+      "bytes": 24827,
+      "git_blob": "46f63f07e0a444b3a825773a827817c59f949fad",
+      "sha256": "3099735e1580ae1140b03c71b0882e56c9b63fc12b2d7d52bea89b1c70dd9297"
+    },
+    "hia/journal/generate_finish_restore.py": {
+      "bytes": 39671,
+      "git_blob": "112c25805df56549b5f205b6c63305f4ea9cd1f4",
+      "sha256": "5ee1a0b9df17435b10373ad33127eb20a601a743563602e468f337624070f310"
+    },
+    "hia/journal/verify_finish_restore_policy.py": {
+      "bytes": 33268,
+      "git_blob": "2d4fd00110b1196c4acd56fb2fb283994ee62b2b",
+      "sha256": "5151fce7d2ec79a22c4612e6951a95b8ef63a620be7936c98afd3d963b05c0da"
+    },
+    "hia/tests/fixtures/restore_transport_oracle.S": {
+      "bytes": 39735,
+      "git_blob": "f1def102ca669bb9bdfc0803c69ab6fc15e0b284",
+      "sha256": "302f87c2febdb04ef0af2862573843c802f4d4b52f3f0fb902922d1c3c394e7a"
+    },
+    "hia/tests/restore_sha256_native_support.py": {
+      "bytes": 11315,
+      "git_blob": "d2f274c936260769b3a4fa33aaa43f10002a45ec",
+      "sha256": "7915941cec83e13ffaf6255d24cbcf360e3c06bd57f64aefe5950776d3eed755"
+    },
+    "hia/tests/restore_transport_native_support.py": {
+      "bytes": 13269,
+      "git_blob": "d83ce327cc3329fa3ecf94dc514e9eab4466dc56",
+      "sha256": "7ff17808b57c3c5ee0f28ecd975de102a8f6dea3c23b6b63a69fcaa7ee498e44"
+    },
+    "hia/tests/restore_transport_review.py": {
+      "bytes": 17397,
+      "git_blob": "696f9a2e95a6e1090c8376bf68fecbd5fb90a848",
+      "sha256": "0b3985b87efc5033a019d7934c80c73411bbabacccaf0c73f2db479d16392dde"
+    },
+    "hia/tests/test_restore_transport.py": {
+      "bytes": 9527,
+      "git_blob": "9257d584b8fbf599626ffa2ff68e600477417bfe",
+      "sha256": "0e9bcecd8543314a3b66b990f32e413ac7d54f0ca89624d8748b43cf814817f4"
+    },
+    "native-compiler-refusal-v1.tar.xz": {
+      "bytes": 35472,
+      "git_blob": "f90d681aea8bd8513e4e60a01076d4ecc5377a3e",
+      "sha256": "0132803daab0956cb3c92b739f0a72e20151f074075ad76d3a23d0a91cf1fa90"
+    },
+    "native-component-v1.json.gz": {
+      "bytes": 1676,
+      "git_blob": "e6ddad83a84d83dcc0813bef4222f65a3b15f77d",
+      "sha256": "8c3f2608559aad75863c033d1ea0cfac98c168d1f758f5dc09e869b48400b60d"
+    },
+    "native-component-v3.json.gz": {
+      "bytes": 1686,
+      "git_blob": "8e3febefb7bfd4e6ee8e8d10f3fadf0e70511c6a",
+      "sha256": "2419a1f7d9d58e6e244f836ee9181346569943de608646b6a7dfaa090b3d23d0"
+    },
+    "native-component-v3.tar.xz": {
+      "bytes": 69864,
+      "git_blob": "8ae2ff6b4dded26e1d05e867f157636b0a27f3b8",
+      "sha256": "fa91a03826daa066b289420544496cb189b14fba7fbe3b0f23b719fed7360712"
+    },
+    "ordinary-builder-core-native-full-v2.json.gz": {
+      "bytes": 96528,
+      "git_blob": "343ed91ec2cfdb3c5b0d2a153a97d66dcbf99591",
+      "sha256": "ec58540337ee9125a00e859b5822ad8a64e80075fe84df54fb225048ea7e8d09"
+    }
+  },
+  "source_regenerated_byte_exact": true,
+  "status": "SOURCE_AND_COMPLETED_COMPONENT_EVIDENCE_BOUND",
+  "unchanged_journal_function_count": 128,
+  "unchanged_query_function_count": 21
+}

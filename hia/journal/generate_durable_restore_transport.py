@@ -52,6 +52,9 @@ def generate(policy_generator, program_path):
                   ('program_load', 'retain_loaded_body'),
                   ('program_checkpoint_io', 'read_checkpoint_lengths'),
                   ('program_checkpoint_compare', 'compare_checkpoint_body'),
+                  ('program_finish_io', 'read_finish_intent_length'),
+                  ('program_finish_compare', 'compare_finish_snapshot'),
+                  ('program_finish_write', 'write_finish_replacement'),
                   ('program_restore_io', 'open_restore_leaf'),
                   ('program_sha_action', 'sha_compress_batch'),
                   ('program_sha_kernel', 'sha256_compress_blocks'),
@@ -316,6 +319,12 @@ def generate(policy_generator, program_path):
                 byte(0x0f); byte(0x05)
             elif op == 'ret':
                 byte(0xc3)
+            elif op == 'cld':
+                assert not args
+                byte(0xfc)
+            elif op == 'rep_movsb':
+                assert not args
+                byte(0xf3); byte(0xa4)
             elif op == 'data':
                 for value in args:
                     byte(value)

@@ -21,6 +21,9 @@ require, sha, load_program = grammar.require, grammar.sha, grammar.load_program
 
 def symbolic(row):
     op, *args = row
+    if op in ('cld', 'rep_movsb'):
+        require(not args, 'Implicit byte-copy operands cannot be overridden')
+        return op, ()
     if op == 'data32':
         require(1 <= len(args) <= 8 and all(type(v) is int and 0 <= v < (1 << 32) for v in args),
                 'Invalid typed SHA round constant')
@@ -75,6 +78,10 @@ def assembly_rows(raw):
         parts = line.split(None, 1)
         op = parts[0].lower()
         args = [v.strip() for v in parts[1].split(',')] if len(parts) > 1 else []
+        if op == 'rep':
+            require(args == ['movsb'], 'Only the bounded forward byte-copy repeat is allowed')
+            rows.append(('rep_movsb', ()))
+            continue
         if op in ('jmp', 'call') or op.startswith('j'):
             require(len(args) == 1 and re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', args[0]), 'Invalid assembly branch')
             if op not in ('jmp', 'call'):
@@ -88,7 +95,7 @@ def assembly_rows(raw):
                 rows.append(('lea', (grammar.register(args[0]), ('label_address', match[1]))))
                 continue
         require(op in ('mov', 'xor', 'cmp', 'test', 'sub', 'add', 'or', 'and', 'ror', 'shr', 'shl',
-                       'bswap', 'inc', 'lea', 'push', 'pop', 'ret', 'syscall'),
+                       'bswap', 'inc', 'lea', 'push', 'pop', 'ret', 'syscall', 'cld'),
                 'Unsupported assembly instruction: ' + line)
         rows.append(grammar.normalized(op, [grammar.operand(v, constants) for v in args]))
     return rows, constants
@@ -97,6 +104,15 @@ def assembly_rows(raw):
 def decoded_instruction(text, offset, raw):
     parts = text.split(None, 1)
     op = parts[0].lower()
+    if op == 'cld':
+        require(len(parts) == 1 and raw == b'\xfc', 'Direction flag instruction differs')
+        return 'cld', ()
+    if op == 'rep':
+        require(len(parts) == 2 and raw == b'\xf3\xa4'
+                and re.fullmatch(r'movs(?:b)?\s+BYTE PTR es:\[rdi\],\s*BYTE PTR ds:\[rsi\]',
+                                 parts[1], flags=re.I) is not None,
+                'Repeated byte-copy direction, count, source or destination differs')
+        return 'rep_movsb', ()
     if op not in ('and', 'ror', 'shr', 'shl', 'bswap'):
         return grammar.decoded_instruction(text, offset, raw)
     args = [v.strip() for v in parts[1].split(',')] if len(parts) > 1 else []

@@ -1,0 +1,315 @@
+{
+  "archive_recovery": {
+    "errno": 28,
+    "error": "No space left on device",
+    "native_helper_result": "PASS before archive",
+    "partial_bytes": 475136,
+    "partial_preserved_at": "/dev/shm/heptabao-3e83c36015e7-finish-evidence-v1/permanent-helpers-v1.partial.tar.xz",
+    "partial_sha256": "227b6fccf11a95f24d8007e67aa18d4a22e2cbe8938d99e3e4a60bbf3bb13b6f",
+    "recovery": "Separate v2 archive in task-owned tmpfs; no native rerun or limit change",
+    "stage": "tarfile.close/lzma.close",
+    "status": "ARCHIVE_WRITE_FAILED"
+  },
+  "build": {
+    "archive": {
+      "all_member_bytes_and_hashes_checked": true,
+      "bytes": 369424,
+      "members": 51,
+      "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/session-build-v2.tar.xz",
+      "sha256": "dbd1dd6b697e861274673b0ca9f2785ca9aaaad1a02fef627dedc182eaf71f23"
+    },
+    "build_directory": "/dev/shm/heptabao-3e83c36015e7-finish-session-v1",
+    "build_sha256": "4bd857f4a0b62202878810ad51d4c5f3136df4ad2b14b4d71f8df4615a6a9374",
+    "builder_path": "/workspace/scratch/3e83c36015e7/finish_restore_root_work/hia/journal/build_durable_restore_cli.py",
+    "builder_sha256": "6c3f27cbefe59381412b96bc5187d919e301d576c9125789b510b45718d028d1",
+    "cold_report_sha256": "9dcedcde80ed72617d119c52d6d2e6ce3bf7d00aa74a36d23ae87f713acde26b",
+    "compiler_reused": true,
+    "compiler_sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+    "complete_cold_source_count": 1151,
+    "decode_sha256": "ac7a268f2ff304cbbdb7bfc4afb892981e90fab8034d0c47f3a54f2c6218b918",
+    "executable_bytes": 617302,
+    "executable_sha256": "0e22234bb464005acbf2450ab0c1c3635402dff94956138642744f24b96b6c3b",
+    "fresh_cold_qualification_claimed": false,
+    "policy_image_sha256": "5c8df0b6403f5badce310704200b150f942fe33db2bc871f2e3754cb4ab66bfb",
+    "restore_entry": "durable_restore_finish_step",
+    "restore_policy_image_sha256": "0382b95fb6bbbf1f12f08681152a8da6f28f30252798fc70b438dd9f3a9c561a",
+    "restore_profile": "finish",
+    "restore_source_sha256": "774980f6adaeca79f1ed03aec51f65f88b7b836e15ad5cb1109b0b6b6cf66ca5",
+    "runtime_session_claimed": false,
+    "status": "NATIVE_FINISH_PROFILE_BUILD_AND_INDEPENDENT_DECODE_PASS",
+    "toolchain": {
+      "commit": "a4b61a87fb59eaa432f2aa37f43209624c90f853",
+      "path": "/workspace/scratch/3e83c36015e7/load_transport_work/local-toolchain-a4",
+      "repository": "https://github.com/TrillionniumFoundation/Hepta.git"
+    },
+    "transport_image_sha256": "63e9c59d336b685873cc7ce60cac65a3773a152560884b73f72269e20f17d441"
+  },
+  "encoder_core": {
+    "core_sha256": "0e1487a1ca4d24cb5437c004228267fa9436f5a66528f271a8db091a41b0272f",
+    "functions": 30,
+    "independent_assembly_semantics_equal": true,
+    "instructions": 5659,
+    "labels": 127,
+    "native_execution_claimed": false,
+    "program_rows": 1898,
+    "source_bytes": 426951,
+    "source_sha256": "8fc675bfc7fb0296f9103c6b907bd05a36372566371a2a2cd58dd9d12c5b2b37",
+    "status": "PASS"
+  },
+  "evidence_files": [
+    {
+      "bytes": 390,
+      "git_blob": "50c0902732e1ddb0118cff945815ea45bc602e26",
+      "kind": "evidence",
+      "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/encoder-core-v1.json",
+      "repository_path": "hia/evidence/finish-restore/transport/encoder-core-v1.json",
+      "sha256": "48789005e6112e84cefd50cab009f23ce5d4beb95f45a5c1b44ac62f13a89e4b"
+    },
+    {
+      "bytes": 2833,
+      "git_blob": "e4ab11766aa305a9b2950375c9524e9bc53d5bd6",
+      "kind": "evidence",
+      "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/encoder-native-v1.json",
+      "repository_path": "hia/evidence/finish-restore/transport/encoder-native-v1.json",
+      "sha256": "ad8255770484bf5b0afc3e039338951bdb6d591d0efa12c00d6573574eff42d2"
+    },
+    {
+      "bytes": 146112,
+      "git_blob": "cdabc19b388908128dfe5eb30041b5ed6c88f983",
+      "kind": "evidence",
+      "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/encoder-component-v1.tar.xz",
+      "repository_path": "hia/evidence/finish-restore/transport/encoder-component-v1.tar.xz",
+      "sha256": "60f09300598bd8fc78b9e2f7f0795692ba3cc5711a24baee02c14ec8a1fcbe26"
+    },
+    {
+      "bytes": 1241,
+      "git_blob": "647b3502afb3d5117a21730380b9712ec4246c24",
+      "kind": "evidence",
+      "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/session-build-v2.json",
+      "repository_path": "hia/evidence/finish-restore/transport/session-build-v2.json",
+      "sha256": "338e1924e061128c2feedeb10f31a43102d401d2e3ceeacbe6bddc4ffbbcbbdf"
+    },
+    {
+      "bytes": 369424,
+      "git_blob": "49ee2b18148215e8f460e14d5a8f82d106093584",
+      "kind": "evidence",
+      "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/session-build-v2.tar.xz",
+      "repository_path": "hia/evidence/finish-restore/transport/session-build-v2.tar.xz",
+      "sha256": "dbd1dd6b697e861274673b0ca9f2785ca9aaaad1a02fef627dedc182eaf71f23"
+    },
+    {
+      "bytes": 57423,
+      "git_blob": "9f6b52e77ca7b2c4cee053ae89e94525de6b82c3",
+      "kind": "evidence",
+      "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/permanent-helpers-v1.json.gz",
+      "repository_path": "hia/evidence/finish-restore/transport/permanent-helpers-v1.json.gz",
+      "sha256": "d0a4ebe68ad108f3e25a8f65a28f413a0ea2ce05091a39404df58df860740a6c"
+    },
+    {
+      "bytes": 477520,
+      "git_blob": "67d9c1860a82711a006dedbd1e9df7e7075b9067",
+      "kind": "evidence",
+      "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/permanent-helpers-v2.tar.xz",
+      "repository_path": "hia/evidence/finish-restore/transport/permanent-helpers-v2.tar.xz",
+      "sha256": "85dfed6c813b452ae12ae7871e8ba4f81e1c59cc8c7f79c7295e875e43980c5e"
+    },
+    {
+      "bytes": 475136,
+      "git_blob": "c1785fcf0d2e36a0952f695e5a663f6e4e438fdb",
+      "kind": "evidence",
+      "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/permanent-helpers-v1.partial.tar.xz",
+      "repository_path": "hia/evidence/finish-restore/transport/permanent-helpers-v1.partial.tar.xz",
+      "sha256": "227b6fccf11a95f24d8007e67aa18d4a22e2cbe8938d99e3e4a60bbf3bb13b6f"
+    },
+    {
+      "bytes": 500,
+      "git_blob": "d7c9096190aca88a5079fcf71ac0b9450caaa41e",
+      "kind": "evidence",
+      "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/archive-enospc-v1.json",
+      "repository_path": "hia/evidence/finish-restore/transport/archive-enospc-v1.json",
+      "sha256": "576072a94ceb6546a4a688892d06cb25f4e1811ef27fd138979832a44766eb29"
+    },
+    {
+      "bytes": 26411,
+      "git_blob": "45007ab36a182b0185df6b1520dd234c64fb17a3",
+      "kind": "evidence",
+      "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/source-comparison-v1.json",
+      "repository_path": "hia/evidence/finish-restore/transport/source-comparison-v1.json",
+      "sha256": "609d542046fb6d64b9b17fc6cd80640c3f6d0bc29da3acd6bb2e10d215a331d4"
+    },
+    {
+      "bytes": 594,
+      "git_blob": "7ea7b1f92be92976185f53c5d2c02c02c8280b59",
+      "kind": "evidence",
+      "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/archive-custody-v1.json",
+      "repository_path": "hia/evidence/finish-restore/transport/archive-custody-v1.json",
+      "sha256": "21d71e279d6ea94c8f7f19912f0f0ccd0f8b9258b9ed61cbdc764dbd2f211be3"
+    },
+    {
+      "bytes": 5127,
+      "git_blob": "7435e0b06eb900a2a222cea302e2120c415a8b8c",
+      "kind": "evidence",
+      "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/transport-review.md",
+      "repository_path": "hia/evidence/finish-restore/transport/README.md",
+      "sha256": "a53ec0da64f6d0b92241d4ffe7236a58e7bea985a60ac20a1ed65364aa6e90a3"
+    },
+    {
+      "bytes": 6316,
+      "git_blob": "f15a0302a6ad59d97459bf3b640da94ab685172d",
+      "kind": "evidence",
+      "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/git-readback-v1.json",
+      "repository_path": "hia/evidence/finish-restore/transport/git-readback-v1.json",
+      "sha256": "cb7a9d34f22a138710108080b540b79c21aab5db307562ed80bc9c3111e4c0ad"
+    }
+  ],
+  "independent_decode": {
+    "all_instructions_relocations_both_images_and_padding_verified": true,
+    "external_policy_calls": {
+      "_policy": 2,
+      "_restore_policy": 2
+    },
+    "inserted_rows": 257,
+    "instructions": 1763,
+    "labels": 127,
+    "old_sha256_kernel_bytes": 1816,
+    "old_sha256_kernel_sha256": "82e1249e6fb2704791892f6a9bba44fa95fe0a0088d91159d638e84a5720a5f9",
+    "old_symbolic_rows_retained": 1641,
+    "symbolic_rows": 1898
+  },
+  "integration_base": "32ee3dc39049079d4f6f5f1ba37e9183104b80fb",
+  "permanent_controls": {
+    "all_outputs_workspaces_tails_and_partial_observations_retained": true,
+    "capacity_refusals": 11,
+    "elapsed_seconds": 14.472241469000437,
+    "kernel_atomic_invalid": 11,
+    "kernel_calls": 52,
+    "kernel_valid": 41,
+    "limits_and_deadlines_changed": false,
+    "malformed_refusals": 39,
+    "packer_calls": 69,
+    "scope": "Direct permanent repository helper calls against the complete ordinary build; unittest setup was not repeated",
+    "status": "PASS",
+    "successful_exact_decoded_elf_emissions": 19
+  },
+  "private_ownership": {
+    "actions": [
+      41,
+      42,
+      43,
+      44
+    ],
+    "active_cookie": 826692168,
+    "active_cookie_work_slot": 720,
+    "all_response_request_failure_exit_paths_retire_captures": true,
+    "borrowed_flag_work_slot": 728,
+    "capture_order": [
+      "intent",
+      "snapshot",
+      "ledger",
+      "journal"
+    ],
+    "comparison_in_actual_hia_entry": true,
+    "intent_owner_cfg_slots": [
+      160,
+      168
+    ],
+    "intent_prefix_maximum": 8192,
+    "intent_prefix_offset": 204800,
+    "intent_wire_cap": 67108864,
+    "replacement_writes_borrow_captured_owners": true,
+    "snapshot_descriptor_closed_before_comparison": true,
+    "total_capture_count_cfg_slot": 176,
+    "wire_operation": 11
+  },
+  "remaining": {
+    "candidate_ci": "Root integration and candidate CI remain separate",
+    "full_backend_rewrite_claimed": false,
+    "future_policy_source_revision": "Requires a newly bound ordinary build; these receipts retain exact recorded source custody",
+    "policy_phase_equivalence": "rewrite_closure_audit owns separate Core/native phase matrix",
+    "real_method_sessions": "Root owns the actual Rust/HIA finish_restore session fixture. Exact ELF handed off; no session PASS asserted here.",
+    "remote_refs_modified_by_this_agent": false
+  },
+  "remote_readback": {
+    "count": 21,
+    "receipt_blob": "f15a0302a6ad59d97459bf3b640da94ab685172d",
+    "status": "PASS",
+    "total_bytes": 2187740
+  },
+  "schema": "heptabao.finish-restore-transport-handoff.v1",
+  "source_files": [
+    {
+      "bytes": 24827,
+      "git_blob": "46f63f07e0a444b3a825773a827817c59f949fad",
+      "kind": "source",
+      "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/hia/journal/generate_durable_restore_transport.py",
+      "repository_path": "hia/journal/generate_durable_restore_transport.py",
+      "sha256": "3099735e1580ae1140b03c71b0882e56c9b63fc12b2d7d52bea89b1c70dd9297"
+    },
+    {
+      "bytes": 77807,
+      "git_blob": "f3811860d0d6746655d4859bf3149e6b4da0b343",
+      "kind": "source",
+      "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/hia/journal/durable_restore_transport_program.py",
+      "repository_path": "hia/journal/durable_restore_transport_program.py",
+      "sha256": "808ab54eba532dd3e2e35c47c1a117ea108405277a058267a491ee8004e46760"
+    },
+    {
+      "bytes": 426951,
+      "git_blob": "698143953e668355220c80aa1924dd63e4eaad9a",
+      "kind": "source",
+      "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/hia/journal/durable_restore_transport.hepta",
+      "repository_path": "hia/journal/durable_restore_transport.hepta",
+      "sha256": "8fc675bfc7fb0296f9103c6b907bd05a36372566371a2a2cd58dd9d12c5b2b37"
+    },
+    {
+      "bytes": 4201,
+      "git_blob": "b003333d0c774af944d4a0e6c874b3fcdfe14614",
+      "kind": "source",
+      "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/hia/journal/durable_restore_transport.authoring.json",
+      "repository_path": "hia/journal/durable_restore_transport.authoring.json",
+      "sha256": "9d422d00b595758ba77c4e9460028149a3559404442f8baeb1ce10480423867a"
+    },
+    {
+      "bytes": 39735,
+      "git_blob": "f1def102ca669bb9bdfc0803c69ab6fc15e0b284",
+      "kind": "source",
+      "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/hia/tests/fixtures/restore_transport_oracle.S",
+      "repository_path": "hia/tests/fixtures/restore_transport_oracle.S",
+      "sha256": "302f87c2febdb04ef0af2862573843c802f4d4b52f3f0fb902922d1c3c394e7a"
+    },
+    {
+      "bytes": 17397,
+      "git_blob": "696f9a2e95a6e1090c8376bf68fecbd5fb90a848",
+      "kind": "source",
+      "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/hia/tests/restore_transport_review.py",
+      "repository_path": "hia/tests/restore_transport_review.py",
+      "sha256": "0b3985b87efc5033a019d7934c80c73411bbabacccaf0c73f2db479d16392dde"
+    },
+    {
+      "bytes": 13269,
+      "git_blob": "d83ce327cc3329fa3ecf94dc514e9eab4466dc56",
+      "kind": "source",
+      "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/hia/tests/restore_transport_native_support.py",
+      "repository_path": "hia/tests/restore_transport_native_support.py",
+      "sha256": "7ff17808b57c3c5ee0f28ecd975de102a8f6dea3c23b6b63a69fcaa7ee498e44"
+    },
+    {
+      "bytes": 9527,
+      "git_blob": "9257d584b8fbf599626ffa2ff68e600477417bfe",
+      "kind": "source",
+      "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/hia/tests/test_restore_transport.py",
+      "repository_path": "hia/tests/test_restore_transport.py",
+      "sha256": "0e9bcecd8543314a3b66b990f32e413ac7d54f0ca89624d8748b43cf814817f4"
+    },
+    {
+      "bytes": 11315,
+      "git_blob": "d2f274c936260769b3a4fa33aaa43f10002a45ec",
+      "kind": "source",
+      "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/hia/tests/restore_sha256_native_support.py",
+      "repository_path": "hia/tests/restore_sha256_native_support.py",
+      "sha256": "7915941cec83e13ffaf6255d24cbcf360e3c06bd57f64aefe5950776d3eed755"
+    }
+  ],
+  "status": "NATIVE_COMPONENT_BUILD_DECODE_AND_PERMANENT_HELPERS_PASS",
+  "workspace_root": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work"
+}

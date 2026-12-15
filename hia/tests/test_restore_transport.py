@@ -1,7 +1,7 @@
 """Permanent checks of the two-image HIA restore encoder and its emitted transport.
 
-The ordinary two-image builder admits the selected compiler's complete cold
-contract. Objdump only decodes the resulting bytes; it does not produce them.
+The ordinary two-image finish-profile builder admits the selected compiler's
+complete cold contract. Objdump only decodes the resulting bytes; it does not produce them.
 The 69 packet calls use a private observation copy of the native child with
 the original ABI and limits, adding whole-workspace identity observations.
 These are packer observations, separate from restore-session and shared calls.
@@ -40,7 +40,7 @@ class RestoreTransportTests(unittest.TestCase):
             raise RuntimeError('Restore transport tests require the selected compiler and complete cold report')
         cls.executable = build(cls.work / 'build', toolchain=os.environ.get('HEPTABAO_HIA_TOOLCHAIN'),
             compiler=compiler, cold_report=cold, repo=REPO, policy_root=JOURNAL,
-            restore_policy_root=JOURNAL, transport_root=JOURNAL)
+            restore_policy_root=JOURNAL, transport_root=JOURNAL, restore_profile='finish')
         cls.build_root = cls.executable.parent
         cls.build_raw = (cls.build_root / 'build.json').read_bytes()
         cls.build_report = json.loads(cls.build_raw)
@@ -80,14 +80,14 @@ class RestoreTransportTests(unittest.TestCase):
         review.build_custody(self.build_raw, image, policy, restore, program_path.name,
                              sha256(self.pins[program_path]).hexdigest())
         self.assertEqual(objdump.read_bytes(), objdump_raw, 'Diagnostic decoder changed')
-        self.assertEqual(result['instruction_count'], 1519)
-        self.assertEqual(len(result['labels']), 114)
-        self.assertEqual(len(rows), 1641)
+        self.assertEqual(result['instruction_count'], 1763)
+        self.assertEqual(len(result['labels']), 127)
+        self.assertEqual(len(rows), 1898)
         self.assertTrue(result['all_instructions_and_targets_match'])
         self.assertTrue(result['all_policy_bytes_match'])
         self.assertTrue(result['both_padding_gaps_zero'])
         self.assertTrue(result['no_dynamic_or_wx'])
-        self.assertEqual(result['external_policy_calls'], {'_policy': 2, '_restore_policy': 1})
+        self.assertEqual(result['external_policy_calls'], {'_policy': 2, '_restore_policy': 2})
         raw = (json.dumps(result, sort_keys=True, indent=2) + '\n').encode()
         (self.work / 'transport-disassembly.json').write_bytes(raw)
         TRANSPORT_DISASSEMBLY_OBSERVATIONS.append({

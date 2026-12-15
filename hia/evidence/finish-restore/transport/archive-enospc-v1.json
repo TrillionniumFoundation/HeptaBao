@@ -1,0 +1,11 @@
+{
+  "errno": 28,
+  "error": "No space left on device",
+  "native_helper_result": "PASS before archive",
+  "partial_bytes": 475136,
+  "partial_preserved_at": "/dev/shm/heptabao-3e83c36015e7-finish-evidence-v1/permanent-helpers-v1.partial.tar.xz",
+  "partial_sha256": "227b6fccf11a95f24d8007e67aa18d4a22e2cbe8938d99e3e4a60bbf3bb13b6f",
+  "recovery": "Separate v2 archive in task-owned tmpfs; no native rerun or limit change",
+  "stage": "tarfile.close/lzma.close",
+  "status": "ARCHIVE_WRITE_FAILED"
+}
