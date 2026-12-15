@@ -234,9 +234,52 @@ ROOTDEV,ROOTINO,RESULT,FLAGS,REPLYLEN,END,IO_LENGTH,EXIT=72,80,96,104,112,120,12
 MODE,INIT_SNAPSHOT,INIT_LEDGER,INIT_JOURNAL,INDEX,STAT,ERROR,COOKIE=160,216,224,232,240,256,440,640
 REQUEST,REPLY,OUT_BYTES,WORK_BYTES=262144,262176,262208,1024
 COOKIE_VALUE=0x31535248
+BATCH_SELECTOR,BATCH_OFFSET,BATCH_COUNT,BATCH_CONTINUE,BATCH_CURSOR,BATCH_REMAINING=648,656,664,672,680,688
 DELEGATE,OPEN_RESTORE,READ_CHUNK,EMIT_COMMITMENTS=36,37,38,39
 INVALID_ROOT,MISSING,CORRUPT,IO,CAPACITY=1,3,4,5,10
 MALFORMED=0x80030001
+
+
+def append_batch(m,F):
+    """Only complete SHA-256 blocks cross the fixed native compression ABI."""
+    ps=[('out','mutbuf'),('work','mutbuf')]
+    f=F('sha256_absorb',ps)
+    out,work='entry_out','entry_work'
+    remaining=f.r(work,BATCH_REMAINING)
+    f.branch(f.cmp('eq',remaining,f.c(0,'u64')),'done',(work,),'begin',(out,work))
+    out,work=f.b('begin',ps);used=f.r(out,USED)
+    f.branch(f.cmp('eq',used,f.c(0,'u64')),'bulk',(out,work),'carry',(out,work,used))
+    out,work,used=f.b('carry',ps+[('used','u64')])
+    remaining,cursor=f.r(work,BATCH_REMAINING),f.r(work,BATCH_CURSOR)
+    room=f.sub(f.c(64,'u64'),used)
+    take=f.v('u64','select',f.cmp('lt',remaining,room),remaining,room)
+    f.unit('buffer.move_within',out,f.add(f.c(BLOCK),f.cast(used)),
+           f.add(f.c(COMPONENT),f.cast(cursor)),f.cast(take))
+    used=f.add(used,take)
+    f.w(out,USED,used);f.w(work,BATCH_CURSOR,f.add(cursor,take))
+    f.w(work,BATCH_REMAINING,f.sub(remaining,take))
+    f.branch(f.cmp('eq',used,f.c(64,'u64')),'carry_batch',(out,work),'done',(work,))
+    out,work=f.b('carry_batch',ps)
+    f.wc(out,USED,0);f.wc(work,BATCH_SELECTOR,1);f.wc(work,BATCH_OFFSET,0)
+    f.wc(work,BATCH_COUNT,1);f.go(work,114,40)
+
+    out,work=f.b('bulk',ps);remaining=f.r(work,BATCH_REMAINING)
+    f.branch(f.cmp('ge',remaining,f.c(64,'u64')),'bulk_batch',(work,remaining),'remainder',(out,work,remaining))
+    work,remaining=f.b('bulk_batch',[('work','mutbuf'),('remaining','u64')])
+    count=f.v('u64','int.shr.checked',remaining,f.c(6,'u64'))
+    amount=f.v('u64','int.shl.checked',count,f.c(6,'u64'))
+    cursor=f.r(work,BATCH_CURSOR)
+    f.wc(work,BATCH_SELECTOR,0);f.w(work,BATCH_OFFSET,cursor);f.w(work,BATCH_COUNT,count)
+    f.w(work,BATCH_CURSOR,f.add(cursor,amount));f.w(work,BATCH_REMAINING,f.sub(remaining,amount))
+    f.go(work,114,40)
+    out,work,remaining=f.b('remainder',ps+[('remaining','u64')])
+    f.unit('buffer.move_within',out,f.c(BLOCK),
+           f.add(f.c(COMPONENT),f.cast(f.r(work,BATCH_CURSOR))),f.cast(remaining))
+    f.w(out,USED,remaining);f.jump('done',work)
+    (work,)=f.b('done',[('work','mutbuf')])
+    for at in (BATCH_SELECTOR,BATCH_OFFSET,BATCH_COUNT,BATCH_CONTINUE,BATCH_CURSOR,BATCH_REMAINING):
+        f.wc(work,at,0)
+    f.go(work,111,38);f.end()
 
 def append_methods(m,F):
     f=F('method_reply',[('out','mutbuf'),('work','mutbuf'),('status','u32')])
@@ -269,7 +312,7 @@ def append_methods(m,F):
 
     f=F('select',[('out','mutbuf'),('work','mutbuf')])
     f.call('names','u32','entry_out','entry_work')
-    for at in (LENGTH,OFFSET,NEXT,IO_LENGTH,ERROR):f.wc('entry_work',at,0)
+    for at in (LENGTH,OFFSET,NEXT,IO_LENGTH,ERROR,BATCH_SELECTOR,BATCH_OFFSET,BATCH_COUNT,BATCH_CONTINUE,BATCH_CURSOR,BATCH_REMAINING):f.wc('entry_work',at,0)
     f.go('entry_work',102,4);f.end()
 
     f=F('finish_bundle',[('out','mutbuf'),('work','mutbuf')]);total=f.c(24,'u64')
@@ -294,7 +337,7 @@ def append_methods(m,F):
     f.branch(valid,'begin',(out,work,op),'malformed',(out,work))
     out,work,op=f.b('begin',[('out','mutbuf'),('work','mutbuf'),('operation','u64')])
     f.w(work,OP,op)
-    for at in (EXPECTED,TARGET,LENGTH,OFFSET,NEXT,END,IO_LENGTH,INIT_SNAPSHOT,INIT_LEDGER,INIT_JOURNAL,INDEX,ERROR,544):f.wc(work,at,0)
+    for at in (EXPECTED,TARGET,LENGTH,OFFSET,NEXT,END,IO_LENGTH,INIT_SNAPSHOT,INIT_LEDGER,INIT_JOURNAL,INDEX,ERROR,544,BATCH_SELECTOR,BATCH_OFFSET,BATCH_COUNT,BATCH_CONTINUE,BATCH_CURSOR,BATCH_REMAINING):f.wc(work,at,0)
     f.wc(work,COOKIE,COOKIE_VALUE);f.ret(f.call('select','u32',out,work))
     out,work=f.b('malformed',[('out','mutbuf'),('work','mutbuf')])
     f.wc(work,COOKIE,0);f.wc(work,EXIT,64);f.reply(out,work,MALFORMED,end=1);f.end()
@@ -302,7 +345,7 @@ def append_methods(m,F):
     ps=[('out','mutbuf'),('work','mutbuf')]
     f=F('read_step',ps)
     out,work='entry_out','entry_work';phase=f.r(work,PHASE)
-    for number in range(102,114):
+    for number in range(102,115):
         f.branch(f.cmp('eq',phase,f.c(number,'u64')),'phase_'+str(number),(out,work),
                  'pick_'+str(number+1),(out,work,phase))
         out,work,phase=f.b('pick_'+str(number+1),ps+[('phase','u64')])
@@ -409,7 +452,8 @@ def append_methods(m,F):
                  f.cmp('eq',f.r(out,TOTAL),f.add(offset,f.c(len(DOMAIN)+16,'u64'))),
                  f.cmp('eq',f.r(out,ACTIVE),f.c(1,'u64')),
                  f.cmp('lt',f.r(out,USED),f.c(64,'u64')),
-                 f.cmp('eq',f.r(out,USED),f.v('u64','bit.and',f.r(out,TOTAL),f.c(63,'u64'))))
+                 f.cmp('eq',f.r(out,USED),f.v('u64','bit.and',f.r(out,TOTAL),f.c(63,'u64'))),
+                 *(f.cmp('eq',f.r(work,at),f.c(0,'u64')) for at in (BATCH_SELECTOR,BATCH_OFFSET,BATCH_COUNT,BATCH_CONTINUE,BATCH_CURSOR,BATCH_REMAINING)))
     f.branch(shape,'chunk_sign',(out,work),'bad')
     out,work=f.b('chunk_sign',ps);result=f.r(work,RESULT)
     f.branch(f.cmp('lt',result,f.c(1<<63,'u64')),'chunk_bound',(out,work,result),'io_close',(out,work))
@@ -426,10 +470,9 @@ def append_methods(m,F):
     out,work,result,total=f.b('chunk_length',ps+[('result','u64'),('total','u64')])
     f.branch(f.cmp('le',total,f.r(work,LENGTH)),'chunk_hash',(out,work,result,total),'corrupt_close',(out,work))
     out,work,result,total=f.b('chunk_hash',ps+[('result','u64'),('total','u64')])
-    status=f.call('sha256_update','u32',out,f.c(COMPONENT),f.cast(result))
-    f.branch(f.cmp('eq',status,f.c(0,'u32')),'chunk_saved',(work,total),'bad')
-    work,total=f.b('chunk_saved',[('work','mutbuf'),('total','u64')])
-    f.w(work,OFFSET,total);f.go(work,111,38)
+    f.w(work,OFFSET,total);f.w(out,TOTAL,f.add(total,f.c(len(DOMAIN)+16,'u64')))
+    f.wc(work,BATCH_CONTINUE,1);f.wc(work,BATCH_CURSOR,0);f.w(work,BATCH_REMAINING,result)
+    f.ret(f.call('sha256_absorb','u32',out,work))
 
     out,work=f.b('phase_112',ps)
     shape=f.both(f.cmp('eq',f.r(work,OFFSET),f.r(work,LENGTH)),
@@ -438,7 +481,8 @@ def append_methods(m,F):
                  f.cmp('eq',f.r(out,TOTAL),f.add(f.r(work,LENGTH),f.c(len(DOMAIN)+16,'u64'))),
                  f.cmp('eq',f.r(out,ACTIVE),f.c(1,'u64')),
                  f.cmp('lt',f.r(out,USED),f.c(64,'u64')),
-                 f.cmp('eq',f.r(out,USED),f.v('u64','bit.and',f.r(out,TOTAL),f.c(63,'u64'))))
+                 f.cmp('eq',f.r(out,USED),f.v('u64','bit.and',f.r(out,TOTAL),f.c(63,'u64'))),
+                 *(f.cmp('eq',f.r(work,at),f.c(0,'u64')) for at in (BATCH_SELECTOR,BATCH_OFFSET,BATCH_COUNT,BATCH_CONTINUE,BATCH_CURSOR,BATCH_REMAINING)))
     f.branch(shape,'commit_verify',(out,work),'bad')
     out,work=f.b('commit_verify',ps)
     f.branch(f.cmp('eq',f.r(work,RESULT),f.c(0,'u64')),'commit_identity',(out,work),'io_close',(out,work))
@@ -449,6 +493,37 @@ def append_methods(m,F):
     f.call('write64','',out,at,f.r(work,LENGTH))
     status=f.call('sha256_final','u32',out,f.add(at,f.c(8)))
     f.branch(f.cmp('eq',status,f.c(32,'u32')),'close_ok',(out,work),'bad')
+
+
+    out,work=f.b('phase_114',ps)
+    selector,source,count=(f.r(work,at) for at in (BATCH_SELECTOR,BATCH_OFFSET,BATCH_COUNT))
+    cursor,remaining=f.r(work,BATCH_CURSOR),f.r(work,BATCH_REMAINING)
+    total=f.r(out,TOTAL)
+    carry=f.both(f.cmp('eq',selector,f.c(1,'u64')),f.cmp('eq',source,f.c(0,'u64')),
+                 f.cmp('eq',count,f.c(1,'u64')),f.cmp('ge',cursor,f.c(1,'u64')),
+                 f.cmp('le',cursor,f.c(63,'u64')))
+    bulk=f.both(f.cmp('eq',selector,f.c(0,'u64')),f.cmp('le',source,f.c(63,'u64')),
+                f.cmp('ge',count,f.c(1,'u64')),f.cmp('le',count,f.c(1024,'u64')),
+                f.cmp('le',count,f.v('u64','int.shr.checked',f.sub(f.c(65536,'u64'),source),f.c(6,'u64'))),
+                f.cmp('eq',cursor,f.add(source,f.v('u64','int.shl.checked',count,f.c(6,'u64')))),
+                f.cmp('lt',remaining,f.c(64,'u64')))
+    shape=f.both(f.cmp('eq',f.r(work,RESULT),f.c(0,'u64')),
+                 f.cmp('eq',f.r(work,BATCH_CONTINUE),f.c(1,'u64')),
+                 f.cmp('eq',f.r(work,IO_LENGTH),f.c(65536,'u64')),
+                 f.cmp('eq',f.r(work,NEXT),f.r(work,LENGTH)),
+                 f.cmp('le',f.r(work,OFFSET),f.r(work,LENGTH)),
+                 f.cmp('eq',total,f.add(f.r(work,OFFSET),f.c(len(DOMAIN)+16,'u64'))),
+                 f.cmp('eq',f.r(out,ACTIVE),f.c(1,'u64')),
+                 f.cmp('eq',f.r(out,USED),f.c(0,'u64')),
+                 f.cmp('le',cursor,f.c(65536,'u64')),
+                 f.cmp('le',remaining,f.sub(f.c(65536,'u64'),cursor)),
+                 f.cmp('le',f.add(cursor,remaining),f.r(work,OFFSET)),
+                 f.cmp('le',remaining,total),
+                 f.cmp('eq',f.v('u64','bit.and',f.sub(total,remaining),f.c(63,'u64')),f.c(0,'u64')),
+                 f.v('bool','bool.or',carry,bulk))
+    f.branch(shape,'batch_resume',(out,work),'bad')
+    out,work=f.b('batch_resume',ps)
+    f.ret(f.call('sha256_absorb','u32',out,work))
 
     out,work=f.b('phase_113',ps)
     f.branch(f.cmp('eq',f.r(work,ERROR),f.c(0,'u64')),'commit_follow',(out,work),'saved_error',(out,work))
@@ -471,7 +546,7 @@ def append_methods(m,F):
                  f.cmp('ge',f.size('entry_work'),f.c(WORK_BYTES)))
     f.branch(valid,'kind',('entry_input','entry_out','entry_work'),'delegate')
     inp,out,work=f.b('kind',ps);phase=f.r(work,PHASE)
-    owned=f.both(f.cmp('ge',phase,f.c(102,'u64')),f.cmp('le',phase,f.c(113,'u64')))
+    owned=f.both(f.cmp('ge',phase,f.c(102,'u64')),f.cmp('le',phase,f.c(114,'u64')))
     f.branch(owned,'active',(out,work,phase),'header_kind',(out,work,phase))
     out,work,phase=f.b('header_kind',[('out','mutbuf'),('work','mutbuf'),('phase','u64')])
     header=f.both(f.cmp('eq',phase,f.c(10,'u64')),f.cmp('eq',f.r(work,RESULT),f.c(32,'u64')),
@@ -512,6 +587,7 @@ def append_methods(m,F):
 
 _author=context()
 _F=append_kernel(_author)
+append_batch(_author,_F)
 append_methods(_author,_F)
 code=_author.code
 signatures=_author.signatures
@@ -523,9 +599,10 @@ def main():
     path.write_text(text)
     print(json.dumps({'path':str(path),'bytes':len(text.encode()),'functions':len(signatures),
                       'instructions':sum(' = ' in line and line.startswith('  ') for line in text.splitlines()),
-                      'operations':[9,10],'phases':list(range(102,114)),
+                      'operations':[9,10],'phases':list(range(102,115)),
                       'performance_qualification_required':True}))
 
 
 if __name__=='__main__':main()
+
 

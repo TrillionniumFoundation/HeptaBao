@@ -8,6 +8,7 @@ compiles, assembles, links or executes the emitted ELF.
 from pathlib import Path
 import argparse
 import json
+import re
 import shutil
 import struct
 
@@ -18,8 +19,92 @@ EXTERNAL = ('_policy', '_restore_policy')
 require, sha, load_program = grammar.require, grammar.sha, grammar.load_program
 
 
+def symbolic(row):
+    op, *args = row
+    if op == 'data32':
+        require(1 <= len(args) <= 8 and all(type(v) is int and 0 <= v < (1 << 32) for v in args),
+                'Invalid typed SHA round constant')
+        return 'data', struct.pack('<' + 'I' * len(args), *args)
+    if op == 'rr' and args[0] in ('and', 'or'):
+        instruction, width, dest, source = args
+        require(width in (32, 64), 'Invalid scalar bitwise width')
+        return grammar.normalized(instruction, [grammar.register(dest, width), grammar.register(source, width)])
+    if op == 'alu_imm' and args[0] == 'and':
+        instruction, width, dest, value = args
+        require(width in (32, 64), 'Invalid scalar mask width')
+        return grammar.normalized(instruction, [grammar.register(dest, width), ('imm', value)])
+    if op == 'shift_imm':
+        instruction, width, dest, amount = args
+        require(instruction in ('ror', 'shr', 'shl') and width in (32, 64)
+                and type(amount) is int and 0 < amount < width, 'Invalid scalar rotate/shift')
+        return grammar.normalized(instruction, [grammar.register(dest, width), ('imm', amount)])
+    if op == 'bswap':
+        width, dest = args
+        require(width == 32, 'Invalid SHA word byte-swap width')
+        return grammar.normalized('bswap', [grammar.register(dest, width)])
+    return grammar.symbolic(row)
+
+
+def assembly_rows(raw):
+    """Read the extended textual oracle; never assemble it into machine code."""
+    constants, rows = {}, []
+    text = re.sub(r'/\*.*?\*/', '', raw.decode('utf-8'), flags=re.S)
+    for number, original in enumerate(text.splitlines(), 1):
+        line = original.split('#', 1)[0].strip()
+        if not line or line.startswith(('.intel_syntax ', '.global ')) or line == '.text':
+            continue
+        if line.startswith('.equ '):
+            name, value = line[5:].split(',', 1)
+            require(name.strip() not in constants, 'Duplicate assembly constant')
+            constants[name.strip()] = grammar.numeric(value.strip(), constants)
+            continue
+        if ':' in line:
+            label, line = line.split(':', 1)
+            require(re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', label) is not None, 'Invalid assembly label')
+            rows.append(('label', label))
+            line = line.strip()
+            if not line:
+                continue
+        if line.startswith(('.byte ', '.long ')):
+            is_word = line.startswith('.long ')
+            values = [grammar.numeric(v.strip(), constants) for v in line[6:].split(',')]
+            require(all(0 <= v < (1 << (32 if is_word else 8)) for v in values), 'Invalid assembly data')
+            rows.append(('data', struct.pack('<' + 'I' * len(values), *values) if is_word else bytes(values)))
+            continue
+        require(not line.startswith('.'), 'Unhandled assembly directive at line ' + str(number))
+        parts = line.split(None, 1)
+        op = parts[0].lower()
+        args = [v.strip() for v in parts[1].split(',')] if len(parts) > 1 else []
+        if op in ('jmp', 'call') or op.startswith('j'):
+            require(len(args) == 1 and re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', args[0]), 'Invalid assembly branch')
+            if op not in ('jmp', 'call'):
+                require(op[1:] in grammar.CC, 'Unsupported assembly branch condition')
+                op = 'j' + grammar.CC[op[1:]]
+            rows.append((op, (('label_address', args[0]),)))
+            continue
+        if op == 'lea' and len(args) == 2:
+            match = re.fullmatch(r'\[rip\s*\+\s*([A-Za-z_][A-Za-z0-9_]*)\]', args[1])
+            if match:
+                rows.append(('lea', (grammar.register(args[0]), ('label_address', match[1]))))
+                continue
+        require(op in ('mov', 'xor', 'cmp', 'test', 'sub', 'add', 'or', 'and', 'ror', 'shr', 'shl',
+                       'bswap', 'inc', 'lea', 'push', 'pop', 'ret', 'syscall'),
+                'Unsupported assembly instruction: ' + line)
+        rows.append(grammar.normalized(op, [grammar.operand(v, constants) for v in args]))
+    return rows, constants
+
+
+def decoded_instruction(text, offset, raw):
+    parts = text.split(None, 1)
+    op = parts[0].lower()
+    if op not in ('and', 'ror', 'shr', 'shl', 'bswap'):
+        return grammar.decoded_instruction(text, offset, raw)
+    args = [v.strip() for v in parts[1].split(',')] if len(parts) > 1 else []
+    return grammar.normalized(op, [grammar.operand(v) for v in args])
+
+
 def check_program(program, values, oracle_source=None):
-    rows = [grammar.symbolic(row) for row in program]
+    rows = [symbolic(row) for row in program]
     labels = [value for op, value in rows if op == 'label']
     require(labels and labels[0] == '_start' and len(labels) == len(set(labels)),
             'Invalid restore label sequence')
@@ -33,7 +118,7 @@ def check_program(program, values, oracle_source=None):
     if oracle_source is not None:
         require(sha(oracle_source) == values.get('ASSEMBLY_ORACLE_SHA256'),
                 'Restore assembly SHA differs from PROGRAM provenance')
-        oracle, constants = grammar.assembly_rows(oracle_source)
+        oracle, constants = assembly_rows(oracle_source)
         require(constants == values.get('ABI_CONSTANTS'), 'Restore assembly ABI differs')
         require(len(rows) == len(oracle), 'Restore PROGRAM/assembly row counts differ')
         for index, (expected, observed) in enumerate(zip(rows, oracle)):
@@ -98,7 +183,7 @@ def verify_image(path, image, journal_policy, restore_policy, rows, objdump,
         raw, text = decoded[offset]
         require(1 <= len(raw) <= 15 and offset + len(raw) <= journal_at
                 and image[offset:offset + len(raw)] == raw, 'Restore decoder bytes differ')
-        observed = grammar.decoded_instruction(text, offset, raw)
+        observed = decoded_instruction(text, offset, raw)
         special = [item for item in operands if item[0] == 'label_address']
         if special:
             require(len(special) == 1, 'Multiple restore targets in one instruction')

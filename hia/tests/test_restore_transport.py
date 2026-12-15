@@ -17,6 +17,7 @@ import unittest
 from hia.journal.build_durable_restore_cli import build
 from hia.tests import restore_transport_native_support as native
 from hia.tests import restore_transport_review as review
+from hia.tests import restore_sha256_native_support as sha_native
 
 REPO = Path(__file__).resolve().parents[2]
 JOURNAL = REPO / 'hia' / 'journal'
@@ -24,6 +25,7 @@ ORACLE = REPO / 'hia' / 'tests' / 'fixtures' / 'restore_transport_oracle.S'
 TRANSPORT_EXECUTION_OBSERVATIONS = []
 TRANSPORT_BUILD_OBSERVATION = {}
 TRANSPORT_DISASSEMBLY_OBSERVATIONS = []
+SHA_KERNEL_OBSERVATIONS = []
 
 
 class RestoreTransportTests(unittest.TestCase):
@@ -48,11 +50,13 @@ class RestoreTransportTests(unittest.TestCase):
         cls.pins.update({path: path.read_bytes() for path in (
             ORACLE, Path(__file__).resolve(), Path(native.__file__).resolve(),
             Path(review.__file__).resolve(), Path(review.grammar.__file__).resolve(),
+            Path(sha_native.__file__).resolve(),
             Path(native.__file__).with_name('journal_transport_observer_child.py'))})
         cls.pins.update({cls.build_root / name: (cls.build_root / name).read_bytes()
                         for name in ('build.json', 'transport.image.bin', 'policy.image.bin', 'restore-policy.image.bin', 'heptabao-journal-restore')})
         TRANSPORT_EXECUTION_OBSERVATIONS.clear()
         TRANSPORT_DISASSEMBLY_OBSERVATIONS.clear()
+        SHA_KERNEL_OBSERVATIONS.clear()
         TRANSPORT_BUILD_OBSERVATION.clear()
         TRANSPORT_BUILD_OBSERVATION.update(
             build=cls.build_report, build_sha256=cls.build_sha256,
@@ -76,9 +80,9 @@ class RestoreTransportTests(unittest.TestCase):
         review.build_custody(self.build_raw, image, policy, restore, program_path.name,
                              sha256(self.pins[program_path]).hexdigest())
         self.assertEqual(objdump.read_bytes(), objdump_raw, 'Diagnostic decoder changed')
-        self.assertEqual(result['instruction_count'], 1073)
-        self.assertEqual(len(result['labels']), 104)
-        self.assertEqual(len(rows), 1177)
+        self.assertEqual(result['instruction_count'], 1519)
+        self.assertEqual(len(result['labels']), 114)
+        self.assertEqual(len(rows), 1641)
         self.assertTrue(result['all_instructions_and_targets_match'])
         self.assertTrue(result['all_policy_bytes_match'])
         self.assertTrue(result['both_padding_gaps_zero'])
@@ -115,6 +119,15 @@ class RestoreTransportTests(unittest.TestCase):
         self.assertEqual(report['capacity_refusals'], 0)
         self.assertEqual(report['successful_exact_elf_emissions'], 19)
 
+    def test_scalar_kernel_vectors_chaining_and_atomic_refusals(self):
+        report = sha_native.observe_kernel(self.build_root, self.work / 'scalar-kernel',
+                                           SHA_KERNEL_OBSERVATIONS)
+        self.assertEqual(report['native_calls'], 52)
+        self.assertEqual(report['valid_calls'], 41)
+        self.assertEqual(report['atomic_invalid_calls'], 11)
+        self.assertTrue(report['all_outputs_exact'])
+        self.assertTrue(report['all_inputs_workspaces_unchanged'])
+
 
 def qualification_observation():
     """Snapshot available evidence; the outer qualifier owns the suite result."""
@@ -128,11 +141,15 @@ def qualification_observation():
         'build_observation': TRANSPORT_BUILD_OBSERVATION,
         'entry_execution_counts': {
             'durable_restore_transport_pack': {
-                'backend': 'cold-compiled-flat-x86-64', 'count': returned}},
+                'backend': 'cold-compiled-flat-x86-64', 'count': returned},
+            'sha256_compress_blocks': {
+                'backend': 'HIA-symbolic-native-instructions',
+                'count': sum(r.get('native_call_returned') is True for r in SHA_KERNEL_OBSERVATIONS)}},
         'declared_test_case_counts': {'rejections': 50, 'success': 19, 'total': 69},
         'observed_test_case_counts': {**groups, 'total': len(records)},
         'packer_observations': records,
         'disassembly_observations': TRANSPORT_DISASSEMBLY_OBSERVATIONS,
+        'sha256_kernel_observations': SHA_KERNEL_OBSERVATIONS,
         'scope': {
             'test_native_calls': 'Actual packer entry returns, separate from shared NativeModule counters',
             'build_native_pack': 'Separate ordinary-builder receipt; not included in the 69 test cases',

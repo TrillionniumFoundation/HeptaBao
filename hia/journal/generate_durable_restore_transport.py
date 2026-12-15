@@ -26,7 +26,7 @@ REGISTERS = dict(zip(('rax', 'rcx', 'rdx', 'rbx', 'rsp', 'rbp', 'rsi', 'rdi',
 CONDITIONS = {'b': 2, 'ae': 3, 'e': 4, 'z': 4, 'ne': 5, 'be': 6,
               'a': 7, 's': 8, 'ns': 9}
 RR_OPCODES = {'mov': 0x89, 'xor': 0x31, 'cmp': 0x39,
-              'test': 0x85, 'sub': 0x29, 'add': 0x01}
+              'test': 0x85, 'sub': 0x29, 'add': 0x01, 'and': 0x21, 'or': 0x09}
 
 
 def module(name, path):
@@ -53,6 +53,8 @@ def generate(policy_generator, program_path):
                   ('program_checkpoint_io', 'read_checkpoint_lengths'),
                   ('program_checkpoint_compare', 'compare_checkpoint_body'),
                   ('program_restore_io', 'open_restore_leaf'),
+                  ('program_sha_action', 'sha_compress_batch'),
+                  ('program_sha_kernel', 'sha256_compress_blocks'),
                   ('program_streams', 'read_exact'), ('program_exit', 'internal_error')]
     offsets = [next(i for i, row in enumerate(program) if row == ('label', label))
                for _, label in boundaries]
@@ -82,10 +84,17 @@ def generate(policy_generator, program_path):
             super().__init__(name, params, *args, **kwargs)
 
         def b(self, name, params=()):
+            self.block_constants = {}
             values = super().b(name, params)
             self.emission_flag = next((value for value, (label, _) in zip(values, params)
                                        if label == 'emit'), None)
             return values
+
+        def c(self, value, typ='usize'):
+            key = (typ, value)
+            if key not in self.block_constants:
+                self.block_constants[key] = super().c(value, typ)
+            return self.block_constants[key]
 
         def call(self, name, typ, *args):
             if name in emitters:
@@ -253,12 +262,29 @@ def generate(policy_generator, program_path):
                 pos = f.call('mov_imm', 'usize', out, pos, c(int(width == 64)), c(reg(dest)), c(value, 'u64'))
             elif op == 'alu_imm':
                 instruction, width, dest, value = args
-                group = {'add': 0, 'or': 1, 'sub': 5, 'cmp': 7}[instruction]
+                group = {'add': 0, 'or': 1, 'and': 4, 'sub': 5, 'cmp': 7}[instruction]
                 pos = f.call('rr', 'usize', out, pos, c(0x81, 'u8'), c(int(width == 64)), c(group), c(reg(dest)))
                 pos = f.call('imm32', 'usize', out, pos, c(value, 'u32'))
             elif op == 'inc':
                 width, dest = args
                 pos = f.call('rr', 'usize', out, pos, c(0xff, 'u8'), c(int(width == 64)), c(0), c(reg(dest)))
+            elif op == 'shift_imm':
+                instruction, width, dest, amount = args
+                assert width in (32, 64) and 0 < amount < width
+                group = {'ror': 1, 'shl': 4, 'shr': 5}[instruction]
+                pos = f.call('rr', 'usize', out, pos, c(0xc1, 'u8'), c(int(width == 64)), c(group), c(reg(dest)))
+                byte(amount)
+            elif op == 'bswap':
+                width, dest = args
+                assert width == 32
+                pos = f.call('rex', 'usize', out, pos, c(0), c(0), c(0), c(reg(dest)))
+                byte(0x0f)
+                byte(0xc8 + (reg(dest) & 7))
+            elif op == 'data32':
+                assert 1 <= len(args) <= 8
+                for value in args:
+                    assert type(value) is int and 0 <= value < (1 << 32)
+                    pos = f.call('imm32', 'usize', out, pos, c(value, 'u32'))
             elif op in ('load', 'store', 'lea'):
                 width, register, base, index, disp = args
                 memory({'load': 0x8b, 'store': 0x89, 'lea': 0x8d}[op], width, reg(register), base, index, disp)

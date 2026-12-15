@@ -78,11 +78,61 @@ class Engine:
   if atomic:assert [bytes(v) for v in values]==[bytes(v) for v in after],(label,'non-atomic result')
   return action,after
 
+
+# Independent scalar observation model. Expected public digests use hashlib.
+_K=(
+ 0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+ 0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+ 0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+ 0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+ 0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+ 0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+ 0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+ 0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2)
+def compress_reference(words,blocks):
+ assert len(blocks)>0 and len(blocks)%64==0
+ mask=(1<<32)-1
+ rotate=lambda x,n:((x>>n)|(x<<(32-n)))&mask
+ state=list(words)
+ for offset in range(0,len(blocks),64):
+  schedule=list(struct.unpack_from('>16I',blocks,offset))
+  for i in range(16,64):
+   x,y=schedule[i-15],schedule[i-2]
+   lo=rotate(x,7)^rotate(x,18)^(x>>3)
+   hi=rotate(y,17)^rotate(y,19)^(y>>10)
+   schedule.append((schedule[i-16]+lo+schedule[i-7]+hi)&mask)
+  a,b,c,d,e,f,g,h=state
+  for constant,word in zip(_K,schedule):
+   one=(h+(rotate(e,6)^rotate(e,11)^rotate(e,25))+((e&f)^((~e)&g))+constant+word)&mask
+   two=((rotate(a,2)^rotate(a,13)^rotate(a,22))+((a&b)^(a&c)^(b&c)))&mask
+   a,b,c,d,e,f,g,h=(one+two)&mask,a,b,c,(d+one)&mask,e,f,g
+  state=[(x+y)&mask for x,y in zip(state,(a,b,c,d,e,f,g,h))]
+ return state
+
+def compression_observation(engine,values):
+ out,work=values[1:]
+ selector,offset,count=(get(work,at) for at in (648,656,664))
+ assert get(work,PHASE)==114 and get(work,OP)==10 and get(work,COOKIE)==COOKIE_VALUE
+ assert get(out,ACTIVE)==1 and 1<=count<=1024
+ if selector==0:
+  assert offset<=65536 and count*64<=65536-offset
+  start=COMPONENT+offset
+ else:
+  assert selector==1 and offset==0 and count==1
+  start=SHA_BASE+64
+ data=bytes(out[start:start+count*64]);before=bytes(out[SHA_BASE:SHA_BASE+32])
+ after=struct.pack('<8I',*compress_reference(struct.unpack('<8I',before),data))
+ out[SHA_BASE:SHA_BASE+32]=after;put(work,RESULT,0)
+ engine.report.setdefault('compression_observations',[]).append({
+  'index':get(work,INDEX),'selector':selector,'offset':offset,'blocks':count,
+  'input_sha256':sha(data),'before_state_hex':before.hex(),'after_state_hex':after.hex(),
+  'actual_native_kernel':False})
+
 class Driver:
  def __init__(self,engine,operation,lengths,bodies=None,stride=65536):
   self.engine,self.operation,self.lengths=engine,operation,tuple(lengths)
   self.bodies=tuple(bodies) if bodies is not None else None
-  self.stride=stride;self.cache={}
+  self.stride=stride;self.cache={};self.batch_cache={}
   assert len(self.lengths)==(3 if operation==9 else 6)
   if operation==10:assert self.bodies is not None and tuple(map(len,self.bodies))==self.lengths
  def observe(self,action,values):
@@ -97,8 +147,10 @@ class Driver:
   elif action==13:
    put(work,RESULT,min(self.stride,max(0,self.lengths[index]-get(work,OFFSET))))
   elif action==38:
-   offset=get(work,OFFSET);piece=self.bodies[index][offset:offset+self.stride]
+   offset=get(work,OFFSET);size=self.stride(index,offset) if callable(self.stride) else self.stride
+   piece=self.bodies[index][offset:offset+size]
    out[COMPONENT:COMPONENT+len(piece)]=piece;put(work,RESULT,len(piece))
+  elif action==40:compression_observation(self.engine,values)
   elif action in (29,30):put(work,RESULT,0)
   else:raise AssertionError(('unexpected requested action',action,phase))
  def walk(self,label,values,action,expected_status=0,patch=None,cache=False,max_steps=2048):
@@ -110,7 +162,9 @@ class Driver:
    phase,index=get(work,PHASE),get(work,INDEX)
    row={'action':action,'phase':phase,'index':index,'offset':get(work,OFFSET),
         'length':get(work,LENGTH),'io_length':get(work,IO_LENGTH)}
-   if cache:self.cache.setdefault((phase,index),(action,clone(values)))
+   if cache:
+    self.cache.setdefault((phase,index),(action,clone(values)))
+    if phase==114:self.batch_cache.setdefault((index,get(work,648)),(action,clone(values)))
    self.observe(action,values)
    if patch is not None and patch(row,values,injections):
     injections.append({'step':step,'phase':phase,'index':index,'result':get(work,RESULT)})
@@ -167,7 +221,7 @@ def smoke_cases(engine):
  assert sum(row['phase']==112 for row in trace)==6
  assert [row['index'] for row in trace if row['phase']==104]==list(range(6))
  for operation in range(9):
-  for phase in (0,9,10,62,71,81,101,114,MASK):
+  for phase in (0,9,10,62,71,81,101,115,MASK):
    current=state(operation,phase=phase)
    engine.invoke('legacy delegates '+str((operation,phase)),current,36,category='legacy_gateway',atomic=True)
  return replacement,commitment
@@ -298,7 +352,7 @@ def framing_and_delegation_cases(engine):
   if phase==10:continue
   current=state(9,phase=phase);put(current[2],OP,10);put(current[2],COOKIE,COOKIE_VALUE)
   engine.invoke('all old continuations delegate '+str(phase),current,36,category='legacy_gateway',atomic=True)
- for phase in (114,115,1<<32,MASK):
+ for phase in (115,116,1<<32,MASK):
   engine.invoke('unclaimed private phase delegates '+str(phase),state(9,phase=phase),36,
                 category='legacy_gateway',atomic=True)
  for which,limit in ((1,OUT),(2,1024)):
@@ -310,13 +364,14 @@ def framing_and_delegation_cases(engine):
  engine.invoke('checkpoint borrowed convention untouched',current,36,category='legacy_gateway',atomic=True)
 
 def observed(d,phase,index=0):
+ if phase==114 and (phase,index) not in d.cache:index=next(i for p,i in d.cache if p==phase)
  action,values=d.cache[(phase,index)]
  current=clone(values);d.observe(action,current)
  return current
 
 def private_cases(engine,drivers):
  for d in drivers:
-  phases=range(102,111) if d.operation==9 else (*range(102,108),111,112,113)
+  phases=range(102,111) if d.operation==9 else (*range(102,108),111,112,113,114)
   for phase in phases:
    seed=observed(d,phase)
    mutations=[]
@@ -337,7 +392,7 @@ def private_cases(engine,drivers):
     current=clone(seed);put(current[2],ERROR,value)
     engine.invoke('private error continuation '+str((d.operation,phase,value)),current,0xffffffff,
                   category='private_abi',atomic=True)
-  wrong_phases=(111,112,113) if d.operation==9 else (108,109,110)
+  wrong_phases=(111,112,113,114) if d.operation==9 else (108,109,110)
   for phase in wrong_phases:
    current=observed(d,102);put(current[2],PHASE,phase)
    engine.invoke('private cross-method continuation '+str((d.operation,phase)),current,0xffffffff,
@@ -367,7 +422,52 @@ def private_cases(engine,drivers):
  seed=observed(commitment,111);put(seed[2],RESULT,65537)
  engine.invoke('impossible chunk read count',seed,0xffffffff,category='private_abi',atomic=True)
 
+
+def batch_cases(engine):
+ bodies=tuple(bytes((i*131+index*17+9)%256 for i in range(n))
+              for index,n in enumerate((3,64,128,255,65536,65539)))
+ driver=Driver(engine,10,tuple(map(len,bodies)),bodies,
+               stride=lambda index,offset:3 if offset==0 else 65536)
+ trace,_=driver.success('complete batches and short first read',cache=True)
+ assert any(row['blocks']==1024 and row['selector']==0
+            for row in engine.report['compression_observations'])
+ assert sum(row['phase']==112 for row in trace)==6
+ for selector,index in ((0,5),(1,0)):
+  action,before=driver.batch_cache[(index,selector)]
+  seed=clone(before);driver.observe(action,seed)
+  after=engine.invoke('inclusive completed batch bound '+str(selector),seed,38)[1]
+  assert all(get(after[2],at)==0 for at in (648,656,664,672,680,688))
+  assert after[1][SHA_BASE:SHA_BASE+32]==seed[1][SHA_BASE:SHA_BASE+32]
+  mutations=[(648,2),(648,MASK),(664,0),(664,1025),(664,MASK),
+   (672,0),(672,2),(672,MASK),(680,0),(680,65537),(680,MASK),
+   (688,65536),(688,MASK),(RESULT,1),(RESULT,-4),(RESULT,MASK)]
+  if selector==1:mutations += [(656,1),(656,64),(656,MASK),(664,2)]
+  else:mutations += [(656,64),(656,65536),(656,MASK),(680,65535),(688,64)]
+  for at,value in mutations:
+   current=clone(seed);put(current[2],at,value)
+   engine.invoke('batch private work '+str((selector,at,value)),current,0xffffffff,
+                 category='private_abi',atomic=True)
+  for at,value in ((USED,1),(USED,64),(ACTIVE,0),(ACTIVE,2),(TOTAL,0),(TOTAL,MASK)):
+   current=clone(seed);put(current[1],at,value)
+   engine.invoke('batch private SHA '+str((selector,at,value)),current,0xffffffff,
+                 category='private_abi',atomic=True)
+ action,before=driver.batch_cache[(0,1)]
+ current=clone(before);driver.observe(action,current)
+ put(current[2],680,63)
+ # A carry cursor cannot consume more bytes than the accepted payload total.
+ engine.invoke('batch cursor exceeds accepted payload',current,0xffffffff,
+               category='private_abi',atomic=True)
+ for phase in (111,112):
+  seed=observed(driver,phase,0)
+  for at in (648,656,664,672,680,688):
+   for value in (1,MASK):
+    current=clone(seed);put(current[2],at,value)
+    engine.invoke('completed batch slots must be clear '+str((phase,at,value)),current,0xffffffff,
+                  category='private_abi',atomic=True)
+
+
 def full_cases(engine,replacement,commitment):
+ batch_cases(engine)
  drivers=(replacement,commitment)
  metadata_cases(engine,drivers)
  read_cases(engine,replacement,commitment)
@@ -397,6 +497,7 @@ def main():
  pins={p:p.read_bytes() for p in paths}
  report={'schema':'heptabao.staged-restore-injected-phases.v1','status':'RUNNING','suite':args.suite,'cases':[],
   'scope':{'real_filesystem_operations':False,'descriptor_metadata_and_read_results':'injected',
+   'compression':'independent scalar compression observations injected; actual native kernel qualified separately',
    'real_original_rust_backend_differential':False,'native_entry':'durable_restore_step only',
    'legacy_image_changed':False,'maximum_payload_commitment_qualified':False,
    'whole_durable_backend_replaced':False},
@@ -454,6 +555,7 @@ def main():
   report.update(elapsed_seconds=time.monotonic()-started,case_count=len(report['cases']),
    native_comparison_count=sum(row['native_compared'] for row in report['cases']),
    scenario_count=len(report.get('scenarios',[])),
+   compression_observation_count=len(report.get('compression_observations',[])),
    injection_count=sum(len(row['injections']) for row in report.get('scenarios',[])),
    legacy_delegation_count=sum(row['category']=='legacy_gateway' for row in report['cases']),
    private_abi_count=sum(row['category']=='private_abi' for row in report['cases']),
@@ -464,4 +566,5 @@ def main():
    'injection_count','legacy_delegation_count','private_abi_count','elapsed_seconds')}),flush=True)
 
 if __name__=='__main__':main()
+
 

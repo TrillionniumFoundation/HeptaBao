@@ -1083,17 +1083,29 @@
       "raw_commitment_read_bytes": 65536,
       "raw_commitment_eintr_result": "Io",
       "original_journal_policy_image_unchanged": true,
-      "independently_verified_policy_functions": 20,
-      "policy_private_core_native_comparisons": 4036,
-      "five_second_maximum_commitment_gate": "open: scalar HIA compression exceeded the unchanged deadline",
-      "paired_filesystem_gate": "pending",
+      "independently_verified_policy_functions": 21,
+      "policy_private_core_native_comparisons": 4277,
+      "five_second_maximum_commitment_gate": "PASS in complete paired filesystem fixture on ELF 1fb2d16222113ea140d8f8ba0199d2b0ff568c7454127509f013c9d22d4c0738; fresh combined candidate CI pending",
+      "paired_filesystem_gate": "PASS: 26 test methods, 444 complete original-Rust/native pairs, 2088 writer-fence checks; detailed audit archive integration pending",
       "candidate_bound_complete_native_ci": "pending",
       "remaining": [
-        "six full 64 MiB commitments within the unchanged five-second exchange budget",
-        "actual original-Rust/native filesystem and fault session pairs",
+        "fresh combined candidate native CI and complete original Rust qualification",
         "publish_restore, finish_restore and complete encrypted durable recovery",
+        "public owner interfaces and fifteen immutable-object methods",
         "primary service integration, network/TLS, providers and whole-crate retirement"
-      ]
+      ],
+      "policy_instructions": 3417,
+      "retained_public_method_test_regressions": 98,
+      "compression_profile": {
+        "runtime": "HIA-authored scalar x86-64 compression kernel",
+        "block_bytes": 64,
+        "maximum_blocks_per_batch": 1024,
+        "maximum_batch_bytes": 65536,
+        "host_hash_runtime": false,
+        "sha_instruction_extensions_required": false,
+        "domain_padding_and_digest_framing": "checked HIA policy",
+        "independent_kernel_native_calls": 52
+      }
     }
   }
 }

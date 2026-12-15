@@ -65,6 +65,10 @@
 .equ RESTORE_COMMITMENTS,196608
 .equ RESTORE_SHA_STATE,197632
 .equ RESTORE_SHA_BYTES,1024
+.equ SHA_BATCH_SOURCE,648
+.equ SHA_BATCH_OFFSET,656
+.equ SHA_BATCH_BLOCKS,664
+.equ RESTORE_SHA_BLOCK,197696
 _start:
  mov rbx,rsp
  xor r12d,r12d
@@ -241,6 +245,8 @@ dispatch_action:
  je read_restore_chunk
  cmp eax,39
  je emit_restore_commitments
+ cmp eax,40
+ je sha_compress_batch
  jmp internal_error
 observe:
  mov QWORD PTR [rbp+266336],rax
@@ -1036,6 +1042,468 @@ emit_restore_commitments:
  mov edx,240
  call write_stdout
  jmp observe
+sha_compress_batch:
+ cmp QWORD PTR [rbp+WORK+8],10
+ jne internal_error
+ cmp QWORD PTR [rbp+WORK],114
+ jne internal_error
+ cmp QWORD PTR [rbp+WORK+RESTORE_COOKIE],RESTORE_ACTIVE
+ jne internal_error
+ cmp QWORD PTR [rbp+WORK+BUNDLE_INDEX],6
+ jae internal_error
+ cmp QWORD PTR [rbp+RESTORE_SHA_STATE+48],1
+ jne internal_error
+ test r14,r14
+ js internal_error
+ test r15,r15
+ js internal_error
+ mov rsi,QWORD PTR [rbp+WORK+SHA_BATCH_BLOCKS]
+ test rsi,rsi
+ je internal_error
+ cmp rsi,1024
+ ja internal_error
+ mov rax,QWORD PTR [rbp+WORK+SHA_BATCH_SOURCE]
+ test rax,rax
+ je sha_batch_component
+ cmp rax,1
+ jne internal_error
+ cmp QWORD PTR [rbp+WORK+SHA_BATCH_OFFSET],0
+ jne internal_error
+ cmp rsi,1
+ jne internal_error
+ lea rdi,[rbp+RESTORE_SHA_BLOCK]
+ mov esi,64
+ jmp sha_batch_ready
+sha_batch_component:
+ mov rax,QWORD PTR [rbp+WORK+SHA_BATCH_OFFSET]
+ cmp rax,65536
+ ja internal_error
+ mov edx,65536
+ sub rdx,rax
+ shl rsi,6
+ cmp rsi,rdx
+ ja internal_error
+ lea rdi,[rbp+rax+COMPONENT]
+sha_batch_ready:
+ lea rdx,[rbp+RESTORE_SHA_STATE]
+ mov ecx,32
+ call sha256_compress_blocks
+ test eax,eax
+ jne internal_error
+ jmp observe
+sha256_compress_blocks:
+ test rsi,rsi
+ je sha256_invalid
+ cmp rsi,65536
+ ja sha256_invalid
+ cmp rcx,32
+ jb sha256_invalid
+ mov rax,rsi
+ and rax,63
+ jne sha256_invalid
+ push rbx
+ push rbp
+ push r12
+ push r13
+ push r14
+ push r15
+ sub rsp,288
+ mov QWORD PTR [rsp+256],rdi
+ shr rsi,6
+ mov QWORD PTR [rsp+264],rsi
+ mov QWORD PTR [rsp+272],rdx
+sha256_block:
+ mov rdi,QWORD PTR [rsp+256]
+ xor esi,esi
+sha256_initial_words:
+ mov eax,DWORD PTR [rdi+rsi]
+ bswap eax
+ mov DWORD PTR [rsp+rsi],eax
+ add rsi,4
+ cmp rsi,64
+ jb sha256_initial_words
+sha256_schedule:
+ mov eax,DWORD PTR [rsp+rsi-60]
+ mov ebx,eax
+ mov ecx,eax
+ ror eax,7
+ ror ebx,18
+ shr ecx,3
+ xor eax,ebx
+ xor eax,ecx
+ mov edx,DWORD PTR [rsp+rsi-8]
+ mov ebx,edx
+ mov ecx,edx
+ ror edx,17
+ ror ebx,19
+ shr ecx,10
+ xor edx,ebx
+ xor edx,ecx
+ add eax,edx
+ mov edx,DWORD PTR [rsp+rsi-28]
+ add eax,edx
+ mov edx,DWORD PTR [rsp+rsi-64]
+ add eax,edx
+ mov DWORD PTR [rsp+rsi],eax
+ add rsi,4
+ cmp rsi,256
+ jb sha256_schedule
+ mov rsi,QWORD PTR [rsp+272]
+ mov eax,DWORD PTR [rsi]
+ mov ebx,DWORD PTR [rsi+4]
+ mov ecx,DWORD PTR [rsi+8]
+ mov edx,DWORD PTR [rsi+12]
+ mov r8d,DWORD PTR [rsi+16]
+ mov r9d,DWORD PTR [rsi+20]
+ mov r10d,DWORD PTR [rsi+24]
+ mov r11d,DWORD PTR [rsi+28]
+ lea rdi,[rip+sha256_constants]
+ xor ebp,ebp
+sha256_rounds:
+ mov r12d,r8d
+ ror r12d,6
+ mov r13d,r8d
+ ror r13d,11
+ xor r12d,r13d
+ mov r13d,r8d
+ ror r13d,25
+ xor r12d,r13d
+ mov r13d,r9d
+ xor r13d,r10d
+ and r13d,r8d
+ xor r13d,r10d
+ add r12d,r13d
+ add r12d,r11d
+ mov r13d,DWORD PTR [rdi+rbp+0]
+ add r12d,r13d
+ mov r13d,DWORD PTR [rsp+rbp+0]
+ add r12d,r13d
+ mov r13d,eax
+ ror r13d,2
+ mov r14d,eax
+ ror r14d,13
+ xor r13d,r14d
+ mov r14d,eax
+ ror r14d,22
+ xor r13d,r14d
+ mov r14d,eax
+ and r14d,ebx
+ mov r15d,eax
+ or r15d,ebx
+ and r15d,ecx
+ or r14d,r15d
+ add r13d,r14d
+ add edx,r12d
+ mov r11d,r12d
+ add r11d,r13d
+ mov r12d,edx
+ ror r12d,6
+ mov r13d,edx
+ ror r13d,11
+ xor r12d,r13d
+ mov r13d,edx
+ ror r13d,25
+ xor r12d,r13d
+ mov r13d,r8d
+ xor r13d,r9d
+ and r13d,edx
+ xor r13d,r9d
+ add r12d,r13d
+ add r12d,r10d
+ mov r13d,DWORD PTR [rdi+rbp+4]
+ add r12d,r13d
+ mov r13d,DWORD PTR [rsp+rbp+4]
+ add r12d,r13d
+ mov r13d,r11d
+ ror r13d,2
+ mov r14d,r11d
+ ror r14d,13
+ xor r13d,r14d
+ mov r14d,r11d
+ ror r14d,22
+ xor r13d,r14d
+ mov r14d,r11d
+ and r14d,eax
+ mov r15d,r11d
+ or r15d,eax
+ and r15d,ebx
+ or r14d,r15d
+ add r13d,r14d
+ add ecx,r12d
+ mov r10d,r12d
+ add r10d,r13d
+ mov r12d,ecx
+ ror r12d,6
+ mov r13d,ecx
+ ror r13d,11
+ xor r12d,r13d
+ mov r13d,ecx
+ ror r13d,25
+ xor r12d,r13d
+ mov r13d,edx
+ xor r13d,r8d
+ and r13d,ecx
+ xor r13d,r8d
+ add r12d,r13d
+ add r12d,r9d
+ mov r13d,DWORD PTR [rdi+rbp+8]
+ add r12d,r13d
+ mov r13d,DWORD PTR [rsp+rbp+8]
+ add r12d,r13d
+ mov r13d,r10d
+ ror r13d,2
+ mov r14d,r10d
+ ror r14d,13
+ xor r13d,r14d
+ mov r14d,r10d
+ ror r14d,22
+ xor r13d,r14d
+ mov r14d,r10d
+ and r14d,r11d
+ mov r15d,r10d
+ or r15d,r11d
+ and r15d,eax
+ or r14d,r15d
+ add r13d,r14d
+ add ebx,r12d
+ mov r9d,r12d
+ add r9d,r13d
+ mov r12d,ebx
+ ror r12d,6
+ mov r13d,ebx
+ ror r13d,11
+ xor r12d,r13d
+ mov r13d,ebx
+ ror r13d,25
+ xor r12d,r13d
+ mov r13d,ecx
+ xor r13d,edx
+ and r13d,ebx
+ xor r13d,edx
+ add r12d,r13d
+ add r12d,r8d
+ mov r13d,DWORD PTR [rdi+rbp+12]
+ add r12d,r13d
+ mov r13d,DWORD PTR [rsp+rbp+12]
+ add r12d,r13d
+ mov r13d,r9d
+ ror r13d,2
+ mov r14d,r9d
+ ror r14d,13
+ xor r13d,r14d
+ mov r14d,r9d
+ ror r14d,22
+ xor r13d,r14d
+ mov r14d,r9d
+ and r14d,r10d
+ mov r15d,r9d
+ or r15d,r10d
+ and r15d,r11d
+ or r14d,r15d
+ add r13d,r14d
+ add eax,r12d
+ mov r8d,r12d
+ add r8d,r13d
+ mov r12d,eax
+ ror r12d,6
+ mov r13d,eax
+ ror r13d,11
+ xor r12d,r13d
+ mov r13d,eax
+ ror r13d,25
+ xor r12d,r13d
+ mov r13d,ebx
+ xor r13d,ecx
+ and r13d,eax
+ xor r13d,ecx
+ add r12d,r13d
+ add r12d,edx
+ mov r13d,DWORD PTR [rdi+rbp+16]
+ add r12d,r13d
+ mov r13d,DWORD PTR [rsp+rbp+16]
+ add r12d,r13d
+ mov r13d,r8d
+ ror r13d,2
+ mov r14d,r8d
+ ror r14d,13
+ xor r13d,r14d
+ mov r14d,r8d
+ ror r14d,22
+ xor r13d,r14d
+ mov r14d,r8d
+ and r14d,r9d
+ mov r15d,r8d
+ or r15d,r9d
+ and r15d,r10d
+ or r14d,r15d
+ add r13d,r14d
+ add r11d,r12d
+ mov edx,r12d
+ add edx,r13d
+ mov r12d,r11d
+ ror r12d,6
+ mov r13d,r11d
+ ror r13d,11
+ xor r12d,r13d
+ mov r13d,r11d
+ ror r13d,25
+ xor r12d,r13d
+ mov r13d,eax
+ xor r13d,ebx
+ and r13d,r11d
+ xor r13d,ebx
+ add r12d,r13d
+ add r12d,ecx
+ mov r13d,DWORD PTR [rdi+rbp+20]
+ add r12d,r13d
+ mov r13d,DWORD PTR [rsp+rbp+20]
+ add r12d,r13d
+ mov r13d,edx
+ ror r13d,2
+ mov r14d,edx
+ ror r14d,13
+ xor r13d,r14d
+ mov r14d,edx
+ ror r14d,22
+ xor r13d,r14d
+ mov r14d,edx
+ and r14d,r8d
+ mov r15d,edx
+ or r15d,r8d
+ and r15d,r9d
+ or r14d,r15d
+ add r13d,r14d
+ add r10d,r12d
+ mov ecx,r12d
+ add ecx,r13d
+ mov r12d,r10d
+ ror r12d,6
+ mov r13d,r10d
+ ror r13d,11
+ xor r12d,r13d
+ mov r13d,r10d
+ ror r13d,25
+ xor r12d,r13d
+ mov r13d,r11d
+ xor r13d,eax
+ and r13d,r10d
+ xor r13d,eax
+ add r12d,r13d
+ add r12d,ebx
+ mov r13d,DWORD PTR [rdi+rbp+24]
+ add r12d,r13d
+ mov r13d,DWORD PTR [rsp+rbp+24]
+ add r12d,r13d
+ mov r13d,ecx
+ ror r13d,2
+ mov r14d,ecx
+ ror r14d,13
+ xor r13d,r14d
+ mov r14d,ecx
+ ror r14d,22
+ xor r13d,r14d
+ mov r14d,ecx
+ and r14d,edx
+ mov r15d,ecx
+ or r15d,edx
+ and r15d,r8d
+ or r14d,r15d
+ add r13d,r14d
+ add r9d,r12d
+ mov ebx,r12d
+ add ebx,r13d
+ mov r12d,r9d
+ ror r12d,6
+ mov r13d,r9d
+ ror r13d,11
+ xor r12d,r13d
+ mov r13d,r9d
+ ror r13d,25
+ xor r12d,r13d
+ mov r13d,r10d
+ xor r13d,r11d
+ and r13d,r9d
+ xor r13d,r11d
+ add r12d,r13d
+ add r12d,eax
+ mov r13d,DWORD PTR [rdi+rbp+28]
+ add r12d,r13d
+ mov r13d,DWORD PTR [rsp+rbp+28]
+ add r12d,r13d
+ mov r13d,ebx
+ ror r13d,2
+ mov r14d,ebx
+ ror r14d,13
+ xor r13d,r14d
+ mov r14d,ebx
+ ror r14d,22
+ xor r13d,r14d
+ mov r14d,ebx
+ and r14d,ecx
+ mov r15d,ebx
+ or r15d,ecx
+ and r15d,edx
+ or r14d,r15d
+ add r13d,r14d
+ add r8d,r12d
+ mov eax,r12d
+ add eax,r13d
+ add rbp,32
+ cmp rbp,256
+ jb sha256_rounds
+ mov rsi,QWORD PTR [rsp+272]
+ mov r12d,DWORD PTR [rsi+0]
+ add eax,r12d
+ mov DWORD PTR [rsi+0],eax
+ mov r12d,DWORD PTR [rsi+4]
+ add ebx,r12d
+ mov DWORD PTR [rsi+4],ebx
+ mov r12d,DWORD PTR [rsi+8]
+ add ecx,r12d
+ mov DWORD PTR [rsi+8],ecx
+ mov r12d,DWORD PTR [rsi+12]
+ add edx,r12d
+ mov DWORD PTR [rsi+12],edx
+ mov r12d,DWORD PTR [rsi+16]
+ add r8d,r12d
+ mov DWORD PTR [rsi+16],r8d
+ mov r12d,DWORD PTR [rsi+20]
+ add r9d,r12d
+ mov DWORD PTR [rsi+20],r9d
+ mov r12d,DWORD PTR [rsi+24]
+ add r10d,r12d
+ mov DWORD PTR [rsi+24],r10d
+ mov r12d,DWORD PTR [rsi+28]
+ add r11d,r12d
+ mov DWORD PTR [rsi+28],r11d
+ mov rdi,QWORD PTR [rsp+256]
+ add rdi,64
+ mov QWORD PTR [rsp+256],rdi
+ mov rsi,QWORD PTR [rsp+264]
+ sub rsi,1
+ mov QWORD PTR [rsp+264],rsi
+ jne sha256_block
+ add rsp,288
+ pop r15
+ pop r14
+ pop r13
+ pop r12
+ pop rbp
+ pop rbx
+ xor eax,eax
+ ret
+sha256_invalid:
+ mov eax,4294967295
+ ret
+sha256_constants:
+.long 0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5
+.long 0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174
+.long 0xe49b69c1,0xefbe4786,0xfc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da
+.long 0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x6ca6351,0x14292967
+.long 0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85
+.long 0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070
+.long 0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3
+.long 0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
 read_exact:
  xor r8d,r8d
 read_exact_next:
