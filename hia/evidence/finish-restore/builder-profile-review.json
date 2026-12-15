@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "source_sha256": "6c3f27cbefe59381412b96bc5187d919e301d576c9125789b510b45718d028d1",
+  "selection_cases": 10,
+  "unchanged_admission_and_layout_function_bodies": [
+    "authoring_sources",
+    "pack_input",
+    "validate_pack_receipt",
+    "validate_layout",
+    "source_module",
+    "bind_compiled_image"
+  ],
+  "new_native_build_executed": false,
+  "complete_candidate_gate": "pending"
+}

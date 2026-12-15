@@ -19,10 +19,25 @@ MAGIC = int.from_bytes(b'HIAJRM02', 'little')
 HEADER_BYTES = 24
 CAPACITY = 1 << 20
 ELF_ENTRY_OFFSET = 176
+RESTORE_PROFILES = {
+    'queries': ('generate_durable_restore.py', 'durable_restore_policy.hepta',
+                'durable_restore_step'),
+    'finish': ('generate_finish_restore.py', 'durable_finish_restore_policy.hepta',
+               'durable_restore_finish_step'),
+}
 
 
 def sha(raw):
     return sha256(raw).hexdigest()
+
+
+def restore_profile_sources(profile, root):
+    """Select a named, repository-owned policy and its actual native entry."""
+    if type(profile) is not str or profile not in RESTORE_PROFILES:
+        raise ValueError('Unknown restore policy profile')
+    generator, source, entry = RESTORE_PROFILES[profile]
+    root = Path(root).resolve()
+    return root / generator, root / source, entry
 
 
 def authoring_sources(generator_bytes, repo):
@@ -142,7 +157,7 @@ def bind_compiled_image(path, receipt, pins):
 
 
 def build(output, *, toolchain, compiler, cold_report, repo, policy_root=ROOT,
-          restore_policy_root=ROOT, transport_root=ROOT):
+          restore_policy_root=ROOT, transport_root=ROOT, restore_profile='queries'):
     repo = Path(repo).resolve()
     sys.path.insert(0, str(repo))
     selector_path = repo / 'hia/tools/toolchain.py'
@@ -168,8 +183,8 @@ def build(output, *, toolchain, compiler, cold_report, repo, policy_root=ROOT,
     if restore_policy_root.name != 'journal' or restore_policy_root.parent.name != 'hia':
         raise ValueError('Restore policy root must be the selected hia/journal directory')
     restore_repository = restore_policy_root.parents[1]
-    restore_generator = restore_policy_root / 'generate_durable_restore.py'
-    restore_source_path = restore_policy_root / 'durable_restore_policy.hepta'
+    restore_generator, restore_source_path, restore_entry = restore_profile_sources(
+        restore_profile, restore_policy_root)
     generator_raw = restore_generator.read_bytes()
     source_paths = [policy_root / 'generate_durable_journal.py',
                     policy_root / 'durable_journal_policy.hepta',
@@ -236,10 +251,10 @@ def build(output, *, toolchain, compiler, cold_report, repo, policy_root=ROOT,
     restore_document = _parse_assembly_document(pins[restore_source_path])
     restore_original = verify_program(restore_document)
     restore_functions = restore_document['functions']
-    restore_entries = [fn for fn in restore_functions if fn['name'] == 'durable_restore_step']
+    restore_entries = [fn for fn in restore_functions if fn['name'] == restore_entry]
     if len(restore_entries) != 1:
         raise ValueError('Restore needs one actual policy step entry')
-    restore_ordered = [*restore_entries, *(fn for fn in restore_functions if fn['name'] != 'durable_restore_step')]
+    restore_ordered = [*restore_entries, *(fn for fn in restore_functions if fn['name'] != restore_entry)]
     if sorted(restore_ordered, key=lambda f: f['name']) != sorted(restore_functions, key=lambda f: f['name']):
         raise ValueError('Restore functions changed during entry reordering')
     restore = verify_program({'schema': 'hepta.hia.program.v8', 'module': 'durable_restore_policy',
@@ -283,6 +298,7 @@ def build(output, *, toolchain, compiler, cold_report, repo, policy_root=ROOT,
     report = {
         'schema': 'heptabao.hia.journal-restore-session-build.v1',
         'status': 'NATIVE_JOURNAL_RESTORE_SESSION_BUILT',
+        'restore_profile': restore_profile, 'restore_entry': restore_entry,
         'application_inputs': {str(p): {'bytes': len(pins[p]), 'sha256': sha(pins[p])}
                                for p in source_paths},
         'toolchain': verify_toolchain(selected), 'compiler_sha256': sha(pins[compiler]),
@@ -329,6 +345,7 @@ def main():
     parser.add_argument('--repo', type=Path, default=ROOT.parents[1])
     parser.add_argument('--policy-root', type=Path, default=ROOT)
     parser.add_argument('--restore-policy-root', type=Path, default=ROOT)
+    parser.add_argument('--restore-profile', choices=tuple(RESTORE_PROFILES), default='queries')
     parser.add_argument('--transport-root', type=Path, default=ROOT)
     parser.add_argument('--toolchain', type=Path, default=os.environ.get('HEPTABAO_HIA_TOOLCHAIN'))
     parser.add_argument('--compiler', type=Path, default=os.environ.get('HEPTABAO_HIA_COMPILER'))
@@ -338,7 +355,8 @@ def main():
         parser.error('Pinned toolchain, compiler and matching cold report are required')
     print(build(args.output, toolchain=args.toolchain, compiler=args.compiler,
                 cold_report=args.cold_report, repo=args.repo, policy_root=args.policy_root,
-                restore_policy_root=args.restore_policy_root, transport_root=args.transport_root))
+                restore_policy_root=args.restore_policy_root, transport_root=args.transport_root,
+                restore_profile=args.restore_profile))
 
 
 if __name__ == '__main__':
