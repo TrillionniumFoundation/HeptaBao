@@ -1,7 +1,9 @@
 //! Test-only wire bridge. Every journal mutation calls the original Rust backend.
 //! No original business method is copied, substituted, or weakened here.
 use heptabao_durable_service::{BackendBundle, BackendError, DurableBackend, FileBackend};
+use heptabao_durable_service::RestoreProfile;
 use std::io::{self, Read, Write};
+use std::os::fd::FromRawFd;
 
 const MAXIMUM: u64 = 64 * 1024 * 1024;
 const MALFORMED: u32 = 0x80030001;
@@ -23,9 +25,11 @@ fn status(error: BackendError) -> u32 {
 }
 
 fn reply(output: &mut impl Write, code: u32, length: u64, body: &[u8]) -> io::Result<()> {
-    output.write_all(b"HJR1")?;
-    output.write_all(&code.to_le_bytes())?;
-    output.write_all(&length.to_le_bytes())?;
+    let mut header = [0u8; 16];
+    header[..4].copy_from_slice(b"HJR1");
+    header[4..8].copy_from_slice(&code.to_le_bytes());
+    header[8..].copy_from_slice(&length.to_le_bytes());
+    output.write_all(&header)?;
     output.write_all(body)?;
     output.flush()
 }
@@ -58,7 +62,10 @@ fn session() -> io::Result<i32> {
         return Ok(64);
     }
     let mut input = io::stdin().lock();
-    let mut output = io::stdout().lock();
+    // SAFETY: this standalone test process exclusively owns inherited fd 1.
+    // No global Stdout handle is constructed. File has no pending user-space
+    // output to flush again after an error or at process-exit cleanup.
+    let mut output = unsafe { std::fs::File::from_raw_fd(1) };
     let opened = if create_new {
         FileBackend::create_new(&args[1])
     } else {
@@ -174,6 +181,25 @@ fn session() -> io::Result<i32> {
                 Err(error) => reply(&mut output, status(error), 0, &[])?,
             }
             // Every method result retains the original owner and writer fence.
+            continue;
+        }
+        if &header[..4] == b"HJQ1" && op == 8 {
+            if expected != 0 || target != 0 || length != 0 {
+                reply(&mut output, MALFORMED, 0, &[])?;
+                return Ok(64);
+            }
+            // The original public method verifies its held descriptor and
+            // chooses the file-intent profile with its opaque target identity.
+            match backend.restore_profile() {
+                Ok(RestoreProfile::FileIntent { target_identity }) => {
+                    reply(&mut output, 0, 16, &target_identity)?;
+                },
+                Ok(RestoreProfile::Atomic) => {
+                    unreachable!("the pinned FileBackend returns FileIntent");
+                },
+                Err(error) => reply(&mut output, status(error), 0, &[])?,
+            }
+            // A method error retains the same backend owner and writer fence.
             continue;
         }
         let valid = &header[..4] == b"HJQ1" && (1..=4).contains(&op)

@@ -1032,7 +1032,11 @@
         "method_errors_retain_writer_fence": true,
         "runtime_python_or_rust_required": false,
         "staged_restore_protocol_claimed": false,
-        "paired_filesystem_gate": "in progress; strict stdout adapter correction being qualified"
+        "paired_filesystem_gate": "PASS: 16 methods, 95 strict original-Rust/native pairs, 310 writer-fence observations",
+        "terminal_output_prefix_pairs": 10,
+        "actual_linefeed_identity_cases": 8,
+        "retained_public_method_regressions": 82,
+        "candidate_bound_complete_native_ci": "pending"
       }
     }
   }

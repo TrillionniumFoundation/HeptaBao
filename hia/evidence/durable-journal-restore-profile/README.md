@@ -1,4 +1,4 @@
-# Native journal restore_profile: component delivery
+# Native journal restore_profile: policy and strict filesystem delivery
 
 This component adds the original FileBackend descriptor-identity method as
 HJQ1 operation 8. The three request u64 fields must be zero. The HIA policy
@@ -43,21 +43,46 @@ build, complete native archive, independent decode, permanent test observations
 and retained ENOSPC/TLS failures. Source and evidence maps were independently
 checked before publication.
 
-## Current gates
+## Strict original-Rust and native filesystem sessions
 
-The fresh pinned-original Rust fixture compiled successfully and reran its
-three original backend regressions. The initial 15-method paired filesystem
-run exposed a reference-adapter issue: global line-buffered Rust stdout could
-retry a failed prefix during process-exit cleanup when the device/inode body
-contained a newline byte. Its failures and exact traces are retained.
+The pinned-original Rust fixture was freshly rebuilt with an explicitly owned,
+unbuffered stdout descriptor. It writes a fixed 16-byte header and then the
+body. The original backend source and method calls remain unchanged. Its three
+original backend regressions passed again.
 
-The owned wire adapter is being changed to explicit unbuffered stdout with a
-single fixed header write followed by the body. The original backend source
-is unchanged. Strict failure-output comparisons will be rerun; this delivery
-does not waive those assertions or claim the paired filesystem gate passed.
+All 16 public-method test cases passed, covering 95 original-Rust/native pairs,
+310 writer-fence observations and 190 complete syscall traces. Each successful
+16-byte body was first checked against the device and inode of its own actual
+opened directory; only then were distinct fixture identities normalized.
+Ten terminal-output pairs retain exact output-prefix assertions. Eight cases
+use real directory identities containing byte 0x0a; all 20 terminal traces
+show no process-exit output retry. The original five-second whole-exchange
+budget and two-oracle concurrency limit remain unchanged.
+
+The same executable then passed all 82 retained public-method tests: journal
+23 methods / 318 comparisons, initialization 17 / 154, load 17 / 121, and
+checkpoint 25 / 295. A separate final audit rehashed all 2,659 live original
+source and compilation inputs and all 387 registry archive checksums. This is
+live compilation-input evidence, not a portable compiler distribution.
+
+The sibling `../restore-profile-sessions/` directory contains the strict and
+retained compressed reports, complete independent audit, archive manifest,
+source drivers and authoritative process receipts. The initial buffered
+adapter failures, temporary-storage failure, unknown earlier attempts and
+unexecuted permissive draft are retained. The permissive draft was not used
+for the passing run. Large complete trace/runtime archives have been verified
+on the execution host; their separate Git transfer is still pending in this
+commit, as recorded by the integration receipt.
+
+## Remaining gates and scope
+
+The permanent 17-method candidate-bound profile gate is now wired into native
+qualification. Sixteen methods exercise real filesystem sessions; the other
+method runs the complete 665-case policy matrix. This commit does not claim a
+fresh execution of that combined CI wrapper, full discovery or full native CI.
 Candidate-bound complete native CI and product head/merge CI remain required.
 
-This delivery does not implement staged restore publication, staged artifact
-commitments, finish_restore, encrypted recovery, or the production HTTP/TLS
-entrypoint. The retained denominator is 53 crates, 1,199 Rust source files and
-711,961 Rust lines including tests, with no whole crate retired.
+Staged restore publication and commitments, finish_restore, encrypted recovery,
+and the production HTTP/TLS entrypoint remain open. The retained denominator is
+53 crates, 1,199 Rust source files and 711,961 Rust lines including tests, with
+no whole crate retired.
