@@ -1,0 +1,37 @@
+{
+  "baseline_journal_files_verified": 7,
+  "original_journal_policy_generation_byte_exact": true,
+  "single_image_authoring_metadata_exact": true,
+  "single_image_transport_generation_byte_exact": true,
+  "sources": {
+    "hia/journal/build_durable_journal_cli.py": {
+      "bytes": 9456,
+      "sha256": "655fd445ad9f5a4e4eda7e185e530df6f42f645c7bcb1365f2ecc786e65c9705"
+    },
+    "hia/journal/durable_journal_policy.hepta": {
+      "bytes": 410986,
+      "sha256": "b79c5ec25f0527231bb242e1dd846911fe92dc2f6d6ef6ad416189a87215dac8"
+    },
+    "hia/journal/durable_journal_transport.authoring.json": {
+      "bytes": 2882,
+      "sha256": "e54fa2ab92135873ef129b7c619dbcad21c808e0bf63b2897747f6c44e4a7a40"
+    },
+    "hia/journal/durable_journal_transport.hepta": {
+      "bytes": 364218,
+      "sha256": "7e0301b06cf3c715ac5cffd7144eede2317c05fac727ff50aaf198724b620bd4"
+    },
+    "hia/journal/durable_journal_transport_program.py": {
+      "bytes": 40987,
+      "sha256": "54285bb49c88116036874716ea230b87e540e0db5f17cce37fbcb3c3061e2ea5"
+    },
+    "hia/journal/generate_durable_journal.py": {
+      "bytes": 116743,
+      "sha256": "087008684538f6ca961bac9b0d36ad533ef2925234c8bdec5d016926aff058c2"
+    },
+    "hia/journal/generate_durable_journal_transport.py": {
+      "bytes": 20770,
+      "sha256": "4df95f46c2f54d7cac4de9d735569b30bd4ff67d9eeab9715d03e4102f3061a0"
+    }
+  },
+  "status": "PASS"
+}

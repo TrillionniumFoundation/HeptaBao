@@ -1038,6 +1038,62 @@
         "retained_public_method_regressions": 82,
         "candidate_bound_complete_native_ci": "pending"
       }
+    },
+    "journal_restore_session": {
+      "sources": [
+        "hia/journal/durable_journal_policy.hepta",
+        "hia/journal/durable_restore_policy.hepta",
+        "hia/journal/durable_restore_transport.hepta"
+      ],
+      "target": "linux-x86_64",
+      "build": "python3 -B -m hia.journal.build_durable_restore_cli --output OUTPUT",
+      "runtime": "standalone HIA ELF with two checked policy images",
+      "production_service": false,
+      "constructors": [
+        "open",
+        "create_new"
+      ],
+      "persistent_process": true,
+      "methods": [
+        "initialize_empty",
+        "load",
+        "publish_checkpoint",
+        "restore_profile",
+        "append_journal",
+        "truncate_journal",
+        "read_artifact(JOURNAL_LEAF)",
+        "close",
+        "staged_restore_replacement",
+        "staged_restore_commitments"
+      ],
+      "request_operations": {
+        "staged_restore_replacement": 9,
+        "staged_restore_commitments": 10
+      },
+      "request_reserved_u64_fields": [
+        0,
+        0,
+        0
+      ],
+      "maximum_bytes_per_artifact": 67108864,
+      "replacement_response": "24-byte little-endian length table followed by three captured staged replacement files",
+      "commitment_response": "six ordered records, each little-endian u64 length and complete 32-byte framed SHA-256 digest",
+      "hash_domain": "heptabao.durable-service.restore-component.v1",
+      "hash_input": "u64le(domain length) || domain || u64le(file length) || complete file bytes",
+      "raw_commitment_read_bytes": 65536,
+      "raw_commitment_eintr_result": "Io",
+      "original_journal_policy_image_unchanged": true,
+      "independently_verified_policy_functions": 20,
+      "policy_private_core_native_comparisons": 4036,
+      "five_second_maximum_commitment_gate": "open: scalar HIA compression exceeded the unchanged deadline",
+      "paired_filesystem_gate": "pending",
+      "candidate_bound_complete_native_ci": "pending",
+      "remaining": [
+        "six full 64 MiB commitments within the unchanged five-second exchange budget",
+        "actual original-Rust/native filesystem and fault session pairs",
+        "publish_restore, finish_restore and complete encrypted durable recovery",
+        "primary service integration, network/TLS, providers and whole-crate retirement"
+      ]
     }
   }
 }
