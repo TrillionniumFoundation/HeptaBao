@@ -1,0 +1,48 @@
+{
+  "actual_action": 4,
+  "actual_index": 1,
+  "actual_next_phase": 85,
+  "cases": [
+    {
+      "category": "private_checkpoint_phase",
+      "function": "durable_journal_step",
+      "input_sha256": [
+        "99968484ee2f6a929912136ee17fe239c14b68ba13278c8799bc8d2aca137c4c",
+        "454bed5995ba4e14e099ed33bb83dbb81b10716bba72f6322d76481ef1cd2445",
+        "738069f53bdd4bbeaacb3db46964f5d23462b6ace6689da5935a3d25f96c9c91"
+      ],
+      "label": "phase84 should require initial artifact index0",
+      "native_compared": false,
+      "output_sha256": [
+        "99968484ee2f6a929912136ee17fe239c14b68ba13278c8799bc8d2aca137c4c",
+        "aec0c4aea534ccbf00e32c4dba933d755f6c9ada6bcde9e7ae4cc1e1021a4eee",
+        "4f842764903d491d28960a975439753e0eda07c8845dcca36676651bb9acbe9f"
+      ],
+      "resources": {
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "chains_consumed": 0,
+        "chains_created": 0,
+        "frees": 0,
+        "live_bytes": 0,
+        "live_chain_nodes": 0,
+        "live_chains": 0,
+        "live_local_loans": 0,
+        "live_owners": 0,
+        "loans_ended": 108,
+        "loans_started": 108,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "peak_bytes": 0
+      },
+      "result": 4
+    }
+  ],
+  "core_sha256": "abbc6e824202aabfe2e6df390a20f8a3164e63e35f737379766d10bbb9ccebfc",
+  "expected_action": 4294967295,
+  "native_executed": false,
+  "schema": "heptabao.checkpoint-private-publication-start-regression.v1",
+  "status": "FAIL"
+}

@@ -1,0 +1,981 @@
+{
+  "schema": "heptabao.checkpoint-policy-handoff.v1",
+  "status": "COMPLETE_CHECKPOINT_POLICY_COMPONENT",
+  "repository": "TrillionniumFoundation/HeptaBao",
+  "baseline_application_commit": "8fb56da3183fb3fd7cfd82a7811fc17195135a87",
+  "branch_or_production_mutated": false,
+  "source_files": {
+    "hia/journal/generate_durable_journal.py": {
+      "path": "hia/journal/generate_durable_journal.py",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/hia/journal/generate_durable_journal.py",
+      "bytes": 114115,
+      "sha256": "6b00141ce11e76f8eb7f2dfb1e068a22a7d4b112f920b1170e15713a971ac8fa",
+      "git_blob_sha": "924061fdcb99d98770e3b5c8e85f53df9e3f0ca9",
+      "created_sha": "924061fdcb99d98770e3b5c8e85f53df9e3f0ca9",
+      "encoding": "utf-8",
+      "fetched_readback_exact": true
+    },
+    "hia/journal/durable_journal_policy.hepta": {
+      "path": "hia/journal/durable_journal_policy.hepta",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/hia/journal/durable_journal_policy.hepta",
+      "bytes": 402508,
+      "sha256": "ed390deb14372a24b91e5cb916be42475a4a21aaa18e8937aa11b5ab272cc0e1",
+      "git_blob_sha": "c4b1197da5b8dd08b4c7b01c6d9d5a1d04f5c668",
+      "created_sha": "c4b1197da5b8dd08b4c7b01c6d9d5a1d04f5c668",
+      "encoding": "utf-8",
+      "fetched_readback_exact": true
+    },
+    "hia/journal/verify_checkpoint_policy.py": {
+      "path": "hia/journal/verify_checkpoint_policy.py",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/hia/journal/verify_checkpoint_policy.py",
+      "bytes": 30696,
+      "sha256": "aff1e6c36a1f0a7c0e4098d173a081dcda6b502b4e0249bcb3e547d0faf728fd",
+      "git_blob_sha": "3715a34924b5ada5b254e695fdf8394be3b23fe0",
+      "created_sha": "3715a34924b5ada5b254e695fdf8394be3b23fe0",
+      "encoding": "utf-8",
+      "fetched_readback_exact": true
+    },
+    "hia/journal/verify_create_policy.py": {
+      "path": "hia/journal/verify_create_policy.py",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/hia/journal/verify_create_policy.py",
+      "bytes": 24970,
+      "sha256": "348cc287f28968054f017ba4b49e09e14aa469814ea800c745a80df76a2dd182",
+      "git_blob_sha": "58a4162bf063ae26a031a41d58b786c3184ca25b",
+      "created_sha": "58a4162bf063ae26a031a41d58b786c3184ca25b",
+      "encoding": "utf-8",
+      "fetched_readback_exact": true
+    },
+    "hia/journal/verify_initialize_policy.py": {
+      "path": "hia/journal/verify_initialize_policy.py",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/hia/journal/verify_initialize_policy.py",
+      "bytes": 29330,
+      "sha256": "93064b554425d0ac42228975278c4774c9ed2442174db3db4e9966a3574ee4d8",
+      "git_blob_sha": "ea78e68fd6f0979fe1ab2313c133505ca98eeddd",
+      "created_sha": "ea78e68fd6f0979fe1ab2313c133505ca98eeddd",
+      "encoding": "utf-8",
+      "fetched_readback_exact": true
+    },
+    "hia/journal/verify_load_policy.py": {
+      "path": "hia/journal/verify_load_policy.py",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/hia/journal/verify_load_policy.py",
+      "bytes": 30898,
+      "sha256": "568f84d2ce951940ac0ac50d8b5c61ce9f85ab054d6d9df3516546eefde9b36f",
+      "git_blob_sha": "26c7c4e7e6fc433f10aead15919fd687cd828daa",
+      "created_sha": "26c7c4e7e6fc433f10aead15919fd687cd828daa",
+      "encoding": "utf-8",
+      "fetched_readback_exact": true
+    },
+    "hia/journal/verify_policy.py": {
+      "path": "hia/journal/verify_policy.py",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/hia/journal/verify_policy.py",
+      "bytes": 13529,
+      "sha256": "898cc65f74dd55584596996dc17627977f378d90fda643c0964a0670cc6f6c44",
+      "git_blob_sha": "d50e3200deb279a2f8f425fdc7e41198c2019717",
+      "created_sha": "d50e3200deb279a2f8f425fdc7e41198c2019717",
+      "encoding": "utf-8",
+      "fetched_readback_exact": true
+    },
+    "hia/journal/baseline-load-policy.hepta": {
+      "path": "hia/journal/baseline-load-policy.hepta",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/hia/journal/baseline-load-policy.hepta",
+      "bytes": 329174,
+      "sha256": "25078b74706ca6404a3232229bb6e0f15610c9802a1681ed159101d27092b054",
+      "git_blob_sha": "d8b323405bca646c902c4b184df8ab521f20600c",
+      "created_sha": "d8b323405bca646c902c4b184df8ab521f20600c",
+      "encoding": "utf-8",
+      "fetched_readback_exact": true
+    }
+  },
+  "evidence_files": {
+    "hia/evidence/durable-journal-checkpoint/policy/README.md": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-policy-README.md",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/README.md",
+      "bytes": 7072,
+      "sha256": "38c06ab90807a9275511f2cdd9a1a6476a845fc3b4bcc33565fd0ab86ae7ffe3",
+      "git_blob_sha": "01119baaa82e7d57856262a580997bbf5217eac1",
+      "encoding": "utf-8",
+      "created_sha": "01119baaa82e7d57856262a580997bbf5217eac1"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/regression-summary.json": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-regression-summary.json",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/regression-summary.json",
+      "bytes": 10601,
+      "sha256": "a7446cfff8127e0ab0de5463560cb9adf75815fab260d789053d6416d4d956fd",
+      "git_blob_sha": "73a53e5ba1abc6642869e93a735ed3bde42d1c04",
+      "encoding": "utf-8",
+      "created_sha": "73a53e5ba1abc6642869e93a735ed3bde42d1c04"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/source-custody.json": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-generation2-source-custody-v2.json",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/source-custody.json",
+      "bytes": 4031,
+      "sha256": "1c55527f83ee9a1c6f7ab5f7ab74fec0cb6215eccf4f5669a28a93d7a84e9ab4",
+      "git_blob_sha": "bb5885150f7c98489af19f82eddd2386d5b279ee",
+      "encoding": "utf-8",
+      "created_sha": "bb5885150f7c98489af19f82eddd2386d5b279ee"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/generation-history.json": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-generation-history.json",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/generation-history.json",
+      "bytes": 4655,
+      "sha256": "24f391754f59152b8986624f6878fdcae0a27ca8b847a4ce25dadc2acbd3ab0f",
+      "git_blob_sha": "eb787343dc4cdb135042c30c69a2567a6e8d70c8",
+      "encoding": "utf-8",
+      "created_sha": "eb787343dc4cdb135042c30c69a2567a6e8d70c8"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/checkpoint.json.gz": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-matrix-native-v5-generation2.json.gz",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/checkpoint.json.gz",
+      "bytes": 367623,
+      "sha256": "2b2612457b6e1e5164ebc465d1464fc41b43e868d38519e578daa04f764a13c5",
+      "git_blob_sha": "666cb4cfa66623cb2f4ce04d33b0367bc9d34a23",
+      "encoding": "base64",
+      "created_sha": "666cb4cfa66623cb2f4ce04d33b0367bc9d34a23"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/retained-policy.json": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-old-policy-native-v2.json",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/retained-policy.json",
+      "bytes": 146335,
+      "sha256": "45b5fa4fa31444a3599791c88c83acff61b6be6ef727a904154835126605a314",
+      "git_blob_sha": "8282e5682bc6b6744e2bd5042f30ac10061fd8db",
+      "encoding": "utf-8",
+      "created_sha": "8282e5682bc6b6744e2bd5042f30ac10061fd8db"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/retained-load.json.gz": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-old-load-native-v2.json.gz",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/retained-load.json.gz",
+      "bytes": 258484,
+      "sha256": "848418e09d444045b15214a3219992efdb2f7a57fac9dca6cc0603b147e89396",
+      "git_blob_sha": "52d3c7609d3b22b8c9d5902bf7e5b8503b881a12",
+      "encoding": "base64",
+      "created_sha": "52d3c7609d3b22b8c9d5902bf7e5b8503b881a12"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/retained-initialize.json.gz": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-old-initialize-native-v1.json.gz",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/retained-initialize.json.gz",
+      "bytes": 129485,
+      "sha256": "b8c39c58c591c5df96c75491e8602b1abdf36cb0e5d88acb392abc353c1e06f6",
+      "git_blob_sha": "c70efa6d09ae42be5a84f0fb0f0866cdd6e346bb",
+      "encoding": "base64",
+      "created_sha": "c70efa6d09ae42be5a84f0fb0f0866cdd6e346bb"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/retained-create.json.gz": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-old-create-native-v1.json.gz",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/retained-create.json.gz",
+      "bytes": 46373,
+      "sha256": "df65786a897d46ea0d5175784e0a8240278c355a6c686b3aff37ce29b1e2af08",
+      "git_blob_sha": "0251ef3880ec440c94a0c82a65a023e4c6a2fd3d",
+      "encoding": "base64",
+      "created_sha": "0251ef3880ec440c94a0c82a65a023e4c6a2fd3d"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/checkpoint-process.json": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-matrix-native-v5-generation2.process.json",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/checkpoint-process.json",
+      "bytes": 1233,
+      "sha256": "03d07be34e998c104b03ec9f5b6757d0fe403cde99beffdcb178588403f25a21",
+      "git_blob_sha": "46954c0857891a628d4ecfd52686f64c28aef946",
+      "encoding": "utf-8",
+      "created_sha": "46954c0857891a628d4ecfd52686f64c28aef946"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/retained-policy-process.json": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-old-policy-native-v2.process.json",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/retained-policy-process.json",
+      "bytes": 994,
+      "sha256": "e88c5e0768ca3f3afbef17744c366e250d3e8246a9e664465e2b4bf265214024",
+      "git_blob_sha": "502fa5416b884c1a5be406db27ea6a9ad71fda23",
+      "encoding": "utf-8",
+      "created_sha": "502fa5416b884c1a5be406db27ea6a9ad71fda23"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/retained-load-process.json": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-old-load-native-v2.process.json",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/retained-load-process.json",
+      "bytes": 1213,
+      "sha256": "e9965423de6031cd088042b83ec91d202d477f542f6da20d5ea0499763fc4039",
+      "git_blob_sha": "f99bde1e75bd93844ff81c961df064278e4f2d85",
+      "encoding": "utf-8",
+      "created_sha": "f99bde1e75bd93844ff81c961df064278e4f2d85"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/retained-initialize-process.json": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-old-initialize-native-v1.process.json",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/retained-initialize-process.json",
+      "bytes": 1230,
+      "sha256": "a897c4b8ba5f878294c09349b1b12b819a552d3fece09dc2b25c24b4d22df0db",
+      "git_blob_sha": "ba1ef26b2f0286f2e8fb829ce8d2e38295290194",
+      "encoding": "utf-8",
+      "created_sha": "ba1ef26b2f0286f2e8fb829ce8d2e38295290194"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/retained-create-process.json": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-old-create-native-v1.remote-process.json",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/retained-create-process.json",
+      "bytes": 32264,
+      "sha256": "4d58829276285de3e4d50c82a47e105737be15ce2ab2b02620b8e4b0c68b609b",
+      "git_blob_sha": "0286b6a48426697fd4ba1a9b39205dc581a472e3",
+      "encoding": "utf-8",
+      "created_sha": "0286b6a48426697fd4ba1a9b39205dc581a472e3"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/retained-create-authoritative.json": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-old-create-native-v1.authoritative.json",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/retained-create-authoritative.json",
+      "bytes": 2448,
+      "sha256": "56e0b7a5edefc340cc816210c5f7cc8328082322d796236e8aef9c7907d15ae0",
+      "git_blob_sha": "cc86f47e96f0496dd425f8c2dbd404985a55d3cb",
+      "encoding": "utf-8",
+      "created_sha": "cc86f47e96f0496dd425f8c2dbd404985a55d3cb"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/history/generation1-generator.py": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/history/generation1/generate_durable_journal.py",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/history/generation1-generator.py",
+      "bytes": 110204,
+      "sha256": "210a48c0a3a604adab81544211963918d18785837f3e6a5a98b6a10a9dbd3aa3",
+      "git_blob_sha": "d4bc9fec4ad3f41794e7407a878d692684ec6e82",
+      "encoding": "utf-8",
+      "created_sha": "d4bc9fec4ad3f41794e7407a878d692684ec6e82"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/history/generation1-policy.hepta": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/history/generation1/durable_journal_policy.hepta",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/history/generation1-policy.hepta",
+      "bytes": 511491,
+      "sha256": "c90680cc971b6dd2ab261efd207594cd787a4e0a783e14339889662f7541d239",
+      "git_blob_sha": "136fdb3976875f1cda9223184526c573b0f76dd9",
+      "encoding": "utf-8",
+      "created_sha": "136fdb3976875f1cda9223184526c573b0f76dd9"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/history/generation1-fixture.py": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/history/generation1/verify_checkpoint_policy.py",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/history/generation1-fixture.py",
+      "bytes": 30758,
+      "sha256": "aed0b434721e305c2eaf14dc433a32ce3c58f58e91edd7e903d390fd0875ccf3",
+      "git_blob_sha": "687f1b22a6870db74ac22c27de3fa22a38389769",
+      "encoding": "utf-8",
+      "created_sha": "687f1b22a6870db74ac22c27de3fa22a38389769"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/history/generation1-source-manifest.json": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/history/generation1/manifest.json",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/history/generation1-source-manifest.json",
+      "bytes": 840,
+      "sha256": "e32654c06c8609f2826ba207cc08ee3ac8ff9199bb96a791f84893b2593b0d2d",
+      "git_blob_sha": "2f0ba0abae3ec4d3d89aa6cda0523f5d5fda0c05",
+      "encoding": "utf-8",
+      "created_sha": "2f0ba0abae3ec4d3d89aa6cda0523f5d5fda0c05"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/history/first-fixture-failure.json.gz": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-matrix-projection-v1.json.gz",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/history/first-fixture-failure.json.gz",
+      "bytes": 79133,
+      "sha256": "fa99370d31b604f2202e378893066e0b431a67c184f16b201b52c397b34480bd",
+      "git_blob_sha": "d13603ba9043241fff9de43a21954bb730dd5199",
+      "encoding": "base64",
+      "created_sha": "d13603ba9043241fff9de43a21954bb730dd5199"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/history/private-shape-failure.json.gz": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-matrix-core-v2.json.gz",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/history/private-shape-failure.json.gz",
+      "bytes": 360956,
+      "sha256": "9b3421b9ad51f6ec327c32df5adb32954dd02a6fd81ae2d609a0a149317ade13",
+      "git_blob_sha": "e3206093028c07c3ff0116cbb814bc3b3e7cfc49",
+      "encoding": "base64",
+      "created_sha": "e3206093028c07c3ff0116cbb814bc3b3e7cfc49"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/history/private-publication-start.json": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-private-publication-start-generation1.json",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/history/private-publication-start.json",
+      "bytes": 1584,
+      "sha256": "b1746bf739d896d85092209d3aab96bc9d4e8decec0c026ddc15c7ed2b32c248",
+      "git_blob_sha": "0cef0e15306d06e178db1951b05f438e4cdf7b15",
+      "encoding": "utf-8",
+      "created_sha": "0cef0e15306d06e178db1951b05f438e4cdf7b15"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/history/load-framing-failure.json.gz": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-old-load-native-v1.json.gz",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/history/load-framing-failure.json.gz",
+      "bytes": 38485,
+      "sha256": "5bd685c18fc351e1b6b3864ff8fddf13d6e13c41c761908ccb4a8622c5e79dba",
+      "git_blob_sha": "8087fb291ab8f8fcf5f20754f1c165cec14872fc",
+      "encoding": "base64",
+      "created_sha": "8087fb291ab8f8fcf5f20754f1c165cec14872fc"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/history/load-framing-failure-process.json": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-old-load-native-v1.process.json",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/history/load-framing-failure-process.json",
+      "bytes": 1213,
+      "sha256": "504e28001b0276054d5d4782fd4d92ee6a03e09fc9280a8bd47558fc7078538e",
+      "git_blob_sha": "366f1bca4f17506cac87787c3c3d991d8d202cc5",
+      "encoding": "utf-8",
+      "created_sha": "366f1bca4f17506cac87787c3c3d991d8d202cc5"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/history/interrupted-attempts.json": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-interrupted-attempts.json",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/history/interrupted-attempts.json",
+      "bytes": 1763,
+      "sha256": "15daa916d3d945633fd754b364dc88a04959f400f241aa345593df97864cd9c9",
+      "git_blob_sha": "acbf4418aa2175680a607fbe2af0ae4790efd176",
+      "encoding": "utf-8",
+      "created_sha": "acbf4418aa2175680a607fbe2af0ae4790efd176"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/history/unknown-remote-request.json.gz": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-unknown-generation1-request.json.gz",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/history/unknown-remote-request.json.gz",
+      "bytes": 20674,
+      "sha256": "a29d7981125aeb8e52518bef3f0c2072b9b70d66b8f8cce3faf238813f583fe7",
+      "git_blob_sha": "fe2cff699dd9607baf4ea61f93c4cf1641a18c68",
+      "encoding": "base64",
+      "created_sha": "fe2cff699dd9607baf4ea61f93c4cf1641a18c68"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/history/projection-generation2.json.gz": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-matrix-projection-v3-generation2.json.gz",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/history/projection-generation2.json.gz",
+      "bytes": 370287,
+      "sha256": "0f412caf28c0b0e8bc3a171760bdc81143c7a15878b4c83f9301eef2e6b8dec1",
+      "git_blob_sha": "7ccf05cf71789f2600cd95808dba8b97e317b9ae",
+      "encoding": "base64",
+      "created_sha": "7ccf05cf71789f2600cd95808dba8b97e317b9ae"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/history/core-projection-generation2.json": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-generation2-core-projection.json",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/history/core-projection-generation2.json",
+      "bytes": 690,
+      "sha256": "6450e7a0e14c515ac359e0489d69421b49b2e69ff02be4cff4609d98f9235a97",
+      "git_blob_sha": "59e2ae60f5437b7348b3c2ad50053ca0ff4f7781",
+      "encoding": "utf-8",
+      "created_sha": "59e2ae60f5437b7348b3c2ad50053ca0ff4f7781"
+    },
+    "hia/evidence/durable-journal-checkpoint/policy/bounded-matrix-runner.py": {
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/run_bounded_matrix.py",
+      "target": "hia/evidence/durable-journal-checkpoint/policy/bounded-matrix-runner.py",
+      "bytes": 2598,
+      "sha256": "89eac54c2e125791262b8e5504b7c969b9ce4e866d3424a07933cc1dac7347bc",
+      "git_blob_sha": "ace55c002ff1594d110ea23e71ca49eee57be986",
+      "encoding": "utf-8",
+      "created_sha": "ace55c002ff1594d110ea23e71ca49eee57be986"
+    }
+  },
+  "entries": [
+    {
+      "path": "hia/journal/generate_durable_journal.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "924061fdcb99d98770e3b5c8e85f53df9e3f0ca9",
+      "bytes": 114115,
+      "sha256": "6b00141ce11e76f8eb7f2dfb1e068a22a7d4b112f920b1170e15713a971ac8fa",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/hia/journal/generate_durable_journal.py"
+    },
+    {
+      "path": "hia/journal/durable_journal_policy.hepta",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4b1197da5b8dd08b4c7b01c6d9d5a1d04f5c668",
+      "bytes": 402508,
+      "sha256": "ed390deb14372a24b91e5cb916be42475a4a21aaa18e8937aa11b5ab272cc0e1",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/hia/journal/durable_journal_policy.hepta"
+    },
+    {
+      "path": "hia/journal/verify_checkpoint_policy.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3715a34924b5ada5b254e695fdf8394be3b23fe0",
+      "bytes": 30696,
+      "sha256": "aff1e6c36a1f0a7c0e4098d173a081dcda6b502b4e0249bcb3e547d0faf728fd",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/hia/journal/verify_checkpoint_policy.py"
+    },
+    {
+      "path": "hia/journal/verify_create_policy.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58a4162bf063ae26a031a41d58b786c3184ca25b",
+      "bytes": 24970,
+      "sha256": "348cc287f28968054f017ba4b49e09e14aa469814ea800c745a80df76a2dd182",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/hia/journal/verify_create_policy.py"
+    },
+    {
+      "path": "hia/journal/verify_initialize_policy.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea78e68fd6f0979fe1ab2313c133505ca98eeddd",
+      "bytes": 29330,
+      "sha256": "93064b554425d0ac42228975278c4774c9ed2442174db3db4e9966a3574ee4d8",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/hia/journal/verify_initialize_policy.py"
+    },
+    {
+      "path": "hia/journal/verify_load_policy.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "26c7c4e7e6fc433f10aead15919fd687cd828daa",
+      "bytes": 30898,
+      "sha256": "568f84d2ce951940ac0ac50d8b5c61ce9f85ab054d6d9df3516546eefde9b36f",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/hia/journal/verify_load_policy.py"
+    },
+    {
+      "path": "hia/journal/verify_policy.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d50e3200deb279a2f8f425fdc7e41198c2019717",
+      "bytes": 13529,
+      "sha256": "898cc65f74dd55584596996dc17627977f378d90fda643c0964a0670cc6f6c44",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/hia/journal/verify_policy.py"
+    },
+    {
+      "path": "hia/journal/baseline-load-policy.hepta",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8b323405bca646c902c4b184df8ab521f20600c",
+      "bytes": 329174,
+      "sha256": "25078b74706ca6404a3232229bb6e0f15610c9802a1681ed159101d27092b054",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/hia/journal/baseline-load-policy.hepta"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "01119baaa82e7d57856262a580997bbf5217eac1",
+      "bytes": 7072,
+      "sha256": "38c06ab90807a9275511f2cdd9a1a6476a845fc3b4bcc33565fd0ab86ae7ffe3",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-policy-README.md"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/regression-summary.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73a53e5ba1abc6642869e93a735ed3bde42d1c04",
+      "bytes": 10601,
+      "sha256": "a7446cfff8127e0ab0de5463560cb9adf75815fab260d789053d6416d4d956fd",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-regression-summary.json"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/source-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb5885150f7c98489af19f82eddd2386d5b279ee",
+      "bytes": 4031,
+      "sha256": "1c55527f83ee9a1c6f7ab5f7ab74fec0cb6215eccf4f5669a28a93d7a84e9ab4",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-generation2-source-custody-v2.json"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/generation-history.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb787343dc4cdb135042c30c69a2567a6e8d70c8",
+      "bytes": 4655,
+      "sha256": "24f391754f59152b8986624f6878fdcae0a27ca8b847a4ce25dadc2acbd3ab0f",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-generation-history.json"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/checkpoint.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "666cb4cfa66623cb2f4ce04d33b0367bc9d34a23",
+      "bytes": 367623,
+      "sha256": "2b2612457b6e1e5164ebc465d1464fc41b43e868d38519e578daa04f764a13c5",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-matrix-native-v5-generation2.json.gz"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/retained-policy.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8282e5682bc6b6744e2bd5042f30ac10061fd8db",
+      "bytes": 146335,
+      "sha256": "45b5fa4fa31444a3599791c88c83acff61b6be6ef727a904154835126605a314",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-old-policy-native-v2.json"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/retained-load.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52d3c7609d3b22b8c9d5902bf7e5b8503b881a12",
+      "bytes": 258484,
+      "sha256": "848418e09d444045b15214a3219992efdb2f7a57fac9dca6cc0603b147e89396",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-old-load-native-v2.json.gz"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/retained-initialize.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c70efa6d09ae42be5a84f0fb0f0866cdd6e346bb",
+      "bytes": 129485,
+      "sha256": "b8c39c58c591c5df96c75491e8602b1abdf36cb0e5d88acb392abc353c1e06f6",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-old-initialize-native-v1.json.gz"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/retained-create.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0251ef3880ec440c94a0c82a65a023e4c6a2fd3d",
+      "bytes": 46373,
+      "sha256": "df65786a897d46ea0d5175784e0a8240278c355a6c686b3aff37ce29b1e2af08",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-old-create-native-v1.json.gz"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/checkpoint-process.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46954c0857891a628d4ecfd52686f64c28aef946",
+      "bytes": 1233,
+      "sha256": "03d07be34e998c104b03ec9f5b6757d0fe403cde99beffdcb178588403f25a21",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-matrix-native-v5-generation2.process.json"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/retained-policy-process.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "502fa5416b884c1a5be406db27ea6a9ad71fda23",
+      "bytes": 994,
+      "sha256": "e88c5e0768ca3f3afbef17744c366e250d3e8246a9e664465e2b4bf265214024",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-old-policy-native-v2.process.json"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/retained-load-process.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f99bde1e75bd93844ff81c961df064278e4f2d85",
+      "bytes": 1213,
+      "sha256": "e9965423de6031cd088042b83ec91d202d477f542f6da20d5ea0499763fc4039",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-old-load-native-v2.process.json"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/retained-initialize-process.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba1ef26b2f0286f2e8fb829ce8d2e38295290194",
+      "bytes": 1230,
+      "sha256": "a897c4b8ba5f878294c09349b1b12b819a552d3fece09dc2b25c24b4d22df0db",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-old-initialize-native-v1.process.json"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/retained-create-process.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0286b6a48426697fd4ba1a9b39205dc581a472e3",
+      "bytes": 32264,
+      "sha256": "4d58829276285de3e4d50c82a47e105737be15ce2ab2b02620b8e4b0c68b609b",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-old-create-native-v1.remote-process.json"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/retained-create-authoritative.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc86f47e96f0496dd425f8c2dbd404985a55d3cb",
+      "bytes": 2448,
+      "sha256": "56e0b7a5edefc340cc816210c5f7cc8328082322d796236e8aef9c7907d15ae0",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-old-create-native-v1.authoritative.json"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/history/generation1-generator.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4bc9fec4ad3f41794e7407a878d692684ec6e82",
+      "bytes": 110204,
+      "sha256": "210a48c0a3a604adab81544211963918d18785837f3e6a5a98b6a10a9dbd3aa3",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/history/generation1/generate_durable_journal.py"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/history/generation1-policy.hepta",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "136fdb3976875f1cda9223184526c573b0f76dd9",
+      "bytes": 511491,
+      "sha256": "c90680cc971b6dd2ab261efd207594cd787a4e0a783e14339889662f7541d239",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/history/generation1/durable_journal_policy.hepta"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/history/generation1-fixture.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "687f1b22a6870db74ac22c27de3fa22a38389769",
+      "bytes": 30758,
+      "sha256": "aed0b434721e305c2eaf14dc433a32ce3c58f58e91edd7e903d390fd0875ccf3",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/history/generation1/verify_checkpoint_policy.py"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/history/generation1-source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f0ba0abae3ec4d3d89aa6cda0523f5d5fda0c05",
+      "bytes": 840,
+      "sha256": "e32654c06c8609f2826ba207cc08ee3ac8ff9199bb96a791f84893b2593b0d2d",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/history/generation1/manifest.json"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/history/first-fixture-failure.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d13603ba9043241fff9de43a21954bb730dd5199",
+      "bytes": 79133,
+      "sha256": "fa99370d31b604f2202e378893066e0b431a67c184f16b201b52c397b34480bd",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-matrix-projection-v1.json.gz"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/history/private-shape-failure.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3206093028c07c3ff0116cbb814bc3b3e7cfc49",
+      "bytes": 360956,
+      "sha256": "9b3421b9ad51f6ec327c32df5adb32954dd02a6fd81ae2d609a0a149317ade13",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-matrix-core-v2.json.gz"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/history/private-publication-start.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0cef0e15306d06e178db1951b05f438e4cdf7b15",
+      "bytes": 1584,
+      "sha256": "b1746bf739d896d85092209d3aab96bc9d4e8decec0c026ddc15c7ed2b32c248",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-private-publication-start-generation1.json"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/history/load-framing-failure.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8087fb291ab8f8fcf5f20754f1c165cec14872fc",
+      "bytes": 38485,
+      "sha256": "5bd685c18fc351e1b6b3864ff8fddf13d6e13c41c761908ccb4a8622c5e79dba",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-old-load-native-v1.json.gz"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/history/load-framing-failure-process.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "366f1bca4f17506cac87787c3c3d991d8d202cc5",
+      "bytes": 1213,
+      "sha256": "504e28001b0276054d5d4782fd4d92ee6a03e09fc9280a8bd47558fc7078538e",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-old-load-native-v1.process.json"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/history/interrupted-attempts.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "acbf4418aa2175680a607fbe2af0ae4790efd176",
+      "bytes": 1763,
+      "sha256": "15daa916d3d945633fd754b364dc88a04959f400f241aa345593df97864cd9c9",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-interrupted-attempts.json"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/history/unknown-remote-request.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe2cff699dd9607baf4ea61f93c4cf1641a18c68",
+      "bytes": 20674,
+      "sha256": "a29d7981125aeb8e52518bef3f0c2072b9b70d66b8f8cce3faf238813f583fe7",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-unknown-generation1-request.json.gz"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/history/projection-generation2.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ccf05cf71789f2600cd95808dba8b97e317b9ae",
+      "bytes": 370287,
+      "sha256": "0f412caf28c0b0e8bc3a171760bdc81143c7a15878b4c83f9301eef2e6b8dec1",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-matrix-projection-v3-generation2.json.gz"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/history/core-projection-generation2.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59e2ae60f5437b7348b3c2ad50053ca0ff4f7781",
+      "bytes": 690,
+      "sha256": "6450e7a0e14c515ac359e0489d69421b49b2e69ff02be4cff4609d98f9235a97",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/checkpoint-generation2-core-projection.json"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/bounded-matrix-runner.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ace55c002ff1594d110ea23e71ca49eee57be986",
+      "bytes": 2598,
+      "sha256": "89eac54c2e125791262b8e5504b7c969b9ce4e866d3424a07933cc1dac7347bc",
+      "local": "/workspace/scratch/3e83c36015e7/checkpoint_policy_work/run_bounded_matrix.py"
+    }
+  ],
+  "git_tree_entries": [
+    {
+      "path": "hia/journal/generate_durable_journal.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "924061fdcb99d98770e3b5c8e85f53df9e3f0ca9"
+    },
+    {
+      "path": "hia/journal/durable_journal_policy.hepta",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4b1197da5b8dd08b4c7b01c6d9d5a1d04f5c668"
+    },
+    {
+      "path": "hia/journal/verify_checkpoint_policy.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3715a34924b5ada5b254e695fdf8394be3b23fe0"
+    },
+    {
+      "path": "hia/journal/verify_create_policy.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58a4162bf063ae26a031a41d58b786c3184ca25b"
+    },
+    {
+      "path": "hia/journal/verify_initialize_policy.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea78e68fd6f0979fe1ab2313c133505ca98eeddd"
+    },
+    {
+      "path": "hia/journal/verify_load_policy.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "26c7c4e7e6fc433f10aead15919fd687cd828daa"
+    },
+    {
+      "path": "hia/journal/verify_policy.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d50e3200deb279a2f8f425fdc7e41198c2019717"
+    },
+    {
+      "path": "hia/journal/baseline-load-policy.hepta",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8b323405bca646c902c4b184df8ab521f20600c"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "01119baaa82e7d57856262a580997bbf5217eac1"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/regression-summary.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73a53e5ba1abc6642869e93a735ed3bde42d1c04"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/source-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb5885150f7c98489af19f82eddd2386d5b279ee"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/generation-history.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb787343dc4cdb135042c30c69a2567a6e8d70c8"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/checkpoint.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "666cb4cfa66623cb2f4ce04d33b0367bc9d34a23"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/retained-policy.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8282e5682bc6b6744e2bd5042f30ac10061fd8db"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/retained-load.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52d3c7609d3b22b8c9d5902bf7e5b8503b881a12"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/retained-initialize.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c70efa6d09ae42be5a84f0fb0f0866cdd6e346bb"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/retained-create.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0251ef3880ec440c94a0c82a65a023e4c6a2fd3d"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/checkpoint-process.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46954c0857891a628d4ecfd52686f64c28aef946"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/retained-policy-process.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "502fa5416b884c1a5be406db27ea6a9ad71fda23"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/retained-load-process.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f99bde1e75bd93844ff81c961df064278e4f2d85"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/retained-initialize-process.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba1ef26b2f0286f2e8fb829ce8d2e38295290194"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/retained-create-process.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0286b6a48426697fd4ba1a9b39205dc581a472e3"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/retained-create-authoritative.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc86f47e96f0496dd425f8c2dbd404985a55d3cb"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/history/generation1-generator.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4bc9fec4ad3f41794e7407a878d692684ec6e82"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/history/generation1-policy.hepta",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "136fdb3976875f1cda9223184526c573b0f76dd9"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/history/generation1-fixture.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "687f1b22a6870db74ac22c27de3fa22a38389769"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/history/generation1-source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f0ba0abae3ec4d3d89aa6cda0523f5d5fda0c05"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/history/first-fixture-failure.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d13603ba9043241fff9de43a21954bb730dd5199"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/history/private-shape-failure.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3206093028c07c3ff0116cbb814bc3b3e7cfc49"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/history/private-publication-start.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0cef0e15306d06e178db1951b05f438e4cdf7b15"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/history/load-framing-failure.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8087fb291ab8f8fcf5f20754f1c165cec14872fc"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/history/load-framing-failure-process.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "366f1bca4f17506cac87787c3c3d991d8d202cc5"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/history/interrupted-attempts.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "acbf4418aa2175680a607fbe2af0ae4790efd176"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/history/unknown-remote-request.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe2cff699dd9607baf4ea61f93c4cf1641a18c68"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/history/projection-generation2.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ccf05cf71789f2600cd95808dba8b97e317b9ae"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/history/core-projection-generation2.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59e2ae60f5437b7348b3c2ad50053ca0ff4f7781"
+    },
+    {
+      "path": "hia/evidence/durable-journal-checkpoint/policy/bounded-matrix-runner.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ace55c002ff1594d110ea23e71ca49eee57be986"
+    }
+  ],
+  "policy": {
+    "functions": 127,
+    "core_assignments": 6834,
+    "core_sha256": "4c8c27d3968b98813c4658fc679a22da8f7285359a5a2ab66b7fa4d9ca5fbdc2",
+    "policy_image_sha256": "5bb3bfdb7c01bd13f3dde17d4d673348985462f4a7ccaf6aa979ee78fe5db074",
+    "executable_sha256": "2bc28fa311feff376c8395a5c277cd5b13778b2fc423be3296de097bd32a123a",
+    "prior_functions_byte_identical": 115,
+    "changed_prior_functions": [
+      "durable_journal_phase_10",
+      "durable_journal_step"
+    ],
+    "native_limits_changed": false
+  },
+  "results": {
+    "checkpoint": {
+      "core": 4325,
+      "native": 4325,
+      "scenarios": 313,
+      "injections": 346,
+      "borrowed_comparisons": 249,
+      "private_abi": 959,
+      "baseline_core": 36
+    },
+    "load": {
+      "core": 3234,
+      "native": 3234,
+      "scenarios": 448,
+      "injections": 529,
+      "baseline_core": 33
+    },
+    "initialize": {
+      "core": 1811,
+      "native": 1783,
+      "core_only_helpers": 28,
+      "scenarios": 240,
+      "injections": 258,
+      "baseline_core": 30
+    },
+    "create": {
+      "core": 1168,
+      "native": 329,
+      "rust_path": 827,
+      "rust_vec": 12,
+      "remote_job_id": "1a278906454-10ced-1c9fc",
+      "authoritative_terminal_state": "succeeded",
+      "exit_code": 0
+    },
+    "legacy_policy": {
+      "core": 116,
+      "native": 116
+    },
+    "all_candidate_core": 10654,
+    "all_native_entry_comparisons": 9787,
+    "additional_baseline_core": 99
+  },
+  "integration": {
+    "permanent_wrapper": "Owned and exported separately by load_sessions: hia/tests/test_journal_checkpoint.py",
+    "retained_wrappers": "PR178 test_journal_load/initialize_empty/create_new were inspected; no hard-coded117 function count requires another wrapper edit.",
+    "important_fixture_revision": "Final verify_load_policy.py is26c7c4e7e6fc433f10aead15919fd687cd828daa; ec36cdc3... is the preserved pre-framing-correction revision.",
+    "new_baseline": "hia/journal/baseline-load-policy.hepta is exact PR178 source d8b323405bca646c902c4b184df8ab521f20600c.",
+    "fresh_ci_required": true
+  },
+  "scope": {
+    "new_checkpoint_core_and_native_phase_matrix": true,
+    "retained_policy_regressions_reran": true,
+    "actual_filesystem_sessions_owned_by": "load_sessions",
+    "whole_durable_backend_replaced": false,
+    "production_entrypoint_migrated": false,
+    "whole_rewrite_complete": false
+  }
+}

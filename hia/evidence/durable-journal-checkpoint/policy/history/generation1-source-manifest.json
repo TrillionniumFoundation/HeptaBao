@@ -1,0 +1,26 @@
+{
+  "checkpoint_extension.py": {
+    "bytes": 14934,
+    "sha256": "99198213f6a78774107a2bd0ea151ab2ca81ea533aa6c004f3f1f473045c1d25"
+  },
+  "compose_checkpoint.py": {
+    "bytes": 2417,
+    "sha256": "4da89236ac410c6bde862860b780e3ab68c23ce3a8ae35387e15fea6bc78a4af"
+  },
+  "durable_journal_policy.hepta": {
+    "bytes": 511491,
+    "sha256": "c90680cc971b6dd2ab261efd207594cd787a4e0a783e14339889662f7541d239"
+  },
+  "generate_durable_journal.py": {
+    "bytes": 110204,
+    "sha256": "210a48c0a3a604adab81544211963918d18785837f3e6a5a98b6a10a9dbd3aa3"
+  },
+  "validate_core_projection.py": {
+    "bytes": 3105,
+    "sha256": "fe3e35bf46fc063c8d4b01934038bbf82e12eaf7bc2c013fae64ab6f67544b56"
+  },
+  "verify_checkpoint_policy.py": {
+    "bytes": 30758,
+    "sha256": "aed0b434721e305c2eaf14dc433a32ce3c58f58e91edd7e903d390fd0875ccf3"
+  }
+}

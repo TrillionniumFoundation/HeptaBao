@@ -1253,6 +1253,285 @@ for label, code_ in (('io', IO), ('invalid', INVALID_ROOT)):
 f.end()
 
 
+# Complete FileBackend::publish_checkpoint continuation. The incoming expected
+# and replacement byte regions remain owned by the fixed platform transport.
+# HIA checks their capacities and compares every loaded byte. A mismatch is
+# remembered while all later artifacts and the final root verification run,
+# preserving read_bundle error precedence before StaleWriter is returned.
+CHECKPOINT_EXPECTED = (448, 456, 464)
+CHECKPOINT_REPLACEMENT = (472, 480, 488)
+CHECKPOINT_GROUP, CHECKPOINT_EQUAL, CHECKPOINT_BORROWED = 496, 504, 544
+READ_CHECKPOINT_LENGTHS, READ_CHECKPOINT_BODY, COMPARE_CHECKPOINT_BODY = 32, 33, 34
+
+f = F('checkpoint_length', [('work', 'readbuf'), ('group', 'u64'), ('index', 'u64')], 'u64', 'read,trap')
+valid = f.both(f.cmp('le', 'entry_group', f.c(1, 'u64')), f.cmp('lt', 'entry_index', f.c(3, 'u64')))
+f.branch(valid, 'read', ('entry_work', 'entry_group', 'entry_index'), 'bad')
+work, group, index = f.b('read', [('work', 'readbuf'), ('group', 'u64'), ('index', 'u64')])
+offset = f.add(f.c(CHECKPOINT_EXPECTED[0], 'u64'), f.add(
+    f.v('u64', 'int.mul.wrap', group, f.c(24, 'u64')),
+    f.v('u64', 'int.mul.wrap', index, f.c(8, 'u64'))))
+f.ret(f.call('read64', 'u64', work, f.cast(offset)))
+f.b('bad'); f.retc((1 << 64)-1, 'u64'); f.end()
+
+f = F('checkpoint_equal', [('left', 'readbuf'), ('right', 'mutbuf'), ('work', 'mutbuf')], effects='read,trap')
+length = f.size('entry_left')
+f.branch(f.cmp('eq', length, f.size('entry_right')), 'chunks',
+         ('entry_left', 'entry_right', length, f.c(0)), 'unequal')
+equal_params = [('left', 'readbuf'), ('right', 'mutbuf'), ('length', 'usize'), ('position', 'usize')]
+left, right, length, position = f.b('chunks', equal_params)
+f.branch(f.cmp('ge', f.sub(length, position), f.c(16)), 'group',
+         (left, right, length, position), 'tail', (left, right, length, position))
+left, right, length, position = f.b('group', equal_params)
+difference = f.c(0, 'u8')
+for index in range(16):
+    at = position if index == 0 else f.add(position, f.c(index))
+    different = f.v('u8', 'bit.xor', f.load(left, at), f.load(right, at))
+    difference = f.v('u8', 'bit.or', difference, different)
+f.branch(f.cmp('eq', difference, f.c(0, 'u8')), 'chunks',
+         (left, right, length, f.add(position, f.c(16))), 'unequal')
+left, right, length, position = f.b('tail', equal_params)
+f.branch(f.cmp('lt', position, length), 'byte', (left, right, length, position), 'equal')
+left, right, length, position = f.b('byte', equal_params)
+f.branch(f.cmp('eq', f.load(left, position), f.load(right, position)), 'tail',
+         (left, right, length, f.add(position, f.c(1))), 'unequal')
+f.b('equal'); f.retc(1); f.b('unequal'); f.retc(0); f.end()
+
+f = F('checkpoint_borrowed_compare', P)
+index = f.r(W, BUNDLE_INDEX)
+valid = f.both(f.cmp('eq', f.r(W, OP), f.c(7, 'u64')),
+    f.cmp('eq', f.r(W, PHASE), f.c(81, 'u64')),
+    f.cmp('eq', f.r(W, CHECKPOINT_BORROWED), f.c(1, 'u64')),
+    f.cmp('eq', f.r(W, CHECKPOINT_GROUP), f.c(1, 'u64')),
+    f.cmp('le', f.r(W, CHECKPOINT_EQUAL), f.c(1, 'u64')),
+    f.cmp('lt', index, f.c(3, 'u64')),
+    *(f.cmp('le', f.r(W, at), f.c(MAXIMUM, 'u64')) for at in CHECKPOINT_EXPECTED + CHECKPOINT_REPLACEMENT),
+    f.cmp('le', f.size(I), f.c(MAXIMUM)), f.cmp('le', f.size(O), f.c(MAXIMUM)))
+f.branch(valid, 'shape', (I, O, W, index), 'bad')
+inp, out, work, index = f.b('shape', P + [('index', 'u64')])
+expected = f.call('checkpoint_length', 'u64', work, f.c(0, 'u64'), index)
+current = f.call('initialize_length', 'u64', work, index)
+shape = f.both(f.cmp('eq', f.cast(f.size(inp), 'u64'), expected),
+    f.cmp('eq', f.cast(f.size(out), 'u64'), current),
+    f.cmp('eq', f.r(work, OFFSET), current), f.cmp('eq', f.r(work, NEXT), current),
+    f.cmp('eq', f.r(work, LENGTH), current),
+    f.cmp('eq', f.r(work, IO_LENGTH), f.sub(f.c(MAXIMUM+1, 'u64'), current)))
+f.branch(shape, 'compare', (inp, out, work), 'bad')
+inp, out, work = f.b('compare', P)
+f.ret(f.call('checkpoint_equal', 'u32', inp, out, work))
+f.b('bad'); f.retc(0xffffffff); f.end()
+
+f = F('checkpoint_capture_next', [('out', 'mutbuf'), ('work', 'mutbuf')])
+length = f.call('checkpoint_length', 'u64', 'entry_work',
+               f.r('entry_work', CHECKPOINT_GROUP), f.r('entry_work', BUNDLE_INDEX))
+f.w('entry_work', LENGTH, length); f.w('entry_work', IO_LENGTH, length)
+f.wc('entry_work', OFFSET, 0); f.wc('entry_work', NEXT, 0)
+f.go('entry_work', 73, READ_CHECKPOINT_BODY); f.end()
+
+f = F('checkpoint_header', [('out', 'mutbuf'), ('work', 'mutbuf'),
+                           ('snapshot', 'u64'), ('ledger', 'u64'), ('journal', 'u64')])
+capacity = f.call('initialize_capacity', 'u32', 'entry_snapshot', 'entry_ledger', 'entry_journal')
+params = [('out', 'mutbuf'), ('work', 'mutbuf'), ('snapshot', 'u64'), ('ledger', 'u64'), ('journal', 'u64')]
+f.branch(f.cmp('eq', capacity, f.c(0, 'u32')), 'save',
+         tuple('entry_' + name for name, _ in params), 'capacity', ('entry_out', 'entry_work'))
+out, work, snapshot, ledger, journal = f.b('save', params)
+for at, value in zip(CHECKPOINT_EXPECTED, (snapshot, ledger, journal)): f.w(work, at, value)
+for at in CHECKPOINT_REPLACEMENT + (CHECKPOINT_GROUP, CHECKPOINT_BORROWED, BUNDLE_INDEX,
+                                   OFFSET, NEXT, LOAD_ERROR): f.wc(work, at, 0)
+f.wc(work, OP, 7); f.wc(work, CHECKPOINT_EQUAL, 1); f.wc(work, LENGTH, 24); f.wc(work, IO_LENGTH, 24)
+f.go(work, 72, READ_CHECKPOINT_LENGTHS)
+out, work = f.b('capacity', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.reply(out, work, CAPACITY, end=1); f.end()
+
+f = F('checkpoint_load_begin', [('out', 'mutbuf'), ('work', 'mutbuf')])
+action = f.call('load_header', 'u32', 'entry_out', 'entry_work',
+                f.c(0, 'u64'), f.c(0, 'u64'), f.c(0, 'u64'))
+f.wc('entry_work', OP, 7); f.wc('entry_work', PHASE, 74); f.ret(action); f.end()
+
+f = F('checkpoint_publish_begin', [('out', 'mutbuf'), ('work', 'mutbuf')])
+for target, source in zip((INIT_SNAPSHOT, INIT_LEDGER, INIT_JOURNAL), CHECKPOINT_REPLACEMENT):
+    f.w('entry_work', target, f.r('entry_work', source))
+for at in (BUNDLE_INDEX, PUBLISHED, INIT_ERROR, INIT_CLEAN_INDEX, INIT_CLEAN_END,
+           INIT_CLEAN_NEXT, INIT_CLOSE_NEXT, LOAD_ERROR): f.wc('entry_work', at, 0)
+f.go('entry_work', 84, FSTAT_ROOT); f.end()
+
+f = F('checkpoint_after_load', [('out', 'mutbuf'), ('work', 'mutbuf'), ('action', 'u32')])
+f.wc('entry_work', OP, 7)
+f.branch(f.cmp('eq', 'entry_action', f.c(EMIT_LOADED_BUNDLE, 'u32')), 'completed',
+         ('entry_out', 'entry_work'), 'retain_or_action', ('entry_out', 'entry_work', 'entry_action'))
+out, work = f.b('completed', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.branch(f.cmp('eq', f.r(work, CHECKPOINT_EQUAL), f.c(1, 'u64')),
+         'publish', (out, work), 'stale', (out, work))
+out, work = f.b('publish', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('checkpoint_publish_begin', 'u32', out, work))
+out, work = f.b('stale', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('initialize_reply', 'u32', out, work, f.c(STALE, 'u32')))
+out, work, action = f.b('retain_or_action', [('out', 'mutbuf'), ('work', 'mutbuf'), ('action', 'u32')])
+f.branch(f.cmp('eq', action, f.c(RETAIN_LOADED_BODY, 'u32')), 'compare', (work,), 'phase', (work, action))
+(work,) = f.b('compare', [('work', 'mutbuf')]); f.go(work, 81, COMPARE_CHECKPOINT_BODY)
+work, action = f.b('phase', [('work', 'mutbuf'), ('action', 'u32')])
+number = f.r(work, PHASE)
+f.branch(f.cmp('eq', number, f.c(9, 'u64')), 'returned', (action,), 'range', (work, action, number))
+work, action, number = f.b('range', [('work', 'mutbuf'), ('action', 'u32'), ('number', 'u64')])
+valid = f.both(f.cmp('ge', number, f.c(62, 'u64')), f.cmp('le', number, f.c(71, 'u64')))
+f.branch(valid, 'translate', (work, action, number), 'bad')
+work, action, number = f.b('translate', [('work', 'mutbuf'), ('action', 'u32'), ('number', 'u64')])
+f.w(work, PHASE, f.add(number, f.c(12, 'u64'))); f.ret(action)
+(action,) = f.b('returned', [('action', 'u32')]); f.ret(action)
+f.b('bad'); f.retc(0xffffffff); f.end()
+
+f = F('checkpoint_after_initialize', [('out', 'mutbuf'), ('work', 'mutbuf'), ('action', 'u32')])
+f.wc('entry_work', OP, 7); number = f.r('entry_work', PHASE)
+f.branch(f.cmp('eq', number, f.c(9, 'u64')), 'returned', ('entry_action',),
+         'range', ('entry_work', 'entry_action', number))
+work, action, number = f.b('range', [('work', 'mutbuf'), ('action', 'u32'), ('number', 'u64')])
+valid = f.both(f.cmp('ge', number, f.c(46, 'u64')), f.cmp('le', number, f.c(61, 'u64')))
+f.branch(valid, 'translate', (work, action, number), 'bad')
+work, action, number = f.b('translate', [('work', 'mutbuf'), ('action', 'u32'), ('number', 'u64')])
+f.w(work, PHASE, f.add(number, f.c(39, 'u64'))); f.ret(action)
+(action,) = f.b('returned', [('action', 'u32')]); f.ret(action)
+f.b('bad'); f.retc(0xffffffff); f.end()
+
+# A single continuation router keeps the existing 117-function baseline
+# within the pinned native profile. Reused load and publication bodies retain
+# their exact HIA bytes; only the private operation/phase selector is adapted
+# while the checked call is executing. The transport always observes op7.
+f = F('checkpoint_step', P)
+number, index, group, equality = (f.r(W, at) for at in (PHASE, BUNDLE_INDEX, CHECKPOINT_GROUP, CHECKPOINT_EQUAL))
+valid = f.both(f.cmp('eq', f.r(W, OP), f.c(7, 'u64')),
+    f.cmp('eq', f.r(W, CHECKPOINT_BORROWED), f.c(0, 'u64')),
+    f.cmp('ge', number, f.c(72, 'u64')), f.cmp('le', number, f.c(100, 'u64')),
+    f.cmp('lt', index, f.c(3, 'u64')), f.cmp('le', group, f.c(1, 'u64')),
+    f.cmp('le', equality, f.c(1, 'u64')),
+    *(f.cmp('le', f.r(W, at), f.c(MAXIMUM, 'u64')) for at in CHECKPOINT_EXPECTED + CHECKPOINT_REPLACEMENT))
+route_params = P + [('number', 'u64'), ('index', 'u64'), ('group', 'u64'), ('equality', 'u64')]
+f.branch(valid, 'which', (I, O, W, number, index, group, equality), 'bad')
+inp, out, work, number, index, group, equality = f.b('which', route_params)
+f.branch(f.cmp('eq', number, f.c(72, 'u64')), 'table_shape',
+         (out, work, index, group, equality), 'capture_or_method',
+         (inp, out, work, number, index, group, equality))
+
+out, work, index, group, equality = f.b('table_shape',
+    [('out', 'mutbuf'), ('work', 'mutbuf'), ('index', 'u64'), ('group', 'u64'), ('equality', 'u64')])
+valid = f.both(f.cmp('eq', index, f.c(0, 'u64')), f.cmp('eq', group, f.c(0, 'u64')),
+               f.cmp('eq', equality, f.c(1, 'u64')))
+f.branch(valid, 'table_result', (out, work), 'bad')
+out, work = f.b('table_result', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.branch(f.cmp('eq', f.r(work, RESULT), f.c(24, 'u64')), 'table_lengths', (out, work), 'malformed', (out, work))
+out, work = f.b('table_lengths', [('out', 'mutbuf'), ('work', 'mutbuf')])
+lengths = tuple(f.r(out, COMPONENT+i*8) for i in range(3))
+capacity = f.call('initialize_capacity', 'u32', *lengths)
+params = [('out', 'mutbuf'), ('work', 'mutbuf'), ('snapshot', 'u64'), ('ledger', 'u64'), ('journal', 'u64')]
+f.branch(f.cmp('eq', capacity, f.c(0, 'u32')), 'table_save', (out, work, *lengths), 'capacity', (out, work))
+out, work, snapshot, ledger, journal = f.b('table_save', params)
+for at, value in zip(CHECKPOINT_REPLACEMENT, (snapshot, ledger, journal)): f.w(work, at, value)
+f.ret(f.call('checkpoint_capture_next', 'u32', out, work))
+
+inp, out, work, number, index, group, equality = f.b('capture_or_method', route_params)
+f.branch(f.cmp('eq', number, f.c(73, 'u64')), 'capture_guard', (out, work, equality),
+         'method_guard', (inp, out, work, number, group, equality))
+out, work, equality = f.b('capture_guard', [('out', 'mutbuf'), ('work', 'mutbuf'), ('equality', 'u64')])
+f.branch(f.cmp('eq', equality, f.c(1, 'u64')), 'capture_shape', (out, work), 'bad')
+out, work = f.b('capture_shape', [('out', 'mutbuf'), ('work', 'mutbuf')])
+index, group = f.r(work, BUNDLE_INDEX), f.r(work, CHECKPOINT_GROUP)
+length = f.call('checkpoint_length', 'u64', work, group, index)
+f.branch(f.cmp('eq', f.r(work, LENGTH), length), 'capture_result', (out, work, length), 'bad')
+out, work, length = f.b('capture_result', [('out', 'mutbuf'), ('work', 'mutbuf'), ('length', 'u64')])
+f.branch(f.cmp('eq', f.r(work, RESULT), length), 'capture_advance', (out, work), 'malformed', (out, work))
+out, work = f.b('capture_advance', [('out', 'mutbuf'), ('work', 'mutbuf')])
+index = f.r(work, BUNDLE_INDEX)
+f.branch(f.cmp('lt', index, f.c(2, 'u64')), 'capture_next', (out, work, index), 'capture_group', (out, work))
+out, work, index = f.b('capture_next', [('out', 'mutbuf'), ('work', 'mutbuf'), ('index', 'u64')])
+f.w(work, BUNDLE_INDEX, f.add(index, f.c(1, 'u64')))
+f.ret(f.call('checkpoint_capture_next', 'u32', out, work))
+out, work = f.b('capture_group', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.branch(f.cmp('eq', f.r(work, CHECKPOINT_GROUP), f.c(0, 'u64')),
+         'capture_replacement', (out, work), 'capture_finished', (out, work))
+out, work = f.b('capture_replacement', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.wc(work, CHECKPOINT_GROUP, 1); f.wc(work, BUNDLE_INDEX, 0)
+f.ret(f.call('checkpoint_capture_next', 'u32', out, work))
+out, work = f.b('capture_finished', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.ret(f.call('checkpoint_load_begin', 'u32', out, work))
+
+method_params = P + [('number', 'u64'), ('group', 'u64'), ('equality', 'u64')]
+inp, out, work, number, group, equality = f.b('method_guard', method_params)
+f.branch(f.cmp('eq', group, f.c(1, 'u64')), 'method_kind',
+         (inp, out, work, number, equality), 'bad')
+inp, out, work, number, equality = f.b('method_kind', P + [('number', 'u64'), ('equality', 'u64')])
+f.branch(f.cmp('le', number, f.c(83, 'u64')), 'load_kind', (inp, out, work, number),
+         'publication_shape', (inp, out, work, number, equality))
+inp, out, work, number = f.b('load_kind', P + [('number', 'u64')])
+f.branch(f.cmp('eq', number, f.c(81, 'u64')), 'load_comparison', (inp, out, work),
+         'load_pick_62', (inp, out, work, number))
+
+inp, out, work = f.b('load_comparison', P)
+comparison = f.r(work, RESULT)
+f.branch(f.cmp('le', comparison, f.c(1, 'u64')), 'load_comparison_call',
+         (inp, out, work, comparison), 'bad')
+inp, out, work, comparison = f.b('load_comparison_call', P + [('comparison', 'u64')])
+f.wc(work, RESULT, 0); f.wc(work, OP, 6); f.wc(work, PHASE, 69)
+action = f.call('phase_69', 'u32', inp, out, work)
+f.w(work, RESULT, comparison)
+f.branch(f.cmp('eq', action, f.c(CLOSE_FILE, 'u32')), 'load_accumulate',
+         (out, work, action, comparison), 'load_translate', (out, work, action))
+out, work, action, comparison = f.b('load_accumulate',
+    [('out', 'mutbuf'), ('work', 'mutbuf'), ('action', 'u32'), ('comparison', 'u64')])
+f.w(work, CHECKPOINT_EQUAL, f.v('u64', 'bit.and', f.r(work, CHECKPOINT_EQUAL), comparison))
+f.jump('load_translate', out, work, action)
+out, work, action = f.b('load_translate', [('out', 'mutbuf'), ('work', 'mutbuf'), ('action', 'u32')])
+f.ret(f.call('checkpoint_after_load', 'u32', out, work, action))
+
+load_phases = [i for i in range(62, 72) if i != 69]
+for cursor, original_phase in enumerate(load_phases):
+    inp, out, work, number = f.b('load_pick_' + str(original_phase), P + [('number', 'u64')])
+    following = 'load_pick_' + str(load_phases[cursor+1]) if cursor+1 < len(load_phases) else 'bad'
+    args = (inp, out, work, number) if cursor+1 < len(load_phases) else ()
+    f.branch(f.cmp('eq', number, f.c(original_phase+12, 'u64')),
+             'load_call_' + str(original_phase), (inp, out, work), following, args)
+    inp, out, work = f.b('load_call_' + str(original_phase), P)
+    f.wc(work, OP, 6); f.wc(work, PHASE, original_phase)
+    action = f.call('phase_' + str(original_phase), 'u32', inp, out, work)
+    f.ret(f.call('checkpoint_after_load', 'u32', out, work, action))
+
+inp, out, work, number, equality = f.b('publication_shape', P + [('number', 'u64'), ('equality', 'u64')])
+valid = f.both(f.cmp('eq', equality, f.c(1, 'u64')),
+    *(f.cmp('eq', f.r(work, target), f.r(work, source))
+      for target, source in zip((INIT_SNAPSHOT, INIT_LEDGER, INIT_JOURNAL), CHECKPOINT_REPLACEMENT)))
+f.branch(valid, 'publication_kind', (inp, out, work, number), 'bad')
+inp, out, work, number = f.b('publication_kind', P + [('number', 'u64')])
+f.branch(f.cmp('eq', number, f.c(84, 'u64')), 'publication_begin_shape', (out, work),
+         'publication_pick_46', (inp, out, work, number))
+out, work = f.b('publication_begin_shape', [('out', 'mutbuf'), ('work', 'mutbuf')])
+valid = f.both(f.cmp('eq', f.r(work, BUNDLE_INDEX), f.c(0, 'u64')),
+               f.cmp('eq', f.r(work, PUBLISHED), f.c(0, 'u64')))
+f.branch(valid, 'publication_result', (out, work), 'bad')
+out, work = f.b('publication_result', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.branch(f.cmp('eq', f.r(work, RESULT), f.c(0, 'u64')), 'publication_identity', (out, work), 'io', (out, work))
+out, work = f.b('publication_identity', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.branch(f.call('root_matches', 'bool', work), 'publication_prepare', (out, work), 'invalid', (out, work))
+out, work = f.b('publication_prepare', [('out', 'mutbuf'), ('work', 'mutbuf')])
+action = f.call('initialize_temp_prepare', 'u32', out, work)
+f.ret(f.call('checkpoint_after_initialize', 'u32', out, work, action))
+
+for original_phase in range(46, 62):
+    inp, out, work, number = f.b('publication_pick_' + str(original_phase), P + [('number', 'u64')])
+    following = 'publication_pick_' + str(original_phase+1) if original_phase < 61 else 'bad'
+    args = (inp, out, work, number) if original_phase < 61 else ()
+    f.branch(f.cmp('eq', number, f.c(original_phase+39, 'u64')),
+             'publication_call_' + str(original_phase), (inp, out, work), following, args)
+    inp, out, work = f.b('publication_call_' + str(original_phase), P)
+    f.wc(work, OP, 5); f.wc(work, PHASE, original_phase)
+    action = f.call('phase_' + str(original_phase), 'u32', inp, out, work)
+    f.ret(f.call('checkpoint_after_initialize', 'u32', out, work, action))
+
+for label, status in (('io', IO), ('invalid', INVALID_ROOT)):
+    out, work = f.b(label, [('out', 'mutbuf'), ('work', 'mutbuf')])
+    f.ret(f.call('initialize_reply', 'u32', out, work, f.c(status, 'u32')))
+out, work = f.b('capacity', [('out', 'mutbuf'), ('work', 'mutbuf')]); f.reply(out, work, CAPACITY, end=1)
+out, work = f.b('malformed', [('out', 'mutbuf'), ('work', 'mutbuf')])
+f.wc(work, EXIT, 64); f.reply(out, work, MALFORMED, end=1)
+f.b('bad'); f.retc(0xffffffff); f.end()
+
+
 f = phase(0)
 size = f.size(I)
 f.branch(f.both(f.cmp('gt', size, f.c(0)), f.cmp('lt', size, f.c(PATH_BYTES))), 'root', (I, O, W, size), 'error', (O, W))
@@ -1366,10 +1645,16 @@ out, work = f.b('header', [('out', 'mutbuf'), ('work', 'mutbuf')])
 magic = f.call('read32', 'u32', out, f.c(REQUEST))
 op = f.cast(f.call('read32', 'u32', out, f.c(REQUEST + 4)), 'u64')
 expected, target, length = (f.r(out, REQUEST + i) for i in (8, 16, 24))
-ok = f.both(f.cmp('eq', magic, f.c(int.from_bytes(b'HJQ1', 'little'), 'u32')), f.cmp('ge', op, f.c(1, 'u64')), f.cmp('le', op, f.c(6, 'u64')))
+ok = f.both(f.cmp('eq', magic, f.c(int.from_bytes(b'HJQ1', 'little'), 'u32')), f.cmp('ge', op, f.c(1, 'u64')), f.cmp('le', op, f.c(7, 'u64')))
 hp = [('out', 'mutbuf'), ('work', 'mutbuf'), ('op', 'u64'), ('expected', 'u64'), ('target', 'u64'), ('length', 'u64')]
 f.branch(ok, 'which_operation', (out, work, op, expected, target, length), 'bad', (out, work))
 out, work, op, expected, target, length = f.b('which_operation', hp)
+f.branch(f.cmp('eq', op, f.c(7, 'u64')), 'checkpoint', (out, work, expected, target, length),
+         'load_or_fields', (out, work, op, expected, target, length))
+out, work, snapshot, ledger, journal = f.b('checkpoint', [('out', 'mutbuf'), ('work', 'mutbuf'),
+    ('snapshot', 'u64'), ('ledger', 'u64'), ('journal', 'u64')])
+f.ret(f.call('checkpoint_header', 'u32', out, work, snapshot, ledger, journal))
+out, work, op, expected, target, length = f.b('load_or_fields', hp)
 f.branch(f.cmp('eq', op, f.c(6, 'u64')), 'load', (out, work, expected, target, length),
          'initialize_or_fields', (out, work, op, expected, target, length))
 out, work, expected, target, length = f.b('load', [('out', 'mutbuf'), ('work', 'mutbuf'),
@@ -1506,10 +1791,25 @@ f = phase(24)
 f.go(W, 9, EMIT); f.end()
 
 f = F('step', P)
-extent = f.both(f.cmp('ge', f.size(O), f.c(OUTPUT_BYTES)), f.cmp('ge', f.size(W), f.c(WORK_BYTES)))
-f.branch(extent, 'mode', (I, O, W), 'bad')
+# Only this explicitly borrowed call reads expected/current payload buffers.
+# Ordinary method dispatch continues to use the fixed root/output/work ABI.
+f.branch(f.cmp('ge', f.size(W), f.c(WORK_BYTES)), 'entry_kind', (I, O, W), 'bad')
+inp, out, work = f.b('entry_kind', P)
+borrowed = f.both(f.cmp('eq', f.r(work, OP), f.c(7, 'u64')),
+                  f.cmp('eq', f.r(work, CHECKPOINT_BORROWED), f.c(1, 'u64')))
+f.branch(borrowed, 'borrowed_comparison', (inp, out, work), 'ordinary', (inp, out, work))
+inp, out, work = f.b('borrowed_comparison', P)
+f.ret(f.call('checkpoint_borrowed_compare', 'u32', inp, out, work))
+inp, out, work = f.b('ordinary', P)
+f.branch(f.cmp('ge', f.size(out), f.c(OUTPUT_BYTES)), 'mode', (inp, out, work), 'bad')
 inp, out, work = f.b('mode', P)
-f.branch(f.cmp('le', f.r(work, CONSTRUCTOR_MODE), f.c(1, 'u64')), 'dispatch_0', (inp, out, work), 'bad')
+f.branch(f.cmp('le', f.r(work, CONSTRUCTOR_MODE), f.c(1, 'u64')), 'checkpoint_kind', (inp, out, work), 'bad')
+inp, out, work = f.b('checkpoint_kind', P)
+number = f.r(work, PHASE)
+checkpoint = f.both(f.cmp('ge', number, f.c(72, 'u64')), f.cmp('le', number, f.c(100, 'u64')))
+f.branch(checkpoint, 'checkpoint_call', (inp, out, work), 'dispatch_0', (inp, out, work))
+inp, out, work = f.b('checkpoint_call', P)
+f.ret(f.call('checkpoint_step', 'u32', inp, out, work))
 ordered = sorted(PHASES)
 for index, number in enumerate(ordered):
     inp, out, work = f.b('dispatch_' + str(index), P)
@@ -1525,7 +1825,7 @@ def main():
     path = ROOT / 'durable_journal_policy.hepta'
     path.write_text('\n'.join(code))
     print(json.dumps({'path': str(path), 'bytes': path.stat().st_size,
-                      'functions': len(signatures), 'phases': ordered}))
+                      'functions': len(signatures), 'phases': sorted(set(ordered) | set(range(72, 101))), 'routed_phases': list(range(72, 101))}))
 
 
 if __name__ == '__main__':

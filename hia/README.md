@@ -8,20 +8,22 @@ The Rust service remains the product entrypoint. No legacy implementation or
 historical acceptance evidence has been removed by this migration.
 
 The [native journal session](journal/README.md) now includes explicit
-`initialize_empty` and `load` alongside open/create_new, append, truncate,
-read and close. HIA controls three-artifact preparation, guarded loading,
-ordered rename and directory sync, error cleanup and the retained writer
-fence. The transport owns three independently bounded 64 MiB bodies.
-The new load component passed all seventeen original-Rust/native methods:
-121 paired observations, 232 writer-fence checks, and complete byte comparison
-of three actual 64 MiB artifacts. Native mapping release and output failure
-were observed directly. Its 3,234-case Core/native matrix and the retained
-initialization, create_new and transport matrices passed against one native
-build. Permanent discovery retains all 1,022 earlier tests and adds eighteen,
-for 1,040 methods in 88 modules. These component and discovery results are
-recorded separately from the new commit's required complete CI and final
-artifact publication. All Rust crates and the original production entrypoint
-remain in place.
+`publish_checkpoint`, `initialize_empty` and `load` alongside open/create_new,
+append, truncate, read and close. Checkpoint captures all six expected and
+replacement artifacts, compares the actual current bytes in HIA, then prepares
+and publishes the replacement in the original order. Every artifact retains
+its 64 MiB bound. Later read or root errors retain priority over an earlier
+byte mismatch, and every method result retains the same writer fence.
+
+The checkpoint component passed all 25 original-Rust/native session methods:
+295 paired outcomes and filesystem snapshots, 1,122 fence observations,
+six actual 64 MiB inputs, final-byte mismatches in all three expected artifacts,
+and real EPIPE cleanup. The 4,325-case Core/native checkpoint matrix and the
+retained load, initialization, create_new, original-phase and transport matrices
+passed against the same native build. The permanent gate adds the complete
+phase matrix as its 26th method. Component results remain distinct from the
+new commit's required complete CI and final artifact publication. All Rust
+crates and the original production entrypoint remain in place.
 
 ## Build and execute
 

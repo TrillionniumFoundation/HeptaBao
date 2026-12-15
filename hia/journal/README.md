@@ -13,7 +13,51 @@ file or assembled code template and invokes no assembler, object copier or linke
 Python orchestrates the build; the executable needs no Python, Rust, libc, child
 process or dynamic loader.
 
-## Load component
+## Checkpoint component
+
+Operation 7 implements original `FileBackend::publish_checkpoint`. HIA admits
+the three expected lengths and the three replacement lengths, captures all six
+byte strings, reads the complete current bundle and verifies the root before
+deciding StaleWriter. A mismatch in an earlier artifact never suppresses a
+later filesystem error. Exact byte equality runs in the compiled HIA policy;
+the fixed transport supplies borrowed owners and does not decide equality.
+
+After a matching current bundle, HIA verifies the root again, prepares and
+syncs the three temporary files, then renames and syncs the directory after
+each active leaf in the original order. Partial writes, EINTR, stale temporary
+links, secondary cleanup failures and OutcomeUnknown retain the original
+behavior. Method results retain the directory owner and writer fence.
+
+The final policy has 127 functions and 6,834 assignments within the unchanged
+128-function/8,192-instruction compiler profile. Of the preceding 117 policy
+functions, 115 bodies are byte-identical. The transport has 24 encoder functions,
+908 instructions, 92 labels and 1,001 symbolic rows; the preceding 805 tuples
+remain in order. Independent decoding checked all 269 relative references.
+The 349,608-byte ELF has SHA256
+`2bc28fa311feff376c8395a5c277cd5b13778b2fc423be3296de097bd32a123a`.
+
+All 25 real original-Rust/HIA methods passed: 295 paired outcomes and complete
+filesystem snapshots, plus 1,122 writer-fence observations. Cases include six
+actual 64 MiB inputs, complete final file-byte comparisons, last-byte mismatches
+in each 64 MiB expected artifact, fault precedence and real stdout EPIPE.
+Each exchange retains one five-second deadline. All 4,325 injected-policy
+entry comparisons passed through Core and the same native image, including
+249 borrowed equality cases, 959 private-ABI controls, 313 scenarios and 346
+injected observations. The 36 legacy full-state comparisons are separately
+counted Core observations.
+
+The same generation passed the retained load (3,234 native), initialization
+(1,811 Core, 1,783 native), create_new (1,168 Core, including 329 native and
+827 actual original Rust Path calls), original 116-phase and 23 transport
+packer controls. An initial source-capacity failure and an outdated unknown-op
+control remain recorded alongside their resolved runs. The permanent suite
+executes the 25 session methods and the complete policy matrix, with strict
+candidate-bound original-oracle admission and source readback.
+[Checkpoint evidence](../evidence/durable-journal-checkpoint/README.md) records
+the exact sources, raw observations and remaining integration gates. Encrypted
+restore, complete durable-service behavior and production migration remain open.
+
+## Historical load component
 
 Operation 6 implements original `FileBackend::load`: read `state.hbs`,
 `ledger.hbl` and `journal.hbj` in order, then verify the root once more before
@@ -28,7 +72,7 @@ only after EOF or that limit. A later read error therefore remains Io even
 after extra bytes have arrived. Only reads retry EINTR. File Drop ignores
 close errors, method errors retain the writer fence, and load mutates no files.
 
-The current policy has 117 functions: 100 of the preceding 102 functions are
+The load-generation policy has 117 functions: 100 of the preceding 102 functions are
 byte-identical, with only request/phase dispatch expanded. Five helpers and
 phases 62 through 71 add load. The encoder has 22 functions in six sections,
 726 instructions, 78 labels and 805 symbolic rows; all preceding 666 tuples
@@ -185,6 +229,10 @@ operations 1 through 4. Operation 5 instead interprets the three u64 fields
 as snapshot, ledger and journal lengths, followed by those three exact bodies
 in the same order; no intermediate length fields or padding are present.
 Operation 6 requires all three u64 fields to be zero and has no request body.
+Operation 7 places the three expected lengths in the base header, followed by
+24 bytes containing the three replacement lengths. All six lengths are admitted
+before any body capture. The six bodies follow in expected snapshot/ledger/journal
+then replacement snapshot/ledger/journal order, with no intervening padding.
 
 | Operation | Value | Meaning |
 | --- | ---: | --- |
@@ -194,14 +242,18 @@ Operation 6 requires all three u64 fields to be zero and has no request body.
 | Close | 4 | Release the directory owner before acknowledging closure |
 | Initialize | 5 | Capture all three sealed bodies, require absent active artifacts, then prepare and publish the bundle |
 | Load | 6 | Read all three existing artifacts and return the complete bundle after the final root check |
+| Checkpoint | 7 | Compare all current artifact bytes with the expected bundle, then prepare and publish the replacement |
 
 Responses contain `HJR1`, a `u32` status and a `u64` observed length. Successful
 journal reads append that many bytes. A successful load sets the response length
 to `24 + snapshot_length + ledger_length + journal_length`; its body contains
 those three u64 lengths followed by the three byte strings in that order.
 The complete load response is `40 + sum(lengths)` bytes. Load errors and
-initialization replies have length zero. Each
-individual artifact limit is 64 MiB; initialization admits up to 192 MiB total. This process acquires
+initialization and checkpoint replies have length zero. Each
+individual artifact limit is 64 MiB; initialization admits up to 192 MiB and
+checkpoint admits up to 384 MiB of captured input bodies. During checkpoint,
+the transport owns six input mappings and one current-read mapping, bounded
+by 448 MiB plus the current read's one-byte overrun observation. This process acquires
 its own directory lock; it must not try to reacquire a directory held by its parent
 Rust backend. Mutation failures preserve actual partial or complete disk bytes.
 Physical read/truncate commands do not replace service authentication or generation

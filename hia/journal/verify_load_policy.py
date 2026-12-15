@@ -15,9 +15,10 @@ SNAPSHOT,LEDGER,JOURNAL,INDEX=216,224,232,240
 ERROR=440
 ACTIVE=(b'state.hbs',b'ledger.hbl',b'journal.hbj')
 BASELINE_SHA='c46fc4ca2728573ace6d12b9f8302b8aae53050643d607293fc3e7d56428e6d0'
-ENGINE_SHA='48062b00c59b1062ec7fdb79c6798f1a980598dafbdd9368b317415a7e182fd7'
-EXPECTED_FUNCTION_COUNT=117
+ENGINE_SHA='348cc287f28968054f017ba4b49e09e14aa469814ea800c745a80df76a2dd182'
+EXPECTED_FUNCTION_COUNT=127
 EXPECTED_ADDED_FUNCTIONS=tuple(["durable_journal_load_close","durable_journal_load_finish","durable_journal_load_header","durable_journal_load_save_length","durable_journal_load_select","durable_journal_phase_62","durable_journal_phase_63","durable_journal_phase_64","durable_journal_phase_65","durable_journal_phase_66","durable_journal_phase_67","durable_journal_phase_68","durable_journal_phase_69","durable_journal_phase_70","durable_journal_phase_71"])
+EXPECTED_ADDED_FUNCTIONS=tuple(sorted(EXPECTED_ADDED_FUNCTIONS + tuple('durable_journal_checkpoint_'+name for name in ('length','equal','borrowed_compare','capture_next','header','load_begin','publish_begin','after_load','after_initialize','step'))))
 ORIGINAL={
  'crates/heptabao-durable-service/src/backend.rs':'5b76115a11625e18142ebbc2a04ca4c21d88f2c73735b354cb8c5e35eda29f87',
  'crates/heptabao-filesystem-guard/src/lib.rs':'7de45d9839a55ba9e1f2fc60535840f241f8366c4b8273a3e90e27a0164864fd',
@@ -164,7 +165,7 @@ def framing_cases(d):
             fields=[0,0,0];fields[index]=value
             action,after=d.invoke('load header nonzero reserved '+str((index,value)),header_state(fields),17)
             assert get(after[2],PHASE)==24 and get(after[2],END)==1 and status(after)==0x80030001
-    for operation in (0,7,1<<31,0xffffffff):
+    for operation in (0,8,1<<31,0xffffffff):
         action,after=d.invoke('unknown wire operation '+str(operation),header_state(operation=operation),17)
         assert status(after)==0x80030001 and get(after[2],END)==1
     for result in (1,31,33,1<<63,MASK):
@@ -321,7 +322,7 @@ def close_and_output_cases(d):
 
 def legacy_phase10_cases(d,baseline_engine):
     cases=[]
-    for operation in (0,1,2,3,4,5,7,0xffffffff):
+    for operation in (0,1,2,3,4,5,8,0xffffffff):
         for fields in ((0,0,0),(MAXIMUM,MAXIMUM,MAXIMUM),(MASK,MASK,MASK)):
             cases.append(header_state(fields,operation=operation))
     for result in (0,1,31,33,1<<63,MASK):
@@ -377,7 +378,7 @@ def private_shape_cases(d):
     for work_size in (0,1,1023):
         current=(values[0],bytearray(values[1]),bytearray(work_size))
         d.invoke('short work '+str(work_size),current,0xffffffff,atomic=True)
-    for phase in (72,1<<32,MASK):
+    for phase in (101,1<<32,MASK):
         current=copy_state(values);put(current[2],PHASE,phase)
         d.invoke('private unknown phase '+str(phase),current,0xffffffff,atomic=True)
 

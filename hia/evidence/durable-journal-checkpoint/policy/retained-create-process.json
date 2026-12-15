@@ -1,0 +1,1293 @@
+{
+  "chunks": [
+    {
+      "bytes": 48027,
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-policy-generation2-regressions-v1/create-result-chunk-0.json",
+      "sha256": "8bb24972c1ba3b15aa8421b67b4a806ac0faa00ff9c2ee866962f645fe55a127"
+    },
+    {
+      "bytes": 13859,
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-policy-generation2-regressions-v1/create-result-chunk-1.json",
+      "sha256": "d3df9f4b2fb1b87cc8aa3b5c070530683a09010193b5791d41eba67b7ccca2ff"
+    }
+  ],
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-policy-generation2-regressions-v1/HeptaBao/hia/journal/verify_create_policy.py",
+    "--repository",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-policy-generation2-regressions-v1/HeptaBao",
+    "--toolchain",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/typed-feature-qualified/Hepta",
+    "--source",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-policy-generation2-regressions-v1/HeptaBao/hia/journal/durable_journal_policy.hepta",
+    "--native-build",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-policy-generation2-regressions-v1/native-build",
+    "--rustc",
+    "/home/qq/.rustup/toolchains/1.98.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "--original-library-sources",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-policy-integration-v1/HeptaBao/hia/journal/original-library-sources",
+    "--output",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-policy-generation2-regressions-v1/create-native-complete-v1.json"
+  ],
+  "elapsed_seconds": 10.570687059313059,
+  "inputs_validated_against_local_pins": {
+    "HeptaBao/crates/heptabao-durable-service/src/backend.rs": {
+      "bytes": 43317,
+      "sha256": "5b76115a11625e18142ebbc2a04ca4c21d88f2c73735b354cb8c5e35eda29f87"
+    },
+    "HeptaBao/crates/heptabao-filesystem-guard/src/lib.rs": {
+      "bytes": 22006,
+      "sha256": "7de45d9839a55ba9e1f2fc60535840f241f8366c4b8273a3e90e27a0164864fd"
+    },
+    "HeptaBao/crates/heptabao-filesystem-guard/src/relative.rs": {
+      "bytes": 8019,
+      "sha256": "be660bea286be359f4883615c4982f2ebfc4e021b929e13dc133d5cae3017a91"
+    },
+    "HeptaBao/hia/journal/baseline-policy.hepta": {
+      "bytes": 112295,
+      "sha256": "56b72136d6d9dc8b4c9123b04d1d5980000966bdfddda8c88a1768a881359b72"
+    },
+    "HeptaBao/hia/journal/create_policy_std_oracle.rs": {
+      "bytes": 1840,
+      "sha256": "966feb80b71a910b1c7bf48663d8b6680dfc02a276a1d76fbd04b7141181788e"
+    },
+    "HeptaBao/hia/journal/durable_journal_policy.hepta": {
+      "bytes": 402508,
+      "sha256": "ed390deb14372a24b91e5cb916be42475a4a21aaa18e8937aa11b5ab272cc0e1"
+    },
+    "HeptaBao/hia/journal/generate_durable_journal.py": {
+      "bytes": 114115,
+      "sha256": "6b00141ce11e76f8eb7f2dfb1e068a22a7d4b112f920b1170e15713a971ac8fa"
+    },
+    "HeptaBao/hia/journal/verify_create_policy.py": {
+      "bytes": 24970,
+      "sha256": "348cc287f28968054f017ba4b49e09e14aa469814ea800c745a80df76a2dd182"
+    },
+    "HeptaBao/hia/tools/toolchain.py": {
+      "bytes": 5208,
+      "sha256": "fa060981cf3d595acd9ce4599c92417da022933e35703d862cf7a6b5209a4e86"
+    },
+    "native-build/build.json": {
+      "bytes": 147305,
+      "sha256": "211dca8dc7dd3e6f4c188d29211f0cb91102c4b397d06a83606eaddc1367aae7"
+    },
+    "native-build/policy-input.hepta": {
+      "bytes": 402379,
+      "sha256": "7ef4030350fed4846819a8859ab7e0e06ae93165c8df1c4a950afce03fa160f5"
+    },
+    "native-build/policy.image.bin": {
+      "bytes": 344136,
+      "sha256": "5bb3bfdb7c01bd13f3dde17d4d673348985462f4a7ccaf6aa979ee78fe5db074"
+    }
+  },
+  "report": {
+    "bytes": 1246521,
+    "gzip_bytes": 46373,
+    "gzip_sha256": "df65786a897d46ea0d5175784e0a8240278c355a6c686b3aff37ce29b1e2af08",
+    "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-policy-generation2-regressions-v1/create-native-complete-v1.json",
+    "sha256": "e491fa761329ad7d236bbf5c09b30d51b68d769061d2b7d54c01a9ea2eda80f9"
+  },
+  "result_summary": {
+    "added_functions": [
+      "durable_journal_checkpoint_after_initialize",
+      "durable_journal_checkpoint_after_load",
+      "durable_journal_checkpoint_borrowed_compare",
+      "durable_journal_checkpoint_capture_next",
+      "durable_journal_checkpoint_equal",
+      "durable_journal_checkpoint_header",
+      "durable_journal_checkpoint_length",
+      "durable_journal_checkpoint_load_begin",
+      "durable_journal_checkpoint_publish_begin",
+      "durable_journal_checkpoint_step",
+      "durable_journal_create_ancestor_end",
+      "durable_journal_create_ascending",
+      "durable_journal_create_begin",
+      "durable_journal_create_copy_candidate",
+      "durable_journal_create_descend",
+      "durable_journal_create_parent_end",
+      "durable_journal_create_trim_end",
+      "durable_journal_enum_finish",
+      "durable_journal_enum_more",
+      "durable_journal_enum_name_kind",
+      "durable_journal_enum_scan",
+      "durable_journal_initialize_begin",
+      "durable_journal_initialize_capacity",
+      "durable_journal_initialize_cleanup_next",
+      "durable_journal_initialize_cleanup_start",
+      "durable_journal_initialize_entry_next",
+      "durable_journal_initialize_header",
+      "durable_journal_initialize_length",
+      "durable_journal_initialize_names",
+      "durable_journal_initialize_publish_failure",
+      "durable_journal_initialize_publish_prepare",
+      "durable_journal_initialize_read_next",
+      "durable_journal_initialize_reply",
+      "durable_journal_initialize_temp_failure",
+      "durable_journal_initialize_temp_prepare",
+      "durable_journal_initialize_temp_ready",
+      "durable_journal_load_close",
+      "durable_journal_load_finish",
+      "durable_journal_load_header",
+      "durable_journal_load_save_length",
+      "durable_journal_load_select",
+      "durable_journal_phase_33",
+      "durable_journal_phase_34",
+      "durable_journal_phase_35",
+      "durable_journal_phase_36",
+      "durable_journal_phase_37",
+      "durable_journal_phase_38",
+      "durable_journal_phase_39",
+      "durable_journal_phase_40",
+      "durable_journal_phase_41",
+      "durable_journal_phase_42",
+      "durable_journal_phase_43",
+      "durable_journal_phase_44",
+      "durable_journal_phase_45",
+      "durable_journal_phase_46",
+      "durable_journal_phase_47",
+      "durable_journal_phase_48",
+      "durable_journal_phase_49",
+      "durable_journal_phase_50",
+      "durable_journal_phase_51",
+      "durable_journal_phase_52",
+      "durable_journal_phase_53",
+      "durable_journal_phase_54",
+      "durable_journal_phase_55",
+      "durable_journal_phase_56",
+      "durable_journal_phase_57",
+      "durable_journal_phase_58",
+      "durable_journal_phase_59",
+      "durable_journal_phase_60",
+      "durable_journal_phase_61",
+      "durable_journal_phase_62",
+      "durable_journal_phase_63",
+      "durable_journal_phase_64",
+      "durable_journal_phase_65",
+      "durable_journal_phase_66",
+      "durable_journal_phase_67",
+      "durable_journal_phase_68",
+      "durable_journal_phase_69",
+      "durable_journal_phase_70",
+      "durable_journal_phase_71"
+    ],
+    "baseline_functions": 47,
+    "baseline_functions_byte_unchanged": 43,
+    "budgets": {
+      "core_call_depth": 256,
+      "core_memory_bytes": 16777216,
+      "core_steps_per_call": 8000000,
+      "rust_reference_runtime_seconds": 5
+    },
+    "case_count": 1168,
+    "changed_baseline_functions": [
+      "durable_journal_cleanup_prepare",
+      "durable_journal_phase_10",
+      "durable_journal_phase_25",
+      "durable_journal_step"
+    ],
+    "complete_core_sha256": "4c8c27d3968b98813c4658fc679a22da8f7285359a5a2ab66b7fa4d9ca5fbdc2",
+    "elapsed_seconds": 10.398536628112197,
+    "function_count": 127,
+    "injected_phase_case_count": 329,
+    "mkdir_candidate_traces": [
+      {
+        "ascending_hex": [
+          "2f616e63686f722f612f62",
+          "2f616e63686f722f61",
+          "2f616e63686f72"
+        ],
+        "descending_hex": [
+          "2f616e63686f722f61",
+          "2f616e63686f722f612f62"
+        ],
+        "path_hex": "2f616e63686f722f612f62"
+      },
+      {
+        "ascending_hex": [
+          "2f616e63686f722f2e2f612f2f62",
+          "2f616e63686f722f2e2f61",
+          "2f616e63686f72"
+        ],
+        "descending_hex": [
+          "2f616e63686f722f2e2f61",
+          "2f616e63686f722f2e2f612f2f62"
+        ],
+        "path_hex": "2f616e63686f722f2e2f612f2f62"
+      },
+      {
+        "ascending_hex": [
+          "2f616e63686f722f6e65772f2e",
+          "2f616e63686f72"
+        ],
+        "descending_hex": [
+          "2f616e63686f722f6e65772f2e"
+        ],
+        "path_hex": "2f616e63686f722f6e65772f2e"
+      },
+      {
+        "ascending_hex": [
+          "2f616e63686f722f612f2e2e2f62",
+          "2f616e63686f722f612f2e2e",
+          "2f616e63686f722f61",
+          "2f616e63686f72"
+        ],
+        "descending_hex": [
+          "2f616e63686f722f61",
+          "2f616e63686f722f612f2e2e",
+          "2f616e63686f722f612f2e2e2f62"
+        ],
+        "path_hex": "2f616e63686f722f612f2e2e2f62"
+      }
+    ],
+    "native": {
+      "build_executable_sha256": "2bc28fa311feff376c8395a5c277cd5b13778b2fc423be3296de097bd32a123a",
+      "build_sha256": "211dca8dc7dd3e6f4c188d29211f0cb91102c4b397d06a83606eaddc1367aae7",
+      "complete_original_functions_verified": 127,
+      "entry": "durable_journal_step",
+      "policy_image_sha256": "5bb3bfdb7c01bd13f3dde17d4d673348985462f4a7ccaf6aa979ee78fe5db074"
+    },
+    "native_comparison_count": 329,
+    "original_path_helper_call_count": 827,
+    "original_standard_reference": {
+      "path_cases": 101,
+      "paths": [
+        {
+          "ancestor_ends": [
+            1
+          ],
+          "path_hex": "2f"
+        },
+        {
+          "ancestor_ends": [
+            2
+          ],
+          "path_hex": "2f2f"
+        },
+        {
+          "ancestor_ends": [
+            3
+          ],
+          "path_hex": "2f2e2f"
+        },
+        {
+          "ancestor_ends": [
+            2,
+            1
+          ],
+          "path_hex": "2f61"
+        },
+        {
+          "ancestor_ends": [
+            3,
+            1
+          ],
+          "path_hex": "2f612f"
+        },
+        {
+          "ancestor_ends": [
+            4,
+            1
+          ],
+          "path_hex": "2f612f2e"
+        },
+        {
+          "ancestor_ends": [
+            5,
+            2,
+            1
+          ],
+          "path_hex": "2f612f2e2e"
+        },
+        {
+          "ancestor_ends": [
+            6,
+            2,
+            1
+          ],
+          "path_hex": "2f612f2e2f62"
+        },
+        {
+          "ancestor_ends": [
+            10,
+            8,
+            2,
+            1
+          ],
+          "path_hex": "2f612f2f2e2f2e2e2f62"
+        },
+        {
+          "ancestor_ends": [
+            13,
+            8,
+            2,
+            1
+          ],
+          "path_hex": "2f612f2f2e2f2e2e2f622f2f2e"
+        },
+        {
+          "ancestor_ends": [
+            13,
+            7,
+            1
+          ],
+          "path_hex": "2f616e63686f722f6e65772f2e"
+        },
+        {
+          "ancestor_ends": [
+            6,
+            4,
+            2,
+            1
+          ],
+          "path_hex": "2f612fff2f62"
+        },
+        {
+          "ancestor_ends": [
+            6,
+            4,
+            2,
+            1
+          ],
+          "path_hex": "2f612f002f62"
+        },
+        {
+          "ancestor_ends": [
+            27,
+            17,
+            7,
+            2,
+            1
+          ],
+          "path_hex": "2ffe2f2f2f2e2e2f6c6f6e672d6e616d652f6c6f6e672d6e616d65"
+        },
+        {
+          "ancestor_ends": [
+            4,
+            1
+          ],
+          "path_hex": "2ffe2f2f"
+        },
+        {
+          "ancestor_ends": [
+            4,
+            1
+          ],
+          "path_hex": "2f2f2e2e"
+        },
+        {
+          "ancestor_ends": [
+            15,
+            11,
+            9,
+            2,
+            1
+          ],
+          "path_hex": "2f612f2e2f2e2f2e2e2f612f612f2f"
+        },
+        {
+          "ancestor_ends": [
+            10,
+            6,
+            2,
+            1
+          ],
+          "path_hex": "2f612f2f2e2e2f612f2f"
+        },
+        {
+          "ancestor_ends": [
+            28,
+            21,
+            19,
+            9,
+            6,
+            3,
+            1
+          ],
+          "path_hex": "2f2e2e2f2e2e2f2ffe2f6c6f6e672d6e616d652f612f2e2f2e2e2f2e"
+        },
+        {
+          "ancestor_ends": [
+            33,
+            28,
+            18,
+            2,
+            1
+          ],
+          "path_hex": "2f612f2e2f2e2f2e2f6c6f6e672d6e616d652f6c6f6e672d6e616d652f2e2e2f2f"
+        },
+        {
+          "ancestor_ends": [
+            20,
+            15,
+            13,
+            10,
+            1
+          ],
+          "path_hex": "2f6c6f6e672d6e616d652f2e2e2f612f2e2e2f2e"
+        },
+        {
+          "ancestor_ends": [
+            17,
+            10,
+            8,
+            4,
+            2,
+            1
+          ],
+          "path_hex": "2ffe2f612f2f2e2e2f612f2e2f2e2e2f2f"
+        },
+        {
+          "ancestor_ends": [
+            26,
+            19,
+            9,
+            6,
+            2,
+            1
+          ],
+          "path_hex": "2f612f2f2f612f2e2e2f6c6f6e672d6e616d652f2e2f2e2e2f2f"
+        },
+        {
+          "ancestor_ends": [
+            14,
+            11,
+            1
+          ],
+          "path_hex": "2f2f6c6f6e672d6e616d652f2e2e"
+        },
+        {
+          "ancestor_ends": [
+            5,
+            1
+          ],
+          "path_hex": "2f2f612f2e"
+        },
+        {
+          "ancestor_ends": [
+            29,
+            25,
+            23,
+            13,
+            3,
+            1
+          ],
+          "path_hex": "2f2e2e2f6c6f6e672d6e616d652f6c6f6e672d6e616d652f612f612f2f"
+        },
+        {
+          "ancestor_ends": [
+            18,
+            15,
+            13,
+            6,
+            3,
+            1
+          ],
+          "path_hex": "2f2ffe2f2e2e2f2e2f2e2f2e2e2f612f2e2e"
+        },
+        {
+          "ancestor_ends": [
+            18,
+            11,
+            9,
+            6,
+            4,
+            1
+          ],
+          "path_hex": "2f2e2f612ffe2f2e2e2ffe2f2e2f2e2f2e2e"
+        },
+        {
+          "ancestor_ends": [
+            27,
+            24,
+            22,
+            17,
+            5,
+            1
+          ],
+          "path_hex": "2f2e2f2e2e2f2e2f6c6f6e672d6e616d652f2e2f2e2e2ffe2f2e2e"
+        },
+        {
+          "ancestor_ends": [
+            13,
+            10,
+            1
+          ],
+          "path_hex": "2f6c6f6e672d6e616d652f2e2e"
+        },
+        {
+          "ancestor_ends": [
+            9,
+            4,
+            1
+          ],
+          "path_hex": "2f2e2ffe2f2f612f2f"
+        },
+        {
+          "ancestor_ends": [
+            19,
+            16,
+            12,
+            10,
+            1
+          ],
+          "path_hex": "2f6c6f6e672d6e616d652ffe2f2f2e2e2f2e2e"
+        },
+        {
+          "ancestor_ends": [
+            23,
+            18,
+            8,
+            6,
+            4,
+            2,
+            1
+          ],
+          "path_hex": "2f612f612ffe2f612f6c6f6e672d6e616d652f2e2e2f2e"
+        },
+        {
+          "ancestor_ends": [
+            15,
+            10,
+            1
+          ],
+          "path_hex": "2f6c6f6e672d6e616d652f2e2e2f2f"
+        },
+        {
+          "ancestor_ends": [
+            38,
+            32,
+            22,
+            12,
+            1
+          ],
+          "path_hex": "2f2e2f6c6f6e672d6e616d652f6c6f6e672d6e616d652f6c6f6e672d6e616d652f2e2e2f2f2f"
+        },
+        {
+          "ancestor_ends": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "path_hex": "2f612f612f2e2e2f"
+        },
+        {
+          "ancestor_ends": [
+            9,
+            1
+          ],
+          "path_hex": "2ffe2f2e2f2e2f2f2e"
+        },
+        {
+          "ancestor_ends": [
+            21,
+            19,
+            17,
+            15,
+            12,
+            10,
+            1
+          ],
+          "path_hex": "2f6c6f6e672d6e616d652f612f2e2e2f612ffe2f61"
+        },
+        {
+          "ancestor_ends": [
+            21,
+            9,
+            7,
+            2,
+            1
+          ],
+          "path_hex": "2f612f2f2e2ffe2ffe2f6c6f6e672d6e616d652f2f"
+        },
+        {
+          "ancestor_ends": [
+            8,
+            4,
+            2,
+            1
+          ],
+          "path_hex": "2f612f612f2ffe2f"
+        },
+        {
+          "ancestor_ends": [
+            36,
+            22,
+            12,
+            2,
+            1
+          ],
+          "path_hex": "2ffe2f6c6f6e672d6e616d652f6c6f6e672d6e616d652f6c6f6e672d6e616d652f2f2f2f"
+        },
+        {
+          "ancestor_ends": [
+            18,
+            5,
+            3,
+            1
+          ],
+          "path_hex": "2f2f612f612f6c6f6e672d6e616d652f2f2e"
+        },
+        {
+          "ancestor_ends": [
+            15,
+            12,
+            10,
+            1
+          ],
+          "path_hex": "2f6c6f6e672d6e616d652f612ffe2f"
+        },
+        {
+          "ancestor_ends": [
+            13,
+            3,
+            1
+          ],
+          "path_hex": "2f2e2e2f2e2f2f2e2e2f2e2f2f"
+        },
+        {
+          "ancestor_ends": [
+            27,
+            20,
+            17,
+            5,
+            3,
+            1
+          ],
+          "path_hex": "2f2e2e2f612f2e2f6c6f6e672d6e616d652f2e2e2f2f612f2e2f2e"
+        },
+        {
+          "ancestor_ends": [
+            21,
+            15,
+            13,
+            11,
+            1
+          ],
+          "path_hex": "2f2f6c6f6e672d6e616d652ffe2f612f2e2f2e2f61"
+        },
+        {
+          "ancestor_ends": [
+            9,
+            6,
+            3,
+            1
+          ],
+          "path_hex": "2f2e2e2f2e2e2f2f61"
+        },
+        {
+          "ancestor_ends": [
+            12,
+            8,
+            3,
+            1
+          ],
+          "path_hex": "2f2e2e2f2e2f2e2e2f2f2e2e"
+        },
+        {
+          "ancestor_ends": [
+            12,
+            6,
+            3,
+            1
+          ],
+          "path_hex": "2f2e2e2f2f612f2e2ffe2f2e"
+        },
+        {
+          "ancestor_ends": [
+            25,
+            22,
+            12,
+            10,
+            8,
+            6,
+            3,
+            1
+          ],
+          "path_hex": "2f2e2e2f2e2e2f612f612f612f6c6f6e672d6e616d652ffe2f"
+        },
+        {
+          "ancestor_ends": [
+            14,
+            4,
+            2,
+            1
+          ],
+          "path_hex": "2f612f612f6c6f6e672d6e616d65"
+        },
+        {
+          "ancestor_ends": [
+            3,
+            1
+          ],
+          "path_hex": "2f2f61"
+        },
+        {
+          "ancestor_ends": [
+            19,
+            7,
+            2,
+            1
+          ],
+          "path_hex": "2f612f2e2f2e2e2f2f2f6c6f6e672d6e616d65"
+        },
+        {
+          "ancestor_ends": [
+            47,
+            36,
+            34,
+            24,
+            14,
+            10,
+            1
+          ],
+          "path_hex": "2f6c6f6e672d6e616d652f2e2f612f6c6f6e672d6e616d652f6c6f6e672d6e616d652f612f6c6f6e672d6e616d652f"
+        },
+        {
+          "ancestor_ends": [
+            5,
+            1
+          ],
+          "path_hex": "2f2e2e2f2e"
+        },
+        {
+          "ancestor_ends": [
+            24,
+            14,
+            11,
+            7,
+            1
+          ],
+          "path_hex": "2f2e2f2e2f2e2e2f2f2f612f2e2e2f6c6f6e672d6e616d65"
+        },
+        {
+          "ancestor_ends": [
+            19,
+            14,
+            12,
+            10,
+            1
+          ],
+          "path_hex": "2f6c6f6e672d6e616d652ffe2ffe2f612f2f2e"
+        },
+        {
+          "ancestor_ends": [
+            16,
+            4,
+            2,
+            1
+          ],
+          "path_hex": "2ffe2f612f6c6f6e672d6e616d652f2f"
+        },
+        {
+          "ancestor_ends": [
+            14,
+            10,
+            1
+          ],
+          "path_hex": "2f6c6f6e672d6e616d652f2f2e2e"
+        },
+        {
+          "ancestor_ends": [
+            11,
+            7,
+            3,
+            1
+          ],
+          "path_hex": "2f2e2e2f2f2e2e2f612f2e"
+        },
+        {
+          "ancestor_ends": [
+            4,
+            1
+          ],
+          "path_hex": "2f2e2e2f"
+        },
+        {
+          "ancestor_ends": [
+            13,
+            1
+          ],
+          "path_hex": "2f6c6f6e672d6e616d652f2f2e"
+        },
+        {
+          "ancestor_ends": [
+            6,
+            2,
+            1
+          ],
+          "path_hex": "2ffe2f612f2e"
+        },
+        {
+          "ancestor_ends": [
+            18,
+            11,
+            1
+          ],
+          "path_hex": "2f2f6c6f6e672d6e616d652f2e2f2e2e2f2f"
+        },
+        {
+          "ancestor_ends": [
+            36,
+            31,
+            21,
+            18,
+            15,
+            12,
+            10,
+            1
+          ],
+          "path_hex": "2f6c6f6e672d6e616d652f612f2ffe2f2e2e2f2e2e2f6c6f6e672d6e616d652f2e2e2f2e"
+        },
+        {
+          "ancestor_ends": [
+            10,
+            1
+          ],
+          "path_hex": "2f6c6f6e672d6e616d65"
+        },
+        {
+          "ancestor_ends": [
+            15,
+            10,
+            8,
+            4,
+            2,
+            1
+          ],
+          "path_hex": "2ffe2ffe2f2f2e2e2f612f2e2e2f2e"
+        },
+        {
+          "ancestor_ends": [
+            12,
+            8,
+            6,
+            4,
+            2,
+            1
+          ],
+          "path_hex": "2ffe2f612f612ffe2f2e2e2f"
+        },
+        {
+          "ancestor_ends": [
+            30,
+            27,
+            24,
+            20,
+            10,
+            1
+          ],
+          "path_hex": "2f6c6f6e672d6e616d652f6c6f6e672d6e616d652f2f2f612f2e2e2f2e2e"
+        },
+        {
+          "ancestor_ends": [
+            12,
+            4,
+            1
+          ],
+          "path_hex": "2f2e2ffe2f2e2f2e2e2f2f2f"
+        },
+        {
+          "ancestor_ends": [
+            16,
+            4,
+            2,
+            1
+          ],
+          "path_hex": "2f612ffe2f6c6f6e672d6e616d652f2f"
+        },
+        {
+          "ancestor_ends": [
+            28,
+            25,
+            13,
+            3,
+            1
+          ],
+          "path_hex": "2f2e2e2f6c6f6e672d6e616d652f2e2f6c6f6e672d6e616d652ffe2f"
+        },
+        {
+          "ancestor_ends": [
+            5,
+            2,
+            1
+          ],
+          "path_hex": "2f612f612f"
+        },
+        {
+          "ancestor_ends": [
+            18,
+            15,
+            13,
+            2,
+            1
+          ],
+          "path_hex": "2f612f2f6c6f6e672d6e616d652f612f2e2e"
+        },
+        {
+          "ancestor_ends": [
+            14,
+            10,
+            1
+          ],
+          "path_hex": "2f6c6f6e672d6e616d652ffe2f2f"
+        },
+        {
+          "ancestor_ends": [
+            14,
+            12,
+            2,
+            1
+          ],
+          "path_hex": "2f612f6c6f6e672d6e616d652f61"
+        },
+        {
+          "ancestor_ends": [
+            34,
+            31,
+            28,
+            26,
+            16,
+            6,
+            1
+          ],
+          "path_hex": "2f2e2f2e2ffe2f6c6f6e672d6e616d652f6c6f6e672d6e616d652f612f2f612f2e2e"
+        },
+        {
+          "ancestor_ends": [
+            5
+          ],
+          "path_hex": "2f2f2e2f2f"
+        },
+        {
+          "ancestor_ends": [
+            16,
+            9,
+            6,
+            3,
+            1
+          ],
+          "path_hex": "2f2e2e2f2e2e2f2ffe2f2e2f612f2f2f"
+        },
+        {
+          "ancestor_ends": [
+            26,
+            14,
+            11,
+            8,
+            5,
+            2,
+            1
+          ],
+          "path_hex": "2f612f2e2e2f2e2e2f2e2e2f2e2e2f6c6f6e672d6e616d652f2e"
+        },
+        {
+          "ancestor_ends": [
+            16,
+            12,
+            10,
+            1
+          ],
+          "path_hex": "2f6c6f6e672d6e616d652ffe2ffe2f2e"
+        },
+        {
+          "ancestor_ends": [
+            19,
+            15,
+            5,
+            1
+          ],
+          "path_hex": "2f2e2f2e2e2f6c6f6e672d6e616d652f2f2e2e"
+        },
+        {
+          "ancestor_ends": [
+            28,
+            24,
+            22,
+            20,
+            10,
+            7,
+            4,
+            2,
+            1
+          ],
+          "path_hex": "2ffe2f612f2e2e2f2e2e2f6c6f6e672d6e616d652f612ffe2ffe2f2f"
+        },
+        {
+          "ancestor_ends": [
+            22,
+            4,
+            2,
+            1
+          ],
+          "path_hex": "2f612f612f2e2f2f2e2f6c6f6e672d6e616d652f2f2e"
+        },
+        {
+          "ancestor_ends": [
+            14,
+            4,
+            2,
+            1
+          ],
+          "path_hex": "2ffe2ffe2f6c6f6e672d6e616d65"
+        },
+        {
+          "ancestor_ends": [
+            11,
+            5,
+            3,
+            1
+          ],
+          "path_hex": "2f2e2e2ffe2f2e2e2f2f2e"
+        },
+        {
+          "ancestor_ends": [
+            11,
+            1
+          ],
+          "path_hex": "2f6c6f6e672d6e616d652f"
+        },
+        {
+          "ancestor_ends": [
+            19,
+            5,
+            2,
+            1
+          ],
+          "path_hex": "2f612f2e2e2f2e2f6c6f6e672d6e616d652f2e"
+        },
+        {
+          "ancestor_ends": [
+            5,
+            1
+          ],
+          "path_hex": "2f2f2f2e2e"
+        },
+        {
+          "ancestor_ends": [
+            14,
+            9,
+            6,
+            3,
+            1
+          ],
+          "path_hex": "2f2e2e2f2e2e2f2e2e2f2e2ffe2f"
+        },
+        {
+          "ancestor_ends": [
+            22,
+            14,
+            2,
+            1
+          ],
+          "path_hex": "2f612f2e2f6c6f6e672d6e616d652f2e2f612f2e2f2f"
+        },
+        {
+          "ancestor_ends": [
+            27,
+            15,
+            13,
+            1
+          ],
+          "path_hex": "2f2e2f2f6c6f6e672d6e616d652f612f2e2f6c6f6e672d6e616d65"
+        },
+        {
+          "ancestor_ends": [
+            6,
+            2,
+            1
+          ],
+          "path_hex": "2f612ffe2f2f"
+        },
+        {
+          "ancestor_ends": [
+            25,
+            22,
+            12,
+            2,
+            1
+          ],
+          "path_hex": "2ffe2f6c6f6e672d6e616d652f6c6f6e672d6e616d652f2e2e"
+        },
+        {
+          "ancestor_ends": [
+            19,
+            5,
+            3,
+            1
+          ],
+          "path_hex": "2f2e2e2f612f6c6f6e672d6e616d652f2e2f2f"
+        },
+        {
+          "ancestor_ends": [
+            35,
+            23,
+            21,
+            16,
+            6,
+            4,
+            1
+          ],
+          "path_hex": "2f2e2ffe2f612f6c6f6e672d6e616d652f2e2f2e2e2ffe2f6c6f6e672d6e616d652f2e"
+        },
+        {
+          "ancestor_ends": [
+            6,
+            3,
+            1
+          ],
+          "path_hex": "2f2f612ffe2f"
+        },
+        {
+          "ancestor_ends": [
+            20,
+            16,
+            14,
+            4,
+            1
+          ],
+          "path_hex": "2f2e2ffe2f6c6f6e672d6e616d652f612ffe2f2f"
+        },
+        {
+          "ancestor_ends": [
+            18,
+            15,
+            5,
+            1
+          ],
+          "path_hex": "2f2e2f2e2e2f6c6f6e672d6e616d652f2e2e"
+        },
+        {
+          "ancestor_ends": [
+            24,
+            20,
+            18,
+            6,
+            4,
+            2,
+            1
+          ],
+          "path_hex": "2ffe2f612ffe2f2f2f6c6f6e672d6e616d652ffe2f2f2e2e"
+        },
+        {
+          "ancestor_ends": [
+            16,
+            13,
+            10,
+            3,
+            1
+          ],
+          "path_hex": "2f2e2e2f2e2f2e2f2e2e2f2e2e2ffe2f"
+        }
+      ],
+      "request_sha256": "0231710b286d4a7a88d542f07ea3c3afa6b8ffe1026667626fceeef1a529da52",
+      "runtime_PATH": "",
+      "stdout_sha256": "d6e6bb0ea054fbb8b44d86557218346d3a774e0048ba1cc90119212b32318f50",
+      "timeout_seconds": 5,
+      "vec_cases": 12,
+      "vectors": [
+        {
+          "actual_rust_capacity": 768,
+          "capacity": 0,
+          "length": 0
+        },
+        {
+          "actual_rust_capacity": 768,
+          "capacity": 768,
+          "length": 0
+        },
+        {
+          "actual_rust_capacity": 1536,
+          "capacity": 768,
+          "length": 24
+        },
+        {
+          "actual_rust_capacity": 1536,
+          "capacity": 768,
+          "length": 48
+        },
+        {
+          "actual_rust_capacity": 1536,
+          "capacity": 768,
+          "length": 768
+        },
+        {
+          "actual_rust_capacity": 1536,
+          "capacity": 1536,
+          "length": 24
+        },
+        {
+          "actual_rust_capacity": 1536,
+          "capacity": 1536,
+          "length": 768
+        },
+        {
+          "actual_rust_capacity": 3072,
+          "capacity": 1536,
+          "length": 1536
+        },
+        {
+          "actual_rust_capacity": 49152,
+          "capacity": 24576,
+          "length": 24575
+        },
+        {
+          "actual_rust_capacity": 24576,
+          "capacity": 24576,
+          "length": 24576
+        },
+        {
+          "actual_rust_capacity": 49152,
+          "capacity": 49152,
+          "length": 24575
+        },
+        {
+          "actual_rust_capacity": 49152,
+          "capacity": 49152,
+          "length": 49152
+        }
+      ]
+    },
+    "original_vector_case_count": 12,
+    "schema": "heptabao.create-new-injected-phases.v1",
+    "scope": {
+      "direct_helper_native_execution": false,
+      "generic_fd_owner_proof": false,
+      "injected_errno_and_dirents": true,
+      "malformed_dirent_refusal": "private profile: visited record contains a nonempty NUL-terminated name within reclen; reached nonzero short tail rejected",
+      "native_entry": "durable_journal_step only",
+      "original_rust_reference": "Rust 1.98 standard Path::ancestors/parent and Vec reserve/resize only",
+      "real_filesystem_operations": false
+    },
+    "source_sha256": "ed390deb14372a24b91e5cb916be42475a4a21aaa18e8937aa11b5ab272cc0e1",
+    "standard_oracle_build": {
+      "command": [
+        "/home/qq/.rustup/toolchains/1.98.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2024",
+        "-C",
+        "opt-level=1",
+        "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-policy-generation2-regressions-v1/HeptaBao/hia/journal/create_policy_std_oracle.rs",
+        "-o",
+        "/home/qq/heptabao-hia-3e83c36015e7-20261214/checkpoint-policy-generation2-regressions-v1/create-native-complete-v1.std-oracle"
+      ],
+      "elapsed_seconds": 0.546568538993597,
+      "executable_sha256": "636aabdfc4a85662cea1e3de726a47ce1bc50c37ad1f8913c17da0046068ba49",
+      "returncode": 0,
+      "rustc_verbose_version": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8\n",
+      "rustc_version": "rustc 1.98.0 (88d9e12ae 2026-08-18)\n",
+      "stderr": "",
+      "stdout": ""
+    },
+    "status": "PASS",
+    "toolchain": {
+      "commit": "a4b61a87fb59eaa432f2aa37f43209624c90f853",
+      "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/typed-feature-qualified/Hepta",
+      "repository": "https://github.com/TrillionniumFoundation/Hepta.git"
+    }
+  },
+  "returncode": 0,
+  "schema": "heptabao.checkpoint-old-create-native-process.v1",
+  "stderr": "",
+  "stdout": "{\"status\": \"PASS\", \"case_count\": 1168, \"injected_phase_case_count\": 329, \"native_comparison_count\": 329, \"original_path_helper_call_count\": 827, \"original_vector_case_count\": 12}\n"
+}

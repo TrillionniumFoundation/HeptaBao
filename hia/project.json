@@ -904,13 +904,14 @@
       "build": "python3 -B -m hia.journal.build_durable_journal_cli --output OUTPUT",
       "runtime": "standalone HIA ELF",
       "production_service": false,
-      "input": "persistent HJQ1 requests, captured append/initialization bodies and zero-field load requests under one directory owner",
+      "input": "persistent HJQ1 requests, sealed append/initialization/checkpoint bodies and zero-field load requests under one directory owner",
       "output": "HJR1 statuses, actual journal bytes and complete three-artifact load responses",
       "journal_maximum_bytes": 67108864,
       "persistent_process": true,
       "methods": [
         "initialize_empty",
         "load",
+        "publish_checkpoint",
         "append_journal",
         "truncate_journal",
         "read_artifact(JOURNAL_LEAF)",
@@ -982,6 +983,34 @@
         "filesystem_mutations": false,
         "python_or_rust_runtime_required": false,
         "encrypted_decode_or_recovery_claimed": false
+      },
+      "checkpoint_profile": {
+        "wire_operation": 7,
+        "expected_lengths_in_base_header": true,
+        "replacement_length_prefix_bytes": 24,
+        "input_body_order": [
+          "expected_snapshot",
+          "expected_ledger",
+          "expected_journal",
+          "replacement_snapshot",
+          "replacement_ledger",
+          "replacement_journal"
+        ],
+        "maximum_bytes_per_artifact": 67108864,
+        "maximum_captured_input_bytes": 402653184,
+        "maximum_retained_input_and_current_mapping_bytes": 469762049,
+        "all_six_lengths_admitted_before_capture": true,
+        "all_six_bodies_captured_before_method": true,
+        "current_artifacts_read_before_stale_result": true,
+        "final_load_root_verification_before_stale_result": true,
+        "current_byte_equality_executed_in_hia": true,
+        "replacement_root_reverified": true,
+        "require_active_artifacts_absent": false,
+        "prepare_all_temps_before_first_rename": true,
+        "directory_sync_after_each_rename": true,
+        "method_errors_retain_writer_fence": true,
+        "runtime_python_or_rust_required": false,
+        "encrypted_restore_or_complete_service_claimed": false
       }
     }
   }

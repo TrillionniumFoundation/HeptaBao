@@ -129,6 +129,53 @@ fn session() -> io::Result<i32> {
             // Method errors retain the same backend owner and writer fence.
             continue;
         }
+        if &header[..4] == b"HJQ1" && op == 7 {
+            let expected_lengths = [expected, target, length];
+            if expected_lengths.iter().any(|&value| value > MAXIMUM) {
+                reply(&mut output, status(BackendError::Capacity), 0, &[])?;
+                return Ok(0);
+            }
+            let mut extra = [0u8; 24];
+            if input.read_exact(&mut extra).is_err() {
+                reply(&mut output, MALFORMED, 0, &[])?;
+                return Ok(64);
+            }
+            let replacement_lengths = [u64_at(&extra, 0), u64_at(&extra, 8), u64_at(&extra, 16)];
+            if replacement_lengths.iter().any(|&value| value > MAXIMUM) {
+                reply(&mut output, status(BackendError::Capacity), 0, &[])?;
+                return Ok(0);
+            }
+            // Both bounded bundles are captured before the original public
+            // method observes or mutates any backend artifact.
+            let mut expected_snapshot = vec![0u8; expected_lengths[0] as usize];
+            let mut expected_ledger = vec![0u8; expected_lengths[1] as usize];
+            let mut expected_journal = vec![0u8; expected_lengths[2] as usize];
+            let mut replacement_snapshot = vec![0u8; replacement_lengths[0] as usize];
+            let mut replacement_ledger = vec![0u8; replacement_lengths[1] as usize];
+            let mut replacement_journal = vec![0u8; replacement_lengths[2] as usize];
+            if input.read_exact(&mut expected_snapshot).is_err()
+                || input.read_exact(&mut expected_ledger).is_err()
+                || input.read_exact(&mut expected_journal).is_err()
+                || input.read_exact(&mut replacement_snapshot).is_err()
+                || input.read_exact(&mut replacement_ledger).is_err()
+                || input.read_exact(&mut replacement_journal).is_err()
+            {
+                reply(&mut output, MALFORMED, 0, &[])?;
+                return Ok(64);
+            }
+            let expected_bundle = BackendBundle {
+                snapshot: expected_snapshot, ledger: expected_ledger, journal: expected_journal,
+            };
+            let replacement_bundle = BackendBundle {
+                snapshot: replacement_snapshot, ledger: replacement_ledger, journal: replacement_journal,
+            };
+            match backend.publish_checkpoint(&expected_bundle, &replacement_bundle) {
+                Ok(()) => reply(&mut output, 0, 0, &[])?,
+                Err(error) => reply(&mut output, status(error), 0, &[])?,
+            }
+            // Every method result retains the original owner and writer fence.
+            continue;
+        }
         let valid = &header[..4] == b"HJQ1" && (1..=4).contains(&op)
             && (op != 1 || target == 0)
             && (op == 1 || length == 0)

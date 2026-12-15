@@ -44,6 +44,8 @@ def generate(policy_generator, program_path):
     boundaries = [('program_startup', '_start'), ('program_actions', 'dispatch'),
                   ('program_requests', 'read_request'),
                   ('program_load', 'retain_loaded_body'),
+                  ('program_checkpoint_io', 'read_checkpoint_lengths'),
+                  ('program_checkpoint_compare', 'compare_checkpoint_body'),
                   ('program_streams', 'read_exact'), ('program_exit', 'internal_error')]
     offsets = [next(i for i, row in enumerate(program) if row == ('label', label))
                for _, label in boundaries]

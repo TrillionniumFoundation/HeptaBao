@@ -1,0 +1,83 @@
+{
+  "baseline_commit": "f89113189ff6d245fc4d1f2298b2a78d0b8a0831",
+  "change": "Forward the pinned successful producer upload artifact-id to its consumer, retaining same-run action scope and exact manifest digest. Consumer-only reruns no longer reconstruct a nonexistent name from their new run_attempt.",
+  "claims": {
+    "actual_live_github_rerun_proved": false,
+    "actual_local_tests_passed": true,
+    "independent_trust_authority": false,
+    "production_authority": false,
+    "remote_refs_changed_by_agent": false
+  },
+  "empty_selector_guard": "Rejected skipped or tolerated-failure preparation/upload, missing-file warn/ignore, wrong or duplicate producer step IDs, other producer outputs and alternate action pins.",
+  "executions": [
+    {
+      "command": "python3 -B -m unittest discover -s tests/security -p 'test_*.py' -v",
+      "exit_code": 0,
+      "session_id": 49473,
+      "stderr_sha256": "dee1c4eaf75cb4f8792cf0929553105a1e6e3abb0d74c028537bbf88a7696c78",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests": 102,
+      "wall_seconds_from_log": 7.448
+    },
+    {
+      "command": "python3 -B scripts/validate_workflow_trust.py",
+      "exit_code": 0,
+      "failures": [],
+      "result": "PASS",
+      "session_id": 8491,
+      "workflow_count": 39
+    }
+  ],
+  "infrastructure_event": "One source edit was partially written when workspace space was exhausted; the incomplete test tail was recovered atomically before all102 tests and39-workflow validation passed. No incomplete file was uploaded.",
+  "primary_pinned_action_sources": [
+    {
+      "git_blob": "7fc4fb55c7d0c7b198b1c7466e1efd7c7d05fb26",
+      "scope": "action.yml",
+      "url": "https://github.com/actions/download-artifact/blob/634f93cb2916e3fdff6788551b99b062d0335ce0/action.yml"
+    },
+    {
+      "git_blob": "6f2d7825ff056aaba75b85bd2003c0f64a6752c3",
+      "scope": "download-artifact.ts",
+      "url": "https://github.com/actions/download-artifact/blob/634f93cb2916e3fdff6788551b99b062d0335ce0/src/download-artifact.ts"
+    },
+    {
+      "git_blob": "7cb4d1e81db55320b41217e1a78a1a46e3d2baef",
+      "scope": "action.yml",
+      "url": "https://github.com/actions/upload-artifact/blob/043fb46d1a93c77aae656e7c1c64a875d1fc6a0a/action.yml"
+    }
+  ],
+  "schema": "heptabao.journal-artifact-rerun-fix.v1",
+  "sources": {
+    ".github/workflows/hia-native-kernels.yml": {
+      "bytes": 10888,
+      "git_blob": "4b4984517f1f9faa0077825b951ec79810c94138",
+      "sha256": "360c1c63d380d770269b8123da055f8f0d1528ef10ada5a0a6c4a57fd21e9134"
+    },
+    "scripts/workflow_trust_action_registry_v2.json": {
+      "bytes": 6142,
+      "git_blob": "e04f68cc5635154a2b960aa6e6a04feb819f954a",
+      "sha256": "bc082750b06a04cf60555be8f623d6cce2ba3d45b6dc9fa96ca502bcf1134f90"
+    },
+    "scripts/workflow_trust_v2.py": {
+      "bytes": 20170,
+      "git_blob": "ed233d072593ba3d2921ff47fe7ca13b5feff283",
+      "sha256": "de35cc118f4de3e8017605682cd1fec229dfd3ad1dd4866558f2b94a87972565"
+    },
+    "tests/security/test_journal_workflow_trust.py": {
+      "bytes": 17172,
+      "git_blob": "b19fa47a5d2a59b6f5dc5dfb22c40e56e72096db",
+      "sha256": "a38f1e3c657ae6cc46d2dfd6622a6c5b5f9b9a8d9f74615fb0e0030b8194c78e"
+    }
+  },
+  "status": "LOCAL_STATIC_POLICY_TESTS_PASS",
+  "trust_boundary": "One exact producer output at the existing single download invocation; no token, run-id, repository override, artifact list, pattern or merge input. Generic needs-output expression grants unchanged.",
+  "unchanged": {
+    "compiler_caps": true,
+    "download_grant_count": 2,
+    "job_deadline_minutes": 15,
+    "pinned_action_commits": true,
+    "source_manifest_binding": true,
+    "test_deadlines": true,
+    "upload_grant_count": 30
+  }
+}

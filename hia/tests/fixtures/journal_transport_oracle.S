@@ -43,6 +43,22 @@
 .equ CAPTURE_JOURNAL_PTR,80
 .equ CAPTURE_JOURNAL_LEN,88
 .equ CAPTURE_COUNT,96
+.equ CHECKPOINT_EXPECTED_SNAPSHOT,448
+.equ CHECKPOINT_EXPECTED_LEDGER,456
+.equ CHECKPOINT_EXPECTED_JOURNAL,464
+.equ CHECKPOINT_REPLACEMENT_SNAPSHOT,472
+.equ CHECKPOINT_REPLACEMENT_LEDGER,480
+.equ CHECKPOINT_REPLACEMENT_JOURNAL,488
+.equ CHECKPOINT_CAPTURE_GROUP,496
+.equ CHECKPOINT_EQUAL,504
+.equ CHECKPOINT_BORROWED_CALL,544
+.equ EXPECTED_SNAPSHOT_PTR,104
+.equ EXPECTED_SNAPSHOT_LEN,112
+.equ EXPECTED_LEDGER_PTR,120
+.equ EXPECTED_LEDGER_LEN,128
+.equ EXPECTED_JOURNAL_PTR,136
+.equ EXPECTED_JOURNAL_LEN,144
+.equ EXPECTED_COUNT,152
 _start:
  mov rbx,rsp
  xor r12d,r12d
@@ -196,6 +212,12 @@ policy_hole: .long 0
  je retain_loaded_body
  cmp eax,31
  je emit_loaded_bundle
+ cmp eax,32
+ je read_checkpoint_lengths
+ cmp eax,33
+ je read_checkpoint_payload
+ cmp eax,34
+ je compare_checkpoint_body
  jmp internal_error
 observe:
  mov QWORD PTR [rbp+266336],rax
@@ -442,6 +464,8 @@ bundle_read:
  call read_exact
  jmp observe
 write_journal:
+ cmp QWORD PTR [rbp+266248],7
+ je write_bundle
  cmp QWORD PTR [rbp+266248],5
  je write_bundle
  mov r8,r12
@@ -523,8 +547,11 @@ emit_response:
  syscall
  mov r15,-1
 emit_header:
+ cmp QWORD PTR [rbp+266248],7
+ je emit_read_owner
  cmp QWORD PTR [rbp+266248],6
  jne emit_payload_ready
+emit_read_owner:
  call release_payload
 emit_payload_ready:
  call release_bundle
@@ -675,6 +702,159 @@ emit_bundle_done:
  call release_bundle
  mov rax,rbx
  jmp observe
+read_checkpoint_lengths:
+ cmp QWORD PTR [rbp+266248],7
+ jne internal_error
+ cmp QWORD PTR [rbp+267360],0
+ jne internal_error
+ cmp QWORD PTR [rbp+267416],0
+ jne internal_error
+ cmp QWORD PTR [rbp+266784],0
+ jne internal_error
+ xor edi,edi
+ lea rsi,[rbp+131072]
+ mov edx,24
+ call read_exact
+ jmp observe
+read_checkpoint_payload:
+ cmp QWORD PTR [rbp+266248],7
+ jne internal_error
+ cmp QWORD PTR [rbp+266784],0
+ jne internal_error
+ cmp QWORD PTR [rbp+266688],67108864
+ ja internal_error
+ cmp QWORD PTR [rbp+266696],67108864
+ ja internal_error
+ cmp QWORD PTR [rbp+266704],67108864
+ ja internal_error
+ cmp QWORD PTR [rbp+266712],67108864
+ ja internal_error
+ cmp QWORD PTR [rbp+266720],67108864
+ ja internal_error
+ cmp QWORD PTR [rbp+266728],67108864
+ ja internal_error
+ mov r10,QWORD PTR [rbp+266736]
+ call checkpoint_owner_slot
+ mov rax,QWORD PTR [r10]
+ mov r8,QWORD PTR [rbp+266480]
+ cmp rax,r8
+ jne internal_error
+ mov rsi,QWORD PTR [rbp+266272]
+ cmp rsi,rdx
+ jne internal_error
+ cmp QWORD PTR [rbx],0
+ jne internal_error
+ cmp QWORD PTR [rbx+8],0
+ jne internal_error
+ cmp QWORD PTR [rbp+266736],0
+ jne checkpoint_allocate
+ cmp QWORD PTR [rbp+266480],0
+ jne checkpoint_allocate
+ call release_payload
+checkpoint_allocate:
+ mov rsi,QWORD PTR [rbp+266272]
+ test rsi,rsi
+ je checkpoint_capture_read
+ xor edi,edi
+ mov edx,3
+ mov r10d,34
+ mov r8,-1
+ xor r9d,r9d
+ mov eax,9
+ syscall
+ cmp rax,-4095
+ jae fatal_transport
+ mov QWORD PTR [rbx],rax
+ mov rsi,QWORD PTR [rbp+266272]
+ mov QWORD PTR [rbx+8],rsi
+checkpoint_capture_read:
+ mov r10,QWORD PTR [rbp+266736]
+ call checkpoint_owner_slot
+ mov rax,QWORD PTR [r10]
+ inc rax
+ mov QWORD PTR [r10],rax
+ xor edi,edi
+ mov rsi,QWORD PTR [rbx]
+ mov rdx,QWORD PTR [rbx+8]
+ call read_exact
+ jmp observe
+compare_checkpoint_body:
+ cmp QWORD PTR [rbp+266248],7
+ jne internal_error
+ cmp QWORD PTR [rbp+266240],81
+ jne internal_error
+ cmp QWORD PTR [rbp+266736],1
+ jne internal_error
+ cmp QWORD PTR [rbp+266784],0
+ jne internal_error
+ cmp QWORD PTR [rbp+267360],3
+ jne internal_error
+ cmp QWORD PTR [rbp+267416],3
+ jne internal_error
+ test r15,r15
+ js internal_error
+ xor r10d,r10d
+ call checkpoint_owner_slot
+ cmp rdx,67108864
+ ja internal_error
+ mov rsi,QWORD PTR [rbx+8]
+ cmp rsi,rdx
+ jne internal_error
+ mov rdi,QWORD PTR [rbx]
+ test rdx,rdx
+ je checkpoint_empty_expected
+ test rdi,rdi
+ je internal_error
+ jmp checkpoint_current_owner
+checkpoint_empty_expected:
+ test rdi,rdi
+ jne internal_error
+checkpoint_current_owner:
+ mov rcx,QWORD PTR [rbp+266288]
+ cmp rcx,67108864
+ ja internal_error
+ mov rax,QWORD PTR [rbp+266280]
+ cmp rax,rcx
+ jne internal_error
+ cmp r13,67108865
+ jne internal_error
+ test r12,r12
+ je internal_error
+ mov rdx,r12
+ lea r8,[rbp+266240]
+ mov r9d,1024
+ mov QWORD PTR [rbp+266784],1
+ call _policy
+ mov QWORD PTR [rbp+266784],0
+ cmp rax,1
+ ja internal_error
+ mov rbx,rax
+ call release_payload
+ mov rax,rbx
+ jmp observe
+checkpoint_owner_slot:
+ mov rcx,QWORD PTR [rbp+266480]
+ cmp rcx,3
+ jae internal_error
+ mov rax,rcx
+ add rax,rax
+ add rax,rax
+ add rax,rax
+ mov rbx,rax
+ add rbx,rbx
+ test r10,r10
+ je checkpoint_expected_slot
+ cmp r10,1
+ jne internal_error
+ mov rdx,QWORD PTR [rbp+rax+266712]
+ lea rbx,[rbp+rbx+267312]
+ lea r10,[rbp+267360]
+ ret
+checkpoint_expected_slot:
+ mov rdx,QWORD PTR [rbp+rax+266688]
+ lea rbx,[rbp+rbx+267368]
+ lea r10,[rbp+267416]
+ ret
 read_exact:
  xor r8d,r8d
 read_exact_next:
@@ -745,6 +925,7 @@ release_payload:
 release_payload_done:
  ret
 release_bundle:
+ call release_checkpoint_expected
  mov QWORD PTR [rbp+267360],0
  mov rdi,QWORD PTR [rbp+267312]
  mov rsi,QWORD PTR [rbp+267320]
@@ -773,6 +954,37 @@ release_bundle_next_1:
  mov eax,11
  syscall
 release_bundle_next_2:
+ ret
+release_checkpoint_expected:
+ mov QWORD PTR [rbp+267416],0
+ mov QWORD PTR [rbp+266784],0
+ mov rdi,QWORD PTR [rbp+267368]
+ mov rsi,QWORD PTR [rbp+267376]
+ mov QWORD PTR [rbp+267368],0
+ mov QWORD PTR [rbp+267376],0
+ test rsi,rsi
+ je release_expected_next_0
+ mov eax,11
+ syscall
+release_expected_next_0:
+ mov rdi,QWORD PTR [rbp+267384]
+ mov rsi,QWORD PTR [rbp+267392]
+ mov QWORD PTR [rbp+267384],0
+ mov QWORD PTR [rbp+267392],0
+ test rsi,rsi
+ je release_expected_next_1
+ mov eax,11
+ syscall
+release_expected_next_1:
+ mov rdi,QWORD PTR [rbp+267400]
+ mov rsi,QWORD PTR [rbp+267408]
+ mov QWORD PTR [rbp+267400],0
+ mov QWORD PTR [rbp+267408],0
+ test rsi,rsi
+ je release_expected_next_2
+ mov eax,11
+ syscall
+release_expected_next_2:
  ret
 ensure_payload:
  cmp rsi,r13
