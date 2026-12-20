@@ -5,7 +5,24 @@ explicit `finish` builder profile. It keeps all 21 prior query functions and the
 complete original 128-function journal image. The wire captures intent, snapshot,
 ledger and journal before calling the public backend operation.
 
-## Current generation and recorded results
+## Current source: capacity-terminal exit correction
+
+The current source preserves the original operation-11 capacity contract:
+replacement or intent lengths beyond the wire bound receive status 10 and end
+the session with exit 0. Malformed or truncated framing still ends with exit 64.
+The HIA `finish_reply` now selects that exit value before the existing terminal
+reply and root release. All other 34 HIA functions, the 21 frozen query functions,
+the original Rust wire and the complete 18-method public session suite remain
+unchanged.
+
+The regenerated policy contains 35 functions and 6,663 instructions, with SHA-256
+`edbea23506987440e67f40e6c8edff2f65023b2c7780a3fe06d7f2f68312356f`.
+The permanent policy gate binds these exact new bytes. Its existing capacity
+cases now require the original exit 0 and terminal state; malformed-frame cases
+retain exit 64. The complete 1,460-comparison matrix and all public sessions must
+run on the newly built artifact. Source regeneration alone does not qualify it.
+
+## Recorded generation-2 results
 
 Generation 2 contains 35 functions and 6,660 instructions. It retries a raw
 `EINTR` result in file-sync phase 140 and directory-sync phases 147 and 152.
@@ -71,9 +88,9 @@ failed. The original operation-11 wire returns `Ok(0)` for both capacity checks;
 the generation-2 `finish_reply` incorrectly sets every terminal reply to exit 64.
 The first fixture had also incorrectly expected 64 from the original reference;
 that fixture error and the subsequent product mismatch are distinct retained
-failures. A further source fix, newly bound build and full public rerun are
-required. The component matrix and permanent policy PASS above do not close
-this public behavior difference.
+failures. The source correction above still requires a newly bound build and a
+full public rerun. The generation-2 component matrix and permanent policy PASS
+above do not qualify the corrected source or close the public behavior gate.
 
 Complete retained regressions against the final artifact, complete candidate-bound
 qualification and production integration also remain open. An unknown remote

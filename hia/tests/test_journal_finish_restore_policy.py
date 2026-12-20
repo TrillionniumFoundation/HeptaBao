@@ -13,7 +13,7 @@ from hia.journal import build_durable_restore_cli as builder
 from hia.journal import verify_finish_restore_policy as phases
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE_SHA = '5b267a81233234415ce6c314147ee2f83303009875d72bec2332729a51713d4b'
+SOURCE_SHA = 'edbea23506987440e67f40e6c8edff2f65023b2c7780a3fe06d7f2f68312356f'
 EXPECTED_COUNTS = {'case_count': 1460, 'native_comparison_count': 1460, 'scenario_count': 204, 'private_abi_count': 343, 'legacy_delegation_count': 120, 'borrowed_equality_count': 35, 'function_count': 35, 'legacy_function_count': 128}
 STATE, PINS, SELECTED = {}, {}, []
 _FINAL_OBSERVATION = None

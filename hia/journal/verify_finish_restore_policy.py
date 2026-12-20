@@ -211,7 +211,7 @@ def framing_cases(engine, driver):
    fields = [3, 5, 7]; fields[index] = length
    action, values = engine.invoke('replacement capacity ' + str((index, length)), state(fields),
                                   41 if length == MAXIMUM else 17)
-   if length != MAXIMUM: assert status(values) == 10 and get(values[2], EXIT) == 64
+   if length != MAXIMUM: assert status(values) == 10 and get(values[2], EXIT) == 0 and get(values[2], END) == 1
  for result in (0, 7, -4, -5):
   current = observed(driver, 120); put(current[2], RESULT, result)
   _, values = engine.invoke('intent length framing ' + str(result), current, 17)
@@ -219,7 +219,8 @@ def framing_cases(engine, driver):
  for length in (8192, 8193, MAXIMUM, MAXIMUM + 1, MASK):
   current = observed(driver, 120); put(current[1], COMPONENT, length)
   _, values = engine.invoke('intent capture capacity ' + str(length), current, 42 if length <= MAXIMUM else 17)
-  assert (get(values[2], INTENT_LENGTH) == length) if length <= MAXIMUM else (status(values) == 10)
+  assert (get(values[2], INTENT_LENGTH) == length) if length <= MAXIMUM else (
+      status(values) == 10 and get(values[2], EXIT) == 0 and get(values[2], END) == 1)
  for capture_index in range(4):
   action, current = engine.invoke('capture seed header', state(tuple(map(len, driver.replacement))), 41)
   while get(current[2], CAPTURE_INDEX) != capture_index or get(current[2], PHASE) != 121:

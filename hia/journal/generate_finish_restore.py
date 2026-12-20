@@ -88,7 +88,16 @@ def append_finish(m, F):
     f.branch(f.cmp('eq', 'entry_terminal', f.c(0, 'u64')), 'ordinary',
              (out, work, 'entry_status'), 'terminal', (out, work, 'entry_status'))
     out, work, code = f.b('terminal', ps + [('status', 'u32')])
-    f.wc(work, EXIT, 64)
+    # The original operation-11 wire ends an over-capacity exchange normally.
+    # Malformed/truncated framing keeps its separate exit-64 contract.
+    f.branch(f.cmp('eq', code, f.c(CAPACITY, 'u32')), 'capacity_exit',
+             (out, work, code), 'framing_exit', (out, work, code))
+    out, work, code = f.b('capacity_exit', ps + [('status', 'u32')])
+    f.jump('terminal_reply', out, work, code, f.c(0, 'u64'))
+    out, work, code = f.b('framing_exit', ps + [('status', 'u32')])
+    f.jump('terminal_reply', out, work, code, f.c(64, 'u64'))
+    out, work, code, exit_code = f.b('terminal_reply', ps + [('status', 'u32'), ('exit_code', 'u64')])
+    f.w(work, EXIT, exit_code)
     f.reply(out, work, code, end=1)
     out, work, code = f.b('ordinary', ps + [('status', 'u32')])
     f.reply(out, work, code)

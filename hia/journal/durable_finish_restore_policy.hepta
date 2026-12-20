@@ -3785,17 +3785,26 @@ block entry(entry_out:mutbuf,entry_work:mutbuf,entry_status:u32,entry_terminal:u
   v16:bool = compare.eq(entry_terminal,v11)
   branch v16 ordinary(entry_out,entry_work,entry_status) terminal(entry_out,entry_work,entry_status)
 block terminal(terminal_out:mutbuf,terminal_work:mutbuf,terminal_status:u32)
-  v17:u64 = const() {"value":64}
-  v18:usize = const() {"value":136}
-  _ = call(terminal_work,v18,v17) {"function":"durable_restore_write64"}
+  v17:u32 = const() {"value":10}
+  v18:bool = compare.eq(terminal_status,v17)
+  branch v18 capacity_exit(terminal_out,terminal_work,terminal_status) framing_exit(terminal_out,terminal_work,terminal_status)
+block capacity_exit(capacity_exit_out:mutbuf,capacity_exit_work:mutbuf,capacity_exit_status:u32)
   v19:u64 = const() {"value":0}
-  v20:u64 = const() {"value":1}
-  v21:u32 = call(terminal_out,terminal_work,terminal_status,v19,v19,v20) {"function":"durable_restore_reply"}
-  ret(v21)
-block ordinary(ordinary_out:mutbuf,ordinary_work:mutbuf,ordinary_status:u32)
+  jump terminal_reply(capacity_exit_out,capacity_exit_work,capacity_exit_status,v19)
+block framing_exit(framing_exit_out:mutbuf,framing_exit_work:mutbuf,framing_exit_status:u32)
+  v20:u64 = const() {"value":64}
+  jump terminal_reply(framing_exit_out,framing_exit_work,framing_exit_status,v20)
+block terminal_reply(terminal_reply_out:mutbuf,terminal_reply_work:mutbuf,terminal_reply_status:u32,terminal_reply_exit_code:u64)
+  v21:usize = const() {"value":136}
+  _ = call(terminal_reply_work,v21,terminal_reply_exit_code) {"function":"durable_restore_write64"}
   v22:u64 = const() {"value":0}
-  v23:u32 = call(ordinary_out,ordinary_work,ordinary_status,v22,v22,v22) {"function":"durable_restore_reply"}
-  ret(v23)
+  v23:u64 = const() {"value":1}
+  v24:u32 = call(terminal_reply_out,terminal_reply_work,terminal_reply_status,v22,v22,v23) {"function":"durable_restore_reply"}
+  ret(v24)
+block ordinary(ordinary_out:mutbuf,ordinary_work:mutbuf,ordinary_status:u32)
+  v25:u64 = const() {"value":0}
+  v26:u32 = call(ordinary_out,ordinary_work,ordinary_status,v25,v25,v25) {"function":"durable_restore_reply"}
+  ret(v26)
 end
 
 fn durable_restore_finish_close(entry_out:mutbuf,entry_work:mutbuf,entry_status:u32,entry_following:u64) -> (u32) effects(read,write,trap) entry(entry)
