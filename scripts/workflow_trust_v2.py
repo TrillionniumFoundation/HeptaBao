@@ -24,7 +24,11 @@ JOURNAL_WORKFLOW = "hia-native-kernels.yml"
 JOURNAL_DOWNLOAD_LOCATION = "workflow.jobs.native-and-original-rust.steps[3]"
 JOURNAL_MANIFEST_LOCATION = "workflow.jobs.native-and-original-rust.env.HEPTABAO_JOURNAL_MANIFEST_SHA256"
 JOURNAL_MANIFEST_EXPRESSION = "${{ needs.journal-original-rust.outputs.manifest_sha256 }}"
-JOURNAL_PRODUCER_OUTPUT = {"manifest_sha256": "${{ steps.prepare.outputs.manifest_sha256 }}"}
+JOURNAL_ARTIFACT_EXPRESSION = "${{ needs.journal-original-rust.outputs.artifact_id }}"
+JOURNAL_PRODUCER_OUTPUT = {
+    "manifest_sha256": "${{ steps.prepare.outputs.manifest_sha256 }}",
+    "artifact_id": "${{ steps.publish.outputs.artifact-id }}",
+}
 EXPRESSION_RE = re.compile(r"\$\{\{(.*?)}}", re.S)
 ENV_NAME_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 SAFE_FRAGMENT_RE = re.compile(r"[A-Za-z0-9_./:+-]*")
@@ -70,10 +74,13 @@ def _load_registry() -> tuple[dict[tuple[str, str], str], dict[tuple[str, str], 
         key = (entry["file"], entry["location"])
         if key in downloads:
             raise base.PolicyError("duplicate download registry entry")
-        fields = (("name", "path") if key == (JOURNAL_WORKFLOW, JOURNAL_DOWNLOAD_LOCATION)
+        fields = (("artifact-ids", "path") if key == (JOURNAL_WORKFLOW, JOURNAL_DOWNLOAD_LOCATION)
                   else ("pattern", "path", "merge-multiple"))
         if set(entry) != {"file", "location", *fields}:
             raise base.PolicyError("download registry entry outside closed schema")
+        if (key == (JOURNAL_WORKFLOW, JOURNAL_DOWNLOAD_LOCATION)
+                and entry["artifact-ids"] != JOURNAL_ARTIFACT_EXPRESSION):
+            raise base.PolicyError("journal artifact selector must bind the exact producer output")
         downloads[key] = {name: entry[name] for name in fields}
     if len(uploads) != 30 or len(downloads) != 2:
         raise base.PolicyError("workflow action registry cardinality mismatch")
@@ -296,8 +303,9 @@ def _download_journal(
 ) -> None:
     if (filename, location) != (JOURNAL_WORKFLOW, JOURNAL_DOWNLOAD_LOCATION):
         raise base.PolicyError(f"{location}: journal download outside reviewed invocation")
-    if (set(options) != {"name", "path"}
-            or APPROVED_DOWNLOAD_OPTIONS.get((filename, location)) != options):
+    if (set(options) != {"artifact-ids", "path"}
+            or APPROVED_DOWNLOAD_OPTIONS.get((filename, location)) != options
+            or options.get("artifact-ids") != JOURNAL_ARTIFACT_EXPRESSION):
         raise base.PolicyError(f"{location}: journal download input outside closed schema")
     if (job.get("needs") not in ("journal-original-rust", ["journal-original-rust"])
             or job.get("if") is not None
@@ -305,10 +313,24 @@ def _download_journal(
         raise base.PolicyError(f"{location}: successful prerequisite and bound manifest digest required")
     producer = workflow["jobs"].get("journal-original-rust", {})
     steps = producer.get("steps", [])
-    if (producer.get("outputs") != JOURNAL_PRODUCER_OUTPUT or len(steps) <= 2
+    if (producer.get("outputs") != JOURNAL_PRODUCER_OUTPUT or len(steps) <= 3
             or steps[2].get("id") != "prepare" or "run" not in steps[2]):
         raise base.PolicyError(f"{location}: exact journal manifest producer binding required")
-    _check_template(options["name"], job, f"{location}.with.name", observer_exception, env)
+    publication = steps[3]
+    if (publication.get("id") != "publish"
+            or publication.get("uses") != UPLOAD_ARTIFACT_ACTION
+            or publication.get("with", {}).get("if-no-files-found") != "error"
+            or any(sum(step.get("id") == name for step in steps) != 1
+                   for name in ("prepare", "publish"))):
+        raise base.PolicyError(f"{location}: exact journal artifact producer binding required")
+    # A skipped or tolerated failed upload can yield an empty artifact ID. The
+    # pinned downloader treats an empty selector as all artifacts in the run.
+    if (steps[2].get("if") is not None or publication.get("if") not in (None, "always()")
+            or any("continue-on-error" in item and item["continue-on-error"] is not False
+                   for item in (producer, steps[2], publication))):
+        raise base.PolicyError(f"{location}: successful journal preparation and upload required")
+    # This sole producer output is deliberately not a general needs-output or
+    # artifact-list expression grant. It remains stable on consumer-only reruns.
     check_upload_path(options["path"], job, f"{location}.with.path", observer_exception, env)
 
 

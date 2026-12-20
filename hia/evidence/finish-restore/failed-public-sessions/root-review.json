@@ -1,0 +1,68 @@
+{
+  "archives": [
+    {
+      "actual_exit_mismatch": [],
+      "all_archive_members_verified": 243,
+      "archive": "public-finish-paired-v2-failed.tar.xz",
+      "bytes": 461036,
+      "complete_reply_and_filesystem_pairs": 136,
+      "errors": [],
+      "failures": [
+        [
+          "test_16_wire_bounds_magic_unknown_and_all_truncated_fields (__main__.FinishRestoreTests.test_16_wire_bounds_magic_unknown_and_all_truncated_fields)",
+          "Traceback (most recent call last):\n  File \"/home/qq/heptabao-hia-3e83c36015e7-20261214/finish-restore-paired-op11-v2/hia/journal/verify_finish_restore.py\", line 578, in test_16_wire_bounds_magic_unknown_and_all_truncated_fields\n    self.framing_case('replacement-wire-cap-' + str(index) + '-' + str(size), packet(oversized), 10)\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/heptabao-hia-3e83c36015e7-20261214/finish-restore-paired-op11-v2/hia/journal/verify_finish_restore.py\", line 552, in framing_case\n    session.finish(64)\n    ~~~~~~~~~~~~~~^^^^\n  File \"/home/qq/heptabao-hia-3e83c36015e7-20261214/finish-restore-paired-op11-v2/hia/journal/verify_finish_restore.py\", line 110, in finish\n    def finish(self, expected=0): return self.inner.finish(expected)\n                                         ~~~~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"/home/qq/heptabao-hia-3e83c36015e7-20261214/finish-restore-paired-op11-v2/hia/journal/verify_staged_restore.py\", line 300, in finish\n    assert (self.proc.returncode, stdout, stderr) == (expected, b'', b'')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        ]
+      ],
+      "git_blob": "1f9d14366b4974d271f9e1bde2043c91c1181139",
+      "observations_including_partial": 140,
+      "partial_rows": 1,
+      "preserved_status": "FAIL",
+      "report_sha256": "70dda580f8e42c390730d1f48936c76c3bd1d41b7bf6e7ba89f0ba568b5cc471",
+      "sha256": "6e153a22f4f90ca9b949c177fd8d462e240aae6ce2bba7047b9413dc8cb99d1c",
+      "skips": [],
+      "source_fixture_sha256": "ed55f24d4904864e287f529d52112015b73589fb699e27e394192cc2798a7710",
+      "strict_terminal_prefix_pairs": 3,
+      "tests_run": 18
+    },
+    {
+      "actual_exit_mismatch": [
+        {
+          "expected_exit": 0,
+          "expected_status": 10,
+          "label": "0134-replacement-wire-cap-0-67108865",
+          "observed_exits": {
+            "hia": 64,
+            "original-rust": 0
+          },
+          "partial": true
+        }
+      ],
+      "all_archive_members_verified": 244,
+      "archive": "public-finish-paired-v3-failed.tar.xz",
+      "bytes": 459100,
+      "complete_reply_and_filesystem_pairs": 136,
+      "errors": [],
+      "failures": [
+        [
+          "test_16_wire_bounds_magic_unknown_and_all_truncated_fields (__main__.FinishRestoreTests.test_16_wire_bounds_magic_unknown_and_all_truncated_fields)",
+          "Traceback (most recent call last):\n  File \"/home/qq/heptabao-hia-3e83c36015e7-20261214/finish-restore-paired-op11-v3/hia/journal/verify_finish_restore.py\", line 581, in test_16_wire_bounds_magic_unknown_and_all_truncated_fields\n    self.framing_case('replacement-wire-cap-' + str(index) + '-' + str(size), packet(oversized), 10, exit_code=0)\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/heptabao-hia-3e83c36015e7-20261214/finish-restore-paired-op11-v3/hia/journal/verify_finish_restore.py\", line 554, in framing_case\n    try: session.finish(exit_code)\n         ~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"/home/qq/heptabao-hia-3e83c36015e7-20261214/finish-restore-paired-op11-v3/hia/journal/verify_finish_restore.py\", line 110, in finish\n    def finish(self, expected=0): return self.inner.finish(expected)\n                                         ~~~~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"/home/qq/heptabao-hia-3e83c36015e7-20261214/finish-restore-paired-op11-v3/hia/journal/verify_staged_restore.py\", line 300, in finish\n    assert (self.proc.returncode, stdout, stderr) == (expected, b'', b'')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        ]
+      ],
+      "git_blob": "d2f787e54a9860a923722455c9263d54932c9d46",
+      "observations_including_partial": 140,
+      "partial_rows": 1,
+      "preserved_status": "FAIL",
+      "report_sha256": "c2d9fe7aa8aca4c5e0247f4364f073a35ec95c1c3e78e387229e166f78d986e3",
+      "sha256": "f0c8677dd62e89d7397684ebcd4e0b1f4b825ab900f6b7a5268a3307a7a70491",
+      "skips": [],
+      "source_fixture_sha256": "54d76472191421e54ca08f717d19a33c860e2f615a2101baccc326454188d4f5",
+      "strict_terminal_prefix_pairs": 3,
+      "tests_run": 18
+    }
+  ],
+  "initial_read_only_inspection_error": "len() attempted on a boolean field; no archive modified",
+  "runtime_tests_rerun_by_this_review": false,
+  "schema": "heptabao.finish-failed-sessions-custody.v1",
+  "status": "COMPLETE_ARCHIVES_VERIFIED_TEST_FAILURES_PRESERVED",
+  "whole_product_completion_claimed": false
+}

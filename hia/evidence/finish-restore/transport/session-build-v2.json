@@ -1,0 +1,21 @@
+{
+  "archive": {
+    "all_member_bytes_and_hashes_checked": true,
+    "bytes": 369424,
+    "members": 51,
+    "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/session-build-v2.tar.xz",
+    "sha256": "dbd1dd6b697e861274673b0ca9f2785ca9aaaad1a02fef627dedc182eaf71f23"
+  },
+  "build_directory": "/dev/shm/heptabao-3e83c36015e7-finish-session-v1",
+  "build_sha256": "4bd857f4a0b62202878810ad51d4c5f3136df4ad2b14b4d71f8df4615a6a9374",
+  "builder_sha256": "6c3f27cbefe59381412b96bc5187d919e301d576c9125789b510b45718d028d1",
+  "decode_sha256": "ac7a268f2ff304cbbdb7bfc4afb892981e90fab8034d0c47f3a54f2c6218b918",
+  "executable_bytes": 617302,
+  "executable_sha256": "0e22234bb464005acbf2450ab0c1c3635402dff94956138642744f24b96b6c3b",
+  "policy_image_sha256": "5c8df0b6403f5badce310704200b150f942fe33db2bc871f2e3754cb4ab66bfb",
+  "restore_policy_image_sha256": "0382b95fb6bbbf1f12f08681152a8da6f28f30252798fc70b438dd9f3a9c561a",
+  "restore_source_sha256": "774980f6adaeca79f1ed03aec51f65f88b7b836e15ad5cb1109b0b6b6cf66ca5",
+  "runtime_session_claimed": false,
+  "status": "NATIVE_FINISH_PROFILE_BUILD_AND_INDEPENDENT_DECODE_PASS",
+  "transport_image_sha256": "63e9c59d336b685873cc7ce60cac65a3773a152560884b73f72269e20f17d441"
+}

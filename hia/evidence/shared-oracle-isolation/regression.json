@@ -1,0 +1,17 @@
+{
+  "elapsed_seconds": 0.07093515499946079,
+  "errors": 0,
+  "failures": 0,
+  "file_change_detection_relaxed": false,
+  "native_oracle_executions": 0,
+  "oracle_workers_limit_changed": false,
+  "same_mode_chmod_race_reproduced": true,
+  "schema": "heptabao.shared-oracle-isolation-regression.v1",
+  "scope": "Actual unmodified source admission functions extracted from the corrected module; full package and native CI not executed by this targeted test",
+  "skipped": 0,
+  "source_sha256": "fd290590b8c5fa611ab5a730fda97bc61453b545f36297aa2a0bae58c1accabe",
+  "status": "PASS",
+  "test_sha256": "3ced11171583b8347257e5eda06cef123a43ac24100073bdcb2bf856c036e5cc",
+  "tests": 6,
+  "two_private_copies_preserve_shared_ctime_and_bytes": true
+}

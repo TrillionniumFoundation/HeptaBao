@@ -1,0 +1,20 @@
+{
+  "both_padding_gaps_zero": true,
+  "build_sha256": "0503a847f78865ad644788ab4147d61d98d3f0d42a591e1f1e83416d713883ae",
+  "executable_bytes": 467333,
+  "executable_sha256": "08030aa982d42be7f95553bf451d98e4e84ae7baef847b84e4f3fd1f1169145f",
+  "full_method_deadline_qualified": false,
+  "instructions": 1519,
+  "kernel": {
+    "bytes": 1816,
+    "end": 7834,
+    "sha256": "82e1249e6fb2704791892f6a9bba44fa95fe0a0088d91159d638e84a5720a5f9",
+    "start": 6018
+  },
+  "kernel_functionally_qualified": false,
+  "labels": 114,
+  "references": 374,
+  "restore_policy_sha256": "30a286d592ecb68cd4c6be1d2ad2b9651128f9bf48c9ed5df32bab0445468224",
+  "schema": "heptabao.restore-scalar-kernel-native-decode.v1",
+  "status": "ACTUAL_NATIVE_BUILD_AND_FULL_DECODE_PASS"
+}

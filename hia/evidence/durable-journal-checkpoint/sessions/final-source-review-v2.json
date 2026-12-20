@@ -1,0 +1,98 @@
+{
+  "additional_permanent_method": [
+    "test_26_complete_checkpoint_policy_matches_core_native_and_legacy"
+  ],
+  "files": {
+    "hia/journal/verify_checkpoint.py": {
+      "bytes": 77121,
+      "git_blob_sha1": "1925f82b38c47005e7ae974d29a9953768305ec7",
+      "path": "/workspace/scratch/3e83c36015e7/load_sessions_work/hia/journal/verify_checkpoint.py",
+      "sha256": "f1d674f3161dfcfbe071a3a57a229f7088efb20ff724fc5abb177286bad19da2"
+    },
+    "hia/journal/verify_journal.py": {
+      "bytes": 30289,
+      "git_blob_sha1": "8e62a7b4e7917b223648549e134ea8630a0ecef3",
+      "path": "/workspace/scratch/3e83c36015e7/load_sessions_work/hia/journal/verify_journal.py",
+      "sha256": "86aa668b690c1e8022235aa126c8186a30cb6d6d9e27a20d429446a8548df860"
+    },
+    "hia/journal/verify_load.py": {
+      "bytes": 50566,
+      "git_blob_sha1": "8963696e9cbe71c044086039f528a5b7cbe40764",
+      "path": "/workspace/scratch/3e83c36015e7/load_sessions_work/hia/journal/verify_load.py",
+      "sha256": "855bfe7127ecdfec7993ad5e94cce4b65a6de1f997dac207bbb6b031d0f24056"
+    },
+    "hia/tests/fixtures/journal_wire_oracle.rs": {
+      "bytes": 9386,
+      "git_blob_sha1": "0d9acce9b16b1c225a8fbe24d6eb3bc3e63c3513",
+      "path": "/workspace/scratch/3e83c36015e7/load_sessions_work/hia/tests/fixtures/journal_wire_oracle.rs",
+      "sha256": "bc8186e57bd67dc74364e6c4f22a0e0cd37035c48cf709051c2afb5a0202e57b"
+    },
+    "hia/tests/journal_rust_oracle.py": {
+      "bytes": 20964,
+      "git_blob_sha1": "6060a2e06bd92712aecca0f32dea0dacbee27ae6",
+      "path": "/workspace/scratch/3e83c36015e7/load_sessions_work/hia/tests/journal_rust_oracle.py",
+      "sha256": "e5f47c885e6a2881b9200eaf4038c601d5db61f823f4a099d59d86b7a740b819"
+    },
+    "hia/tests/test_journal_checkpoint.py": {
+      "bytes": 12107,
+      "git_blob_sha1": "52c6b0784e8693c7ed8b47e37e293b3492b8fd38",
+      "path": "/workspace/scratch/3e83c36015e7/load_sessions_work/hia/tests/test_journal_checkpoint.py",
+      "sha256": "ff4de1b8c90ad18701208d0e225d82a1d8efef9843e3b89e23cf1e5b15401fef"
+    }
+  },
+  "generic_unknown_opcode_changes_only": "7 to 8 in both unchanged old fixtures",
+  "new_op7_branch_bytes": 2637,
+  "old_op1_through6_wire_byte_exact": true,
+  "permanent_module_in_candidate_producer_consumer_CI_executed": false,
+  "permanent_registered_method_count": 26,
+  "phase_counts_bound_to_actual_complete_native_pass": {
+    "baseline_core_calls": 36,
+    "baseline_function_count": 117,
+    "baseline_functions_byte_unchanged": 115,
+    "borrowed_equality_calls": 249,
+    "candidate_step_calls": 4325,
+    "case_count": 4325,
+    "function_count": 127,
+    "injected_observation_count": 346,
+    "legacy_phase10_complete_state_comparisons": 36,
+    "native_comparison_count": 4325,
+    "private_abi_case_count": 959,
+    "scenario_count": 313
+  },
+  "phase_matrix_elapsed_seconds": 99.27517237400025,
+  "phase_matrix_sha256": "2b2612457b6e1e5164ebc465d1464fc41b43e868d38519e578daa04f764a13c5",
+  "production_server_activated": false,
+  "registered_real_methods": [
+    "test_01_empty_small_binary_and_mixed_bundle_success",
+    "test_02_six_exact_64mib_inputs_and_complete_final_bytes",
+    "test_03_each_expected_component_requires_exact_bytes_and_length",
+    "test_04_early_mismatch_never_masks_later_read_or_root_error",
+    "test_05_missing_types_links_and_oversized_current_metadata",
+    "test_06_descriptor_anchor_survives_root_name_replacement",
+    "test_07_complete_read_then_prepare_then_ordered_publish",
+    "test_08_load_open_metadata_and_nested_guard_failures",
+    "test_09_load_read_eintr_io_and_early_eof",
+    "test_10_actual_growth_and_truncation_after_length_capture",
+    "test_11_final_load_and_second_replacement_root_verification",
+    "test_12_stale_temp_leaf_types_are_removed_without_following",
+    "test_13_temp_directory_failure_cleans_only_prepared_prefix",
+    "test_14_temp_open_metadata_and_guard_failure_leftovers",
+    "test_15_temp_write_errors_retries_zero_and_real_short_write",
+    "test_16_temp_fsync_failure_cleanup_and_eintr_retry",
+    "test_17_preparation_unlink_errors_preserve_stale_suffix",
+    "test_18_rename_errors_preserve_committed_prefix_and_cleanup_suffix",
+    "test_19_directory_sync_errors_retain_unpublished_temporaries",
+    "test_20_secondary_cleanup_failure_keeps_primary_result",
+    "test_21_file_drop_close_errors_do_not_replace_result",
+    "test_22_wire_six_bounds_extra_header_and_body_truncation",
+    "test_23_repeated_checkpoint_load_append_truncate_and_fence",
+    "test_24_real_stdout_epipe_keeps_committed_files_and_releases_owners",
+    "test_25_full_size_last_byte_mismatch_in_each_component"
+  ],
+  "schema": "heptabao.checkpoint.final-source-review.v2",
+  "separate_real_paired_fixture_job": "1a2788be2ee-10ced-1c9dd",
+  "separate_real_paired_fixture_status": "PASS",
+  "separate_real_paired_methods": 25,
+  "status": "STATIC_SOURCE_AND_EXECUTED_PHASE_BINDING_PASS",
+  "whole_backend_replaced": false
+}

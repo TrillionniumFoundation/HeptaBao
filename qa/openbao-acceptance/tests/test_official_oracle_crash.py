@@ -102,6 +102,30 @@ class OracleCrashControls(unittest.TestCase):
         self.assertTrue(log.closed)
 
 
+    def test_native_radius_restart_retires_the_original_killed_child(self):
+        oracle, child = self.live_child()
+        path = Path(__file__).resolve().parents[1] / "radius_native_live.py"
+        tree = ast.parse(path.read_text(), filename=str(path))
+        restart = next(node for node in ast.walk(tree)
+                       if isinstance(node, ast.FunctionDef) and node.name == "restart_reference")
+        calls = []
+
+        def start_replacement(observed):
+            self.assertIs(observed, oracle)
+            self.assertIsNone(observed["process"])
+            self.assertIsNone(observed["log"])
+            self.assertEqual(child.returncode, -signal.SIGKILL)
+            self.assertEqual(observed["process_lifecycle"][-1]["status"], "passed")
+            calls.append("restart")
+
+        scope = {"oracle": oracle, "stop_oracle": launcher.stop_oracle,
+                 "crash_oracle_for_restart": launcher.crash_oracle_for_restart,
+                 "restart_oracle": start_replacement}
+        exec(compile(ast.Module(body=[restart], type_ignores=[]), str(path), "exec"), scope)
+        scope["restart_reference"]()
+        self.assertEqual(calls, ["restart"])
+
+
 class RenewalCleanupReportControls(unittest.TestCase):
     def actual_cleanup(self, script, original_result, *, fail):
         path = Path(__file__).resolve().parents[1] / script

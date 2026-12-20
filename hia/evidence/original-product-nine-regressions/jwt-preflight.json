@@ -1,0 +1,49 @@
+{
+  "all_original_test_bodies_byte_identical": true,
+  "base_commit": "79b533f09156fccae5c84d5880c50c1f55ad1e45",
+  "existing_historical_role_helper_unchanged": true,
+  "files": [
+    {
+      "after_bytes": 23966,
+      "after_sha256": "bd06fbf3c0d2fd4db9e37555d3e98dd60c4cb8952bfe0429c2fca7b699e89ad9",
+      "base_blob": "3cb8579b45fa1d6cd2026f10cd9d13e46cabb1d0",
+      "before_sha256": "dbca38cced351accc81f54a4f45d2ce3c57f01e0d0123aeaa4d79102e6a4dbcc",
+      "path": "crates/heptabao-server/src/auth_public_origin.rs"
+    },
+    {
+      "after_bytes": 10741,
+      "after_sha256": "b2d9a187e79a27cd7130643832c4148024a4a47275ac5ae6b22fe086d3436351",
+      "base_blob": "23a0543ea48a7b051c714fc28b061089e5388b11",
+      "before_sha256": "857057092b8ba20e2d82fcb0b6661e079578b2a8b53c4f4fc14526cf0db08c36",
+      "path": "crates/heptabao-server/src/service_alias_metadata_tests.rs"
+    },
+    {
+      "after_bytes": 27835,
+      "after_sha256": "b9628de330b5374b31526edbbc35bdfb3e9f83c65285a276ef4ecc28ae07ea91",
+      "base_blob": "715b551f595cc1f98e9d780b19abfac8fc5669d2",
+      "before_sha256": "25add3ac40b5d3e9b52d99a030c8df3438edcc97b83fdead10a4571e01d47fd0",
+      "path": "crates/heptabao-server/src/service_remote_jwt_tests.rs"
+    }
+  ],
+  "patch_bytes": 5222,
+  "patch_sha256": "2bd7e7a04b87a870f84d7854a61a6ca48cd3dc7a51e176434f0b1f79325f7b02",
+  "production_public_origin_validation_strengthened": true,
+  "production_state_schema_gates_changed": false,
+  "rustfmt_argv": [
+    "/home/qq/.rustup/toolchains/1.98.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+    "--edition",
+    "2024",
+    "--check",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/rust-ci9-jwt-repair-v1/final-v2/auth_public_origin.rs",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/rust-ci9-jwt-repair-v1/final-v2/service_alias_metadata_tests.rs",
+    "/home/qq/heptabao-hia-3e83c36015e7-20261214/rust-ci9-jwt-repair-v1/final-v2/service_remote_jwt_tests.rs"
+  ],
+  "rustfmt_exit": 0,
+  "rustfmt_stderr_bytes": 0,
+  "rustfmt_stdout_bytes": 0,
+  "schema": "heptabao.ci9.jwt-repair.preflight.v2",
+  "server_compilation_executed": false,
+  "server_tests_executed": false,
+  "status": "SOURCE_PREFLIGHT_PASS_ONLY",
+  "v1_preflight_metadata_note": "production_format_gate_changed in v1 referred to State schema gates; v2 uses explicit labels and records public-origin validation strengthening."
+}

@@ -75,9 +75,9 @@ cryptographic key custody, wrapped-payload ownership or a server integration.
 | --- | --- |
 | Full original behavior | Map every maintained crate/API and every client/platform surface to its HIA replacement; execute original regressions and independent comparisons. Explicit capacity changes remain API changes. |
 | Primary service | Implement the current `heptabao-server` dispatcher, actual internal auth/ACL, identity, KV, lease, namespace and engine state. Prove that real entrypoints call HIA and that old paths no longer provide the behavior. |
-| Native I/O and transport | Provide bounded network, HTTP/TLS, timer, filesystem and provider transports with declared effects, resource ownership and real process tests. The present standalone ELFs are bounded command, raw-JSON and complete model-recovery snapshot filters. |
+| Native I/O and transport | Existing standalone ELFs include command/JSON/model filters and physical journal/restore components with a held directory owner. Network, HTTP/TLS, timers, provider transports and production dispatch still require declared effects, resource ownership and real process acceptance. |
 | Secret and crypto ownership | Complete owned secret copying, Drop/zeroization, cryptographic providers, seals/rekey, key custody and plaintext release rules. Erasure of one current state buffer is narrower than erasure of caller copies or old snapshots. |
-| Durability and recovery | Migrate real encrypted durable-service storage, journals, request ledgers, compaction, crash/restart behavior, rollback fences and backup/restore. Coordinator state alone is not a physical backup. |
+| Durability and recovery | Complete original-method qualification of finish_restore, implement publish_restore and immutable-object/public-owner interfaces, and migrate encrypted DurableService codecs, request ledgers, compaction, crash/restart recovery and backup/restore. Standalone physical components still require production Service callers. |
 | HA and distributed state | Migrate concrete Raft runtime, mTLS peer transport, ReadIndex, membership and snapshots; execute partition, leader-change, duplicate and crash fault cases. |
 | Provider and plugin compatibility | Preserve current KMS/Wrapper/gRPC, plugin process custody, PostgreSQL and online authentication protocols, including refusal, timeout, restart and cleanup semantics. |
 | Client and platform boundaries | Migrate or explicitly retain supported Android, Chromium, Python SDK/CLI, Go bridge and SQL lifecycle owners. Execute real consumer contracts and the supported OS/architecture matrix. |
@@ -90,8 +90,11 @@ missing product observations.
 
 ## Compiler and runtime boundaries
 
-The compiler is pinned to Hepta
-[`29ce89eda8ecfaf914f458db23f361bee2314cf7`](https://github.com/TrillionniumFoundation/Hepta/tree/29ce89eda8ecfaf914f458db23f361bee2314cf7).
+The current registry pins Hepta
+[`a4b61a87fb59eaa432f2aa37f43209624c90f853`](https://github.com/TrillionniumFoundation/Hepta/tree/a4b61a87fb59eaa432f2aa37f43209624c90f853).
+Its complete source and qualification boundary is recorded under the typed native
+module section below. The `29ce89e` cold and application observations in this
+section are historical, source-bound observations.
 Shared kernel libraries use its checked native backend and declared libc memory
 imports. The standalone filters use the admitted selfhost compiler and its fixed
 `selfhost_exec` syscall transport. Their artifact profiles remain distinct.
@@ -105,19 +108,20 @@ functions. Public signatures and original business operations remain unchanged;
 the new source-provenance tests reverse every edit to the exact original bytes.
 The policy witness admits at most 1 MiB of combined framed input. It does not
 establish a production policy CLI, the simultaneous maximum of separate ABI
-buffers, or a complete standalone ServiceCore/network service. A separate recovery
-executable now runs full bounded resolve_unknown; complete handle remains open. LastWins already executed
+buffers, or a complete standalone ServiceCore/network service. At that historical checkpoint, a separate recovery
+executable ran full bounded resolve_unknown. The later complete handle
+executable is described in the typed native module section below. LastWins already executed
 under the earlier pin and uses fixed transport buffers instead of owned buffers.
 
 `bootstrap_cli` retains the complete cold replay, fixed 180-second budget, full
 qualification families and cleanup checks. The earlier pin's local timeout and
 later 71.609-second success remain in the
 [historical observation](evidence/cold-dafd797-ai395/observation.json).
-The current pin's retained complete ai395 cold replay finished in 75.175 seconds
+The historical `29ce89e` pin's retained complete ai395 cold replay finished in 75.175 seconds
 with all 5,149 nested checks passing, including 100 owned-executable checks.
 This integration explicitly reuses that completed qualification and revalidates
 its full nested report and all 1,138 source files. The
-[current observation](evidence/cold-29ce89e-ai395/observation.json) distinguishes
+[recorded 29ce89e observation](evidence/cold-29ce89e-ai395/observation.json) distinguishes
 the recorded fresh run from this reuse. A separate
 [GitHub observation for e06dd82](evidence/ci-e06dd82/observation.json) now records
 an actual fresh-source replay with 5,149 checks and the complete application
@@ -173,7 +177,8 @@ domain. The complete graph still contains 322 functions and 10,366 operations.
 The current selfhost module limits of 128 functions and 8,192 instructions
 remain unchanged. Natural typed object production/linking, explicit read
 reborrows at existing mutable-to-read-only calls, and execution of full handle
-through the resulting standalone artifact remain required observations.
+through the resulting standalone artifact are the separate integration boundary
+addressed by the later typed native module observations below.
 
 The [complete handle snapshot command](SERVICE_HANDLE_COMMAND_ABI.md) is also
 registered in the shared-native ServiceCore module. Its combined 1 MiB wire

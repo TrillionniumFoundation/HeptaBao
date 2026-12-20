@@ -1,0 +1,17 @@
+{
+  "all_tails_inputs_workspaces_unchanged": true,
+  "bytes_hashed": 134217728,
+  "elapsed_ns": 935949991,
+  "full_method_deadline_qualified": false,
+  "identical_independent_chain_states": true,
+  "input_pointer_alignment_offset": 1,
+  "kernel_sha256": "82e1249e6fb2704791892f6a9bba44fa95fe0a0088d91159d638e84a5720a5f9",
+  "mebibytes_per_second": 136.75944359296437,
+  "native_calls": 2048,
+  "parent_deadline_seconds": 3,
+  "parent_wall_seconds": 0.9777129819995025,
+  "resource_limits_unchanged": true,
+  "schema": "heptabao.restore-scalar-component-benchmark.v2",
+  "scope": "Compression component only; excludes policy, file reads, framing and observer startup.",
+  "state_sha256": "d899c26c65cf8a94cd19b59a3e08837155ee5e8c0de556d2d3fa647509e1711b"
+}

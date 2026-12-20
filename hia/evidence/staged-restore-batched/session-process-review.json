@@ -1,0 +1,178 @@
+{
+  "fresh_original": {
+    "job_id": "1a278e7cbe6-10ced-1cd7c",
+    "status": {
+      "at_unix_ms": 1797324900772,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a278e7cbe6-10ced-1cd7c",
+      "launch_nonce": "eec625fcefbd4f6454b24251432168ad",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 1737,
+          "stored": 1737
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "final": {
+      "CARGO_BUILD_JOBS": "1",
+      "RUST_TEST_THREADS": "1",
+      "TMPDIR": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-original-v1/tmp",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-original-v1/journal_rust_oracle.py",
+        "--repo",
+        "/home/qq/heptabao-hia-3e83c36015e7-20261214/journal-qualified-e947/HeptaBao",
+        "--rustc",
+        "/home/qq/.rustup/toolchains/1.98.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--registry-cache",
+        "/home/qq/heptabao-hia-3e83c36015e7-20261214/durable-journal-vendor-proof-v4/registry-archives",
+        "--label",
+        "staged-restore-v1"
+      ],
+      "backend_source_modification": false,
+      "candidate_bound_full_CI_producer": false,
+      "elapsed_seconds": 113.0670261522755,
+      "executable": {
+        "bytes": 22050464,
+        "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/staged-restore-original-v1/durable-journal-rust-oracle",
+        "sha256": "ae8bb5e7105bb0ccc560afadbfe46ca73960a581615b8911492195055c73c97c"
+      },
+      "fresh_original_reference_producer": true,
+      "identity_sha256": "22397a93788c4a8be5edcb9330b7709dd025c468bce767362e4907a3670763b3",
+      "original_backend_tests_passed": 3,
+      "original_wire_unbuffered": true,
+      "returncode": 0,
+      "sources": {
+        "durable_journal_rust_oracle.rs": {
+          "bytes": 12150,
+          "git_blob": "a8404f40ce40a7607d96ce68673e3f5f0ad77774",
+          "sha256": "d050ebc23897efef0b01b17dbc3a6f18d3fb299575b50ce9ac31676e24597abf"
+        },
+        "journal_rust_oracle.py": {
+          "bytes": 21184,
+          "git_blob": "3d9b3df85021836c5a26828d00baa01c3ef65b40",
+          "sha256": "6321551cdc7ee1afa80f239f1379edcd38b792b0b779f027c460da4ada1b06b0"
+        }
+      },
+      "status": "PASS",
+      "temporary_storage_actual_reservation_bytes": 134217728
+    }
+  },
+  "full_staged_sessions": {
+    "job_id": "1a278ebc491-10ced-1cd92",
+    "status": {
+      "at_unix_ms": 1797325082943,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a278ebc491-10ced-1cd92",
+      "launch_nonce": "7e08670c66dcabc08eb160835f475d98",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 7802,
+          "stored": 7802
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "final": {
+      "elapsed_seconds": 33.96039596479386,
+      "paired_observation_count": 444,
+      "status": "PASS",
+      "tests_run": 26
+    }
+  },
+  "retained_public_methods": {
+    "job_id": "1a278ee122c-10ced-1cda8",
+    "status": {
+      "at_unix_ms": 1797325240576,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a278ee122c-10ced-1cda8",
+      "launch_nonce": "d4c23133e81f0d5cfb103127491eee22",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 969,
+          "stored": 969
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "final": {
+      "status": "PASS",
+      "tests_run": 98,
+      "elapsed_seconds": 40.224823055788875,
+      "error": null
+    }
+  }
+}

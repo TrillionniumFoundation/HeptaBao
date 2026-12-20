@@ -1,0 +1,12 @@
+{
+  "artifact_sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+  "case": "policy",
+  "format": "flat-x86-64",
+  "input_bytes": 410856,
+  "input_sha256": "be6bc4757ab4dc32c3623f880ca5e9f30a148678c1b5ef2c2bf5020bb98dc389",
+  "returncode": 1,
+  "runner_sha256": "1d298396e97b6d362bcd51121eff1d2f411305133fadb1c974477b2dd9052c29",
+  "status": "child_failed",
+  "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/3e83c36015e7/load_transport_work/local-toolchain-a4/tools/hia_selfhost_child.py\", line 128, in <module>\n    main()\n  File \"/workspace/scratch/3e83c36015e7/load_transport_work/local-toolchain-a4/tools/hia_selfhost_child.py\", line 104, in main\n    Path(request[\"output\"]).write_bytes(output_bytes)\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1037, in write_bytes\n    return f.write(view)\n           ^^^^^^^^^^^^^\nOSError: [Errno 28] No space left on device\n",
+  "wall_elapsed_ns": 555868033
+}

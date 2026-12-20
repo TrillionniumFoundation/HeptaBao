@@ -1,0 +1,37 @@
+{
+  "schema": "heptabao.staged-restore.root-evidence-integration.v1",
+  "status": "AUDIT_AND_MANIFEST_CONSISTENT",
+  "audit_git_blob": "a397e77c2b9b237413520b04c864f3b4fef0c994",
+  "manifest_git_blob": "881203fa87b906f51a123870924640a6d7d1af69",
+  "checked_exact_native_binding": true,
+  "source_and_build_input_count": 2659,
+  "session_counts": {
+    "actual_epipe_pairs": 3,
+    "all_exchange_count": 2580,
+    "fence_checks": 2088,
+    "framing_only_pairs": 90,
+    "injected_or_delayed_calls": 456,
+    "maximum_exchange_seconds": 1.222438583150506,
+    "no_exit_retry_trace_count": 30,
+    "pairs": 444,
+    "physical_mutation_pairs": 27,
+    "terminal_pairs": 15,
+    "traces": 888
+  },
+  "retained_method_counts": {
+    "checkpoint": 25,
+    "initialize": 17,
+    "journal": 23,
+    "load": 17,
+    "profile": 16
+  },
+  "raw_report_sha256": "1d3c3a28be291b52848fc03da3785fc58fc4e29b9952b787a6ee1b075b667f18",
+  "retained_raw_report_sha256": "c61e0f0873e2c212985408f80fec151857bdcdad05c39263c7d76b37ce793a65",
+  "detailed_reports_uploaded": true,
+  "large_archives_uploaded": false,
+  "archive_publication": "Completed on operator host; file-only transfer to GitHub still in progress.",
+  "review_scope": "Root read the full independent audit and archive manifest from GitHub and verified counts, exact recorded source/native bindings and unchanged exchange budget. No additional runtime execution is claimed.",
+  "candidate_bound_CI_pass_claimed": false,
+  "production_server_activated": false,
+  "whole_backend_replaced": false
+}

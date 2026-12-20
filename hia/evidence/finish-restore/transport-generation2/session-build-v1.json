@@ -1,0 +1,44 @@
+{
+  "archive": {
+    "all_member_bytes_and_hashes_checked": true,
+    "bytes": 370128,
+    "git_blob": "9c3230b79abb65b7c23e28012cc6459f683bac2d",
+    "members": 51,
+    "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/generation2/session-build-v1.tar.xz",
+    "sha256": "04f2d89f7af8811dda9ece8af4671f995d349475983ec77bf1d7aa58c6c0c0a4"
+  },
+  "build": {
+    "bytes": 154203,
+    "sha256": "4a987939bda09cde0f2d62636d57a0790eab383156e90652044bc44923aa4f6c"
+  },
+  "build_directory": "/dev/shm/heptabao-3e83c36015e7-finish-session-v2",
+  "builder_sha256": "6c3f27cbefe59381412b96bc5187d919e301d576c9125789b510b45718d028d1",
+  "change": "New finish HIA policy retries raw EINTR in phases140/147/152; ordinary build with independent complete native decoding.",
+  "decode": {
+    "bytes": 766205,
+    "sha256": "50a3fba8fd2176fe0e4f888fa9f62c6ff37fc30578f8bcc63cafbaefe79b9d3a"
+  },
+  "executable": {
+    "bytes": 618337,
+    "sha256": "1cea2513736502bfe80c9e0373040f0cb83cb02f2881bb8afacc11520137a4a4"
+  },
+  "fresh_cold_bootstrap_claimed": false,
+  "native_fsync_actions_modified": false,
+  "new_public_runtime_session_claimed_by_this_report": false,
+  "policy_image_sha256": "5c8df0b6403f5badce310704200b150f942fe33db2bc871f2e3754cb4ab66bfb",
+  "previous_transport_69_packing_and_52_kernel_control_calls_reused_without_rerun": true,
+  "restore_functions_retained": 35,
+  "restore_instructions_retained": 6660,
+  "restore_original_core_sha256": "1ff67e2f74746a1fff22cdc58841ce49fb74266335c152c840e53743d5e2abe3",
+  "restore_policy_image_sha256": "527528cc4075f67ead45faa4906cce327fc34d292e56e70348653c32b836931d",
+  "restore_source_sha256": "5b267a81233234415ce6c314147ee2f83303009875d72bec2332729a51713d4b",
+  "reused_cold_report_sha256": "9dcedcde80ed72617d119c52d6d2e6ce3bf7d00aa74a36d23ae87f713acde26b",
+  "reused_compiler_sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+  "schema": "heptabao.finish-restore-transport-generation2-build.v1",
+  "status": "NATIVE_FINISH_PROFILE_BUILD_AND_INDEPENDENT_DECODE_PASS",
+  "transport_image_sha256": "63e9c59d336b685873cc7ce60cac65a3773a152560884b73f72269e20f17d441",
+  "unchanged_images_compared_byte_for_byte_to_v1_archive": {
+    "policy.image.bin": true,
+    "transport.image.bin": true
+  }
+}

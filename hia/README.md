@@ -7,6 +7,24 @@ HeptaBao rewrite and the production entrypoint migration are incomplete.**
 The Rust service remains the product entrypoint. No legacy implementation or
 historical acceptance evidence has been removed by this migration.
 
+The [native journal session](journal/README.md) now includes explicit
+`publish_checkpoint`, `initialize_empty` and `load` alongside open/create_new,
+append, truncate, read and close. Checkpoint captures all six expected and
+replacement artifacts, compares the actual current bytes in HIA, then prepares
+and publishes the replacement in the original order. Every artifact retains
+its 64 MiB bound. Later read or root errors retain priority over an earlier
+byte mismatch, and every method result retains the same writer fence.
+
+The checkpoint component passed all 25 original-Rust/native session methods:
+295 paired outcomes and filesystem snapshots, 1,122 fence observations,
+six actual 64 MiB inputs, final-byte mismatches in all three expected artifacts,
+and real EPIPE cleanup. The 4,325-case Core/native checkpoint matrix and the
+retained load, initialization, create_new, original-phase and transport matrices
+passed against the same native build. The permanent gate adds the complete
+phase matrix as its 26th method. Component results remain distinct from the
+new commit's required complete CI and final artifact publication. All Rust
+crates and the original production entrypoint remain in place.
+
 ## Build and execute
 
 Prerequisites: Linux x86-64, Python 3.11 or newer for compilation and tests,
@@ -14,7 +32,7 @@ Git, and the GNU `ld` linker. The runtime artifacts contain native code for the
 HIA operations; Python is a declared compiler/test transport dependency.
 
 The compiler is pinned to Hepta commit
-[`29ce89eda8ecfaf914f458db23f361bee2314cf7`](https://github.com/TrillionniumFoundation/Hepta/commit/29ce89eda8ecfaf914f458db23f361bee2314cf7).
+[`a4b61a87fb59eaa432f2aa37f43209624c90f853`](https://github.com/TrillionniumFoundation/Hepta/commit/a4b61a87fb59eaa432f2aa37f43209624c90f853).
 Loading checks the exact commit, tracked source and importable untracked files.
 No alternative compiler is selected after a refusal. Use `-B` to avoid adding
 Python bytecode to the compiler checkout.
@@ -406,6 +424,16 @@ Project bytecode is refused, and workers use a new empty pycache prefix with -B.
 Workers bind their parent lifetime, remain in owned process groups, and receive
 private temporary directories cleaned by the parent after every observed exit.
 The parent retains exit status before releasing the process-group leader.
+
+Application qualification uses at most two module processes. Large journal and
+service fixtures start first; every discovered module still executes once and
+the aggregate keeps deterministic module order. Fatal driver errors cancel
+queued work, stop active owned process groups and reap their leaders. The
+180-second module deadline and 5-second reap bound remain. This scheduling
+occurs after cold qualification and does not change its two-oracle-worker cap,
+180-second budget, compiler limits or qualification families. Reports record
+the module worker limit and launch order. A cancelled or missing module cannot
+contribute a successful aggregate.
 
 ## Primary-server parameter and wrapping constraints
 
@@ -1133,10 +1161,12 @@ bounded Headers::decide and listener Settings helpers are implemented separately
 
 ## Owned executable compiler upgrade
 
-The current `29ce89e` pin adds owned allocation to independent executables. Its
+The earlier `29ce89e` pin added owned allocation to independent executables.
+The current registry uses `a4b61a87fb59eaa432f2aa37f43209624c90f853`, as described
+under complete bounded handle executable below. Its
 retained full cold replay on ai395 completed in 75.175 seconds, passed all 5,149
 nested checks and retained the 180-second budget. The
-[current admission observation](evidence/cold-29ce89e-ai395/observation.json)
+[recorded 29ce89e admission observation](evidence/cold-29ce89e-ai395/observation.json)
 binds the 677,160-byte compiler, full nested report and 1,138 compiler source
 files. This integration explicitly reuses that completed run. CI still performs
 a fresh complete replay. Copied JSON/SHA primitives keep their original `dafd797`
@@ -1199,7 +1229,8 @@ prefix mutations and atomic profile refusals within a combined 1 MiB packet.
 The standard builder reconstructs the verified call closure and records every
 reversible explicit read loan under unchanged compiler limits. CI runs original
 Rust, shared HIA, Core and actual process comparisons and uploads the executable.
-Complete standalone `handle`, the network service and persistent recovery remain open.
+The later complete standalone `handle` artifact is described below; the primary
+network service and encrypted persistent recovery still require migration.
 
 ## Scoped owned SecretValue and HTTP execution deadlines
 

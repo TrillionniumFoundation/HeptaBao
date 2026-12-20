@@ -1,0 +1,8 @@
+test_disassembly_matches_all_symbolic_instructions_and_targets (hia.tests.test_journal_transport.JournalTransportTests.test_disassembly_matches_all_symbolic_instructions_and_targets) ... ok
+test_malformed_and_capacity_refusals_preserve_full_output_and_workspace (hia.tests.test_journal_transport.JournalTransportTests.test_malformed_and_capacity_refusals_preserve_full_output_and_workspace) ... ok
+test_successful_packets_emit_exact_elf_and_preserve_tails (hia.tests.test_journal_transport.JournalTransportTests.test_successful_packets_emit_exact_elf_and_preserve_tails) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.818s
+
+OK

@@ -1,0 +1,36 @@
+{
+  "schema": "initialize-policy-generation-attempts.v1",
+  "attempts": [
+    {
+      "job_id": "1a276aad3ca-10ced-1b3a1",
+      "report": {
+        "error": "HIAProgramRejected('E_HIA_CFG: duplicate block')",
+        "function_count": 102,
+        "phase_count": 61,
+        "policy_bytes": 277594,
+        "policy_sha256": "5b9ae61369de8270662dc3fd37b8f75d2343e77d511114c9666fc9c8f98b24ac",
+        "source_sha256": "f55b11d23a52db638ab38a6cbddd6ecdadbcbc10a72ba4634e3f4f38b8b2a16a",
+        "stage": "full-core-verify",
+        "status": "FAIL",
+        "toolchain_commit": "a4b61a87fb59eaa432f2aa37f43209624c90f853",
+        "toolchain_path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/typed-feature-qualified/Hepta",
+        "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 35, in <module>\n  File \"/home/qq/heptabao-hia-3e83c36015e7-20261214/typed-feature-qualified/Hepta/hepta/hia_program.py\", line 956, in verify_program\n    functions, block_maps = _primitive_structure(data)\n                            ~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/home/qq/heptabao-hia-3e83c36015e7-20261214/typed-feature-qualified/Hepta/hepta/hia_program.py\", line 840, in _primitive_structure\n    return _reference_primitive_structure(data)\n  File \"/home/qq/heptabao-hia-3e83c36015e7-20261214/typed-feature-qualified/Hepta/hepta/hia_program.py\", line 860, in _reference_primitive_structure\n    blocks = _function_shape(fn, recursive_chain=supports_feature(data[\"schema\"], \"recursive_chain\"),\n                             parameter_loan_returns=supports_feature(data[\"schema\"], \"parameter_loan_returns\"))\n  File \"/home/qq/heptabao-hia-3e83c36015e7-20261214/typed-feature-qualified/Hepta/hepta/hia_program.py\", line 519, in _function_shape\n    return _reference_function_shape(fn,recursive_chain=recursive_chain,\n                                     parameter_loan_returns=parameter_loan_returns)\n  File \"/home/qq/heptabao-hia-3e83c36015e7-20261214/typed-feature-qualified/Hepta/hepta/hia_program.py\", line 562, in _reference_function_shape\n    _reject(\"duplicate block\", \"E_HIA_CFG\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/heptabao-hia-3e83c36015e7-20261214/typed-feature-qualified/Hepta/hepta/hia_program.py\", line 61, in _reject\n    raise HIAProgramRejected(message, code)\nhepta.hia_program.HIAProgramRejected: E_HIA_CFG: duplicate block\n"
+      }
+    },
+    {
+      "job_id": "1a276ac116c-10ced-1b3ba",
+      "report": {
+        "complete_core_sha256": "93131f640eb0c9492ea23dfe105e93d7549ac9e65c33de2ea7a1b0bda6970689",
+        "function_count": 102,
+        "phase_count": 61,
+        "policy_bytes": 277642,
+        "policy_sha256": "c46fc4ca2728573ace6d12b9f8302b8aae53050643d607293fc3e7d56428e6d0",
+        "source_sha256": "6a8f0dd8bc0346cf3d5ba832d140e12a8a2a1d8aaae190e9a7dc8966009a2516",
+        "stage": "full-core-verify",
+        "status": "PASS",
+        "toolchain_commit": "a4b61a87fb59eaa432f2aa37f43209624c90f853",
+        "toolchain_path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/typed-feature-qualified/Hepta"
+      }
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "schema": "heptabao.restore-profile-transport-development-provenance.v1",
+  "integration_parent": "031010ba959c85460d03741b6b533f7bdcf11f48",
+  "scope": "Only FileBackend::restore_profile operation 8 transport. Identity bytes are authored by the HIA policy. Full method and policy matrix evidence belong to their separate owners.",
+  "sources": {
+    "hia/journal/durable_journal_transport_program.py": {
+      "bytes": 40987,
+      "sha256": "54285bb49c88116036874716ea230b87e540e0db5f17cce37fbcb3c3061e2ea5",
+      "git_blob": "b22fbc0870669eb7d45d104a2529bc8d3b4f081e",
+      "remote_blob_confirmed": true
+    },
+    "hia/journal/generate_durable_journal_transport.py": {
+      "bytes": 20770,
+      "sha256": "4df95f46c2f54d7cac4de9d735569b30bd4ff67d9eeab9715d03e4102f3061a0",
+      "git_blob": "949fedfa1177479e4eb32e24f4ed11e8dfacc912",
+      "remote_blob_confirmed": true
+    },
+    "hia/journal/durable_journal_transport.authoring.json": {
+      "bytes": 2882,
+      "sha256": "e54fa2ab92135873ef129b7c619dbcad21c808e0bf63b2897747f6c44e4a7a40",
+      "git_blob": "bb16f19cf7c6f8a58d41c1158d046dd788e633fd",
+      "remote_blob_confirmed": true
+    },
+    "hia/tests/fixtures/journal_transport_oracle.S": {
+      "bytes": 20496,
+      "sha256": "f6f9d931886d36430a9bd6d65c44d63b725ad597bb11b17f67fa85df1b4abde8",
+      "git_blob": "17429e2665f302596a4975063a374f98425e087a",
+      "remote_blob_confirmed": true
+    },
+    "hia/tests/test_journal_transport.py": {
+      "bytes": 8086,
+      "sha256": "e3be398638a1e2d7c067682081e9ba24713a005d5fedae43a029101788dc2429",
+      "git_blob": "453ec808ba618c9b238946fcf52d9c978582213a",
+      "remote_blob_confirmed": true
+    },
+    "hia/journal/durable_journal_transport.hepta": {
+      "bytes": 364218,
+      "sha256": "7e0301b06cf3c715ac5cffd7144eede2317c05fac727ff50aaf198724b620bd4",
+      "git_blob": "c62ac60f049df466b1609f95d382787222b56173",
+      "remote_blob_confirmed": true
+    }
+  },
+  "ABI": {
+    "request_bytes": 32,
+    "operation": 8,
+    "required_zero_fields": [
+      8,
+      16,
+      24
+    ],
+    "reply_header_bytes": 16,
+    "success_body_bytes": 16,
+    "success_body": "Device u64 little endian, then inode u64 little endian",
+    "success_action": 35,
+    "body_output_offset": 131072,
+    "success_phase": 9,
+    "new_mapping_owners": 0,
+    "method_errors": "Ordinary EMIT15 retires payload and retains the writer fence."
+  },
+  "preservation": {
+    "all1001_prior_program_rows_retained_in_order": true,
+    "final_rows": 1035,
+    "policy_functions": 128,
+    "policy_instructions": 6979,
+    "transport_functions": 24,
+    "transport_core_operations": 6628,
+    "transport_core_sha256": "4725312e5f142b3b7b045e7cb2e5b61ee3f9ba35b7b70bb64545babb96770bb2",
+    "policy_core_sha256": "7995a274aaa75b16ea5e19f0b3f37bc49db4af32165a9a38fe76ae31702c6c4f"
+  },
+  "verification": {
+    "ordinary_builder_unchanged": true,
+    "complete_cold_sources": 1151,
+    "compiler_commit": "a4b61a87fb59eaa432f2aa37f43209624c90f853",
+    "reused_cold_report_sha256": "9dcedcde80ed72617d119c52d6d2e6ce3bf7d00aa74a36d23ae87f713acde26b",
+    "B3_sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+    "instructions_decoded": 941,
+    "labels": 93,
+    "references": 286,
+    "policy_bytes_equal": true,
+    "no_dynamic_or_wx": true
+  },
+  "executions": [
+    {
+      "session": 95579,
+      "exit": 0,
+      "scope": "Encoder-only native compilation",
+      "bytes": 311129,
+      "sha256": "b8a9dceddfa8d496ee9ee6a7733703582f82a9f9e8af80a2f911d50a5a3d2ad2"
+    },
+    {
+      "session": 6294,
+      "exit": 1,
+      "scope": "First full build",
+      "failure": "ENOSPC while native child wrote its output; no compiler rejection or capacity failure inferred.",
+      "archive": {
+        "bytes": 142143,
+        "sha256": "136595fcad0155b1f55c0c945997a2ac218881cce3723fcdd09d7cb6a73672d8",
+        "git_blob": "16bac9235037be83ec008755ade74929b3f68bcf"
+      }
+    },
+    {
+      "session": 66687,
+      "exit": 0,
+      "scope": "Full ordinary build and independent decode",
+      "seconds": 8.471375267999974
+    },
+    {
+      "session": 76530,
+      "exit": 0,
+      "scope": "Original three permanent unittest methods",
+      "tests": 3,
+      "native_calls": 23,
+      "malformed": 9,
+      "capacity": 11,
+      "success": 3,
+      "seconds": 9.918780533000245,
+      "archive": {
+        "bytes": 2187116,
+        "sha256": "09ac9c209bfc80f832bbd64c30e58e37fc1a1699889a1c9aceee40888b796ad8",
+        "git_blob": "eb757450e30539f47e1a79838de58c1f0f72006d"
+      }
+    },
+    {
+      "job": "1a278a3ea77-10ced-1ca9f",
+      "exit": 0,
+      "state": "succeeded",
+      "complete": true,
+      "durable": true,
+      "scope": "Exact native archive recovery to ai395; not a fresh compilation",
+      "archive": {
+        "bytes": 984600,
+        "sha256": "2ef0a9518b0291ddb7caadcacf5d7b0a5b7ef25e37660405e58b47c4263611ba",
+        "git_blob": "3ce0a0a7233639c6fd2f76de317791fee335d9f5"
+      }
+    },
+    {
+      "job": "1a278aaa1e5-10ced-1cb16",
+      "exit": 1,
+      "state": "failed",
+      "complete": true,
+      "durable": true,
+      "scope": "Supplemental source acquisition TLS EOF before native calls; preserved failure"
+    },
+    {
+      "job": "1a278ad3bc7-10ced-1cb37",
+      "exit": 0,
+      "state": "succeeded",
+      "complete": true,
+      "durable": true,
+      "scope": "Supplemental independent decode and unchanged 23 native controls on identical ELF",
+      "native_calls": 23,
+      "seconds": 0.7991811828687787,
+      "result_sha256": "6d051a8411914398e7c142f7ae312c713fb098fb7ecb5dd585cbcb125851667a",
+      "driver_git_blob": "9683c3627cd5a61f5719b26494c02ae4eb16d51b",
+      "raw_archive_retained": {
+        "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/restore-profile-transport-controls-v2.tar.gz",
+        "bytes": 1504850,
+        "sha256": "f2faa20c4ee5ae42e83a9389483db494a799fc31abce40adb110d004eac60fec"
+      }
+    }
+  ],
+  "limitations": {
+    "fresh_cold_run_claimed": false,
+    "whole_prior_ci_pass_claimed": false,
+    "general_restore_protocol_claimed": false,
+    "production_activation_claimed": false,
+    "full_rewrite_complete": false,
+    "compiler_caps_changed": false,
+    "deadlines_changed": false,
+    "test_cases_removed": false,
+    "local_disconnect_cause": "Unknown. All key evidence survived in persistent workspace, and exact native artifacts were recovered to ai395.",
+    "full_method_fixture_owner": "/root/load_sessions",
+    "full_policy_matrix_owner": "/root/load_policy"
+  }
+}

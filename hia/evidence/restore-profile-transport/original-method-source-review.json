@@ -1,0 +1,40 @@
+{
+  "schema": "heptabao.restore-profile-source-semantics.v1",
+  "review_commit": "f89113189ff6d245fc4d1f2298b2a78d0b8a0831",
+  "records": {
+    "crates/heptabao-durable-service/src/backend.rs": {
+      "git_blob": "93524a2ea376b1b4c393193c4a43cbd04090ae32",
+      "sha256": "5b76115a11625e18142ebbc2a04ca4c21d88f2c73735b354cb8c5e35eda29f87",
+      "bytes": 43317,
+      "relevant_source": "    fn restore_profile(&self) -> Result<RestoreProfile, BackendError> {\n        self.verify()?;\n        let identity = self.directory.identity();\n        let mut target_identity = [0; 16];\n        target_identity[..8].copy_from_slice(&identity.device().to_le_bytes());\n        target_identity[8..].copy_from_slice(&identity.inode().to_le_bytes());\n        Ok(RestoreProfile::FileIntent { target_identity })\n    }\n"
+    },
+    "crates/heptabao-filesystem-guard/src/lib.rs": {
+      "git_blob": "7796e794cf3bbb598635af1f40c5dba83006c1c8",
+      "sha256": "7de45d9839a55ba9e1f2fc60535840f241f8366c4b8273a3e90e27a0164864fd",
+      "bytes": 22006,
+      "relevant_source": "    pub fn verify(&self) -> Result<(), DirectoryGuardError> {\n        #[cfg(unix)]\n        {\n            let metadata = self.handle.metadata().map_err(DirectoryGuardError::Io)?;\n            if !metadata.is_dir() || identity(&metadata) != self.identity {\n                return Err(DirectoryGuardError::RootIdentityChanged);\n            }\n            Ok(())\n        }\n        #[cfg(not(unix))]\n        {\n            Err(DirectoryGuardError::UnsupportedPlatform)\n        }\n    }\n\n"
+    }
+  },
+  "linux_contract": [
+    "Verify the held root descriptor metadata; no pathname re-resolution in this method.",
+    "Map descriptor metadata syscall error to the existing Io classification before identity/type comparison.",
+    "Return device then inode from the stored descriptor identity as two little-endian u64 words.",
+    "Keep the writer fence on successful method replies and method errors.",
+    "Profile support alone does not implement publish_restore or recovery."
+  ],
+  "transport_design": {
+    "request_header_bytes": 32,
+    "opcode": 8,
+    "required_zero_fields": [
+      8,
+      16,
+      24
+    ],
+    "reply_header_bytes": 16,
+    "success_payload_bytes": 16,
+    "policy_success_action": 35,
+    "policy_success_body_offset": 131072,
+    "native_new_owners": 0,
+    "old_program_rows_retained": 1001
+  }
+}

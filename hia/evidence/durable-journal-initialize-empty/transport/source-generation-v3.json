@@ -1,0 +1,135 @@
+{
+  "assembly_oracle_unchanged": true,
+  "authoring_metadata_unchanged": true,
+  "compiler_limits_changed": false,
+  "core_sha256": "5ad7c883cac852ff44dd1c22dfaa3cb764a66acb0cd1320fb1f5332461a32704",
+  "functions": [
+    {
+      "definitions": 106,
+      "name": "durable_journal_transport_pack"
+    },
+    {
+      "definitions": 27,
+      "name": "durable_journal_transport_read32"
+    },
+    {
+      "definitions": 18,
+      "name": "durable_journal_transport_write32"
+    },
+    {
+      "definitions": 55,
+      "name": "durable_journal_transport_read64"
+    },
+    {
+      "definitions": 38,
+      "name": "durable_journal_transport_write64"
+    },
+    {
+      "definitions": 6,
+      "name": "durable_journal_transport_byte"
+    },
+    {
+      "definitions": 6,
+      "name": "durable_journal_transport_imm32"
+    },
+    {
+      "definitions": 6,
+      "name": "durable_journal_transport_imm64"
+    },
+    {
+      "definitions": 29,
+      "name": "durable_journal_transport_rex"
+    },
+    {
+      "definitions": 14,
+      "name": "durable_journal_transport_rr"
+    },
+    {
+      "definitions": 20,
+      "name": "durable_journal_transport_mem"
+    },
+    {
+      "definitions": 14,
+      "name": "durable_journal_transport_mov_imm"
+    },
+    {
+      "definitions": 10,
+      "name": "durable_journal_transport_stack"
+    },
+    {
+      "definitions": 5,
+      "name": "durable_journal_transport_mark"
+    },
+    {
+      "definitions": 14,
+      "name": "durable_journal_transport_reference"
+    },
+    {
+      "definitions": 499,
+      "name": "durable_journal_transport_program_startup"
+    },
+    {
+      "definitions": 1311,
+      "name": "durable_journal_transport_program_actions"
+    },
+    {
+      "definitions": 935,
+      "name": "durable_journal_transport_program_requests"
+    },
+    {
+      "definitions": 623,
+      "name": "durable_journal_transport_program_streams"
+    },
+    {
+      "definitions": 210,
+      "name": "durable_journal_transport_program_exit"
+    },
+    {
+      "definitions": 6,
+      "name": "durable_journal_transport_program"
+    }
+  ],
+  "only_encoder_change": "insert program_requests boundary at read_request",
+  "previous_native_failure_preserved": "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-initializer-transport-v2/native-build-result-v1.json",
+  "program_rows_unchanged": true,
+  "schema": "heptabao.initializer-transport-five-sections.v1",
+  "source_files": {
+    "hia/journal/build_durable_journal_cli.py": {
+      "bytes": 9456,
+      "sha256": "655fd445ad9f5a4e4eda7e185e530df6f42f645c7bcb1365f2ecc786e65c9705"
+    },
+    "hia/journal/durable_journal_policy.hepta": {
+      "bytes": 277642,
+      "sha256": "c46fc4ca2728573ace6d12b9f8302b8aae53050643d607293fc3e7d56428e6d0"
+    },
+    "hia/journal/durable_journal_transport.authoring.json": {
+      "bytes": 2247,
+      "sha256": "09512e5a199baba172f0af074d2b7d66ebe7890248644f91d3a17a89cce94a9d"
+    },
+    "hia/journal/durable_journal_transport.hepta": {
+      "bytes": 229508,
+      "sha256": "ea5facecb0b7f3fa081ccbbaeda7771be9be03fc28e07659525ecb76a283c0cd"
+    },
+    "hia/journal/durable_journal_transport_program.py": {
+      "bytes": 24533,
+      "sha256": "c82e38b1f0f6b54ab139df74f6331e5554b058042d839ec3412a88713ad117c5"
+    },
+    "hia/journal/generate_durable_journal.py": {
+      "bytes": 82258,
+      "sha256": "6a8f0dd8bc0346cf3d5ba832d140e12a8a2a1d8aaae190e9a7dc8966009a2516"
+    },
+    "hia/journal/generate_durable_journal_transport.py": {
+      "bytes": 20563,
+      "sha256": "64aa6e2c821443cf5dbddf20d97e453ebc3d380c1140a39b77e22eb2d5f488b9"
+    },
+    "hia/tests/fixtures/journal_transport_oracle.S": {
+      "bytes": 12069,
+      "sha256": "79aa9abc50b0f635fbc09447fefc47cad250b1b5182eb67a26e7bd1ba80ec451"
+    },
+    "hia/tests/journal_transport_review.py": {
+      "bytes": 24245,
+      "sha256": "7c34ff413143a4100602e57db46eba85b20f6d7aee76787032a0248374a15388"
+    }
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,245 @@
+{
+  "application_source_files": 1567,
+  "artifact": {
+    "artifact_id": 16802669995,
+    "artifact_name": "hia-native-9b1f4994e9599f6aa1f2bfb6330c0b9d0fb9fd76-1",
+    "consumer_job": 151963053426,
+    "head_sha": "e947b0ba6cd8d7fc6b44efb4fb45a492f2c2b4ff",
+    "run_id": 49374564860,
+    "sha256": "a3b114b004eb8a8bae8522f8929fa81404b180a4ab6efddae31dddde5eba5ecb",
+    "size_in_bytes": 114139454
+  },
+  "cold": {
+    "checks": 5149,
+    "cleanup_limit": 3,
+    "cold_sha256": "2a4e17bb179df945285ea81db102dd8a675bf48822ccc721b253fce3c97e488d",
+    "compiler_sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+    "mode": "fresh-source-cold",
+    "nested_sha256": "777ed243cff70aa0a38e8115b7c32f95a06b58cbe313ba1c60c92f2f7ce2d877",
+    "oracle_workers": 2,
+    "outer_checks": 11,
+    "source_files": 1151,
+    "wall_limit": 180,
+    "wall_seconds": 113.945359255
+  },
+  "discovered_ids_independently_matched": true,
+  "errors": 0,
+  "failures": 0,
+  "journal_counts": {
+    "complete_regular_file_byte_comparisons": 294,
+    "hia_process_handshakes": 60,
+    "injected_phase_core_native_comparisons": 116,
+    "original_rust_process_handshakes": 56,
+    "real_response_and_leaf_state_comparisons": 318,
+    "selected_methods": 24
+  },
+  "journal_original_rust": {
+    "artifact_id": 16801727479,
+    "compiled_backend_exact_append": true,
+    "manifest_sha256": "bc8d7d734f4ab2538602d1a7ccbfb6282695e0a831ec022b0d3d6cbfce369a8f",
+    "original_regressions": 3,
+    "producer_job": 151956201831,
+    "rustc_sha256": "3690cc576ede140504698405d5d8fa3826aaadbe71699c6c4ed0a565d6f493e2",
+    "source_files": 1254,
+    "unchanged_portable_members": 12,
+    "version": "rustc 1.98.0 (88d9e12ae 2026-08-18)"
+  },
+  "journal_syscall_evidence_records": 24,
+  "module_parent_ids_consistent": true,
+  "module_report_and_log_hashes_verified": true,
+  "module_reports": 84,
+  "native_shared_artifacts_verified": 40,
+  "post_cold": {
+    "checks": 9,
+    "failure_error_skip": 0,
+    "prototype_environment_used": false,
+    "qualification_sha256": "b9ede1938f99699dd2446a1762a89ba96392475027bd8ef98afef0a7b865446e",
+    "tests": 30
+  },
+  "production_entrypoint_migrated": false,
+  "qualification_sha256": "b4d8277071b0228f4eb2e7d09b47a2a9dcaf7ec3d2bd7e7a22d18cf8cb9297f4",
+  "result": "PASS",
+  "review_scope": "Read-only verification of official complete artifact, not a new test execution",
+  "schema": "heptabao.e947-independent-ci-review.v1",
+  "service_elf_counts": {
+    "service_core_handle": {
+      "backend": "handle ELF",
+      "count": 1631
+    },
+    "service_core_handle_command": {
+      "backend": "handle ELF with fixed stdio output",
+      "count": 39
+    },
+    "service_core_resolve_unknown": {
+      "backend": "recovery ELF",
+      "count": 263
+    }
+  },
+  "service_scope": {
+    "constructor_and_setup": "shared HIA",
+    "elf_pre_unmap_erasure_observed": false,
+    "fixed_stdio_output_capacity": "handle ELF",
+    "handle_and_resolve_state_source": "actual ELF stdout",
+    "owner_drop_observation": "Core",
+    "production_server_activated": false,
+    "variable_outer_output_capacity": "shared/Core"
+  },
+  "shared_native_calls": 446173,
+  "skips": 0,
+  "source_commit": "e947b0ba6cd8d7fc6b44efb4fb45a492f2c2b4ff",
+  "source_files_sha256": "e4f3e03f18ff891d349da4a02d6ad3c6ce1d0082a09b8b398749d2ffe7379a36",
+  "source_tree": "5334c68ef36af6c6fc840fb5d2a17e582eb155b8",
+  "standalone": [
+    {
+      "build_sha256": "5955486ecbd7aee1ee72371483e278441ea9ad0c51f40498a709e0fb28e0110d",
+      "bytes": 171043,
+      "entry": 4194480,
+      "no_dynamic_or_wx": true,
+      "path": "cli/heptabao-kernel",
+      "program_headers": [
+        {
+          "file_bytes": 171043,
+          "flags": 5,
+          "offset": 0,
+          "type": 1
+        },
+        {
+          "file_bytes": 0,
+          "flags": 6,
+          "offset": 0,
+          "type": 1685382481
+        }
+      ],
+      "sha256": "23d59574ef671e3e35682a7c71782824ff6ec17ea69e833aedb382284867549b"
+    },
+    {
+      "build_sha256": "a1d892bae2bddf6af931f74c3d207b2dc6c9454d4fa1de2534354ac2bc4ba4f8",
+      "bytes": 135792,
+      "entry": 4194480,
+      "no_dynamic_or_wx": true,
+      "path": "json-cli/heptabao-json",
+      "program_headers": [
+        {
+          "file_bytes": 135792,
+          "flags": 5,
+          "offset": 0,
+          "type": 1
+        },
+        {
+          "file_bytes": 0,
+          "flags": 6,
+          "offset": 0,
+          "type": 1685382481
+        }
+      ],
+      "sha256": "8fd7a68639f7407df01419554a3274c3ab293345ff31a341c54de2d0bb4b8ebc"
+    },
+    {
+      "build_sha256": "1e9d1a649bc1654be35ce0dc09791a713bab7c0968603a56ce273256a1034f1f",
+      "bytes": 243292,
+      "entry": 4194480,
+      "no_dynamic_or_wx": true,
+      "path": "json-cli-lastwins/heptabao-json-lastwins",
+      "program_headers": [
+        {
+          "file_bytes": 243292,
+          "flags": 5,
+          "offset": 0,
+          "type": 1
+        },
+        {
+          "file_bytes": 0,
+          "flags": 6,
+          "offset": 0,
+          "type": 1685382481
+        }
+      ],
+      "sha256": "8bccb344531d5d75c10861e9d6430dd29ea3c99f09d0a73bf6e8efe3b9942174"
+    },
+    {
+      "build_sha256": "2ef8da85659f640523f807a8dede335b7d8f2bf570e595bd40a251b4b098fcf1",
+      "bytes": 92968,
+      "entry": 4194480,
+      "no_dynamic_or_wx": true,
+      "path": "recovery-cli/heptabao-recovery",
+      "program_headers": [
+        {
+          "file_bytes": 92968,
+          "flags": 5,
+          "offset": 0,
+          "type": 1
+        },
+        {
+          "file_bytes": 0,
+          "flags": 6,
+          "offset": 0,
+          "type": 1685382481
+        }
+      ],
+      "sha256": "b8304da11c723c4449127fa4738e8d5c9ee33711f0c420d5f9cc1d2d69fd427f"
+    },
+    {
+      "build_sha256": "44e490e3b87d926e079463a2fce0ea227d240263923edd55d37dde8732487da5",
+      "bytes": 626688,
+      "entry": 4194536,
+      "no_dynamic_or_wx": true,
+      "path": "handle-cli/heptabao-handle",
+      "program_headers": [
+        {
+          "file_bytes": 624799,
+          "flags": 5,
+          "offset": 0,
+          "type": 1
+        },
+        {
+          "file_bytes": 0,
+          "flags": 6,
+          "offset": 626688,
+          "type": 1
+        },
+        {
+          "file_bytes": 0,
+          "flags": 6,
+          "offset": 0,
+          "type": 1685382481
+        }
+      ],
+      "sha256": "259e4b1f8074aa012fa2fa03473a61939c014062f8fe1ee05f3f93c3fdfa762f"
+    },
+    {
+      "build_sha256": "f87b45e88642336ec25b2a84b571ef4a8aef60b53d05a9ecb2f6777294c95e37",
+      "bytes": 78886,
+      "entry": 4194480,
+      "no_dynamic_or_wx": true,
+      "path": "journal-cli/heptabao-journal",
+      "program_headers": [
+        {
+          "file_bytes": 78886,
+          "flags": 5,
+          "offset": 0,
+          "type": 1
+        },
+        {
+          "file_bytes": 0,
+          "flags": 6,
+          "offset": 0,
+          "type": 1685382481
+        }
+      ],
+      "sha256": "5ff65fda9ef8b0ca03ec2bdd712241055da7fa75410321718ec92a462345c76a"
+    }
+  ],
+  "tests": 981,
+  "transport": {
+    "actual_packer_calls": 23,
+    "disassembly_instructions": 342,
+    "disassembly_is_execution": false,
+    "disassembly_labels": 47,
+    "disassembly_references": 86,
+    "rejections": 20,
+    "successes": 3
+  },
+  "whole_rewrite_complete": false,
+  "zip_crc_all_members_checked": true,
+  "zip_members": 2446
+}

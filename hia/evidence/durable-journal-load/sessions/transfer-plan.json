@@ -1,0 +1,17 @@
+{
+  "schema": "heptabao.journal.load.input-transfer-plan.v1",
+  "source": {
+    "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/load-desktop-transfer-v1/load-inputs.tar.xz",
+    "bytes": 3379232,
+    "sha256": "5a270ce96510373306d693850657e8619ec5c6273cf594e49281fcee774c59d5"
+  },
+  "source_version": "66306:103417705:3379232:1797294020158871443:1797294020158871443",
+  "destination_host": "desktop",
+  "destination_path": "/home/qian-qi/heptabao-load-3e83c36015e7-v1/load-inputs.tar.xz",
+  "upload_id": "3e83c36015e74d7aa2e5227d25120601",
+  "expected_version": "absent",
+  "chunk_bytes": 65536,
+  "limits_unchanged": true,
+  "source_compile_job": "1a276f152b0-10ced-1b817",
+  "native_build_job": "1a277099ba5-10ced-1b9f2"
+}

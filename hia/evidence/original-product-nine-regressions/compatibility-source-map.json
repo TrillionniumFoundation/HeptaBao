@@ -1,0 +1,25 @@
+{
+  "schema": "heptabao.original-rust-lookup-repair-map.v1",
+  "entries": [
+    {
+      "path": "crates/heptabao-server/src/auth.rs",
+      "old": "b0c9913c68c220965302f2571d203302f0f26984",
+      "sha": "0a70bd8c9fe7aee43b9e8edd9723a972adbd30ac"
+    },
+    {
+      "path": "crates/heptabao-server/src/engine_batch_lease_tests.rs",
+      "old": "98a49d9eba86a7554add24204f18465ce22c43c4",
+      "sha": "abe3f3142ae90c7d8556b33c4c1a901d47850013"
+    },
+    {
+      "path": "crates/heptabao-server/src/service_jwt_policy_tests.rs",
+      "old": "d1b5fffa8940b2c1267cf7de27e6be4e4dfe4f67",
+      "sha": "15a8fcb9c016c987b33a1eb2f06f2de1f1a2528f"
+    },
+    {
+      "path": "crates/heptabao-server/src/service_native_jwt_tests.rs",
+      "old": "7d17cbf98e6976c8cb04c549323f00d638b35b63",
+      "sha": "4b420719a72b003a0bb6f139deb0e609d7b33bc3"
+    }
+  ]
+}

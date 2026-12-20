@@ -904,11 +904,15 @@
       "build": "python3 -B -m hia.journal.build_durable_journal_cli --output OUTPUT",
       "runtime": "standalone HIA ELF",
       "production_service": false,
-      "input": "persistent HJQ1 requests and captured append payloads under one directory owner",
-      "output": "HJR1 statuses and actual physical journal bytes",
+      "input": "persistent HJQ1 requests, sealed append/initialization/checkpoint bodies and zero-field load/restore-profile requests under one directory owner",
+      "output": "HJR1 statuses, journal bytes, three-artifact load responses and the verified descriptor identity",
       "journal_maximum_bytes": 67108864,
       "persistent_process": true,
       "methods": [
+        "initialize_empty",
+        "load",
+        "publish_checkpoint",
+        "restore_profile",
         "append_journal",
         "truncate_journal",
         "read_artifact(JOURNAL_LEAF)",
@@ -917,10 +921,288 @@
       "native_transport": "HIA instruction encoder and label resolver; fixed Linux x86-64 syscall owner",
       "general_linear_fd_ownership": false,
       "remaining": [
-        "constructor stale temporary-file cleanup",
         "encrypted snapshot/journal/ledger codecs and complete recovery",
+        "staged restore commitments/replacement, publish_restore and finish_restore",
         "generation bundles, CURRENT/CAS and HA",
         "primary service integration, network/TLS and external providers"
+      ],
+      "constructors": [
+        "open",
+        "create_new"
+      ],
+      "creation_profile": {
+        "parent_paths": "original Rust 1.98 Path parent and ancestor order",
+        "directory_enumeration": "original rustix 1.1.6 descriptor-relative iterator; stop at first non-dot byte name",
+        "reserved_temporary_names": 36,
+        "artifacts_published_by_constructor": false,
+        "private_dirent_admission": "Each visited record must contain a nonempty NUL-terminated name within its declared length; unvisited tails after the first entry are not inspected."
+      },
+      "initialization_profile": {
+        "wire_operation": 5,
+        "body_order": [
+          "snapshot",
+          "ledger",
+          "journal"
+        ],
+        "maximum_bytes_per_artifact": 67108864,
+        "maximum_captured_body_bytes": 201326592,
+        "zero_length_artifacts_allowed": true,
+        "length_admission": "all three lengths before any capture",
+        "capture_before_method": "all three sealed byte strings before root or active-leaf checks",
+        "preparation": "prepare and sync all three temporary files before publishing the first active leaf",
+        "publication_order": [
+          "state.hbs",
+          "ledger.hbl",
+          "journal.hbj"
+        ],
+        "directory_sync_after_each_rename": true,
+        "method_errors_retain_writer_fence": true,
+        "python_or_rust_runtime_required": false,
+        "encrypted_codec_or_service_initialization_claimed": false
+      },
+      "load_profile": {
+        "wire_operation": 6,
+        "request_reserved_u64_fields": [
+          0,
+          0,
+          0
+        ],
+        "artifact_order": [
+          "state.hbs",
+          "ledger.hbl",
+          "journal.hbj"
+        ],
+        "maximum_bytes_per_artifact": 67108864,
+        "maximum_artifact_body_bytes": 201326592,
+        "response_metadata_bytes": 24,
+        "reading": "three guarded descriptor-relative opens, independently captured metadata lengths, and bounded read_to_end(MAX+1)",
+        "length_comparison": "after EOF or the Take limit; intervening I/O errors retain their original priority",
+        "final_root_verification_before_response": true,
+        "successful_payloads_retained_until_complete_bundle": true,
+        "interrupted_reads_retried": true,
+        "file_drop_close_errors_ignored": true,
+        "method_errors_retain_writer_fence": true,
+        "filesystem_mutations": false,
+        "python_or_rust_runtime_required": false,
+        "encrypted_decode_or_recovery_claimed": false
+      },
+      "checkpoint_profile": {
+        "wire_operation": 7,
+        "expected_lengths_in_base_header": true,
+        "replacement_length_prefix_bytes": 24,
+        "input_body_order": [
+          "expected_snapshot",
+          "expected_ledger",
+          "expected_journal",
+          "replacement_snapshot",
+          "replacement_ledger",
+          "replacement_journal"
+        ],
+        "maximum_bytes_per_artifact": 67108864,
+        "maximum_captured_input_bytes": 402653184,
+        "maximum_retained_input_and_current_mapping_bytes": 469762049,
+        "all_six_lengths_admitted_before_capture": true,
+        "all_six_bodies_captured_before_method": true,
+        "current_artifacts_read_before_stale_result": true,
+        "final_load_root_verification_before_stale_result": true,
+        "current_byte_equality_executed_in_hia": true,
+        "replacement_root_reverified": true,
+        "require_active_artifacts_absent": false,
+        "prepare_all_temps_before_first_rename": true,
+        "directory_sync_after_each_rename": true,
+        "method_errors_retain_writer_fence": true,
+        "runtime_python_or_rust_required": false,
+        "encrypted_restore_or_complete_service_claimed": false
+      },
+      "restore_profile": {
+        "wire_operation": 8,
+        "request_reserved_u64_fields": [
+          0,
+          0,
+          0
+        ],
+        "response_bytes": 16,
+        "response_layout": [
+          "device u64 little-endian",
+          "inode u64 little-endian"
+        ],
+        "identity_source": "stored descriptor identity after successful original root verification",
+        "pathname_relookup": false,
+        "filesystem_mutations": false,
+        "method_errors_retain_writer_fence": true,
+        "runtime_python_or_rust_required": false,
+        "staged_restore_protocol_claimed": false,
+        "paired_filesystem_gate": "PASS: 16 methods, 95 strict original-Rust/native pairs, 310 writer-fence observations",
+        "terminal_output_prefix_pairs": 10,
+        "actual_linefeed_identity_cases": 8,
+        "retained_public_method_regressions": 82,
+        "candidate_bound_complete_native_ci": "pending"
+      }
+    },
+    "journal_restore_session": {
+      "sources": [
+        "hia/journal/durable_journal_policy.hepta",
+        "hia/journal/durable_restore_policy.hepta",
+        "hia/journal/durable_restore_transport.hepta"
+      ],
+      "target": "linux-x86_64",
+      "build": "python3 -B -m hia.journal.build_durable_restore_cli --output OUTPUT",
+      "runtime": "standalone HIA ELF with two checked policy images",
+      "production_service": false,
+      "constructors": [
+        "open",
+        "create_new"
+      ],
+      "persistent_process": true,
+      "methods": [
+        "initialize_empty",
+        "load",
+        "publish_checkpoint",
+        "restore_profile",
+        "append_journal",
+        "truncate_journal",
+        "read_artifact(JOURNAL_LEAF)",
+        "close",
+        "staged_restore_replacement",
+        "staged_restore_commitments"
+      ],
+      "request_operations": {
+        "staged_restore_replacement": 9,
+        "staged_restore_commitments": 10
+      },
+      "request_reserved_u64_fields": [
+        0,
+        0,
+        0
+      ],
+      "maximum_bytes_per_artifact": 67108864,
+      "replacement_response": "24-byte little-endian length table followed by three captured staged replacement files",
+      "commitment_response": "six ordered records, each little-endian u64 length and complete 32-byte framed SHA-256 digest",
+      "hash_domain": "heptabao.durable-service.restore-component.v1",
+      "hash_input": "u64le(domain length) || domain || u64le(file length) || complete file bytes",
+      "raw_commitment_read_bytes": 65536,
+      "raw_commitment_eintr_result": "Io",
+      "original_journal_policy_image_unchanged": true,
+      "independently_verified_policy_functions": 21,
+      "policy_private_core_native_comparisons": 4277,
+      "five_second_maximum_commitment_gate": "PASS in complete paired filesystem fixture on ELF 1fb2d16222113ea140d8f8ba0199d2b0ff568c7454127509f013c9d22d4c0738; fresh combined candidate CI pending",
+      "paired_filesystem_gate": "PASS: 26 methods, 444 complete original-Rust/native pairs, 2088 writer-fence checks; complete detailed reports committed, full runtime archives pending",
+      "candidate_bound_complete_native_ci": "pending",
+      "remaining": [
+        "fresh combined candidate native CI and complete original Rust qualification",
+        "publish_restore, finish_restore and complete encrypted durable recovery",
+        "public owner interfaces and fifteen immutable-object methods",
+        "primary service integration, network/TLS, providers and whole-crate retirement"
+      ],
+      "policy_instructions": 3417,
+      "retained_public_method_test_regressions": 98,
+      "compression_profile": {
+        "runtime": "HIA-authored scalar x86-64 compression kernel",
+        "block_bytes": 64,
+        "maximum_blocks_per_batch": 1024,
+        "maximum_batch_bytes": 65536,
+        "host_hash_runtime": false,
+        "sha_instruction_extensions_required": false,
+        "domain_padding_and_digest_framing": "checked HIA policy",
+        "independent_kernel_native_calls": 52
+      }
+    },
+    "journal_finish_restore_session": {
+      "sources": [
+        "hia/journal/durable_journal_policy.hepta",
+        "hia/journal/durable_finish_restore_policy.hepta",
+        "hia/journal/durable_restore_transport.hepta"
+      ],
+      "target": "linux-x86_64",
+      "build": "python3 -B -m hia.journal.build_durable_restore_cli --restore-profile finish --output OUTPUT",
+      "runtime": "standalone HIA ELF with two checked policy images",
+      "production_service": false,
+      "persistent_process": true,
+      "constructors": [
+        "open",
+        "create_new"
+      ],
+      "methods": [
+        "initialize_empty",
+        "load",
+        "publish_checkpoint",
+        "restore_profile",
+        "append_journal",
+        "truncate_journal",
+        "read_artifact(JOURNAL_LEAF)",
+        "close",
+        "staged_restore_replacement",
+        "staged_restore_commitments",
+        "finish_restore"
+      ],
+      "request_operations": {
+        "staged_restore_replacement": 9,
+        "staged_restore_commitments": 10,
+        "finish_restore": 11
+      },
+      "finish_wire": {
+        "base_header_bytes": 32,
+        "replacement_lengths_in_base_header": true,
+        "intent_length_prefix_bytes": 8,
+        "body_order": [
+          "intent",
+          "replacement_snapshot",
+          "replacement_ledger",
+          "replacement_journal"
+        ],
+        "maximum_bytes_per_captured_field": 67108864,
+        "method_intent_maximum_bytes": 8192,
+        "capture_before_method": true,
+        "marker_equality_in_hia": true,
+        "publication_order": [
+          "ledger.hbl",
+          "journal.hbj",
+          "state.hbs"
+        ],
+        "fsync_eintr_retry_phases": [
+          140,
+          147,
+          152
+        ],
+        "all_rename_errors": "OutcomeUnknown",
+        "publication_directory_sync_errors": "OutcomeUnknown",
+        "post_publication_stage_cleanup_errors_ignored": true,
+        "method_errors_retain_writer_fence": true
+      },
+      "original_journal_policy_image_unchanged": true,
+      "prior_query_function_count_unchanged": 21,
+      "independently_verified_policy_functions": 35,
+      "policy_instructions": 6660,
+      "policy_private_core_native_comparisons": 1460,
+      "policy_scenarios": 204,
+      "policy_private_atomic_refusals": 343,
+      "old_query_entry_delegations": 120,
+      "ordinary_build_executable_sha256": "1cea2513736502bfe80c9e0373040f0cb83cb02f2881bb8afacc11520137a4a4",
+      "recorded_policy_qualification_generation": 2,
+      "pending_source_successor": {
+        "generation": 3,
+        "source_sha256": "edbea23506987440e67f40e6c8edff2f65023b2c7780a3fe06d7f2f68312356f",
+        "functions": 35,
+        "instructions": 6663,
+        "changed_function": "durable_restore_finish_reply",
+        "other_function_bytes_unchanged": 34,
+        "capacity_terminal_exit": 0,
+        "malformed_terminal_exit": 64,
+        "required_full_policy_comparisons": 1460,
+        "required_public_session_methods": 18,
+        "ordinary_build_and_full_policy_gate": "pending",
+        "full_public_session_gate": "pending"
+      },
+      "permanent_policy_module_gate": "PASS: actual ordinary build and all 1460 Core/native comparisons in 58.488567 seconds under the unchanged 180-second module deadline",
+      "paired_filesystem_gate": "FAIL: generation2 public suite ran 18 methods, 17 passed; capacity status10 exits original Rust0 versus HIA64. Fix and complete new candidate rerun required.",
+      "candidate_bound_complete_native_ci": "pending",
+      "whole_backend_replaced": false,
+      "remaining": [
+        "actual public finish_restore sessions and retained regressions on this artifact",
+        "fresh complete candidate native CI and original Rust qualification",
+        "publish_restore and fifteen immutable-object methods",
+        "encrypted durable recovery and primary service integration",
+        "network/TLS, providers, HA and whole-crate retirement"
       ]
     }
   }

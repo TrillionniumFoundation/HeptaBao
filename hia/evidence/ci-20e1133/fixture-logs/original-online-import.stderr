@@ -1,0 +1,17 @@
+F
+======================================================================
+FAIL: test_direct_online_entry_points_without_pythonpath (__main__.OnlineFixtureImports.test_direct_online_entry_points_without_pythonpath) (entry_point='kubernetes_online.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/3e83c36015e7/root_product_work/HeptaBao/qa/openbao-acceptance/tests/test_online_fixture_imports.py", line 24, in test_direct_online_entry_points_without_pythonpath
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/workspace/scratch/3e83c36015e7/root_product_work/HeptaBao/qa/openbao-acceptance/kubernetes_online.py", line 22, in <module>
+    from heptabao.transport import SafeArgumentParser
+ModuleNotFoundError: No module named 'heptabao'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.394s
+
+FAILED (failures=1)

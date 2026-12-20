@@ -1,0 +1,38 @@
+{
+  "schema": "heptabao.load-transport-permanent-test-count-update.v1",
+  "base_commit": "1d141263d7d7787344e1c01618e1699688daab48",
+  "base_tree": "1aaddf0c30f5c9f20efad32fd40a6802aa878fe7",
+  "path": "hia/tests/test_journal_transport.py",
+  "before": {
+    "git_blob": "e21bdfa5e8645e474e49719705fb519aff1ed406",
+    "bytes": 8085,
+    "sha256": "b38e4e597ac5ce3eb1672aefa9a9051388f1874d665c878aa500b0b1362f8304"
+  },
+  "after": {
+    "git_blob": "e15e35f0d86f9d2a48e5444521e778411a6abffa",
+    "bytes": 8085,
+    "sha256": "3dc6dd65ab2bc0072d3c85bc7d9993788f7469130c3ecc0aca40d7797685b9db"
+  },
+  "only_three_literal_count_expectations_changed": true,
+  "all_other_bytes_unchanged": true,
+  "test_method_names": [
+    "test_disassembly_matches_all_symbolic_instructions_and_targets",
+    "test_malformed_and_capacity_refusals_preserve_full_output_and_workspace",
+    "test_successful_packets_emit_exact_elf_and_preserve_tails"
+  ],
+  "test_method_count": 3,
+  "assertion_count_before": 17,
+  "assertion_count_after": 17,
+  "strict_unified_diff": "--- a/hia/tests/test_journal_transport.py\n+++ b/hia/tests/test_journal_transport.py\n@@ -74,9 +74,9 @@\n         review.build_custody(self.build_raw, image, policy, program_path.name,\n                              sha256(self.pins[program_path]).hexdigest())\n         self.assertEqual(objdump.read_bytes(), objdump_raw, 'Diagnostic decoder changed')\n-        self.assertEqual(result['instruction_count'], 591)\n+        self.assertEqual(result['instruction_count'], 726)\n-        self.assertEqual(len(result['labels']), 74)\n+        self.assertEqual(len(result['labels']), 78)\n-        self.assertEqual(len(rows), 666)\n+        self.assertEqual(len(rows), 805)\n         self.assertTrue(result['all_instructions_and_targets_match'])\n         self.assertTrue(result['all_policy_bytes_match'])\n         self.assertTrue(result['padding_zero'])\n",
+  "validation": {
+    "ordinary_build_and_full_instruction_decode_job": "1a277099ba5-10ced-1b9f2",
+    "policy116_and_packer23_job": "1a2770e1c6d-10ced-1ba5b",
+    "actual_instruction_label_row_counts": [
+      726,
+      78,
+      805
+    ],
+    "additional_test_execution_claimed": false
+  },
+  "git_readback_byte_exact": true
+}

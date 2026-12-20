@@ -1,0 +1,213 @@
+{
+  "schema": "heptabao.readonly-rewrite-scope-audit.v1",
+  "repository": "TrillionniumFoundation/HeptaBao",
+  "source_commit": "12c319ef958a68a07e8255c5f76cd09aee5eb14c",
+  "source_tree": "2ae063fbfc209d6776f7f9b5d87279f9de38415a",
+  "audit_kind": "source and registry mapping; no runtime execution or production-source mutation",
+  "remote_tree_complete": true,
+  "trait_methods": 28,
+  "constructors_outside_trait": [
+    "open",
+    "create_new"
+  ],
+  "constructor_alias": {
+    "new": "open"
+  },
+  "implemented_trait_methods": [
+    {
+      "name": "load",
+      "wire_operation": 6,
+      "status": "implemented in standalone component; qualification is per exact artifact, not implied here"
+    },
+    {
+      "name": "initialize_empty",
+      "wire_operation": 5,
+      "status": "implemented in standalone component; qualification is per exact artifact, not implied here"
+    },
+    {
+      "name": "append_journal",
+      "wire_operation": 1,
+      "status": "implemented in standalone component; qualification is per exact artifact, not implied here"
+    },
+    {
+      "name": "truncate_journal",
+      "wire_operation": 2,
+      "status": "implemented in standalone component; qualification is per exact artifact, not implied here"
+    },
+    {
+      "name": "publish_checkpoint",
+      "wire_operation": 7,
+      "status": "implemented in standalone component; qualification is per exact artifact, not implied here"
+    },
+    {
+      "name": "restore_profile",
+      "wire_operation": 8,
+      "status": "implemented in standalone component; qualification is per exact artifact, not implied here"
+    },
+    {
+      "name": "staged_restore_commitments",
+      "wire_operation": 10,
+      "status": "implemented in standalone component; qualification is per exact artifact, not implied here"
+    },
+    {
+      "name": "staged_restore_replacement",
+      "wire_operation": 9,
+      "status": "implemented in standalone component; qualification is per exact artifact, not implied here"
+    },
+    {
+      "name": "close",
+      "wire_operation": 4,
+      "status": "implemented in standalone component; qualification is per exact artifact, not implied here"
+    }
+  ],
+  "extra_wire_helper": {
+    "wire_operation": 3,
+    "name": "read_artifact(JOURNAL_LEAF)",
+    "original_visibility": "private helper; not a DurableBackend trait method"
+  },
+  "internal_checks_not_separate_public_wire_methods": [
+    "verify",
+    "verify_live_ownership"
+  ],
+  "missing_restore_publication_methods": [
+    "finish_restore",
+    "publish_restore"
+  ],
+  "immutable_methods_without_registered_hia_replacements": [
+    "immutable_file_read_backend",
+    "immutable_blob_profile",
+    "stage_immutable_ciphertext",
+    "stage_immutable_ciphertext_checked",
+    "stage_immutable_ciphertext_batch_checked",
+    "stage_new_immutable_ciphertext_batch_checked",
+    "stage_immutable_ciphertext_batch_with_io_gate",
+    "pin_immutable_ciphertext",
+    "reuse_immutable_ciphertext_checked",
+    "reuse_immutable_ciphertext_batch_checked",
+    "prepare_immutable_retirement",
+    "retire_prepared_immutable_ciphertexts",
+    "confirm_immutable_retirement_absent",
+    "prepare_immutable_reconciliation",
+    "finish_prepared_immutable_reconciliation"
+  ],
+  "baseline_inventory": {
+    "source": "root_product_work/checkpoint-integration/inventory.json",
+    "workspace_crates": 53,
+    "rust_files": 1199,
+    "rust_lines_including_tests": 711961,
+    "primary_server_dependency_crates": 12,
+    "whole_crates_replaced": 0,
+    "fresh_recount_performed": false
+  },
+  "production_entrypoint_migrated": false,
+  "rewrite_complete": false,
+  "next_minimal_product_increment": "finish_restore and its leaf-publication helper; then publish_restore, which composes it",
+  "source_pins": [
+    {
+      "path": "crates/heptabao-durable-service/Cargo.toml",
+      "git_blob_sha": "1c563400e20dcb58063dac5d2d2ad263bbb7dd54",
+      "bytes": 420
+    },
+    {
+      "path": "crates/heptabao-durable-service/src/backend.rs",
+      "git_blob_sha": "93524a2ea376b1b4c393193c4a43cbd04090ae32",
+      "bytes": 43317
+    },
+    {
+      "path": "crates/heptabao-durable-service/src/backend/restore.rs",
+      "git_blob_sha": "927d5600a56a45a08118591d377af4f21481fd07",
+      "bytes": 6876
+    },
+    {
+      "path": "crates/heptabao-durable-service/src/immutable_cipher_store.rs",
+      "git_blob_sha": "188792d856edbda7e3f4aadb1decc591e2ea1fdb",
+      "bytes": 34330
+    },
+    {
+      "path": "crates/heptabao-durable-service/src/lib.rs",
+      "git_blob_sha": "b63e9e8621108e365fb0befc5df60373d6227e2b",
+      "bytes": 149324
+    },
+    {
+      "path": "crates/heptabao-durable-service/src/prepared_restore.rs",
+      "git_blob_sha": "bf0876f6a2c9ac16e647cb083aa196462b462f4b",
+      "bytes": 13326
+    },
+    {
+      "path": "crates/heptabao-durable-service/src/restore_transaction.rs",
+      "git_blob_sha": "4d7b71d8525c5296483a7bf9a2c1d6589d103f9d",
+      "bytes": 8362
+    },
+    {
+      "path": "crates/heptabao-durable-service/src/restore_transaction/tests.rs",
+      "git_blob_sha": "5b5d5aa8517fa848c749a4f09e0c95ca3ae98f8a",
+      "bytes": 10707
+    },
+    {
+      "path": "crates/heptabao-server/Cargo.toml",
+      "git_blob_sha": "136d70e208e4201fb735b77b818eca6e893848ec",
+      "bytes": 4796
+    },
+    {
+      "path": "crates/heptabao-server/src/http.rs",
+      "git_blob_sha": "c9f149e7d7eec02092b873c5943719ae93b72cae",
+      "bytes": 236222
+    },
+    {
+      "path": "crates/heptabao-server/src/main.rs",
+      "git_blob_sha": "ee6c82d4d7f22fb2e7f5f20d87b4a560c5bbd939",
+      "bytes": 5598
+    },
+    {
+      "path": "crates/heptabao-server/src/server_storage.rs",
+      "git_blob_sha": "cfcd4469d1357547ef279d35451d1dd6d3c857a4",
+      "bytes": 16423
+    },
+    {
+      "path": "crates/heptabao-server/src/service.rs",
+      "git_blob_sha": "2c850912c06599a46430d3cf59bda3f5b512b391",
+      "bytes": 519855
+    },
+    {
+      "path": "docs/modules/CURRENT_RUNTIME_MAP.md",
+      "git_blob_sha": "e4c2349e65b0b96517f9dc415531be7611d92562",
+      "bytes": 15416
+    },
+    {
+      "path": "hia/MIGRATION_GATES.md",
+      "git_blob_sha": "dfff8e455a4682aacb3ebd702320b3298f42d247",
+      "bytes": 16310
+    },
+    {
+      "path": "hia/journal/build_durable_restore_cli.py",
+      "git_blob_sha": "6cf1090860d2fcd877fe5db6dab39d4347a83bb9",
+      "bytes": 20023
+    },
+    {
+      "path": "hia/journal/durable_journal_policy.hepta",
+      "git_blob_sha": "c1e84fc6112a203aa481e37603ebb9106cb647a7",
+      "bytes": 410986
+    },
+    {
+      "path": "hia/journal/durable_restore_policy.hepta",
+      "git_blob_sha": "f3b33e6f8db0945d7ed242bb4ed4448cf9aa8715",
+      "bytes": 144335
+    },
+    {
+      "path": "hia/project.json",
+      "git_blob_sha": "e29fdc3ad0ac85d94353153c8272c1a84fceef9a",
+      "bytes": 41237
+    },
+    {
+      "path": "hia/tests/fixtures/journal_wire_oracle.rs",
+      "git_blob_sha": "a8404f40ce40a7607d96ce68673e3f5f0ad77774",
+      "bytes": 12150
+    },
+    {
+      "path": "hia/tools/inventory.py",
+      "git_blob_sha": "01d84f88b2e57379667677e7132bcfe1e1484832",
+      "bytes": 8461
+    }
+  ],
+  "current_handoff_boundary": "Final scalar/batched policy and paired staged session results are separately being reviewed/integrated by root; this source audit does not certify those executions or fresh candidate CI."
+}

@@ -1,0 +1,332 @@
+{
+  "schema": "heptabao.staged-restore-scalar-transport-handoff.v1",
+  "status": "NATIVE_COMPONENT_PERMANENT_TESTS_AND_BATCHED_ORDINARY_BUILD_PASS",
+  "source_root": "/workspace/scratch/3e83c36015e7/staged_restore_work/scalar_generation1",
+  "policy_source_root": "/workspace/scratch/3e83c36015e7/staged_restore_policy_work/generation3/hia/journal",
+  "sources": {
+    "hia/journal/generate_durable_restore_transport.py": {
+      "bytes": 24416,
+      "sha256": "192fc3619778bad6a036c4cf32fa93b8352de761e480b1bb21fe6459bfc47937",
+      "git_blob": "e12ff6de808312a2b4a0d7de73c9beb68f7785b7",
+      "remote_blob_confirmed": true
+    },
+    "hia/journal/durable_restore_transport_program.py": {
+      "bytes": 66231,
+      "sha256": "fef237319ac50ecd5c5dcdc36db05dc6c00bbf501a8aa50a1d1fe2c5145b465e",
+      "git_blob": "28d2d4a50c3b83c6c78fae4628cbfcdb9969fc41",
+      "remote_blob_confirmed": true
+    },
+    "hia/journal/durable_restore_transport.hepta": {
+      "bytes": 361308,
+      "sha256": "7d27360c2535a163b2bc218e840e966cf1b283283070bc16aff49115c420a0fa",
+      "git_blob": "1adcac73501b0048dcdaf943669f59431890e3a2",
+      "remote_blob_confirmed": true
+    },
+    "hia/journal/durable_restore_transport.authoring.json": {
+      "bytes": 3759,
+      "sha256": "a4a2d435b1de50a0db516de00f1289a144001ef7652c8eab3517d40b799d4d59",
+      "git_blob": "826b44dcd2f295de00bad25c63b555a3c10bae71",
+      "remote_blob_confirmed": true
+    },
+    "hia/tests/fixtures/restore_transport_oracle.S": {
+      "bytes": 32501,
+      "sha256": "ac2590de0a3c5ed48cc29d5decb81804a72d7ce915f6364ced53e7866f25679e",
+      "git_blob": "7fa55c2996f5d3261e3644ddccf0ef42d3c6691d",
+      "remote_blob_confirmed": true
+    },
+    "hia/tests/restore_transport_review.py": {
+      "bytes": 16584,
+      "sha256": "ebcce63d76636ba93f604506aed1b08e2a5726dfaf0a493ce35a67de3a61b94b",
+      "git_blob": "3c9d8c8724fb5ea0ffc1a60a6b1fbd5f92ed89c9",
+      "remote_blob_confirmed": true
+    },
+    "hia/tests/restore_transport_native_support.py": {
+      "bytes": 13269,
+      "sha256": "7ff17808b57c3c5ee0f28ecd975de102a8f6dea3c23b6b63a69fcaa7ee498e44",
+      "git_blob": "d83ce327cc3329fa3ecf94dc514e9eab4466dc56",
+      "remote_blob_confirmed": true
+    },
+    "hia/tests/test_restore_transport.py": {
+      "bytes": 9486,
+      "sha256": "e3a825ea8e0beb36581928517b961978c33be8f02d6553ef6e4fd2e2ec0709e1",
+      "git_blob": "5bb1fcef9c3ef7f60f3c619c5c10940e62ef9dca",
+      "remote_blob_confirmed": true
+    },
+    "hia/tests/restore_sha256_native_support.py": {
+      "bytes": 11315,
+      "sha256": "7915941cec83e13ffaf6255d24cbcf360e3c06bd57f64aefe5950776d3eed755",
+      "git_blob": "d2f274c936260769b3a4fa33aaa43f10002a45ec",
+      "remote_blob_confirmed": true
+    }
+  },
+  "evidence": {
+    "hia/evidence/staged-restore-scalar/scalar-component-v1.tar.xz": {
+      "bytes": 289692,
+      "sha256": "ead81d6818d02a708daea5cafabe824e4f83704bd4f38d25feb1e0789b5849da",
+      "git_blob": "7b09561539727b8e1fcab148e0b6589b067e2472",
+      "remote_blob_confirmed": true
+    },
+    "hia/evidence/staged-restore-scalar/scalar-component-v1.archive.json": {
+      "bytes": 310,
+      "sha256": "a52f23553b4ad9afa3dc68e18b3176b710f264da6c264b72449d95a35ca08646",
+      "git_blob": "76a6317a4c7e36b552ed125420c39827fdee24a3",
+      "remote_blob_confirmed": true
+    },
+    "hia/evidence/staged-restore-scalar/scalar-permanent-v1.tar.xz": {
+      "bytes": 555088,
+      "sha256": "e37a87b2831c54f82ac845741b5236b978e4d51615430d557aa71fb4d4b554e2",
+      "git_blob": "99f2f64bc1b89857bbe99cc41898e3a150da731f",
+      "remote_blob_confirmed": true
+    },
+    "hia/evidence/staged-restore-scalar/scalar-permanent-v1.archive.json": {
+      "bytes": 310,
+      "sha256": "a576442fee69e7c8df674f8ed550168447809543a05c94309e556fac5714d4b6",
+      "git_blob": "047aa4ea520315bc4a9066856e3d1506dbceb373",
+      "remote_blob_confirmed": true
+    },
+    "hia/evidence/staged-restore-scalar/batched-session-build-v1.tar.xz": {
+      "bytes": 234296,
+      "sha256": "3047a4a6bbad3acdc54d850cc84285af4f80bf3be03452eb9674a6937f19f3a3",
+      "git_blob": "e210ff00c23879b00440f4460d29bf276ef51a95",
+      "remote_blob_confirmed": true
+    },
+    "hia/evidence/staged-restore-scalar/batched-build-v1.json": {
+      "bytes": 1393,
+      "sha256": "636bf6597b23e1ef4570ee14c97b6557ba38745625583b6cf595d2b565013c40",
+      "git_blob": "dd088c269e53c88ea8e4e1b43b88de65d4b4bccf",
+      "remote_blob_confirmed": true
+    },
+    "hia/evidence/staged-restore-scalar/encoder-core-v1.json": {
+      "bytes": 459,
+      "sha256": "9d590164f73bdf01fe3b543c963026ea1198cdb994e4dcb97830c9751373956e",
+      "git_blob": "5c77e927d20fe77d2ee8dd20feda2ca7e493f072",
+      "remote_blob_confirmed": true
+    },
+    "hia/evidence/staged-restore-scalar/native-decode-v1.json": {
+      "bytes": 760,
+      "sha256": "f8128c3944d02ecdd7234716c5c45b8d71b020c0e20f65aad19c2bb90d725e21",
+      "git_blob": "9638d41a8d721d5efbe2f020fd9752f1a64fcb8f",
+      "remote_blob_confirmed": true
+    },
+    "hia/evidence/staged-restore-scalar/kernel-vectors-v1.json": {
+      "bytes": 911,
+      "sha256": "215413a2ae79158824082b3a578218bc2acf03e86837a5d28755a35ecb023743",
+      "git_blob": "504c5694c446239d7db4a0fd0ee73a81c7481012",
+      "remote_blob_confirmed": true
+    },
+    "hia/evidence/staged-restore-scalar/kernel-component-benchmark-128m-v2.json": {
+      "bytes": 756,
+      "sha256": "5145ec109710cb0b9b08dfb30cb47fd39929d625ec6d6b36d9776ca9068ab121",
+      "git_blob": "87f8ef648f8378cd44881b56736573b76faac6b3",
+      "remote_blob_confirmed": true
+    },
+    "hia/evidence/staged-restore-scalar/author_scalar_kernel_v1.py": {
+      "bytes": 14176,
+      "sha256": "86925ebaaec62d1e09eb6d9712bc93dd0a807f2ce829e829f9f0d04268dc5e47",
+      "git_blob": "faca183022be2c3df4da71f05e5de277130e8d9e",
+      "remote_blob_confirmed": true
+    },
+    "hia/evidence/staged-restore-scalar/benchmark_scalar_kernel_v1.py": {
+      "bytes": 3170,
+      "sha256": "05fcadd523cadfbd61980ec8db5f4a242b17c161f2aef76e62d793bd0bfae963",
+      "git_blob": "302d6bb98d22ea669b2a0f8cba8879b5b5c92921",
+      "remote_blob_confirmed": true
+    },
+    "hia/evidence/staged-restore-scalar/benchmark_scalar_kernel_128m_v2.py": {
+      "bytes": 3170,
+      "sha256": "bf49366f059a78d14b6b1a46cf54a0f1c7e7e0832d6b85ed2825117596030ebf",
+      "git_blob": "3887e949dc8f1916dd3f6f8420d8226a5a367b14",
+      "remote_blob_confirmed": true
+    },
+    "hia/evidence/staged-restore-scalar/run_scalar_transport_tests_v1.py": {
+      "bytes": 4478,
+      "sha256": "40182589ef7d74b45fc1b2a9e22ebbb70120bb100e6df5c6ee000481f260a22f",
+      "git_blob": "9004f788044b8ac85181bbdc65c0824a0ef583dc",
+      "remote_blob_confirmed": true
+    }
+  },
+  "ordinary_batched_build": {
+    "archive": {
+      "all_readbacks_equal": true,
+      "bytes": 234296,
+      "git_blob": "e210ff00c23879b00440f4460d29bf276ef51a95",
+      "members": 35,
+      "path": "/workspace/scratch/3e83c36015e7/staged_restore_work/evidence/batched-session-build-v1.tar.xz",
+      "sha256": "3047a4a6bbad3acdc54d850cc84285af4f80bf3be03452eb9674a6937f19f3a3"
+    },
+    "both_padding_gaps_zero": true,
+    "build_bytes": 153241,
+    "build_path": "/dev/shm/heptabao-3e83c36015e7-restore-batched-session-v1",
+    "build_sha256": "f55a30aa36ae7fc082d318ea54a6546ce0b5d812ef9ed1599ce91e7699e4f2de",
+    "cold_compiler_reused": true,
+    "executable_bytes": 480182,
+    "executable_sha256": "1fb2d16222113ea140d8f8ba0199d2b0ff568c7454127509f013c9d22d4c0738",
+    "full_method_equivalence_claimed": false,
+    "instructions": 1519,
+    "kernel_sha256": "82e1249e6fb2704791892f6a9bba44fa95fe0a0088d91159d638e84a5720a5f9",
+    "labels": 114,
+    "maximum_size_method_deadline_qualified": false,
+    "policy_image_sha256": "5c8df0b6403f5badce310704200b150f942fe33db2bc871f2e3754cb4ab66bfb",
+    "references": 374,
+    "restore_policy_image_sha256": "0cb91622298fa10ea9194decba246d2323b0ae8692e89c896026a36d7edd89c4",
+    "schema": "heptabao.restore-batched-session-build-custody.v1",
+    "status": "ORDINARY_NATIVE_BUILD_AND_COMPLETE_INDEPENDENT_DECODE_PASS",
+    "transport_image_sha256": "eea78ca005e106d8ab1815f2ecbde9984340a80d8af590e2ec92fcdc1eeb7a20"
+  },
+  "compiler": {
+    "commit": "a4b61a87fb59eaa432f2aa37f43209624c90f853",
+    "compiler_sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+    "cold_report_sha256": "9dcedcde80ed72617d119c52d6d2e6ce3bf7d00aa74a36d23ae87f713acde26b",
+    "complete_sources": 1151,
+    "cold_compiler_reused": true,
+    "fresh_cold_qualification_claimed": false,
+    "caps_changed": false,
+    "encoder_functions": 27,
+    "encoder_instructions": 4763,
+    "encoder_max_ssa": 707,
+    "legacy_policy_functions": 128,
+    "new_policy_functions": 21,
+    "new_policy_instructions": 3417
+  },
+  "runtime": {
+    "packer_magic": "HIAJRM02",
+    "runtime_policy_images": 2,
+    "existing_journal_image_unchanged": true,
+    "persistent_module_selector": false,
+    "delegate_action": 36,
+    "new_action": 40,
+    "phase": 114,
+    "guard": {
+      "op": 10,
+      "work640_cookie": 827544136,
+      "index_less_than": 6,
+      "sha_active_at197680": 1,
+      "held_root_and_file": true
+    },
+    "selection": {
+      "work648": "0=COMPONENT131072,1=SHA_BLOCK197696",
+      "work656": "Source byte offset",
+      "work664": "Complete block count",
+      "component": "1..1024 blocks and offset<=65536;64*blocks<=65536-offset",
+      "carry": "Offset0 and exactly1 block"
+    },
+    "public_effect": "Reads selected complete blocks; changes only8 LE chaining words at197632..197663 plus RESULT96=0",
+    "internal_kernel": {
+      "entry": "sha256_compress_blocks",
+      "rdi": "input pointer",
+      "rsi": "byte count",
+      "rdx": "state pointer",
+      "rcx": "state capacity",
+      "input": "nonzero,64-aligned byte count<=65536",
+      "state_capacity_minimum": 32,
+      "success": 0,
+      "atomic_invalid": 4294967295,
+      "other_arguments": "unused and unchanged",
+      "callee_saved": [
+        "rbx",
+        "rbp",
+        "r12",
+        "r13",
+        "r14",
+        "r15"
+      ],
+      "stack_bytes": 288,
+      "message_schedule_bytes": 256,
+      "allocation_or_syscalls": false
+    },
+    "policy_owns": [
+      "domain",
+      "declared lengths",
+      "carry construction",
+      "chunk cursor",
+      "partial-block copying",
+      "final padding",
+      "digest framing",
+      "errors",
+      "root and descriptor continuation"
+    ],
+    "final_padding": "Unchanged pure-HIA compressor;<=2 final blocks per artifact",
+    "host_runtime_hash": false,
+    "preassembled_instruction_template": false,
+    "sha_isa_extensions_required": false
+  },
+  "encoding": {
+    "new_typed_operators": [
+      "ror32",
+      "shr32/64",
+      "shl64",
+      "bswap32",
+      "and/or registers",
+      "and immediate",
+      "data32 round constants"
+    ],
+    "constant_reuse": "Per HIA basic block, typed values only",
+    "old_single_image_generator_changed": false,
+    "instruction_encoding_and_labels": "Computed and emitted by HIA",
+    "native_instructions": 1519,
+    "labels": 114,
+    "references": 374,
+    "kernel_bytes": 1816,
+    "kernel_sha256": "82e1249e6fb2704791892f6a9bba44fa95fe0a0088d91159d638e84a5720a5f9"
+  },
+  "permanent_gate": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 41.55949488100305,
+    "native_packet_calls": 69,
+    "malformed": 39,
+    "capacity": 11,
+    "packet_successes": 19,
+    "all_successes_independently_decoded": true,
+    "kernel_calls": 52,
+    "kernel_valid_calls": 41,
+    "kernel_atomic_refusals": 11,
+    "total_test_native_calls": 121,
+    "scope": "Ordinary build with corrected pure-HIA policygen2 and exact scalar transport. Final batched policygen3 subsequently built and fully decoded separately; no claim that this older permanent suite executed policygen3 filesystem methods.",
+    "full_artifact_archive": "99f2f64bc1b89857bbe99cc41898e3a150da731f"
+  },
+  "vectors": {
+    "known_hashes": "Empty,abc,FIPS56-byte vector and padding boundaries through65472-byte body",
+    "arbitrary_chaining_states": "1,2,3,7,16,63,64,65,1024 blocks",
+    "maximum_batch_bytes": 65536,
+    "chained_million_a": true,
+    "round_constant_reference": "Independent exact integer cube roots of first64 primes",
+    "initial_state_reference": "Independent integer square roots of first8 primes",
+    "host_hashing": "Expected test values only",
+    "all_sources_and_workspaces_unchanged": true
+  },
+  "performance": {
+    "failed_probe": {
+      "aggregate_bytes": 402653184,
+      "parent_timeout_seconds": 3,
+      "status": "TIMEOUT",
+      "preserved": "scalar-component-v1.tar.xz/benchmark384-timeout/timeout.json",
+      "meaning": "Aggregated component timing probe; does not establish5s filesystem outcome"
+    },
+    "bounded_probe": {
+      "bytes": 134217728,
+      "native_calls": 2048,
+      "elapsed_ns": 935949991,
+      "mebibytes_per_second": 136.75944359296437,
+      "parent_deadline_seconds": 3,
+      "unaligned_input_offset": 1,
+      "scope": "Compression component only; no policy,filesystem,framing or process-startup equivalence claim"
+    },
+    "full_six64MiB_five_second_method_qualified": false
+  },
+  "handoff_to_sessions": {
+    "archive": "e210ff00c23879b00440f4460d29bf276ef51a95",
+    "artifact_sha256": "1fb2d16222113ea140d8f8ba0199d2b0ff568c7454127509f013c9d22d4c0738",
+    "build_sha256": "f55a30aa36ae7fc082d318ea54a6546ce0b5d812ef9ed1599ce91e7699e4f2de",
+    "status": "Final artifact and exact archive delivered; paired fixture pending"
+  },
+  "pending": [
+    "Full original/HIA op9/op10 filesystem and fault pairs",
+    "Six maximum64MiB commitments within the unchanged5-second exchange deadline",
+    "Expanded policygen3 private matrix final source/evidence handoff",
+    "Independent parent review and integration"
+  ],
+  "remote_refs_changed": false,
+  "full_rewrite_complete": false
+}

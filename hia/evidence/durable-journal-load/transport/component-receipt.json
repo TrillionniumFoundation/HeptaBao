@@ -1,0 +1,373 @@
+{
+  "schema": "heptabao.load-transport-development-provenance.v1",
+  "status": "PASS",
+  "scope": "Source generation, ordinary matching-cold native build, all 726 instruction decoding, 116 retained policy cases, and 23 actual native packer cases. Full load session qualification is a separately owned receipt.",
+  "source_blobs": {
+    "hia/journal/durable_journal_transport_program.py": {
+      "git_blob": "937015e5e9c2a5936805ac114ac0efd55b77b222",
+      "bytes": 30376,
+      "sha256": "0b2ecafcb68217abdaa9478cdecc9f3052457183d33f7a3edcb5130a685f115f"
+    },
+    "hia/journal/generate_durable_journal_transport.py": {
+      "git_blob": "358f293d4a1cf0fec82734624705c39d3c4db255",
+      "bytes": 20621,
+      "sha256": "188cc827c164d5938fff4c6cdab3adea882bd1fb4872265597e312be08c8d91f"
+    },
+    "hia/tests/fixtures/journal_transport_oracle.S": {
+      "git_blob": "8978d94e1f715c4f92999b1c7c0f9aa9b07e1a47",
+      "bytes": 14936,
+      "sha256": "79d252c10a85a51054a46aff370c1cb5c98a69f4e0e6e23dd6c10343862aaeb3"
+    },
+    "hia/journal/durable_journal_transport.hepta": {
+      "git_blob": "c61df995f47d7ed2d3b740259f2d1fe2caba05bf",
+      "sha256": "a68dd19c265ae3789a5967c10b8908e09058e569f6a56d91ae09aa2e0ac0be8a",
+      "bytes": 280074
+    },
+    "hia/journal/durable_journal_transport.authoring.json": {
+      "git_blob": "8826957e5cadc0f4f2edceac771c14e9a1b07331",
+      "sha256": "8cfa265c2380f74be741d4729f615fc8ffdf57344508c3ea5c659337cf035ccf",
+      "bytes": 2365
+    },
+    "source-generation-v1.json": {
+      "git_blob": "d5906bd97dd5e9c298f788a2c28fbd52eb44106e",
+      "sha256": "c9de13e4af200d018c0c471b996920c03a11af613d226030de544b311d875d80",
+      "bytes": 6754
+    }
+  },
+  "source_preservation": {
+    "git_blob": "82d4b20aaebb51857c04332bf94983ed546ef51d",
+    "bytes": 5417,
+    "sha256": "5896cd254d4a0f310a71e2fb0a2fabab0a3428411ac42f5bf552866cddc62815"
+  },
+  "fixed_compiler": {
+    "commit": "a4b61a87fb59eaa432f2aa37f43209624c90f853",
+    "tree": "acda5cbd4f810bdc873046e64c01a0749634583b",
+    "complete_sources": 1151,
+    "cold_report_sha256": "c3875d77ce681a8085b10f3ac566eadc16fbcda8bf30e67f84cfaa90eda32153",
+    "B3_bytes": 677160,
+    "B3_sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9"
+  },
+  "load_policy": {
+    "generator_git_blob": "ed928b7fff785feddff3155d87db5c3069d7fac8",
+    "generator_bytes": 94197,
+    "generator_sha256": "e526c4b1cad9c3b4369e31d5d7d66bbc846164ab5b81483e509b2884b46058ca",
+    "source_bytes": 329174,
+    "source_sha256": "25078b74706ca6404a3232229bb6e0f15610c9802a1681ed159101d27092b054",
+    "core_sha256": "29952eee251d3b2e9d46946a94ddf468a60b53883e28899c5fcee907644826fe",
+    "functions": 117
+  },
+  "build_blobs": {
+    "build.json": {
+      "git_blob": "99e76dc66bcff16fe83cf0f5991ae7459f87fb21",
+      "bytes": 146914,
+      "sha256": "be549d4a77da7859e50a2813802d05473486ee61c662f39deac8d9596dca6e35"
+    },
+    "transport-disassembly.json": {
+      "git_blob": "8858870becad30042d38ff9fd5fb71ad1fbc9616",
+      "bytes": 275925,
+      "sha256": "044eb77d1aec7c2b84d351947a2942d4ce8e1d2651913d1510708021e90ec717"
+    },
+    "native-build-result-generation2.json": {
+      "git_blob": "0f294a0a6ee297c9ebfb0a5c7c5f06449758dfa3",
+      "bytes": 5273,
+      "sha256": "1b9f66412fbaf79558d9643b395c65a0707e9947a960ee18bc490cc8eed51dff"
+    }
+  },
+  "verify_policy_fixture": {
+    "git_blob": "122517bb035e97a0db1ebd3b3e561cff13e0e158",
+    "bytes": 13528,
+    "sha256": "00c79fd8aae2560a8a14ba0bbe8d0430159f4cfeead10bd71130be8c6dcd5d24",
+    "only_change_from_previous_fixture": "Unknown phase 62->72 and unknown header operation 6->7; case count and other assertions unchanged"
+  },
+  "jobs": {
+    "source_generation": {
+      "job_id": "1a276f43fff-10ced-1b851",
+      "request_digest": "8f4756ab255a821f9fb31cea0c7408cd3b0347eb4e0754d0cfcc4520c284279f",
+      "status": {
+        "at_unix_ms": 1797292051469,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a276f43fff-10ced-1b851",
+        "launch_nonce": "305ceec7402ac0c0a0c4ee0f328eabe4",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 5490,
+            "stored": 5490
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "ordinary_generation2": {
+      "job_id": "1a277099ba5-10ced-1b9f2",
+      "request_digest": "fe4272ed20d69d7d22569849cf68020702458b5b8a898f74570a7e316bf93181",
+      "status": {
+        "at_unix_ms": 1797293451081,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a277099ba5-10ced-1b9f2",
+        "launch_nonce": "c4ef3f8a6631b4baf6d3ba9ff28f997f",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1698,
+            "stored": 1698
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "result": {
+        "executable": {
+          "bytes": 289466,
+          "mode": "0o500",
+          "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/native-build-generation2/heptabao-journal",
+          "sha256": "9e6a92c2986b63eea5952512fe76aef4355fe73433d94c2ca06e82781507783e"
+        },
+        "free_bytes": 375390208,
+        "independent_decode": {
+          "all_instructions_and_targets_match": true,
+          "decoder_sha256": "e704a8337428ce037b666a9ca6f4b22cc75b6e0acbcd065dfbfc81beec760e7a",
+          "instructions": 726,
+          "labels": 78,
+          "no_dynamic_or_wx": true,
+          "padding_zero": true,
+          "policy_bytes_equal": true,
+          "references": 208,
+          "report_bytes": 275925,
+          "report_sha256": "044eb77d1aec7c2b84d351947a2942d4ce8e1d2651913d1510708021e90ec717",
+          "symbolic_rows": 805
+        },
+        "ordinary_build": {
+          "bytes": 146914,
+          "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/native-build-generation2/build.json",
+          "sha256": "be549d4a77da7859e50a2813802d05473486ee61c662f39deac8d9596dca6e35"
+        },
+        "policy_image": {
+          "bytes": 285226,
+          "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/native-build-generation2/policy.image.bin",
+          "sha256": "6413f9edf17b5a97c6c09128a3693424f95c5da50e3dcd59debf4d8504e2e9d2"
+        },
+        "result_bytes": 5273,
+        "result_path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/native-build-result-generation2.json",
+        "result_sha256": "1b9f66412fbaf79558d9643b395c65a0707e9947a960ee18bc490cc8eed51dff",
+        "status": "PASS",
+        "transport_image": {
+          "bytes": 238753,
+          "path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/native-build-generation2/transport.image.bin",
+          "sha256": "8b36f976f5890e92851bc454be82fff8da285c84990d07e75691a52972602610"
+        },
+        "wall_seconds": 1.9879005402326584
+      }
+    },
+    "regression": {
+      "job_id": "1a2770e1c6d-10ced-1ba5b",
+      "request_digest": "8dc6b5f3aa0d5908773cd64632effb17ee4d419801b1cce77500f3369247137a",
+      "status": {
+        "at_unix_ms": 1797293746220,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2770e1c6d-10ced-1ba5b",
+        "launch_nonce": "4dbc358789831b2cb498d34199297e52",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 852,
+            "stored": 852
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "result": {
+        "native_packer": {
+          "all_rejections_preserve_complete_output_and_workspace": true,
+          "calls": 23,
+          "capacity_refusals": 11,
+          "malformed_refusals": 9,
+          "observations_bytes": 69943,
+          "observations_sha256": "536da136518a259c79375d18717775c3904d753db4af699e1e7daff0920a1c0c",
+          "success_elf_exact_and_tails_unchanged": true,
+          "successful_exact_elf_emissions": 3
+        },
+        "policy": {
+          "cases": 116,
+          "functions_retained": 117,
+          "report_bytes": 146419,
+          "report_sha256": "67ac4c5d3fc9f65accf2578189d66912974fb8e95c8929904d7f8e90f3652775",
+          "returncode": 0,
+          "three_buffers_byte_exact": true
+        },
+        "result_bytes": 4602,
+        "result_path": "/home/qq/heptabao-hia-3e83c36015e7-20261214/toolchain-load-transport-v1/regression-generation2-v1/result.json",
+        "result_sha256": "462126c6a7c2c485dd16c16504d92a20ec03688471a07c33b4ac92709431192c",
+        "status": "PASS",
+        "wall_seconds": 1.7078929375857115
+      }
+    }
+  },
+  "retired_unknowns": [
+    {
+      "purpose": "optional opaque baseline policy encoder component attempt",
+      "job_id": "1a276f7a583-10ced-1b887",
+      "retirement": {
+        "audit_recorded": true,
+        "business_effects_reverted": false,
+        "created_unix_ms": 1797293373515,
+        "current_process_quiescence_verified": false,
+        "directory_identity": {
+          "device": 66306,
+          "inode": 115672732,
+          "uid": 1000
+        },
+        "fence_bytes": 823,
+        "fence_sha256": "b42f46150bb4831233ae1b5d1334e302ebb6b912a30e6938c499f63cc1bd03b6",
+        "future_original_launch_fenced": true,
+        "historical_execution_outcome": "unknown",
+        "job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a276f7a583-10ced-1b887",
+        "job_id": "1a276f7a583-10ced-1b887",
+        "launch_lock_identity": {
+          "device": 66306,
+          "inode": 115672733,
+          "uid": 1000
+        },
+        "old_start_helper_sha256": "b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec",
+        "original_request_must_not_be_replayed": true,
+        "request_digest": "b1d1714cfec87d4e8403d1f8ea580f6cf598d70eaf86afb717716b3e17ea222b",
+        "retirement_observed_unix_ms": 1797293373530,
+        "retirement_publication_confirmed": true,
+        "reused_retirement": false,
+        "schema": "hepta.process-retire-unobserved-result.v1",
+        "state": "retired_unobserved",
+        "unit": "hepta-runtime-job-1a276f7a583-10ced-1b887"
+      },
+      "not_counted_as_pass": true
+    },
+    {
+      "purpose": "original coupled build generation1",
+      "job_id": "1a277053d5f-10ced-1b99a",
+      "retirement": {
+        "audit_recorded": true,
+        "business_effects_reverted": false,
+        "created_unix_ms": 1797293265323,
+        "current_process_quiescence_verified": false,
+        "directory_identity": {
+          "device": 66306,
+          "inode": 115672690,
+          "uid": 1000
+        },
+        "fence_bytes": 823,
+        "fence_sha256": "f600ab0c59c98a9883f1b39015a5d307ea1fb3e951ed446707c09080c3902f22",
+        "future_original_launch_fenced": true,
+        "historical_execution_outcome": "unknown",
+        "job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a277053d5f-10ced-1b99a",
+        "job_id": "1a277053d5f-10ced-1b99a",
+        "launch_lock_identity": {
+          "device": 66306,
+          "inode": 115672691,
+          "uid": 1000
+        },
+        "old_start_helper_sha256": "b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec",
+        "original_request_must_not_be_replayed": true,
+        "request_digest": "3fed493bfaf0e47274921ea142048ae7bf882a80ef3c561cd29df2ef8603e5d9",
+        "retirement_observed_unix_ms": 1797293265324,
+        "retirement_publication_confirmed": true,
+        "reused_retirement": false,
+        "schema": "hepta.process-retire-unobserved-result.v1",
+        "state": "retired_unobserved",
+        "unit": "hepta-runtime-job-1a277053d5f-10ced-1b99a"
+      },
+      "current_owned_unit_observation": {
+        "bytes": 962,
+        "result": {
+          "free_bytes": 389246976,
+          "job_id": "1a277053d5f-10ced-1b99a",
+          "original_script_first_product_mutation": "policy-v1.mkdir(mode=0o700), before copies or compiler invocation",
+          "request_digest": "3fed493bfaf0e47274921ea142048ae7bf882a80ef3c561cd29df2ef8603e5d9",
+          "schema": "heptabao.retired-unknown-load-build-readonly-observation.v1",
+          "scope": "Current exact owned unit and original target-path observations after runtime future-launch fence. Runtime historical execution outcome remains unknown. No original request replay.",
+          "target_presence": {
+            "native-build-failure-v1.json": false,
+            "native-build-result-v1.json": false,
+            "native-build-v1": false,
+            "policy-v1": false
+          },
+          "unit": "hepta-runtime-job-1a277053d5f-10ced-1b99a",
+          "unit_query_returncode": 0,
+          "unit_query_stderr": "",
+          "unit_query_stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nExecMainStatus=0\nControlGroup=\n"
+        },
+        "sha256": "e4b1a1345e98fa06fea2a3d4ffbd176cba9e95fae25225d360c335f0798204d1"
+      },
+      "not_counted_as_pass": true
+    }
+  ],
+  "limits_changed": false,
+  "full_rewrite_complete": false,
+  "production_activated": false
+}

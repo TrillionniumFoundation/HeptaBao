@@ -1,0 +1,125 @@
+{
+  "collector_review": {
+    "actual_native_or_fault_calls": 0,
+    "actual_policy_gate_AST_git_blob": "6c61f967d0c718e3893b93ca48282d67868a8d23",
+    "actual_public_fixture_AST_git_blob": "8164c69ddfd840ca6d730c277d78485838009697",
+    "collector_change": "Adds both finish session and finish policy modules; no other AST changes against root_batched baseline.",
+    "control_count": 11,
+    "preserves_full_failures_partial_results_and_frozen_snapshots": true,
+    "public_fixture_methods": 18,
+    "status": "PASS"
+  },
+  "fsync_conclusion": "Native actions12/20 do one raw syscall and return -4 to HIA. Old HIA phase53/58 retries; six prior checkpoint Rust/HIA EINTR pairs passed. New finish phases140/147/152 were corrected only in generation2 policy.",
+  "native_build": {
+    "archive": {
+      "all_member_bytes_and_hashes_checked": true,
+      "bytes": 370128,
+      "git_blob": "9c3230b79abb65b7c23e28012cc6459f683bac2d",
+      "members": 51,
+      "path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/generation2/session-build-v1.tar.xz",
+      "sha256": "04f2d89f7af8811dda9ece8af4671f995d349475983ec77bf1d7aa58c6c0c0a4"
+    },
+    "build": {
+      "bytes": 154203,
+      "sha256": "4a987939bda09cde0f2d62636d57a0790eab383156e90652044bc44923aa4f6c"
+    },
+    "build_directory": "/dev/shm/heptabao-3e83c36015e7-finish-session-v2",
+    "builder_sha256": "6c3f27cbefe59381412b96bc5187d919e301d576c9125789b510b45718d028d1",
+    "change": "New finish HIA policy retries raw EINTR in phases140/147/152; ordinary build with independent complete native decoding.",
+    "decode": {
+      "bytes": 766205,
+      "sha256": "50a3fba8fd2176fe0e4f888fa9f62c6ff37fc30578f8bcc63cafbaefe79b9d3a"
+    },
+    "executable": {
+      "bytes": 618337,
+      "sha256": "1cea2513736502bfe80c9e0373040f0cb83cb02f2881bb8afacc11520137a4a4"
+    },
+    "fresh_cold_bootstrap_claimed": false,
+    "native_fsync_actions_modified": false,
+    "new_public_runtime_session_claimed_by_this_report": false,
+    "policy_image_sha256": "5c8df0b6403f5badce310704200b150f942fe33db2bc871f2e3754cb4ab66bfb",
+    "previous_transport_69_packing_and_52_kernel_control_calls_reused_without_rerun": true,
+    "restore_functions_retained": 35,
+    "restore_instructions_retained": 6660,
+    "restore_original_core_sha256": "1ff67e2f74746a1fff22cdc58841ce49fb74266335c152c840e53743d5e2abe3",
+    "restore_policy_image_sha256": "527528cc4075f67ead45faa4906cce327fc34d292e56e70348653c32b836931d",
+    "restore_source_sha256": "5b267a81233234415ce6c314147ee2f83303009875d72bec2332729a51713d4b",
+    "reused_cold_report_sha256": "9dcedcde80ed72617d119c52d6d2e6ce3bf7d00aa74a36d23ae87f713acde26b",
+    "reused_compiler_sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9",
+    "schema": "heptabao.finish-restore-transport-generation2-build.v1",
+    "status": "NATIVE_FINISH_PROFILE_BUILD_AND_INDEPENDENT_DECODE_PASS",
+    "transport_image_sha256": "63e9c59d336b685873cc7ce60cac65a3773a152560884b73f72269e20f17d441",
+    "unchanged_images_compared_byte_for_byte_to_v1_archive": {
+      "policy.image.bin": true,
+      "transport.image.bin": true
+    }
+  },
+  "new_public_finish_session_equivalence_claimed_here": false,
+  "old_archives_and_source_bytes_preserved": true,
+  "permanent_public_wrapper_git_blob_unchanged": "9481d653a150f535e1590ad5a4257b0659f6c5d2",
+  "policy_source_owner": "rewrite_closure_audit",
+  "previous_full_transport_handoff_git_blob": "1b0a84eb233d6f620e8c05608e5ccc0fac5ca6a2",
+  "previous_nine_transport_sources_unchanged": true,
+  "public_fixture_and_real_pairing_owner": "rewrite_closure_audit",
+  "refs_changed": false,
+  "schema": "heptabao.finish-restore-transport-incremental-handoff.v2",
+  "source_and_evidence_objects": [
+    {
+      "bytes": 13920,
+      "git_blob": "746cd4237bf569c8474aba87a58e11975c93b91a",
+      "github_readback_equal": true,
+      "local_path": "/workspace/scratch/3e83c36015e7/finish_restore_ci_work/hia/tools/qualify.py",
+      "path": "hia/tools/qualify.py",
+      "sha256": "9241cf5fc9166835c8cd75eb1066e9ba8b9826d7eb2f893238b612af20b1a5a1"
+    },
+    {
+      "bytes": 15984,
+      "git_blob": "51014c63821bbbfcc388925f46c928d218aee3a9",
+      "github_readback_equal": true,
+      "local_path": "/workspace/scratch/3e83c36015e7/finish_restore_ci_work/review_wiring_v2.py",
+      "path": "hia/evidence/finish-restore/ci-wiring/review-v2.py",
+      "sha256": "09e3de2d23eb222b67ced520ed49732c1562a14b724e484d213b5c000cd91b42"
+    },
+    {
+      "bytes": 4163,
+      "git_blob": "1f3b4e71afced873b1043c7eba0485d1784232a2",
+      "github_readback_equal": true,
+      "local_path": "/workspace/scratch/3e83c36015e7/finish_restore_ci_work/review-v2.json",
+      "path": "hia/evidence/finish-restore/ci-wiring/review-v2.json",
+      "sha256": "b5bca751b1454726cfb121ece194a3df07c49a88f3d11a56fd210399d45f331f"
+    },
+    {
+      "bytes": 2291,
+      "git_blob": "714cb4d401dc745f1b049817702a8f72b7609c97",
+      "github_readback_equal": true,
+      "local_path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/generation2/session-build-v1.json",
+      "path": "hia/evidence/finish-restore/transport-generation2/session-build-v1.json",
+      "sha256": "7e26e763d97895b5a51ae5ae94834b7f817319996b59577608d966146a4e2087"
+    },
+    {
+      "archive_members_verified": 51,
+      "bytes": 370128,
+      "git_blob": "9c3230b79abb65b7c23e28012cc6459f683bac2d",
+      "github_readback_equal": true,
+      "local_path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/generation2/session-build-v1.tar.xz",
+      "path": "hia/evidence/finish-restore/transport-generation2/session-build-v1.tar.xz",
+      "sha256": "04f2d89f7af8811dda9ece8af4671f995d349475983ec77bf1d7aa58c6c0c0a4"
+    },
+    {
+      "bytes": 57718,
+      "git_blob": "eb96943d59dfe24ace6987be8b3a370ba0b3c31e",
+      "github_readback_equal": true,
+      "local_path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/fsync-eintr-review/review-v1.json",
+      "path": "hia/evidence/finish-restore/fsync-eintr-review-v1.json",
+      "sha256": "5c5c05224fcbf24c602396d2badb4c75d1885283896d90ba2f4609b1e1dad3b2"
+    },
+    {
+      "bytes": 2550,
+      "git_blob": "6005255619779cd4fccb5ff384e28779a0ebe11c",
+      "local_path": "/workspace/scratch/3e83c36015e7/finish_restore_transport_work/generation2/git-readback-v1.json",
+      "path": "hia/evidence/finish-restore/transport-generation2/git-readback-v1.json",
+      "sha256": "21c1322f8f6c8ec60eaab8db589c217565ff6d36912ade03ef6ee896b4950655"
+    }
+  ],
+  "status": "ORDINARY_BUILD_DECODE_AND_CI_COLLECTION_CHECKS_PASS"
+}

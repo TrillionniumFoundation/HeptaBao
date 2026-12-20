@@ -19,7 +19,7 @@ import threading
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "qa/single-node"))
 from smoke import Instance
-from heptabao.transport import SafeArgumentParser
+from bao_http import SafeArgumentParser
 from online_evidence import admit_output, source_identity, publish
 
 REVIEW_PATH = "/apis/authentication.k8s.io/v1/tokenreviews"

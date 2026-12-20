@@ -1,0 +1,33 @@
+{
+  "cleanup_seconds": 3,
+  "elapsed_seconds": 58.488567328997306,
+  "exit_code": 0,
+  "fresh_cold_bootstrap_claimed": false,
+  "full_candidate_ci_claimed": false,
+  "module_deadline_seconds": 180,
+  "ordinary_builder_invoked_by_actual_unittest_module": true,
+  "outputs": {
+    "inputs.json": {
+      "bytes": 3684,
+      "sha256": "8ab60b414f23f0c8df50eaa49f5987486b28992b1cad7df482400b72955763bb"
+    },
+    "observation.json.gz": {
+      "bytes": 181141,
+      "sha256": "95d65139b95d35a5286fa66130dcd620887355bad2f89ba1fcfa8d43c15e0450"
+    },
+    "stderr.txt": {
+      "bytes": 326,
+      "sha256": "442c6ef6b3bd275223db32ac983655dcb7c2931d3db7df4e78d1f40104abe3bc"
+    },
+    "stdout.txt": {
+      "bytes": 480,
+      "sha256": "1afdd44a14ea437bb996e1ed090afe5735929d804ba7c9e08448c3782b6085ad"
+    }
+  },
+  "schema": "heptabao.finish-permanent-policy-module-run.v1",
+  "source_file_count": 22,
+  "source_inputs_unchanged": true,
+  "status": "PASS",
+  "timed_out": false,
+  "whole_product_completion_claimed": false
+}

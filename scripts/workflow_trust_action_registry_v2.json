@@ -10,7 +10,7 @@
     {
       "file": "hia-native-kernels.yml",
       "location": "workflow.jobs.native-and-original-rust.steps[3]",
-      "name": "heptabao-journal-rust-${{ github.run_id }}-${{ github.run_attempt }}",
+      "artifact-ids": "${{ needs.journal-original-rust.outputs.artifact_id }}",
       "path": "${{ runner.temp }}/heptabao-hia-reports/journal-oracle"
     }
   ],

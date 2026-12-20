@@ -1,0 +1,244 @@
+{
+  "additional_baseline_core_calls": 99,
+  "changed_legacy_load_functions": [
+    "durable_journal_phase_10",
+    "durable_journal_step"
+  ],
+  "core_assignments": 6834,
+  "core_sha256": "4c8c27d3968b98813c4658fc679a22da8f7285359a5a2ab66b7fa4d9ca5fbdc2",
+  "executable_sha256": "2bc28fa311feff376c8395a5c277cd5b13778b2fc423be3296de097bd32a123a",
+  "function_count": 127,
+  "legacy_load_functions_byte_identical": 115,
+  "maximum_ssa_number": 459,
+  "pinned_native_limits": {
+    "changed": false,
+    "functions": 128,
+    "instructions": 8192
+  },
+  "policy_image_sha256": "5bb3bfdb7c01bd13f3dde17d4d673348985462f4a7ccaf6aa979ee78fe5db074",
+  "production_entrypoint_migrated": false,
+  "results": {
+    "checkpoint": {
+      "artifact": {
+        "bytes": 367623,
+        "git_blob_sha": "666cb4cfa66623cb2f4ce04d33b0367bc9d34a23",
+        "path": "checkpoint-matrix-native-v5-generation2.json.gz",
+        "sha256": "2b2612457b6e1e5164ebc465d1464fc41b43e868d38519e578daa04f764a13c5"
+      },
+      "observations": {
+        "baseline_core_calls": 36,
+        "baseline_function_count": 117,
+        "baseline_functions_byte_unchanged": 115,
+        "borrowed_equality_calls": 249,
+        "budgets": {
+          "core_call_depth": 256,
+          "core_memory_bytes": 16777216,
+          "core_steps_per_call": 8000000,
+          "module_runtime_seconds": 180
+        },
+        "candidate_step_calls": 4325,
+        "case_count": 4325,
+        "changed_baseline_functions": [
+          "durable_journal_phase_10",
+          "durable_journal_step"
+        ],
+        "complete_core_sha256": "4c8c27d3968b98813c4658fc679a22da8f7285359a5a2ab66b7fa4d9ca5fbdc2",
+        "elapsed_seconds": 99.27517237400025,
+        "function_count": 127,
+        "injected_observation_count": 346,
+        "native": {
+          "build_executable_sha256": "2bc28fa311feff376c8395a5c277cd5b13778b2fc423be3296de097bd32a123a",
+          "build_sha256": "211dca8dc7dd3e6f4c188d29211f0cb91102c4b397d06a83606eaddc1367aae7",
+          "complete_original_functions_verified": 127,
+          "entry": "durable_journal_step",
+          "policy_image_sha256": "5bb3bfdb7c01bd13f3dde17d4d673348985462f4a7ccaf6aa979ee78fe5db074"
+        },
+        "native_comparison_count": 4325,
+        "private_abi_case_count": 959,
+        "scenario_count": 313,
+        "scope": {
+          "direct_helper_native_execution": false,
+          "generic_fd_owner_proof": false,
+          "native_entry": "durable_journal_step including guarded borrowed comparison",
+          "payloads": "small actual equality arrays; maximum filesystem cases use length observations only",
+          "real_filesystem_operations": false,
+          "real_original_rust_backend_differential": false,
+          "syscall_results_and_metadata": "injected",
+          "whole_durable_backend_replaced": false
+        },
+        "source_sha256": "ed390deb14372a24b91e5cb916be42475a4a21aaa18e8937aa11b5ab272cc0e1",
+        "status": "PASS"
+      }
+    },
+    "create": {
+      "artifact": {
+        "bytes": 46373,
+        "git_blob_sha": "0251ef3880ec440c94a0c82a65a023e4c6a2fd3d",
+        "path": "checkpoint-old-create-native-v1.json.gz",
+        "sha256": "df65786a897d46ea0d5175784e0a8240278c355a6c686b3aff37ce29b1e2af08"
+      },
+      "observations": {
+        "baseline_functions_byte_unchanged": 43,
+        "budgets": {
+          "core_call_depth": 256,
+          "core_memory_bytes": 16777216,
+          "core_steps_per_call": 8000000,
+          "rust_reference_runtime_seconds": 5
+        },
+        "case_count": 1168,
+        "changed_baseline_functions": [
+          "durable_journal_cleanup_prepare",
+          "durable_journal_phase_10",
+          "durable_journal_phase_25",
+          "durable_journal_step"
+        ],
+        "complete_core_sha256": "4c8c27d3968b98813c4658fc679a22da8f7285359a5a2ab66b7fa4d9ca5fbdc2",
+        "elapsed_seconds": 10.398536628112197,
+        "function_count": 127,
+        "native": {
+          "build_executable_sha256": "2bc28fa311feff376c8395a5c277cd5b13778b2fc423be3296de097bd32a123a",
+          "build_sha256": "211dca8dc7dd3e6f4c188d29211f0cb91102c4b397d06a83606eaddc1367aae7",
+          "complete_original_functions_verified": 127,
+          "entry": "durable_journal_step",
+          "policy_image_sha256": "5bb3bfdb7c01bd13f3dde17d4d673348985462f4a7ccaf6aa979ee78fe5db074"
+        },
+        "native_comparison_count": 329,
+        "original_path_helper_call_count": 827,
+        "original_vector_case_count": 12,
+        "scope": {
+          "direct_helper_native_execution": false,
+          "generic_fd_owner_proof": false,
+          "injected_errno_and_dirents": true,
+          "malformed_dirent_refusal": "private profile: visited record contains a nonempty NUL-terminated name within reclen; reached nonzero short tail rejected",
+          "native_entry": "durable_journal_step only",
+          "original_rust_reference": "Rust 1.98 standard Path::ancestors/parent and Vec reserve/resize only",
+          "real_filesystem_operations": false
+        },
+        "source_sha256": "ed390deb14372a24b91e5cb916be42475a4a21aaa18e8937aa11b5ab272cc0e1",
+        "status": "PASS"
+      }
+    },
+    "initialize": {
+      "artifact": {
+        "bytes": 129485,
+        "git_blob_sha": "c70efa6d09ae42be5a84f0fb0f0866cdd6e346bb",
+        "path": "checkpoint-old-initialize-native-v1.json.gz",
+        "sha256": "b8c39c58c591c5df96c75491e8602b1abdf36cb0e5d88acb392abc353c1e06f6"
+      },
+      "observations": {
+        "baseline_core_calls": 30,
+        "baseline_function_count": 67,
+        "baseline_functions_byte_unchanged": 65,
+        "budgets": {
+          "core_call_depth": 256,
+          "core_memory_bytes": 16777216,
+          "core_steps_per_call": 8000000
+        },
+        "candidate_step_calls": 1783,
+        "case_count": 1811,
+        "changed_baseline_functions": [
+          "durable_journal_phase_10",
+          "durable_journal_step"
+        ],
+        "complete_core_sha256": "4c8c27d3968b98813c4658fc679a22da8f7285359a5a2ab66b7fa4d9ca5fbdc2",
+        "direct_helper_calls": 28,
+        "elapsed_seconds": 63.91734437299965,
+        "function_count": 127,
+        "injected_observation_count": 258,
+        "native": {
+          "build_executable_sha256": "2bc28fa311feff376c8395a5c277cd5b13778b2fc423be3296de097bd32a123a",
+          "build_sha256": "211dca8dc7dd3e6f4c188d29211f0cb91102c4b397d06a83606eaddc1367aae7",
+          "complete_original_functions_verified": 127,
+          "entry": "durable_journal_step",
+          "policy_image_sha256": "5bb3bfdb7c01bd13f3dde17d4d673348985462f4a7ccaf6aa979ee78fe5db074"
+        },
+        "native_comparison_count": 1783,
+        "scenario_count": 240,
+        "scope": {
+          "baseline_original_rust_commit": "79b533f09156fccae5c84d5880c50c1f55ad1e45",
+          "direct_helper_native_execution": false,
+          "generic_fd_owner_proof": false,
+          "native_entry": "durable_journal_step only",
+          "payloads": "sizes only; no claim of actual sealed bytes or 192MiB capture",
+          "real_filesystem_operations": false,
+          "real_original_rust_backend_differential": false,
+          "syscall_results_and_metadata": "injected"
+        },
+        "source_sha256": "ed390deb14372a24b91e5cb916be42475a4a21aaa18e8937aa11b5ab272cc0e1",
+        "status": "PASS"
+      }
+    },
+    "legacy_policy": {
+      "artifact": {
+        "bytes": 146335,
+        "git_blob_sha": "8282e5682bc6b6744e2bd5042f30ac10061fd8db",
+        "path": "checkpoint-old-policy-native-v2.json",
+        "sha256": "45b5fa4fa31444a3599791c88c83acff61b6be6ef727a904154835126605a314"
+      },
+      "observations": {
+        "case_count": 116,
+        "native_comparison_count": 116,
+        "scope": "injected policy phase observations, not real kernel faults",
+        "status": "PASS"
+      }
+    },
+    "load": {
+      "artifact": {
+        "bytes": 258484,
+        "git_blob_sha": "52d3c7609d3b22b8c9d5902bf7e5b8503b881a12",
+        "path": "checkpoint-old-load-native-v2.json.gz",
+        "sha256": "848418e09d444045b15214a3219992efdb2f7a57fac9dca6cc0603b147e89396"
+      },
+      "observations": {
+        "baseline_core_calls": 33,
+        "baseline_function_count": 102,
+        "baseline_functions_byte_unchanged": 100,
+        "budgets": {
+          "core_call_depth": 256,
+          "core_memory_bytes": 16777216,
+          "core_steps_per_call": 8000000
+        },
+        "candidate_step_calls": 3234,
+        "case_count": 3234,
+        "changed_baseline_functions": [
+          "durable_journal_phase_10",
+          "durable_journal_step"
+        ],
+        "complete_core_sha256": "4c8c27d3968b98813c4658fc679a22da8f7285359a5a2ab66b7fa4d9ca5fbdc2",
+        "direct_helper_calls": 0,
+        "elapsed_seconds": 102.67981988700194,
+        "function_count": 127,
+        "injected_observation_count": 529,
+        "native": {
+          "build_executable_sha256": "2bc28fa311feff376c8395a5c277cd5b13778b2fc423be3296de097bd32a123a",
+          "build_sha256": "211dca8dc7dd3e6f4c188d29211f0cb91102c4b397d06a83606eaddc1367aae7",
+          "complete_original_functions_verified": 127,
+          "entry": "durable_journal_step",
+          "policy_image_sha256": "5bb3bfdb7c01bd13f3dde17d4d673348985462f4a7ccaf6aa979ee78fe5db074"
+        },
+        "native_comparison_count": 3234,
+        "private_abi_case_count": 271,
+        "scenario_count": 448,
+        "scope": {
+          "baseline_original_rust_commit": "79b533f09156fccae5c84d5880c50c1f55ad1e45",
+          "direct_helper_native_execution": false,
+          "generic_fd_owner_proof": false,
+          "native_entry": "durable_journal_step only",
+          "payloads": "metadata/read length observations only; no actual 192MiB read claim",
+          "real_filesystem_operations": false,
+          "real_original_rust_backend_differential": false,
+          "syscall_results_and_metadata": "injected",
+          "whole_durable_backend_replaced": false
+        },
+        "source_sha256": "ed390deb14372a24b91e5cb916be42475a4a21aaa18e8937aa11b5ab272cc0e1",
+        "status": "PASS"
+      }
+    }
+  },
+  "schema": "heptabao.checkpoint-policy-complete-regressions.v1",
+  "scope": "New checkpoint injected phase matrix plus every retained journal/create/initialize/load policy matrix against the same actual ordinary-built generation2 image. Actual original FileBackend filesystem sessions are independently recorded in the sibling sessions evidence.",
+  "status": "PASS",
+  "total_candidate_core_calls": 10654,
+  "total_native_entry_comparisons": 9787,
+  "whole_rewrite_complete": false
+}

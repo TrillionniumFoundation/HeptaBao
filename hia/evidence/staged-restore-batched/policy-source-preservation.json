@@ -1,0 +1,43 @@
+{
+  "added_function_bodies": [
+    "durable_restore_sha256_absorb"
+  ],
+  "changed_function_bodies": [
+    "durable_restore_read_step",
+    "durable_restore_request",
+    "durable_restore_select",
+    "durable_restore_step"
+  ],
+  "five_pure_sha_helpers_byte_exact": true,
+  "function_hashes": {
+    "durable_restore_finish_bundle": "e2baaaf419b0d4652c053b4b9ff0e2ea066215526152e734300625affef63e03",
+    "durable_restore_finish_commitments": "21f91753a84971204486d84fbc9e9acb8b5dd21ab87b0c64552e559a28ac9f9d",
+    "durable_restore_method_close": "05cc25c66cd43af5a7375d29f3297b2c5a12369fb7812818cabbca267336c52e",
+    "durable_restore_method_reply": "11a0cea6c9fd99c06dc37d7cdaa29d4dde65c4ffb978b1c52df622233d2011a1",
+    "durable_restore_names": "c22d479b7f9650979529fbcb44c4c42d8043882631d821300eed4e5419ee497a",
+    "durable_restore_read32": "c42fdc9055ec5f93433d588e409efd6457b9b55222fbdbdbe812a2b88acb6d48",
+    "durable_restore_read64": "6751e7d253c3c43745d23299a7ae5c74d583259df6d0622ecec26e07558d3c11",
+    "durable_restore_read_step": "7b7b6964d97b236e27e87e1f08d53b24775095148a1db053f759596eecdc37c2",
+    "durable_restore_reply": "03c8fdf89f7904b1cc2774c63c03656cb1e6a6bc899ea6eae5a2eaf4da26fc3a",
+    "durable_restore_request": "f3e67d25e9c826d048728a1d6dac3ba6dcd1ad79ba5188571d5147a98dabb6da",
+    "durable_restore_root_matches": "d9e281bf18500a0ca76f287a4e311bf4daedb84de4ea0bb11e6afa3dc3677b33",
+    "durable_restore_select": "304e597fc320892bf6a1661749634b05527984d08d1e2d8fd2dd07645755b8ad",
+    "durable_restore_sha256_absorb": "ee4f966ccfbdd8a7b8013fce80c66568f7093402336cdc659b9a0331d238733c",
+    "durable_restore_sha256_compress": "e36c3604114237b9595be8061287c06a78214619b1bd5b6eec415d7b7d3c795b",
+    "durable_restore_sha256_final": "d97d4c2bf499f4ff4b9c4ae2b9c91822af7ef92194057d9972b9cada65298964",
+    "durable_restore_sha256_init": "48ec951bb47127dc662d9206e312bd2878fdb9a1509ec0f47743018132b10329",
+    "durable_restore_sha256_schedule": "a2727b5ce0c636c1b2971789adac3d13276bbed4a922c0a40d9d14dbd18d1121",
+    "durable_restore_sha256_update": "d6a7ac2b2081f79498cc7a0a61396235d6f45d8c45bbcb59cf2990add868fb4e",
+    "durable_restore_step": "64c7a5734844facc2be57480d20d217328d1e55d7edd14459c23822bd5a31dca",
+    "durable_restore_write32": "cb05a2f7d4c710c580e29bb695862b05379593d189a75774774b59247ad9f0e9",
+    "durable_restore_write64": "69905f85744ac8d83e6954855c75c0914a60eb4c5fb751fed308d100258db39e"
+  },
+  "generation2_functions": 20,
+  "generation3_functions": 21,
+  "legacy128_function_policy_unchanged": true,
+  "new_sha256": "57d240d3be1a19bfab5389deee071c0f155d53e67728709257c3c704b3f6e920",
+  "old_sha256": "133431cc09e028e7e7676e75107e4254ea773929f40a9be117e9c88b54605423",
+  "schema": "heptabao.staged-restore-batch-source-preservation.v1",
+  "status": "PASS",
+  "unchanged_function_bodies": 16
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "heptabao.original-product-ci-observation.v1",
+  "head_commit": "20e11338d25800fe113543d5e58840d42daa52fa",
+  "run_id": 49422343979,
+  "whole_workflow_result": "failure",
+  "exact_head_job": 152125756973,
+  "prospective_merge_job": 152125756320,
+  "successful_steps": [
+    "complete locked Rust workspace",
+    "strict first-party Clippy",
+    "workspace documentation"
+  ],
+  "server_library": {
+    "passed": 3778,
+    "failed": 0,
+    "existing_ignored": 8,
+    "head_elapsed_seconds": 3482.57
+  },
+  "failed_groups": [
+    "strict OpenBao 2.7.0 runtime and ACL contracts",
+    "RADIUS renewal and native lifecycle",
+    "online authentication and durable cross-node consumption"
+  ],
+  "failures": {
+    "transit_head": {
+      "case": "derived270.xchacha20-poly1305.derived.hmac_context.7",
+      "status": 429
+    },
+    "transit_merge": {
+      "pending_request_case": "derived270.chacha20-poly1305.derived.hmac_verify_context.5",
+      "exception_class": "http.client.RemoteDisconnected"
+    },
+    "radius": {
+      "exception_class": "owned_process.OwnedFailure",
+      "failure": "owned_standalone_shutdown_code"
+    },
+    "online": {
+      "exception_class": "ModuleNotFoundError",
+      "missing_module": "heptabao"
+    }
+  },
+  "hia_run": {
+    "id": 49422343531,
+    "conclusion": "success"
+  },
+  "full_rewrite_complete": false
+}

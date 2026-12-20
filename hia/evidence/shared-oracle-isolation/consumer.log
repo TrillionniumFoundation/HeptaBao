@@ -1,0 +1,638 @@
+﻿2026-12-15T08:38:07.2086249Z Current runner version: '2.338.2'
+2026-12-15T08:38:07.2142321Z ##[group]Runner Image Provisioner
+2026-12-15T08:38:07.2143320Z Hosted Compute Agent
+2026-12-15T08:38:07.2143873Z Version: 20261111.635
+2026-12-15T08:38:07.2144472Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-15T08:38:07.2145319Z Build Date: 2026-11-11T01:49:01Z
+2026-12-15T08:38:07.2145971Z Worker ID: {ebf3336b-4374-463f-9cc9-760d5023edd1}
+2026-12-15T08:38:07.2146614Z Region: westus
+2026-12-15T08:38:07.2147157Z Cloud: Azure
+2026-12-15T08:38:07.2147720Z ##[endgroup]
+2026-12-15T08:38:07.2150230Z ##[group]Operating System
+2026-12-15T08:38:07.2151019Z Ubuntu
+2026-12-15T08:38:07.2151510Z 24.04.5
+2026-12-15T08:38:07.2152069Z LTS
+2026-12-15T08:38:07.2152550Z ##[endgroup]
+2026-12-15T08:38:07.2153105Z ##[group]Runner Image
+2026-12-15T08:38:07.2153699Z Image: ubuntu-24.04
+2026-12-15T08:38:07.2154217Z Version: 20261129.29.1
+2026-12-15T08:38:07.2155695Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-15T08:38:07.2157275Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-15T08:38:07.2158179Z ##[endgroup]
+2026-12-15T08:38:07.2159537Z ##[group]GITHUB_TOKEN Permissions
+2026-12-15T08:38:07.2161841Z Contents: read
+2026-12-15T08:38:07.2162455Z Metadata: read
+2026-12-15T08:38:07.2163053Z ##[endgroup]
+2026-12-15T08:38:07.2165433Z Secret source: Actions
+2026-12-15T08:38:07.2166383Z Cache mode: write
+2026-12-15T08:38:07.2167079Z Prepare workflow directory
+2026-12-15T08:38:07.2727823Z Prepare all required actions
+2026-12-15T08:38:07.2784769Z Getting action download info
+2026-12-15T08:38:07.8106810Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-15T08:38:07.9395895Z Download action repository 'actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97' (SHA:5fda3b95a4ea91299a34e894583c3862153e4b97)
+2026-12-15T08:38:08.1201137Z Download action repository 'actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0' (SHA:634f93cb2916e3fdff6788551b99b062d0335ce0)
+2026-12-15T08:38:08.5352185Z Download action repository 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a' (SHA:043fb46d1a93c77aae656e7c1c64a875d1fc6a0a)
+2026-12-15T08:38:08.7380081Z Complete job name: native-and-original-rust
+2026-12-15T08:38:08.8504549Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-15T08:38:08.8506405Z with:
+2026-12-15T08:38:08.8507290Z   ref: 031010ba959c85460d03741b6b533f7bdcf11f48
+2026-12-15T08:38:08.8508557Z   fetch-depth: 1
+2026-12-15T08:38:08.8509416Z   persist-credentials: false
+2026-12-15T08:38:08.8510471Z   repository: TrillionniumFoundation/HeptaBao
+2026-12-15T08:38:08.8519576Z   token: ***
+2026-12-15T08:38:08.8520397Z   ssh-strict: true
+2026-12-15T08:38:08.8521204Z   ssh-user: git
+2026-12-15T08:38:08.8522007Z   clean: true
+2026-12-15T08:38:08.8522861Z   sparse-checkout-cone-mode: true
+2026-12-15T08:38:08.8523893Z   fetch-tags: false
+2026-12-15T08:38:08.8524716Z   show-progress: true
+2026-12-15T08:38:08.8525555Z   lfs: false
+2026-12-15T08:38:08.8526317Z   submodules: false
+2026-12-15T08:38:08.8527169Z   set-safe-directory: true
+2026-12-15T08:38:08.8528122Z   allow-unsafe-pr-checkout: false
+2026-12-15T08:38:08.8529518Z env:
+2026-12-15T08:38:08.8530393Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-15T08:38:08.8532020Z   HEPTABAO_JOURNAL_MANIFEST_SHA256: 26734c7cb800550e853268104590f6d4a88a97cea83ebdba6ea5c2f12cf6dfb8
+2026-12-15T08:38:08.8533700Z ##[endgroup]
+2026-12-15T08:38:09.2954035Z Syncing repository: TrillionniumFoundation/HeptaBao
+2026-12-15T08:38:09.2956933Z ##[group]Getting Git version info
+2026-12-15T08:38:09.2958699Z Working directory is '/home/runner/work/HeptaBao/HeptaBao'
+2026-12-15T08:38:09.2962044Z [command]/usr/bin/git version
+2026-12-15T08:38:09.3074746Z git version 2.56.1
+2026-12-15T08:38:09.3115225Z ##[endgroup]
+2026-12-15T08:38:09.3133423Z Temporarily overriding HOME='/home/runner/work/_temp/2e89b13b-7de9-4b8a-9b60-fe0c06ff1b44' before making global git config changes
+2026-12-15T08:38:09.3139299Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T08:38:09.3143624Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/HeptaBao/HeptaBao
+2026-12-15T08:38:09.3222039Z Deleting the contents of '/home/runner/work/HeptaBao/HeptaBao'
+2026-12-15T08:38:09.3227693Z ##[group]Determining repository object format
+2026-12-15T08:38:09.3236794Z ##[endgroup]
+2026-12-15T08:38:09.3239462Z ##[group]Initializing the repository
+2026-12-15T08:38:09.3242553Z [command]/usr/bin/git init /home/runner/work/HeptaBao/HeptaBao
+2026-12-15T08:38:09.3420655Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-15T08:38:09.3422879Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-15T08:38:09.3424716Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-15T08:38:09.3426265Z hint: call:
+2026-12-15T08:38:09.3427012Z hint:
+2026-12-15T08:38:09.3428061Z hint: 	git config --global init.defaultBranch <name>
+2026-12-15T08:38:09.3429639Z hint:
+2026-12-15T08:38:09.3430927Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-15T08:38:09.3433201Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-15T08:38:09.3434710Z hint:
+2026-12-15T08:38:09.3435894Z hint: 	git branch -m <name>
+2026-12-15T08:38:09.3437183Z hint:
+2026-12-15T08:38:09.3439165Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-15T08:38:09.3450396Z Initialized empty Git repository in /home/runner/work/HeptaBao/HeptaBao/.git/
+2026-12-15T08:38:09.3456283Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/HeptaBao
+2026-12-15T08:38:09.3530294Z ##[endgroup]
+2026-12-15T08:38:09.3532402Z ##[group]Disabling automatic garbage collection
+2026-12-15T08:38:09.3534507Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-15T08:38:09.3585016Z ##[endgroup]
+2026-12-15T08:38:09.3586762Z ##[group]Setting up auth
+2026-12-15T08:38:09.3587831Z Removing SSH command configuration
+2026-12-15T08:38:09.3593681Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T08:38:09.3651045Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T08:38:09.4053921Z Removing HTTP extra header
+2026-12-15T08:38:09.4065123Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T08:38:09.4106959Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T08:38:09.4364265Z Removing includeIf entries pointing to credentials config files
+2026-12-15T08:38:09.4366197Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T08:38:09.4413996Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T08:38:09.4646542Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-fb6a8359-62a9-449f-ad43-91928ce5ed27.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-15T08:38:09.4696721Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/HeptaBao/HeptaBao/.git.path /home/runner/work/_temp/git-credentials-fb6a8359-62a9-449f-ad43-91928ce5ed27.config
+2026-12-15T08:38:09.4735044Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/HeptaBao/HeptaBao/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-fb6a8359-62a9-449f-ad43-91928ce5ed27.config
+2026-12-15T08:38:09.4775394Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-fb6a8359-62a9-449f-ad43-91928ce5ed27.config
+2026-12-15T08:38:09.4815561Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-fb6a8359-62a9-449f-ad43-91928ce5ed27.config
+2026-12-15T08:38:09.4852719Z ##[endgroup]
+2026-12-15T08:38:09.4854171Z ##[group]Fetching the repository
+2026-12-15T08:38:09.4860281Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 031010ba959c85460d03741b6b533f7bdcf11f48
+2026-12-15T08:38:17.0541150Z From https://github.com/TrillionniumFoundation/HeptaBao
+2026-12-15T08:38:17.0542635Z  * branch            031010ba959c85460d03741b6b533f7bdcf11f48 -> FETCH_HEAD
+2026-12-15T08:38:17.0549456Z [command]/usr/bin/git rev-parse --verify --quiet 031010ba959c85460d03741b6b533f7bdcf11f48^{object}
+2026-12-15T08:38:17.0575950Z 031010ba959c85460d03741b6b533f7bdcf11f48
+2026-12-15T08:38:17.0586071Z ##[endgroup]
+2026-12-15T08:38:17.0587103Z ##[group]Determining the checkout info
+2026-12-15T08:38:17.0587943Z ##[endgroup]
+2026-12-15T08:38:17.0588684Z [command]/usr/bin/git sparse-checkout disable
+2026-12-15T08:38:17.0639397Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-15T08:38:17.0668886Z ##[group]Checking out the ref
+2026-12-15T08:38:17.0673823Z [command]/usr/bin/git checkout --progress --force 031010ba959c85460d03741b6b533f7bdcf11f48
+2026-12-15T08:38:17.6936217Z Note: switching to '031010ba959c85460d03741b6b533f7bdcf11f48'.
+2026-12-15T08:38:17.6936677Z 
+2026-12-15T08:38:17.6937018Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-15T08:38:17.6937903Z changes and commit them, and you can discard any commits you make in this
+2026-12-15T08:38:17.6938953Z state without impacting any branches by switching back to a branch.
+2026-12-15T08:38:17.6939442Z 
+2026-12-15T08:38:17.6939773Z If you want to create a new branch to retain commits you create, you may
+2026-12-15T08:38:17.6940289Z do so (now or later) by using -c with the switch command. Example:
+2026-12-15T08:38:17.6940607Z 
+2026-12-15T08:38:17.6940728Z   git switch -c <new-branch-name>
+2026-12-15T08:38:17.6940938Z 
+2026-12-15T08:38:17.6941083Z Or undo this operation with:
+2026-12-15T08:38:17.6941258Z 
+2026-12-15T08:38:17.6941362Z   git switch -
+2026-12-15T08:38:17.6941503Z 
+2026-12-15T08:38:17.6942025Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-15T08:38:17.6942335Z 
+2026-12-15T08:38:17.6942598Z HEAD is now at 031010b Preserve complete checkpoint session archive and independent audit
+2026-12-15T08:38:17.6974080Z ##[endgroup]
+2026-12-15T08:38:17.7020312Z [command]/usr/bin/git log -1 --format=%H
+2026-12-15T08:38:17.7047779Z 031010ba959c85460d03741b6b533f7bdcf11f48
+2026-12-15T08:38:17.7056116Z ##[group]Removing auth
+2026-12-15T08:38:17.7056508Z Removing SSH command configuration
+2026-12-15T08:38:17.7060016Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T08:38:17.7090063Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T08:38:17.7281686Z Removing HTTP extra header
+2026-12-15T08:38:17.7285883Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T08:38:17.7316141Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T08:38:17.7500837Z Removing includeIf entries pointing to credentials config files
+2026-12-15T08:38:17.7505468Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T08:38:17.7531787Z includeif.gitdir:/home/runner/work/HeptaBao/HeptaBao/.git.path
+2026-12-15T08:38:17.7532474Z includeif.gitdir:/home/runner/work/HeptaBao/HeptaBao/.git/worktrees/*.path
+2026-12-15T08:38:17.7533508Z includeif.gitdir:/github/workspace/.git.path
+2026-12-15T08:38:17.7534233Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-15T08:38:17.7546447Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/HeptaBao/HeptaBao/.git.path
+2026-12-15T08:38:17.7568151Z /home/runner/work/_temp/git-credentials-fb6a8359-62a9-449f-ad43-91928ce5ed27.config
+2026-12-15T08:38:17.7583609Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/HeptaBao/HeptaBao/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-fb6a8359\-62a9\-449f\-ad43\-91928ce5ed27\.config
+2026-12-15T08:38:17.7616324Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/HeptaBao/HeptaBao/.git/worktrees/*.path
+2026-12-15T08:38:17.7637827Z /home/runner/work/_temp/git-credentials-fb6a8359-62a9-449f-ad43-91928ce5ed27.config
+2026-12-15T08:38:17.7646389Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/HeptaBao/HeptaBao/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-fb6a8359\-62a9\-449f\-ad43\-91928ce5ed27\.config
+2026-12-15T08:38:17.7680915Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-15T08:38:17.7704053Z /github/runner_temp/git-credentials-fb6a8359-62a9-449f-ad43-91928ce5ed27.config
+2026-12-15T08:38:17.7708733Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-fb6a8359\-62a9\-449f\-ad43\-91928ce5ed27\.config
+2026-12-15T08:38:17.7738765Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-15T08:38:17.7759149Z /github/runner_temp/git-credentials-fb6a8359-62a9-449f-ad43-91928ce5ed27.config
+2026-12-15T08:38:17.7764711Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-fb6a8359\-62a9\-449f\-ad43\-91928ce5ed27\.config
+2026-12-15T08:38:17.7794769Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T08:38:17.7988067Z Removing credentials config '/home/runner/work/_temp/git-credentials-fb6a8359-62a9-449f-ad43-91928ce5ed27.config'
+2026-12-15T08:38:17.8001280Z ##[endgroup]
+2026-12-15T08:38:17.8244326Z ##[group]Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+2026-12-15T08:38:17.8244728Z with:
+2026-12-15T08:38:17.8245069Z   python-version: 3.12
+2026-12-15T08:38:17.8245490Z   check-latest: false
+2026-12-15T08:38:17.8248087Z   token: ***
+2026-12-15T08:38:17.8248533Z   update-environment: true
+2026-12-15T08:38:17.8248934Z   allow-prereleases: false
+2026-12-15T08:38:17.8249397Z   freethreaded: false
+2026-12-15T08:38:17.8249625Z env:
+2026-12-15T08:38:17.8249837Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-15T08:38:17.8250277Z   HEPTABAO_JOURNAL_MANIFEST_SHA256: 26734c7cb800550e853268104590f6d4a88a97cea83ebdba6ea5c2f12cf6dfb8
+2026-12-15T08:38:17.8250768Z ##[endgroup]
+2026-12-15T08:38:17.9413263Z ##[group]Installed versions
+2026-12-15T08:38:17.9489318Z Successfully set up CPython (3.12.16)
+2026-12-15T08:38:17.9490174Z ##[endgroup]
+2026-12-15T08:38:17.9599608Z ##[group]Run set -euo pipefail
+2026-12-15T08:38:17.9600122Z [36;1mset -euo pipefail[0m
+2026-12-15T08:38:17.9600438Z [36;1mexport TMPDIR="$RUNNER_TEMP"[0m
+2026-12-15T08:38:17.9600802Z [36;1mprintf 'TMPDIR=%s\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"[0m
+2026-12-15T08:38:17.9601318Z [36;1mpython3 -B -m hia.tools.toolchain fetch --path "$RUNNER_TEMP/heptabao-hia-toolchain"[0m
+2026-12-15T08:38:17.9601828Z [36;1mrustup toolchain install 1.95.0 --profile minimal[0m
+2026-12-15T08:38:17.9602222Z [36;1mrustup toolchain install 1.98.0 --profile minimal[0m
+2026-12-15T08:38:17.9602648Z [36;1mheptabao_journal_rustc="$(rustup which --toolchain 1.98.0 rustc)"[0m
+2026-12-15T08:38:17.9603165Z [36;1mprintf 'HEPTABAO_JOURNAL_RUSTC=%s\n' "$heptabao_journal_rustc" >> "$GITHUB_ENV"[0m
+2026-12-15T08:38:17.9604084Z [36;1mprintf 'HEPTABAO_JOURNAL_RUST_ORACLE=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/journal-oracle/durable-journal-rust-oracle" >> "$GITHUB_ENV"[0m
+2026-12-15T08:38:17.9605062Z [36;1mprintf 'HEPTABAO_JOURNAL_RUST_ORACLE_IDENTITY=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/journal-oracle/portable-manifest.json" >> "$GITHUB_ENV"[0m
+2026-12-15T08:38:17.9605712Z [36;1mif ! command -v strace >/dev/null; then[0m
+2026-12-15T08:38:17.9606031Z [36;1m  sudo apt-get update[0m
+2026-12-15T08:38:17.9606365Z [36;1m  sudo apt-get install --no-install-recommends -y strace[0m
+2026-12-15T08:38:17.9606703Z [36;1mfi[0m
+2026-12-15T08:38:17.9607017Z [36;1mheptabao_oracle_rustc="$(rustup which --toolchain 1.95.0 rustc)"[0m
+2026-12-15T08:38:17.9607475Z [36;1m[[ "$("$heptabao_oracle_rustc" --version)" == 'rustc 1.95.0 '* ]][0m
+2026-12-15T08:38:17.9608004Z [36;1mprintf 'HEPTABAO_HIA_TOOLCHAIN=%s\n' "$RUNNER_TEMP/heptabao-hia-toolchain" >> "$GITHUB_ENV"[0m
+2026-12-15T08:38:17.9608864Z [36;1mprintf 'HEPTABAO_RUSTC=%s\n' "$heptabao_oracle_rustc" >> "$GITHUB_ENV"[0m
+2026-12-15T08:38:17.9609345Z [36;1mpython3 -B -m hia.tests.server_policy_constraints_oracle \[0m
+2026-12-15T08:38:17.9609753Z [36;1m  --rustc "$heptabao_oracle_rustc" \[0m
+2026-12-15T08:38:17.9610163Z [36;1m  --sources "$RUNNER_TEMP/heptabao-hia-oracle-sources/constraints" \[0m
+2026-12-15T08:38:17.9610661Z [36;1m  --output "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/constraints" \[0m
+2026-12-15T08:38:17.9611053Z [36;1m  --fetch[0m
+2026-12-15T08:38:17.9611356Z [36;1mpython3 -B -m hia.tests.plugin_manifest_rust_oracle \[0m
+2026-12-15T08:38:17.9611721Z [36;1m  --rustc "$heptabao_oracle_rustc" \[0m
+2026-12-15T08:38:17.9612099Z [36;1m  --source "$RUNNER_TEMP/heptabao-hia-oracle-sources/zeroize" \[0m
+2026-12-15T08:38:17.9612637Z [36;1m  --build-dependencies "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/plugin-manifest" \[0m
+2026-12-15T08:38:17.9613087Z [36;1m  --fetch[0m
+2026-12-15T08:38:17.9613586Z [36;1mprintf 'HEPTABAO_CONSTRAINTS_RUST_DEPS=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/constraints" >> "$GITHUB_ENV"[0m
+2026-12-15T08:38:17.9614404Z [36;1mprintf 'HEPTABAO_PLUGIN_MANIFEST_DEPS=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/plugin-manifest" >> "$GITHUB_ENV"[0m
+2026-12-15T08:38:17.9615050Z [36;1mpython3 -B -m hia.tests.server_policy_evaluation_rust_oracle \[0m
+2026-12-15T08:38:17.9615439Z [36;1m  --rustc "$heptabao_oracle_rustc" \[0m
+2026-12-15T08:38:17.9615855Z [36;1m  --sources "$RUNNER_TEMP/heptabao-hia-oracle-sources/policy-evaluation" \[0m
+2026-12-15T08:38:17.9616397Z [36;1m  --output "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/policy-evaluation" \[0m
+2026-12-15T08:38:17.9616808Z [36;1m  --fetch[0m
+2026-12-15T08:38:17.9617322Z [36;1mprintf 'HEPTABAO_POLICY_EVALUATION_DEPS=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/policy-evaluation" >> "$GITHUB_ENV"[0m
+2026-12-15T08:38:17.9617979Z [36;1mpython3 -B -m hia.tests.server_integrity_dependencies \[0m
+2026-12-15T08:38:17.9618585Z [36;1m  --rustc "$heptabao_oracle_rustc" \[0m
+2026-12-15T08:38:17.9619084Z [36;1m  --sources "$RUNNER_TEMP/heptabao-hia-oracle-sources/integrity" \[0m
+2026-12-15T08:38:17.9619765Z [36;1m  --output "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/integrity" \[0m
+2026-12-15T08:38:17.9620154Z [36;1m  --fetch[0m
+2026-12-15T08:38:17.9620631Z [36;1mprintf 'HEPTABAO_INTEGRITY_RUST_DEPS=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/integrity" >> "$GITHUB_ENV"[0m
+2026-12-15T08:38:17.9621262Z [36;1mpython3 -B -m hia.tests.server_consistency_headers_dependencies \[0m
+2026-12-15T08:38:17.9621667Z [36;1m  --rustc "$heptabao_oracle_rustc" \[0m
+2026-12-15T08:38:17.9622104Z [36;1m  --json-deps "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/constraints" \[0m
+2026-12-15T08:38:17.9622645Z [36;1m  --sources "$RUNNER_TEMP/heptabao-hia-oracle-sources/consistency-headers" \[0m
+2026-12-15T08:38:17.9623209Z [36;1m  --output "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/consistency-headers" \[0m
+2026-12-15T08:38:17.9623750Z [36;1m  --fetch[0m
+2026-12-15T08:38:17.9624348Z [36;1mprintf 'HEPTABAO_CONSISTENCY_HEADERS_DEPS=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/oracle-deps/consistency-headers" >> "$GITHUB_ENV"[0m
+2026-12-15T08:38:17.9625320Z [36;1mHEPTABAO_HIA_TOOLCHAIN="$RUNNER_TEMP/heptabao-hia-toolchain" python3 -B -m hia.tools.bootstrap_cli --output "$RUNNER_TEMP/heptabao-hia-reports/bootstrap"[0m
+2026-12-15T08:38:17.9626217Z [36;1mprintf 'HEPTABAO_HIA_COMPILER=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/bootstrap/compiler.bin" >> "$GITHUB_ENV"[0m
+2026-12-15T08:38:17.9626962Z [36;1mprintf 'HEPTABAO_HIA_COLD_REPORT=%s\n' "$RUNNER_TEMP/heptabao-hia-reports/bootstrap/cold.json" >> "$GITHUB_ENV"[0m
+2026-12-15T08:38:17.9627656Z [36;1mpython3 -B "$RUNNER_TEMP/heptabao-hia-toolchain/tools/qualify_hia_core_loan_modules.py" \[0m
+2026-12-15T08:38:17.9628246Z [36;1m  --compiler "$RUNNER_TEMP/heptabao-hia-reports/bootstrap/compiler.bin" \[0m
+2026-12-15T08:38:17.9628997Z [36;1m  --cold-report "$RUNNER_TEMP/heptabao-hia-reports/bootstrap/cold.json" \[0m
+2026-12-15T08:38:17.9629522Z [36;1m  --output "$RUNNER_TEMP/heptabao-hia-reports/typed-module-qualification"[0m
+2026-12-15T08:38:17.9677935Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T08:38:17.9678479Z env:
+2026-12-15T08:38:17.9678725Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-15T08:38:17.9679187Z   HEPTABAO_JOURNAL_MANIFEST_SHA256: 26734c7cb800550e853268104590f6d4a88a97cea83ebdba6ea5c2f12cf6dfb8
+2026-12-15T08:38:17.9679723Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T08:38:17.9680170Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-15T08:38:17.9680607Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T08:38:17.9680993Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T08:38:17.9681379Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T08:38:17.9681768Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-15T08:38:17.9682136Z ##[endgroup]
+2026-12-15T08:38:22.0213237Z {"commit": "a4b61a87fb59eaa432f2aa37f43209624c90f853", "path": "/home/runner/work/_temp/heptabao-hia-toolchain", "repository": "https://github.com/TrillionniumFoundation/Hepta.git"}
+2026-12-15T08:38:22.0661800Z info: syncing channel updates for 1.95.0-x86_64-unknown-linux-gnu
+2026-12-15T08:38:22.1516696Z info: latest update on 2026-04-16 for version 1.95.0 (59807616e 2026-04-14)
+2026-12-15T08:38:22.1517226Z info: downloading 3 components
+2026-12-15T08:38:30.7041899Z 
+2026-12-15T08:38:30.7110019Z   1.95.0-x86_64-unknown-linux-gnu installed - rustc 1.95.0 (59807616e 2026-04-14)
+2026-12-15T08:38:30.7110609Z 
+2026-12-15T08:38:30.7216271Z info: syncing channel updates for 1.98.0-x86_64-unknown-linux-gnu
+2026-12-15T08:38:30.7927884Z info: latest update on 2026-08-20 for version 1.98.0 (88d9e12ae 2026-08-18)
+2026-12-15T08:38:30.7928520Z info: downloading 3 components
+2026-12-15T08:38:39.0998651Z 
+2026-12-15T08:38:39.1066503Z   1.98.0-x86_64-unknown-linux-gnu installed - rustc 1.98.0 (88d9e12ae 2026-08-18)
+2026-12-15T08:38:39.1067133Z 
+2026-12-15T08:38:39.7129451Z Built itoa 1.0.18
+2026-12-15T08:38:41.6954415Z Built memchr 2.8.3
+2026-12-15T08:38:42.4482857Z Built zmij 1.0.23
+2026-12-15T08:38:44.6125352Z Built serde_core 1.0.229
+2026-12-15T08:38:46.8148865Z Built serde_json 1.0.151
+2026-12-15T08:38:46.8220061Z {"status": "PASS", "dependencies": "/home/runner/work/_temp/heptabao-hia-reports/oracle-deps/constraints"}
+2026-12-15T08:38:48.2505317Z {
+2026-12-15T08:38:48.2505789Z   "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+2026-12-15T08:38:48.2506415Z   "schema": "heptabao.plugin-manifest-oracle-dependencies.v1",
+2026-12-15T08:38:48.2506982Z   "test_only": true,
+2026-12-15T08:38:48.2507317Z   "zeroize": {
+2026-12-15T08:38:48.2507971Z     "artifact_sha256": "626cbde19ca4e6035abe03534e76ea09a34aee536a9ff2a2e16d6edd81a5968a",
+2026-12-15T08:38:48.2509195Z     "cargo_lock_checksum": "ced3678a2879b30306d323f4542626697a464a97c0a07c9aebf7ebca65cd4dde",
+2026-12-15T08:38:48.2510095Z     "commit": "7050a8402b44344023cd8d27fe6e0e4055d6bdde",
+2026-12-15T08:38:48.2510426Z     "features": [
+2026-12-15T08:38:48.2510636Z       "alloc"
+2026-12-15T08:38:48.2510918Z     ],
+2026-12-15T08:38:48.2511255Z     "source": "/home/runner/work/_temp/heptabao-hia-oracle-sources/zeroize",
+2026-12-15T08:38:48.2511629Z     "version": "1.8.1"
+2026-12-15T08:38:48.2511848Z   }
+2026-12-15T08:38:48.2512050Z }
+2026-12-15T08:38:49.2375060Z Built autocfg 1.5.1
+2026-12-15T08:38:50.2598520Z Built num_traits 0.2.19
+2026-12-15T08:38:52.0241812Z Built chrono 0.4.45
+2026-12-15T08:38:52.5139670Z Built version_check 0.9.5
+2026-12-15T08:38:52.9799240Z Built typenum 1.20.1
+2026-12-15T08:38:53.4237818Z Built generic-array 0.14.7
+2026-12-15T08:38:53.4554649Z Built cfg-if 1.0.4
+2026-12-15T08:38:53.4891573Z Built cpufeatures 0.2.17
+2026-12-15T08:38:53.5618876Z Built subtle 2.6.1
+2026-12-15T08:38:53.6300206Z Built block-buffer 0.10.4
+2026-12-15T08:38:53.6864649Z Built crypto-common 0.1.7
+2026-12-15T08:38:53.8242818Z Built digest 0.10.7
+2026-12-15T08:38:54.4027629Z Built sha2 0.10.9
+2026-12-15T08:38:54.4741341Z Built hmac 0.12.1
+2026-12-15T08:38:54.6320973Z Built keccak 0.1.6
+2026-12-15T08:38:54.9030967Z Built sha3 0.10.9
+2026-12-15T08:38:55.1178213Z Built unicode-ident 1.0.24
+2026-12-15T08:38:56.0814638Z Built proc-macro2 1.0.107
+2026-12-15T08:38:56.4184565Z Built quote 1.0.47
+2026-12-15T08:39:01.3366304Z Built syn 3.0.6
+2026-12-15T08:39:06.1457130Z Built serde_derive 1.0.229
+2026-12-15T08:39:07.8733587Z Built serde_core 1.0.229
+2026-12-15T08:39:08.4282780Z Built serde 1.0.229
+2026-12-15T08:39:10.0248486Z Built serde_json 1.0.151
+2026-12-15T08:39:10.2880156Z Built base64 0.22.1
+2026-12-15T08:41:58.4036441Z {"cold_report_sha256": "943f82cca090b8418500d2a16a72adb6defe884c9a9042cf61948d886e3b7590", "compiler_sha256": "31d464eb02a3ae42ddbefdacad0a9aa78a09a291aee3d43021665340b2e474f9", "environment": {"HEPTABAO_HIA_COLD_REPORT": "/home/runner/work/_temp/heptabao-hia-reports/bootstrap/cold.json", "HEPTABAO_HIA_COMPILER": "/home/runner/work/_temp/heptabao-hia-reports/bootstrap/compiler.bin"}, "qualification_mode": "fresh-source-cold", "status": "PINNED_COLD_COMPILER_QUALIFIED"}
+2026-12-15T08:42:09.8522251Z {"checks_passed": 9, "checks_total": 9, "output": "/home/runner/work/_temp/heptabao-hia-reports/typed-module-qualification", "status": "CORE_LOAN_MODULES_POST_COLD_PASS"}
+2026-12-15T08:42:09.8928942Z ##[group]Run actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+2026-12-15T08:42:09.8929423Z with:
+2026-12-15T08:42:09.8929653Z   artifact-ids: 16858006994
+2026-12-15T08:42:09.8930001Z   path: /home/runner/work/_temp/heptabao-hia-reports/journal-oracle
+2026-12-15T08:42:09.8930371Z   merge-multiple: false
+2026-12-15T08:42:09.8930650Z   repository: TrillionniumFoundation/HeptaBao
+2026-12-15T08:42:09.8930954Z   run-id: 49489984977
+2026-12-15T08:42:09.8931183Z env:
+2026-12-15T08:42:09.8931415Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-15T08:42:09.8931859Z   HEPTABAO_JOURNAL_MANIFEST_SHA256: 26734c7cb800550e853268104590f6d4a88a97cea83ebdba6ea5c2f12cf6dfb8
+2026-12-15T08:42:09.8932429Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T08:42:09.8932864Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-15T08:42:09.8933284Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T08:42:09.8933726Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T08:42:09.8934110Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T08:42:09.8934491Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-15T08:42:09.8934832Z   TMPDIR: /home/runner/work/_temp
+2026-12-15T08:42:09.8935267Z   HEPTABAO_JOURNAL_RUSTC: /home/runner/.rustup/toolchains/1.98.0-x86_64-unknown-linux-gnu/bin/rustc
+2026-12-15T08:42:09.8935976Z   HEPTABAO_JOURNAL_RUST_ORACLE: /home/runner/work/_temp/heptabao-hia-reports/journal-oracle/durable-journal-rust-oracle
+2026-12-15T08:42:09.8936780Z   HEPTABAO_JOURNAL_RUST_ORACLE_IDENTITY: /home/runner/work/_temp/heptabao-hia-reports/journal-oracle/portable-manifest.json
+2026-12-15T08:42:09.8937614Z   HEPTABAO_HIA_TOOLCHAIN: /home/runner/work/_temp/heptabao-hia-toolchain
+2026-12-15T08:42:09.8938136Z   HEPTABAO_RUSTC: /home/runner/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc
+2026-12-15T08:42:09.8939065Z   HEPTABAO_CONSTRAINTS_RUST_DEPS: /home/runner/work/_temp/heptabao-hia-reports/oracle-deps/constraints
+2026-12-15T08:42:09.8939735Z   HEPTABAO_PLUGIN_MANIFEST_DEPS: /home/runner/work/_temp/heptabao-hia-reports/oracle-deps/plugin-manifest
+2026-12-15T08:42:09.8940415Z   HEPTABAO_POLICY_EVALUATION_DEPS: /home/runner/work/_temp/heptabao-hia-reports/oracle-deps/policy-evaluation
+2026-12-15T08:42:09.8941086Z   HEPTABAO_INTEGRITY_RUST_DEPS: /home/runner/work/_temp/heptabao-hia-reports/oracle-deps/integrity
+2026-12-15T08:42:09.8941760Z   HEPTABAO_CONSISTENCY_HEADERS_DEPS: /home/runner/work/_temp/heptabao-hia-reports/oracle-deps/consistency-headers
+2026-12-15T08:42:09.8942418Z   HEPTABAO_HIA_COMPILER: /home/runner/work/_temp/heptabao-hia-reports/bootstrap/compiler.bin
+2026-12-15T08:42:09.8942997Z   HEPTABAO_HIA_COLD_REPORT: /home/runner/work/_temp/heptabao-hia-reports/bootstrap/cold.json
+2026-12-15T08:42:09.8943444Z ##[endgroup]
+2026-12-15T08:42:10.0631967Z Downloading artifacts by ID
+2026-12-15T08:42:10.0828065Z (node:11515) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T08:42:10.0829767Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T08:42:10.4398136Z Found 1 artifact(s)
+2026-12-15T08:42:10.4399286Z Preparing to download the following artifacts:
+2026-12-15T08:42:10.4410153Z - heptabao-journal-rust-49489984977-1 (ID: 16858006994, Size: 8866011, Expected Digest: sha256:3ccb9485c0ee2610ea9e41ac8c91d00300e1294b84ac1c39e2ec44abb6ca39e4)
+2026-12-15T08:42:10.7184470Z Redirecting to blob download url: https://productionresultssa10.blob.core.windows.net/actions-results/91d5e0c4-de91-8b9e-a02d-10634b960f3a/workflow-job-run-8b744b33-26a3-5fa4-a0ac-315e62bbd234/artifacts/b86ecb5f7d8c1c14e713875d74c2e57d1987125156640279bdc283754dde4cc6.zip
+2026-12-15T08:42:10.7186119Z Starting download of artifact to: /home/runner/work/_temp/heptabao-hia-reports/journal-oracle
+2026-12-15T08:42:11.0594809Z (node:11515) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-15T08:42:12.2375040Z SHA256 digest of downloaded artifact is 3ccb9485c0ee2610ea9e41ac8c91d00300e1294b84ac1c39e2ec44abb6ca39e4
+2026-12-15T08:42:12.2375811Z Artifact download completed successfully.
+2026-12-15T08:42:12.2376309Z Total of 1 artifact(s) downloaded
+2026-12-15T08:42:12.2383729Z Download artifact has finished successfully
+2026-12-15T08:42:12.2556151Z ##[group]Run set -euo pipefail
+2026-12-15T08:42:12.2556491Z [36;1mset -euo pipefail[0m
+2026-12-15T08:42:12.2556902Z [36;1mheptabao_qualification_cache="$RUNNER_TEMP/heptabao-hia-qualification-cache"[0m
+2026-12-15T08:42:12.2557403Z [36;1mmkdir -m 700 "$heptabao_qualification_cache"[0m
+2026-12-15T08:42:12.2558072Z [36;1mpython3 -B -X "pycache_prefix=$heptabao_qualification_cache" -m hia.tools.qualify --output "$RUNNER_TEMP/heptabao-hia-reports/qualification.json"[0m
+2026-12-15T08:42:12.2585276Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T08:42:12.2585627Z env:
+2026-12-15T08:42:12.2585869Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-15T08:42:12.2586325Z   HEPTABAO_JOURNAL_MANIFEST_SHA256: 26734c7cb800550e853268104590f6d4a88a97cea83ebdba6ea5c2f12cf6dfb8
+2026-12-15T08:42:12.2586857Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T08:42:12.2587289Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-15T08:42:12.2587759Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T08:42:12.2588148Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T08:42:12.2588708Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T08:42:12.2589288Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-15T08:42:12.2589640Z   TMPDIR: /home/runner/work/_temp
+2026-12-15T08:42:12.2590083Z   HEPTABAO_JOURNAL_RUSTC: /home/runner/.rustup/toolchains/1.98.0-x86_64-unknown-linux-gnu/bin/rustc
+2026-12-15T08:42:12.2590800Z   HEPTABAO_JOURNAL_RUST_ORACLE: /home/runner/work/_temp/heptabao-hia-reports/journal-oracle/durable-journal-rust-oracle
+2026-12-15T08:42:12.2591601Z   HEPTABAO_JOURNAL_RUST_ORACLE_IDENTITY: /home/runner/work/_temp/heptabao-hia-reports/journal-oracle/portable-manifest.json
+2026-12-15T08:42:12.2592240Z   HEPTABAO_HIA_TOOLCHAIN: /home/runner/work/_temp/heptabao-hia-toolchain
+2026-12-15T08:42:12.2592766Z   HEPTABAO_RUSTC: /home/runner/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc
+2026-12-15T08:42:12.2593389Z   HEPTABAO_CONSTRAINTS_RUST_DEPS: /home/runner/work/_temp/heptabao-hia-reports/oracle-deps/constraints
+2026-12-15T08:42:12.2594046Z   HEPTABAO_PLUGIN_MANIFEST_DEPS: /home/runner/work/_temp/heptabao-hia-reports/oracle-deps/plugin-manifest
+2026-12-15T08:42:12.2594725Z   HEPTABAO_POLICY_EVALUATION_DEPS: /home/runner/work/_temp/heptabao-hia-reports/oracle-deps/policy-evaluation
+2026-12-15T08:42:12.2595388Z   HEPTABAO_INTEGRITY_RUST_DEPS: /home/runner/work/_temp/heptabao-hia-reports/oracle-deps/integrity
+2026-12-15T08:42:12.2596065Z   HEPTABAO_CONSISTENCY_HEADERS_DEPS: /home/runner/work/_temp/heptabao-hia-reports/oracle-deps/consistency-headers
+2026-12-15T08:42:12.2596719Z   HEPTABAO_HIA_COMPILER: /home/runner/work/_temp/heptabao-hia-reports/bootstrap/compiler.bin
+2026-12-15T08:42:12.2597300Z   HEPTABAO_HIA_COLD_REPORT: /home/runner/work/_temp/heptabao-hia-reports/bootstrap/cold.json
+2026-12-15T08:42:12.2597736Z ##[endgroup]
+2026-12-15T08:42:14.9374331Z {"module": "test_journal_checkpoint.py", "state": "running", "expected_tests": 26}
+2026-12-15T08:42:14.9375161Z {"module": "test_journal_load.py", "state": "running", "expected_tests": 18}
+2026-12-15T08:42:16.2069129Z {"module": "test_journal_load.py", "result": "FAIL", "tests": 0}
+2026-12-15T08:42:16.2070338Z {"module": "test_service_handle_cli.py", "state": "running", "expected_tests": 35}
+2026-12-15T08:43:43.2665615Z {"module": "test_service_handle_cli.py", "result": "PASS", "tests": 35}
+2026-12-15T08:43:43.2670503Z {"module": "test_journal_initialize_empty.py", "state": "running", "expected_tests": 18}
+2026-12-15T08:44:57.4014706Z {"module": "test_journal_initialize_empty.py", "result": "PASS", "tests": 18}
+2026-12-15T08:44:57.4020455Z {"module": "test_service_handle_command.py", "state": "running", "expected_tests": 33}
+2026-12-15T08:44:57.9273008Z {"module": "test_journal_checkpoint.py", "result": "PASS", "tests": 26}
+2026-12-15T08:44:57.9288779Z {"module": "test_journal_create_new.py", "state": "running", "expected_tests": 13}
+2026-12-15T08:45:35.2185292Z {"module": "test_journal_create_new.py", "result": "PASS", "tests": 13}
+2026-12-15T08:45:35.2186684Z {"module": "test_bootstrap_custody.py", "state": "running", "expected_tests": 4}
+2026-12-15T08:45:36.0442346Z {"module": "test_bootstrap_custody.py", "result": "PASS", "tests": 4}
+2026-12-15T08:45:36.0443405Z {"module": "test_build_bindings.py", "state": "running", "expected_tests": 5}
+2026-12-15T08:45:36.8103640Z {"module": "test_build_bindings.py", "result": "PASS", "tests": 5}
+2026-12-15T08:45:36.8104678Z {"module": "test_builder_identity.py", "state": "running", "expected_tests": 7}
+2026-12-15T08:45:37.6982912Z {"module": "test_builder_identity.py", "result": "PASS", "tests": 7}
+2026-12-15T08:45:37.6983842Z {"module": "test_cli.py", "state": "running", "expected_tests": 27}
+2026-12-15T08:45:52.7243981Z {"module": "test_cli.py", "result": "PASS", "tests": 27}
+2026-12-15T08:45:52.7245514Z {"module": "test_domain.py", "state": "running", "expected_tests": 11}
+2026-12-15T08:45:54.8585384Z {"module": "test_domain.py", "result": "PASS", "tests": 11}
+2026-12-15T08:45:54.8586321Z {"module": "test_domain_json.py", "state": "running", "expected_tests": 17}
+2026-12-15T08:45:58.6655998Z {"module": "test_domain_json.py", "result": "PASS", "tests": 17}
+2026-12-15T08:45:58.6656991Z {"module": "test_domain_json_lastwins.py", "state": "running", "expected_tests": 15}
+2026-12-15T08:46:08.9599864Z {"module": "test_service_handle_command.py", "result": "PASS", "tests": 33}
+2026-12-15T08:46:08.9601232Z {"module": "test_domain_json_lastwins_rust_differential.py", "state": "running", "expected_tests": 7}
+2026-12-15T08:46:12.9889633Z {"module": "test_domain_json_lastwins.py", "result": "PASS", "tests": 15}
+2026-12-15T08:46:12.9891304Z {"module": "test_domain_json_rust_differential.py", "state": "running", "expected_tests": 8}
+2026-12-15T08:46:18.1446331Z {"module": "test_domain_json_rust_differential.py", "result": "PASS", "tests": 8}
+2026-12-15T08:46:18.1447592Z {"module": "test_domain_memory.py", "state": "running", "expected_tests": 4}
+2026-12-15T08:46:19.8145076Z {"module": "test_domain_memory.py", "result": "PASS", "tests": 4}
+2026-12-15T08:46:19.8146138Z {"module": "test_domain_secret_owned.py", "state": "running", "expected_tests": 15}
+2026-12-15T08:46:22.4701774Z {"module": "test_domain_secret_owned.py", "result": "PASS", "tests": 15}
+2026-12-15T08:46:22.4703486Z {"module": "test_domain_secret_owned_rust_differential.py", "state": "running", "expected_tests": 12}
+2026-12-15T08:46:29.5627879Z {"module": "test_domain_secret_owned_rust_differential.py", "result": "PASS", "tests": 12}
+2026-12-15T08:46:29.5629560Z {"module": "test_durable_journal_cli.py", "state": "running", "expected_tests": 24}
+2026-12-15T08:46:36.0756593Z {"module": "test_domain_json_lastwins_rust_differential.py", "result": "PASS", "tests": 7}
+2026-12-15T08:46:36.0757983Z {"module": "test_identity.py", "state": "running", "expected_tests": 12}
+2026-12-15T08:46:38.0715589Z {"module": "test_identity.py", "result": "PASS", "tests": 12}
+2026-12-15T08:46:38.0718174Z {"module": "test_identity_rust_differential.py", "state": "running", "expected_tests": 3}
+2026-12-15T08:46:45.2696131Z {"module": "test_durable_journal_cli.py", "result": "PASS", "tests": 24}
+2026-12-15T08:46:45.2697492Z {"module": "test_journal_constructor.py", "state": "running", "expected_tests": 10}
+2026-12-15T08:46:48.8706238Z {"module": "test_identity_rust_differential.py", "result": "PASS", "tests": 3}
+2026-12-15T08:46:48.8717082Z {"module": "test_journal_oracle_binding.py", "state": "running", "expected_tests": 3}
+2026-12-15T08:46:49.9016732Z {"module": "test_journal_oracle_binding.py", "result": "PASS", "tests": 3}
+2026-12-15T08:46:49.9017937Z {"module": "test_journal_transport.py", "state": "running", "expected_tests": 3}
+2026-12-15T08:46:57.1781285Z {"module": "test_journal_transport.py", "result": "PASS", "tests": 3}
+2026-12-15T08:46:57.1782739Z {"module": "test_json_cli.py", "state": "running", "expected_tests": 16}
+2026-12-15T08:47:04.3792285Z {"module": "test_json_cli.py", "result": "PASS", "tests": 16}
+2026-12-15T08:47:04.3793498Z {"module": "test_json_lastwins_cli.py", "state": "running", "expected_tests": 18}
+2026-12-15T08:47:04.6731507Z {"module": "test_journal_constructor.py", "result": "PASS", "tests": 10}
+2026-12-15T08:47:04.6732890Z {"module": "test_kms_contracts.py", "state": "running", "expected_tests": 19}
+2026-12-15T08:47:11.5229683Z {"module": "test_kms_contracts.py", "result": "PASS", "tests": 19}
+2026-12-15T08:47:11.5231022Z {"module": "test_kv.py", "state": "running", "expected_tests": 19}
+2026-12-15T08:47:16.8140741Z {"module": "test_kv.py", "result": "PASS", "tests": 19}
+2026-12-15T08:47:16.8141623Z {"module": "test_lease.py", "state": "running", "expected_tests": 19}
+2026-12-15T08:47:17.6305583Z {"module": "test_json_lastwins_cli.py", "result": "PASS", "tests": 18}
+2026-12-15T08:47:17.6306824Z {"module": "test_lease_store.py", "state": "running", "expected_tests": 16}
+2026-12-15T08:47:18.1435878Z {"module": "test_lease.py", "result": "PASS", "tests": 19}
+2026-12-15T08:47:18.1437639Z {"module": "test_lease_store_rust_differential.py", "state": "running", "expected_tests": 4}
+2026-12-15T08:47:19.9742448Z {"module": "test_lease_store.py", "result": "PASS", "tests": 16}
+2026-12-15T08:47:19.9744093Z {"module": "test_mount.py", "state": "running", "expected_tests": 15}
+2026-12-15T08:47:21.9868439Z {"module": "test_mount.py", "result": "PASS", "tests": 15}
+2026-12-15T08:47:21.9869964Z {"module": "test_mount_arity_provenance.py", "state": "running", "expected_tests": 2}
+2026-12-15T08:47:23.7260966Z {"module": "test_lease_store_rust_differential.py", "result": "PASS", "tests": 4}
+2026-12-15T08:47:23.7262344Z {"module": "test_mount_rust_differential.py", "state": "running", "expected_tests": 3}
+2026-12-15T08:47:24.6239937Z {"module": "test_mount_arity_provenance.py", "result": "PASS", "tests": 2}
+2026-12-15T08:47:24.6241298Z {"module": "test_mount_store.py", "state": "running", "expected_tests": 16}
+2026-12-15T08:47:26.4181971Z {"module": "test_mount_rust_differential.py", "result": "PASS", "tests": 3}
+2026-12-15T08:47:26.4183213Z {"module": "test_mount_store_rust_differential.py", "state": "running", "expected_tests": 5}
+2026-12-15T08:47:27.2220099Z {"module": "test_mount_store.py", "result": "PASS", "tests": 16}
+2026-12-15T08:47:27.2229509Z {"module": "test_namespace.py", "state": "running", "expected_tests": 15}
+2026-12-15T08:47:30.6673859Z {"module": "test_namespace.py", "result": "PASS", "tests": 15}
+2026-12-15T08:47:30.6674917Z {"module": "test_namespace_rust_differential.py", "state": "running", "expected_tests": 4}
+2026-12-15T08:47:31.8540182Z {"module": "test_mount_store_rust_differential.py", "result": "PASS", "tests": 5}
+2026-12-15T08:47:31.8589689Z {"module": "test_native_bridge.py", "state": "running", "expected_tests": 5}
+2026-12-15T08:47:34.0108077Z {"module": "test_native_bridge.py", "result": "PASS", "tests": 5}
+2026-12-15T08:47:34.0109306Z {"module": "test_operator.py", "state": "running", "expected_tests": 14}
+2026-12-15T08:47:35.6201754Z {"module": "test_operator.py", "result": "PASS", "tests": 14}
+2026-12-15T08:47:35.6203165Z {"module": "test_operator_rust_differential.py", "state": "running", "expected_tests": 7}
+2026-12-15T08:47:40.3231473Z {"module": "test_namespace_rust_differential.py", "result": "PASS", "tests": 4}
+2026-12-15T08:47:40.3233030Z {"module": "test_plugin_contracts.py", "state": "running", "expected_tests": 17}
+2026-12-15T08:47:40.4139566Z {"module": "test_operator_rust_differential.py", "result": "PASS", "tests": 7}
+2026-12-15T08:47:40.4141701Z {"module": "test_plugin_contracts_rust_differential.py", "state": "running", "expected_tests": 5}
+2026-12-15T08:47:42.7655619Z {"module": "test_plugin_contracts.py", "result": "PASS", "tests": 17}
+2026-12-15T08:47:42.7664068Z {"module": "test_plugin_manifest.py", "state": "running", "expected_tests": 16}
+2026-12-15T08:47:46.2278593Z {"module": "test_plugin_manifest.py", "result": "PASS", "tests": 16}
+2026-12-15T08:47:46.2282159Z {"module": "test_plugin_manifest_rust_differential.py", "state": "running", "expected_tests": 6}
+2026-12-15T08:47:46.2570991Z {"module": "test_plugin_contracts_rust_differential.py", "result": "PASS", "tests": 5}
+2026-12-15T08:47:46.2572949Z {"module": "test_plugin_paths.py", "state": "running", "expected_tests": 13}
+2026-12-15T08:47:48.7088500Z {"module": "test_plugin_paths.py", "result": "PASS", "tests": 13}
+2026-12-15T08:47:48.7089709Z {"module": "test_plugin_paths_rust_differential.py", "state": "running", "expected_tests": 6}
+2026-12-15T08:47:52.1932194Z {"module": "test_plugin_paths_rust_differential.py", "result": "PASS", "tests": 6}
+2026-12-15T08:47:52.1933593Z {"module": "test_policy.py", "state": "running", "expected_tests": 12}
+2026-12-15T08:47:54.0248918Z {"module": "test_policy.py", "result": "PASS", "tests": 12}
+2026-12-15T08:47:54.0250431Z {"module": "test_policy_explicit_borrows.py", "state": "running", "expected_tests": 2}
+2026-12-15T08:47:56.2707989Z {"module": "test_plugin_manifest_rust_differential.py", "result": "PASS", "tests": 6}
+2026-12-15T08:47:56.2709913Z {"module": "test_policy_store.py", "state": "running", "expected_tests": 12}
+2026-12-15T08:47:57.0880108Z {"module": "test_policy_explicit_borrows.py", "result": "PASS", "tests": 2}
+2026-12-15T08:47:57.0883880Z {"module": "test_policy_store_rust_differential.py", "state": "running", "expected_tests": 5}
+2026-12-15T08:48:00.1084647Z {"module": "test_policy_store.py", "result": "PASS", "tests": 12}
+2026-12-15T08:48:00.1089465Z {"module": "test_protocol.py", "state": "running", "expected_tests": 14}
+2026-12-15T08:48:03.2738564Z {"module": "test_policy_store_rust_differential.py", "result": "PASS", "tests": 5}
+2026-12-15T08:48:03.2739993Z {"module": "test_qualification_isolation.py", "state": "running", "expected_tests": 13}
+2026-12-15T08:48:04.3027376Z {"module": "test_qualification_isolation.py", "result": "PASS", "tests": 13}
+2026-12-15T08:48:04.3028710Z {"module": "test_retention.py", "state": "running", "expected_tests": 19}
+2026-12-15T08:48:04.7301042Z {"module": "test_protocol.py", "result": "PASS", "tests": 14}
+2026-12-15T08:48:04.7302869Z {"module": "test_rust_differential.py", "state": "running", "expected_tests": 5}
+2026-12-15T08:48:09.0509930Z {"module": "test_retention.py", "result": "PASS", "tests": 19}
+2026-12-15T08:48:09.0511365Z {"module": "test_server_acl.py", "state": "running", "expected_tests": 21}
+2026-12-15T08:48:10.3138410Z {"module": "test_rust_differential.py", "result": "PASS", "tests": 5}
+2026-12-15T08:48:10.3140607Z {"module": "test_server_auth_admission.py", "state": "running", "expected_tests": 14}
+2026-12-15T08:48:12.7155162Z {"module": "test_server_auth_admission.py", "result": "PASS", "tests": 14}
+2026-12-15T08:48:12.7156787Z {"module": "test_server_consistency_decision.py", "state": "running", "expected_tests": 17}
+2026-12-15T08:48:13.7221911Z {"module": "test_server_acl.py", "result": "PASS", "tests": 21}
+2026-12-15T08:48:13.7223831Z {"module": "test_server_consistency_decision_rust_differential.py", "state": "running", "expected_tests": 3}
+2026-12-15T08:48:18.1804718Z {"module": "test_server_consistency_decision.py", "result": "PASS", "tests": 17}
+2026-12-15T08:48:18.1806438Z {"module": "test_server_consistency_duration.py", "state": "running", "expected_tests": 16}
+2026-12-15T08:48:18.2724107Z {"module": "test_server_consistency_decision_rust_differential.py", "result": "PASS", "tests": 3}
+2026-12-15T08:48:18.2725593Z {"module": "test_server_consistency_headers.py", "state": "running", "expected_tests": 16}
+2026-12-15T08:48:22.2834927Z {"module": "test_server_consistency_headers.py", "result": "PASS", "tests": 16}
+2026-12-15T08:48:22.2836534Z {"module": "test_server_consistency_headers_rust_differential.py", "state": "running", "expected_tests": 2}
+2026-12-15T08:48:22.7445540Z {"module": "test_server_consistency_duration.py", "result": "PASS", "tests": 16}
+2026-12-15T08:48:22.7446915Z {"module": "test_server_duration.py", "state": "running", "expected_tests": 17}
+2026-12-15T08:48:25.9885646Z {"module": "test_server_consistency_headers_rust_differential.py", "result": "PASS", "tests": 2}
+2026-12-15T08:48:25.9886577Z {"module": "test_server_http.py", "state": "running", "expected_tests": 15}
+2026-12-15T08:48:30.9110135Z {"module": "test_server_duration.py", "result": "PASS", "tests": 17}
+2026-12-15T08:48:30.9111982Z {"module": "test_server_http_execution_deadline.py", "state": "running", "expected_tests": 10}
+2026-12-15T08:48:30.9782630Z {"module": "test_server_http.py", "result": "PASS", "tests": 15}
+2026-12-15T08:48:30.9784864Z {"module": "test_server_http_rust_differential.py", "state": "running", "expected_tests": 10}
+2026-12-15T08:48:32.5627385Z {"module": "test_server_http_execution_deadline.py", "result": "PASS", "tests": 10}
+2026-12-15T08:48:32.5631036Z {"module": "test_server_integrity.py", "state": "running", "expected_tests": 12}
+2026-12-15T08:48:37.9892328Z {"module": "test_server_integrity.py", "result": "PASS", "tests": 12}
+2026-12-15T08:48:37.9893840Z {"module": "test_server_integrity_rust_differential.py", "state": "running", "expected_tests": 8}
+2026-12-15T08:48:42.4840155Z {"module": "test_server_http_rust_differential.py", "result": "PASS", "tests": 10}
+2026-12-15T08:48:42.4841390Z {"module": "test_server_policy_constraints.py", "state": "running", "expected_tests": 21}
+2026-12-15T08:48:48.0324307Z {"module": "test_server_policy_constraints.py", "result": "PASS", "tests": 21}
+2026-12-15T08:48:48.0326016Z {"module": "test_server_policy_evaluation.py", "state": "running", "expected_tests": 17}
+2026-12-15T08:48:48.3024058Z {"module": "test_server_integrity_rust_differential.py", "result": "PASS", "tests": 8}
+2026-12-15T08:48:48.3025706Z {"module": "test_server_policy_evaluation_index.py", "state": "running", "expected_tests": 3}
+2026-12-15T08:48:56.1524125Z {"module": "test_server_policy_evaluation_index.py", "result": "PASS", "tests": 3}
+2026-12-15T08:48:56.1525764Z {"module": "test_server_policy_evaluation_rust_differential.py", "state": "running", "expected_tests": 4}
+2026-12-15T08:48:57.6994818Z {"module": "test_server_policy_evaluation.py", "result": "PASS", "tests": 17}
+2026-12-15T08:48:57.6996527Z {"module": "test_server_policy_template.py", "state": "running", "expected_tests": 16}
+2026-12-15T08:49:00.9552272Z {"module": "test_server_policy_template.py", "result": "PASS", "tests": 16}
+2026-12-15T08:49:00.9554043Z {"module": "test_server_policy_template_rust_differential.py", "state": "running", "expected_tests": 7}
+2026-12-15T08:49:05.0467336Z {"module": "test_server_policy_evaluation_rust_differential.py", "result": "PASS", "tests": 4}
+2026-12-15T08:49:05.0469032Z {"module": "test_server_policy_time.py", "state": "running", "expected_tests": 20}
+2026-12-15T08:49:07.9143813Z {"module": "test_server_policy_template_rust_differential.py", "result": "PASS", "tests": 7}
+2026-12-15T08:49:07.9145365Z {"module": "test_server_rate_limit.py", "state": "running", "expected_tests": 14}
+2026-12-15T08:49:08.0901412Z {"module": "test_server_policy_time.py", "result": "PASS", "tests": 20}
+2026-12-15T08:49:08.0903324Z {"module": "test_server_rate_limit_rust_differential.py", "state": "running", "expected_tests": 4}
+2026-12-15T08:49:13.4880300Z {"module": "test_server_rate_limit.py", "result": "PASS", "tests": 14}
+2026-12-15T08:49:13.4881898Z {"module": "test_server_scalar_parsing.py", "state": "running", "expected_tests": 19}
+2026-12-15T08:49:15.0229835Z {"module": "test_server_rate_limit_rust_differential.py", "result": "PASS", "tests": 4}
+2026-12-15T08:49:15.0231128Z {"module": "test_service_core.py", "state": "running", "expected_tests": 15}
+2026-12-15T08:49:17.1016541Z {"module": "test_server_scalar_parsing.py", "result": "PASS", "tests": 19}
+2026-12-15T08:49:17.1018599Z {"module": "test_service_core_rust_differential.py", "state": "running", "expected_tests": 15}
+2026-12-15T08:49:29.1148042Z {"module": "test_service_core.py", "result": "PASS", "tests": 15}
+2026-12-15T08:49:29.1149763Z {"module": "test_service_recovery_cli.py", "state": "running", "expected_tests": 6}
+2026-12-15T08:49:46.5579482Z {"module": "test_service_core_rust_differential.py", "result": "PASS", "tests": 15}
+2026-12-15T08:49:46.5590756Z {"module": "test_service_request_registry.py", "state": "running", "expected_tests": 13}
+2026-12-15T08:49:49.3775791Z {"module": "test_service_request_registry.py", "result": "PASS", "tests": 13}
+2026-12-15T08:49:49.3779393Z {"module": "test_service_request_registry_rust_differential.py", "state": "running", "expected_tests": 6}
+2026-12-15T08:49:58.4870654Z {"module": "test_service_request_registry_rust_differential.py", "result": "PASS", "tests": 6}
+2026-12-15T08:49:58.4871681Z {"module": "test_telemetry.py", "state": "running", "expected_tests": 12}
+2026-12-15T08:49:58.6258768Z {"module": "test_service_recovery_cli.py", "result": "PASS", "tests": 6}
+2026-12-15T08:49:58.6260578Z {"module": "test_telemetry_rust_differential.py", "state": "running", "expected_tests": 5}
+2026-12-15T08:50:00.7480137Z {"module": "test_telemetry.py", "result": "PASS", "tests": 12}
+2026-12-15T08:50:00.7481415Z {"module": "test_token.py", "state": "running", "expected_tests": 17}
+2026-12-15T08:50:02.8396634Z {"module": "test_token.py", "result": "PASS", "tests": 17}
+2026-12-15T08:50:02.8397724Z {"module": "test_token_rust_differential.py", "state": "running", "expected_tests": 4}
+2026-12-15T08:50:05.7983469Z {"module": "test_token_rust_differential.py", "result": "PASS", "tests": 4}
+2026-12-15T08:50:05.7984636Z {"module": "test_token_store.py", "state": "running", "expected_tests": 15}
+2026-12-15T08:50:06.1889043Z {"module": "test_telemetry_rust_differential.py", "result": "PASS", "tests": 5}
+2026-12-15T08:50:06.1890830Z {"module": "test_token_store_rust_differential.py", "state": "running", "expected_tests": 4}
+2026-12-15T08:50:08.7431489Z {"module": "test_token_store.py", "result": "PASS", "tests": 15}
+2026-12-15T08:50:13.1861554Z {"module": "test_token_store_rust_differential.py", "result": "PASS", "tests": 4}
+2026-12-15T08:50:14.1357479Z {"result": "FAIL", "tests": 1052, "native_calls_returned": 446173, "report": "/home/runner/work/_temp/heptabao-hia-reports/qualification.json"}
+2026-12-15T08:50:14.1916057Z ##[error]Process completed with exit code 1.
+2026-12-15T08:50:14.1988215Z ##[group]Run actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+2026-12-15T08:50:14.1988795Z with:
+2026-12-15T08:50:14.1989088Z   name: hia-native-102e9d365e7ee5dac80763708bf288dabe1ac958-1
+2026-12-15T08:50:14.1989495Z   path: /home/runner/work/_temp/heptabao-hia-reports/
+2026-12-15T08:50:14.1989822Z   if-no-files-found: error
+2026-12-15T08:50:14.1990079Z   retention-days: 14
+2026-12-15T08:50:14.1990315Z   compression-level: 6
+2026-12-15T08:50:14.1990550Z   overwrite: false
+2026-12-15T08:50:14.1990791Z   include-hidden-files: false
+2026-12-15T08:50:14.1991043Z   archive: true
+2026-12-15T08:50:14.1991250Z env:
+2026-12-15T08:50:14.1991464Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-15T08:50:14.1991914Z   HEPTABAO_JOURNAL_MANIFEST_SHA256: 26734c7cb800550e853268104590f6d4a88a97cea83ebdba6ea5c2f12cf6dfb8
+2026-12-15T08:50:14.1992444Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T08:50:14.1992909Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-15T08:50:14.1993333Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T08:50:14.1993727Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T08:50:14.1994114Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T08:50:14.1994503Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-15T08:50:14.1994851Z   TMPDIR: /home/runner/work/_temp
+2026-12-15T08:50:14.1995303Z   HEPTABAO_JOURNAL_RUSTC: /home/runner/.rustup/toolchains/1.98.0-x86_64-unknown-linux-gnu/bin/rustc
+2026-12-15T08:50:14.1996039Z   HEPTABAO_JOURNAL_RUST_ORACLE: /home/runner/work/_temp/heptabao-hia-reports/journal-oracle/durable-journal-rust-oracle
+2026-12-15T08:50:14.1996834Z   HEPTABAO_JOURNAL_RUST_ORACLE_IDENTITY: /home/runner/work/_temp/heptabao-hia-reports/journal-oracle/portable-manifest.json
+2026-12-15T08:50:14.1997479Z   HEPTABAO_HIA_TOOLCHAIN: /home/runner/work/_temp/heptabao-hia-toolchain
+2026-12-15T08:50:14.1998016Z   HEPTABAO_RUSTC: /home/runner/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc
+2026-12-15T08:50:14.1998712Z   HEPTABAO_CONSTRAINTS_RUST_DEPS: /home/runner/work/_temp/heptabao-hia-reports/oracle-deps/constraints
+2026-12-15T08:50:14.1999374Z   HEPTABAO_PLUGIN_MANIFEST_DEPS: /home/runner/work/_temp/heptabao-hia-reports/oracle-deps/plugin-manifest
+2026-12-15T08:50:14.2000060Z   HEPTABAO_POLICY_EVALUATION_DEPS: /home/runner/work/_temp/heptabao-hia-reports/oracle-deps/policy-evaluation
+2026-12-15T08:50:14.2000730Z   HEPTABAO_INTEGRITY_RUST_DEPS: /home/runner/work/_temp/heptabao-hia-reports/oracle-deps/integrity
+2026-12-15T08:50:14.2001411Z   HEPTABAO_CONSISTENCY_HEADERS_DEPS: /home/runner/work/_temp/heptabao-hia-reports/oracle-deps/consistency-headers
+2026-12-15T08:50:14.2002082Z   HEPTABAO_HIA_COMPILER: /home/runner/work/_temp/heptabao-hia-reports/bootstrap/compiler.bin
+2026-12-15T08:50:14.2002684Z   HEPTABAO_HIA_COLD_REPORT: /home/runner/work/_temp/heptabao-hia-reports/bootstrap/cold.json
+2026-12-15T08:50:14.2003121Z ##[endgroup]
+2026-12-15T08:50:14.6354634Z With the provided path, there will be 2298 files uploaded
+2026-12-15T08:50:14.6359859Z Artifact name is valid!
+2026-12-15T08:50:14.6360685Z Root directory input is valid!
+2026-12-15T08:50:15.0582267Z Uploading artifact: hia-native-102e9d365e7ee5dac80763708bf288dabe1ac958-1.zip
+2026-12-15T08:50:15.0617960Z Beginning upload of artifact content to blob storage
+2026-12-15T08:50:17.2155279Z Uploaded bytes 8388608
+2026-12-15T08:50:17.4728044Z Uploaded bytes 16777216
+2026-12-15T08:50:17.7714750Z Uploaded bytes 25165824
+2026-12-15T08:50:17.8209742Z Uploaded bytes 33554432
+2026-12-15T08:50:18.0616871Z Uploaded bytes 41943040
+2026-12-15T08:50:18.7819054Z Uploaded bytes 50331648
+2026-12-15T08:50:19.9900365Z Uploaded bytes 58720256
+2026-12-15T08:50:20.7651413Z Uploaded bytes 67108864
+2026-12-15T08:50:21.5725193Z Uploaded bytes 75497472
+2026-12-15T08:50:22.2144042Z Uploaded bytes 83886080
+2026-12-15T08:50:22.8663514Z Uploaded bytes 92274688
+2026-12-15T08:50:23.6656116Z Uploaded bytes 100663296
+2026-12-15T08:50:24.5395760Z Uploaded bytes 109051904
+2026-12-15T08:50:25.2834944Z Uploaded bytes 116071335
+2026-12-15T08:50:25.3612147Z Finished uploading artifact content to blob storage!
+2026-12-15T08:50:25.3615889Z SHA256 digest of uploaded artifact is c871d5454d6d87eb8cf2419000839d06afa700e07119eaad15db59bb167eb506
+2026-12-15T08:50:25.3618093Z Finalizing artifact upload
+2026-12-15T08:50:25.8966034Z Artifact hia-native-102e9d365e7ee5dac80763708bf288dabe1ac958-1 successfully finalized. Artifact ID 16858909186
+2026-12-15T08:50:25.8967535Z Artifact hia-native-102e9d365e7ee5dac80763708bf288dabe1ac958-1 has been successfully uploaded! Final size is 116071335 bytes. Artifact ID is 16858909186
+2026-12-15T08:50:25.8973182Z Artifact download URL: https://github.com/TrillionniumFoundation/HeptaBao/actions/runs/49489984977/artifacts/16858909186
+2026-12-15T08:50:25.9370473Z Post job cleanup.
+2026-12-15T08:50:26.0469995Z [command]/usr/bin/git version
+2026-12-15T08:50:26.0554737Z git version 2.56.1
+2026-12-15T08:50:26.0607106Z Temporarily overriding HOME='/home/runner/work/_temp/fa3f5186-3109-4db3-b8d0-30db2b41689f' before making global git config changes
+2026-12-15T08:50:26.0608905Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T08:50:26.0616176Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/HeptaBao/HeptaBao
+2026-12-15T08:50:26.0672069Z Removing SSH command configuration
+2026-12-15T08:50:26.0682016Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T08:50:26.0754825Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T08:50:26.1117295Z Removing HTTP extra header
+2026-12-15T08:50:26.1126253Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T08:50:26.1178724Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T08:50:26.1458165Z Removing includeIf entries pointing to credentials config files
+2026-12-15T08:50:26.1463851Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T08:50:26.1530109Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T08:50:26.2009199Z Cleaning up orphan processes
+2026-12-15T08:50:26.2350913Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
